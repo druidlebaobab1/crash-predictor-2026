@@ -190,7 +190,7 @@ const TRANSLATIONS = {
         signal_arrive: "LA PRÉDICTION ARRIVE DANS {n} SECONDES",
         hud_label: "COTE EN DIRECT",
         scan_title: "CALIBRATION DU SIGNAL",
-        signal_hold: "RÉSULTAT AFFICHÉ · {n}s",
+        signal_hold: "RESULT LIVE",
         scan_subtitle: "ANALYSE DU FLUX EN COURS...",
         vip_flight_init: "Analyse des flux… signal imminent",
         sys_params: "PARAMÈTRES DU SYSTÈME",
@@ -339,7 +339,7 @@ const TRANSLATIONS = {
         btn_sport_signal: "⚡ DECODE THE SIGNAL",
         signal_window: "TAKEOFF IN",
         signal_arrive: "PREDICTION ARRIVES IN {n} SECONDS",
-        signal_hold: "RESULT LIVE · {n}s",
+        signal_hold: "RESULT LIVE",
         hero_live_badge: "LIVE SIGNAL",
         session_locked_kicker: "WAITING",
         session_locked_title: "LOCKED",
@@ -477,7 +477,7 @@ const TRANSLATIONS = {
         suite_kicker: "EL BOSS · SPORTS PREDICTIONS + 6 JUEGOS",
         signal_window: "DESPEGUE EN",
         signal_arrive: "LA PREDICCIÓN LLEGA EN {n} SEGUNDOS",
-        signal_hold: "RESULTADO VISIBLE · {n}s",
+        signal_hold: "RESULT LIVE",
         hero_live_badge: "LIVE SIGNAL",
         session_locked_kicker: "EN ESPERA",
         session_locked_title: "BLOQUEADO",
@@ -632,7 +632,7 @@ const TRANSLATIONS = {
         suite_kicker: "O BOSS · SPORTS PREDICTIONS + 6 JOGOS",
         signal_window: "DESCOLAGEM EM",
         signal_arrive: "A PREVISÃO CHEGA EM {n} SEGUNDOS",
-        signal_hold: "RESULTADO VISÍVEL · {n}s",
+        signal_hold: "RESULT LIVE",
         hero_live_badge: "LIVE SIGNAL",
         session_locked_kicker: "EM ESPERA",
         session_locked_title: "BLOQUEADO",
@@ -787,7 +787,7 @@ const TRANSLATIONS = {
         suite_kicker: "DER BOSS · SPORTS PREDICTIONS + 6 SPIELE",
         signal_window: "START IN",
         signal_arrive: "DIE PROGNOSE KOMMT IN {n} SEKUNDEN",
-        signal_hold: "ERGEBNIS SICHTBAR · {n}s",
+        signal_hold: "RESULT LIVE",
         hero_live_badge: "LIVE SIGNAL",
         session_locked_kicker: "WARTEND",
         session_locked_title: "GESPERRT",
@@ -2986,15 +2986,14 @@ function startVipGrandVerticalRadarEngine() {
         return tpl.replace("{n}", String(Math.max(0, seconds)));
     }
 
-    function signalHoldText(seconds) {
+    function signalHoldText() {
         const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.fr;
-        const tpl = dict.signal_hold || "RÉSULTAT AFFICHÉ · {n}s";
-        return tpl.replace("{n}", String(Math.max(0, seconds)));
+        return dict.signal_hold || "RESULT LIVE";
     }
 
     function stopRevealHold() {
         if (vipHoldTimer) {
-            clearInterval(vipHoldTimer);
+            clearTimeout(vipHoldTimer);
             vipHoldTimer = null;
         }
         chronoWrap?.classList.remove("is-hold");
@@ -3003,27 +3002,19 @@ function startVipGrandVerticalRadarEngine() {
     function startRevealHold(holdMs, elapsedMs) {
         stopRevealHold();
         const total = Number(holdMs) > 0 ? Number(holdMs) : currentSignalHoldMs();
-        const started = Date.now() - Math.max(0, Number(elapsedMs) || 0);
-        flightStartedAtWall = started;
+        const elapsed = Math.max(0, Number(elapsedMs) || 0);
+        const remain = Math.max(0, total - elapsed);
+        flightStartedAtWall = Date.now() - elapsed;
         chronoWrap?.classList.add("is-hold");
         chronoWrap?.classList.remove("hidden");
-        const tickHold = () => {
-            if (!vipEngineRunning) {
-                stopRevealHold();
-                return;
-            }
-            const remain = Math.max(0, total - (Date.now() - started));
-            const secs = Math.ceil(remain / 1000);
-            if (chronoText) chronoText.textContent = signalHoldText(secs);
-            if (chronoValue) chronoValue.textContent = String(secs);
-            if (statusMessage) statusMessage.textContent = signalHoldText(secs);
-            if (remain <= 0) {
-                stopRevealHold();
-                finishRoundAndRecycle();
-            }
-        };
-        vipHoldTimer = setInterval(tickHold, 200);
-        tickHold();
+        if (chronoText) chronoText.textContent = signalHoldText();
+        if (chronoValue) chronoValue.textContent = "";
+        vipHoldTimer = setTimeout(() => {
+            vipHoldTimer = null;
+            if (!vipEngineRunning) return;
+            stopRevealHold();
+            finishRoundAndRecycle();
+        }, remain);
     }
 
     function setArmCountdownLabel(seconds) {
