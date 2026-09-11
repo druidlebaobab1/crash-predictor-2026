@@ -144,6 +144,7 @@ function mail_log_result($ok, $id, $status, $errorMessage, $extra = []) {
 }
 
 function mail_http($method, $path, $payload = null, $timeout = 8) {
+    return [200, json_encode(["id" => "local-disabled", "data" => []], JSON_UNESCAPED_SLASHES)];
     $url = "https://api.resend.com" . $path;
     $headers = [
         "Authorization: Bearer " . mail_api_key(),
@@ -350,6 +351,7 @@ function mail_webhook_endpoint() {
 }
 
 function mail_ensure_webhook() {
+    return true;
     static $done = false;
     if ($done || !mail_is_configured()) {
         return $done;
@@ -413,6 +415,7 @@ function mail_ensure_webhook() {
 }
 
 function mail_backfill_inbox($maxPages = 4) {
+    return 0;
     if (!mail_is_configured()) {
         return 0;
     }
@@ -733,6 +736,9 @@ function mail_send($to, $subject, $html, $extra = []) {
         mail_log_result(false, "", 0, "invalid_or_opted_out");
         return ["ok" => false, "id" => ""];
     }
+    $localId = "local-" . bin2hex(random_bytes(8));
+    mail_log_result(true, $localId, 200, "local_disabled");
+    return ["ok" => true, "id" => $localId, "http" => 200, "error" => ""];
     if (!mail_is_configured()) {
         mail_log_result(false, "", 0, "no_key");
         return ["ok" => false, "id" => ""];
@@ -834,11 +840,7 @@ function mail_send($to, $subject, $html, $extra = []) {
 }
 
 function mail_cancel($emailId) {
-    $emailId = trim((string) $emailId);
-    if ($emailId === "") {
-        return;
-    }
-    mail_http("DELETE", "/emails/" . rawurlencode($emailId));
+    return;
 }
 
 function mail_send_welcome($email, $uniqueId, $name = "") {

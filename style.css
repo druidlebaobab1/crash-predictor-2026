@@ -2898,6 +2898,13 @@ button.vip-member-tag:hover {
     max-width: 92%;
     text-align: center;
 }
+.vip-signal-chrono.is-hold .chrono-arrive-text {
+    font-size: clamp(0.78rem, 3.2vw, 1.05rem);
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(6, 16, 28, 0.72);
+    border: 1px solid rgba(255, 200, 55, 0.45);
+}
 .chrono-arrive-text {
     font-family: var(--font-heading);
     font-size: clamp(0.92rem, 3.6vw, 1.35rem);

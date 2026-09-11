@@ -141,8 +141,15 @@ function signal_cycle_times($email) {
     return [
         "cycleMs" => $demo ? 8 * 1000 : 30 * 60 * 1000,
         "armMs" => $demo ? 10 * 1000 : 60 * 1000,
+        "holdMs" => $demo ? 4 * 1000 : 20 * 1000,
         "cycleSec" => $demo ? 8 : 30 * 60
     ];
+}
+
+function signal_sanitize_game($id) {
+    $ok = ["crash", "aviator", "luckyjet", "mines", "penalty", "apple"];
+    $id = strtolower(trim((string) $id));
+    return in_array($id, $ok, true) ? $id : "";
 }
 
 function signal_cycle_payload($startedAt, $armedAt, $now, $email = "", $extra = []) {
@@ -159,6 +166,8 @@ function signal_cycle_payload($startedAt, $armedAt, $now, $email = "", $extra = 
     $flightMs = (int) ($extra["flightMs"] ?? 0);
     $targetMult = round((float) ($extra["targetMult"] ?? 0), 2);
     $forceMult = round((float) ($extra["forceMult"] ?? 0), 2);
+    $armedGame = signal_sanitize_game($extra["armedGame"] ?? "");
+    $calEndsAt = (int) ($extra["calEndsAt"] ?? ($startedAt + (int) ceil($cycleMs / 1000)));
     $flightElapsed = 0;
     $flightRemain = 0;
     if ($flightAt > 0 && $flightMs > 0) {
@@ -180,7 +189,10 @@ function signal_cycle_payload($startedAt, $armedAt, $now, $email = "", $extra = 
         "flightElapsedMs" => $flightElapsed,
         "flightRemainingMs" => $flightRemain,
         "targetMult" => $targetMult,
-        "forceMult" => $forceMult
+        "forceMult" => $forceMult,
+        "armedGame" => $armedGame,
+        "calEndsAt" => $calEndsAt,
+        "holdMs" => (int) ($times["holdMs"] ?? 20000)
     ];
 }
 
@@ -202,6 +214,7 @@ if ($method === "POST" && $action === "signal_cycle") {
     $flightMs = (int) ($row["flightMs"] ?? 0);
     $targetMult = round((float) ($row["targetMult"] ?? 0), 2);
     $forceMult = round((float) ($row["forceMult"] ?? 0), 2);
+    $armedGame = signal_sanitize_game($row["armedGame"] ?? "");
     if ($email !== "" && is_array($members[$email] ?? null)) {
         $startedAt = max($startedAt, (int) ($members[$email]["signalCycleStartedAt"] ?? 0));
         $armedAt = max($armedAt, (int) ($members[$email]["signalArmedAt"] ?? 0));
@@ -241,6 +254,20 @@ if ($method === "POST" && $action === "signal_cycle") {
             $flightMs = $incomingMs > 0 ? $incomingMs : 12000;
             $forceMult = 0;
         }
+        $armedGame = signal_sanitize_game($body["armedGame"] ?? $armedGame);
+    } elseif ($op === "reveal") {
+        $incomingMult = round((float) ($body["targetMult"] ?? 0), 2);
+        $incomingMs = max(4000, min(40000, (int) ($body["flightMs"] ?? $times["holdMs"])));
+        $armedAt = $now;
+        $flightAt = $now;
+        $flightMs = $incomingMs > 0 ? $incomingMs : (int) $times["holdMs"];
+        if ($incomingMult >= 1.01 && $incomingMult <= 100) {
+            $targetMult = $incomingMult;
+        }
+        $armedGame = signal_sanitize_game($body["armedGame"] ?? $armedGame);
+        $forceMult = 0;
+    } elseif ($op === "unlock") {
+        $armedGame = "";
     } elseif ($op === "complete") {
         $endedAt = (int) ($body["endedAt"] ?? 0);
         if ($endedAt <= 0 || $endedAt > $now) {
@@ -257,6 +284,9 @@ if ($method === "POST" && $action === "signal_cycle") {
         $flightAt = 0;
         $flightMs = 0;
         $targetMult = 0;
+        if (isset($body["armedGame"])) {
+            $armedGame = signal_sanitize_game($body["armedGame"]);
+        }
     }
 
     if ($flightAt > 0 && $flightMs > 0) {
@@ -280,6 +310,8 @@ if ($method === "POST" && $action === "signal_cycle") {
         "flightMs" => $flightMs,
         "targetMult" => $targetMult,
         "forceMult" => $forceMult,
+        "armedGame" => $armedGame,
+        "calEndsAt" => $startedAt + $cycleSec,
         "updatedAt" => $now
     ];
     $cycles[$key] = $store;

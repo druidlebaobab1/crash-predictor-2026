@@ -190,7 +190,8 @@ const TRANSLATIONS = {
         signal_arrive: "LA PRÉDICTION ARRIVE DANS {n} SECONDES",
         hud_label: "COTE EN DIRECT",
         scan_title: "CALIBRATION DU SIGNAL",
-        scan_subtitle: "Prochain tour en préparation…",
+        signal_hold: "RÉSULTAT AFFICHÉ · {n}s",
+        scan_subtitle: "ANALYSE DU FLUX EN COURS...",
         vip_flight_init: "Analyse des flux… signal imminent",
         sys_params: "PARAMÈTRES DU SYSTÈME",
         sys_algo_stab: "Stabilité algorithmique",
@@ -338,13 +339,14 @@ const TRANSLATIONS = {
         btn_sport_signal: "⚡ DECODE THE SIGNAL",
         signal_window: "TAKEOFF IN",
         signal_arrive: "PREDICTION ARRIVES IN {n} SECONDS",
+        signal_hold: "RESULT LIVE · {n}s",
         hero_live_badge: "LIVE SIGNAL",
         session_locked_kicker: "WAITING",
         session_locked_title: "LOCKED",
         session_locked_copy: "An analysis is already running on another game.",
         hud_label: "LIVE MULTIPLIER",
         scan_title: "SIGNAL CALIBRATION",
-        scan_subtitle: "Preparing next round…",
+        scan_subtitle: "ANALYSING LIVE STREAM...",
         vip_flight_init: "Analyzing data streams… Takeoff imminent",
         sys_params: "SYSTEM PARAMETERS",
         sys_algo_stab: "Algorithmic stability",
@@ -475,6 +477,7 @@ const TRANSLATIONS = {
         suite_kicker: "EL BOSS · SPORTS PREDICTIONS + 6 JUEGOS",
         signal_window: "DESPEGUE EN",
         signal_arrive: "LA PREDICCIÓN LLEGA EN {n} SEGUNDOS",
+        signal_hold: "RESULTADO VISIBLE · {n}s",
         hero_live_badge: "LIVE SIGNAL",
         session_locked_kicker: "EN ESPERA",
         session_locked_title: "BLOQUEADO",
@@ -629,6 +632,7 @@ const TRANSLATIONS = {
         suite_kicker: "O BOSS · SPORTS PREDICTIONS + 6 JOGOS",
         signal_window: "DESCOLAGEM EM",
         signal_arrive: "A PREVISÃO CHEGA EM {n} SEGUNDOS",
+        signal_hold: "RESULTADO VISÍVEL · {n}s",
         hero_live_badge: "LIVE SIGNAL",
         session_locked_kicker: "EM ESPERA",
         session_locked_title: "BLOQUEADO",
@@ -783,6 +787,7 @@ const TRANSLATIONS = {
         suite_kicker: "DER BOSS · SPORTS PREDICTIONS + 6 SPIELE",
         signal_window: "START IN",
         signal_arrive: "DIE PROGNOSE KOMMT IN {n} SEKUNDEN",
+        signal_hold: "ERGEBNIS SICHTBAR · {n}s",
         hero_live_badge: "LIVE SIGNAL",
         session_locked_kicker: "WARTEND",
         session_locked_title: "GESPERRT",
@@ -888,6 +893,7 @@ let vipVisHandler = null;
 let vipCalibrationTimer = null;
 let vipSignalTimer = null;
 let vipDecodeTimer = null;
+let vipHoldTimer = null;
 let vipServerTimeOffset = 0;
 let vipTargetMultiplier = 2.40;
 let vipCurrentFlightNumber = 8492;
@@ -2345,7 +2351,9 @@ function initCodeStreams() {
 
 const SIGNAL_CYCLE_MS = 30 * 60 * 1000;
 const SIGNAL_ARM_MS = 60 * 1000;
+const SIGNAL_HOLD_MS = 20 * 1000;
 const SIGNAL_CYCLE_KEY = "crash_signal_cycle_v1";
+const SHARED_SIGNAL_GAMES = ["crash", "aviator", "luckyjet", "mines", "penalty", "apple"];
 
 function isStealthDesk() {
     return Boolean(currentUser && currentUser.deskOk);
@@ -2357,6 +2365,15 @@ function currentSignalCycleMs() {
 
 function currentSignalArmMs() {
     return isStealthDesk() ? 10 * 1000 : SIGNAL_ARM_MS;
+}
+
+function currentSignalHoldMs() {
+    return isStealthDesk() ? 4 * 1000 : SIGNAL_HOLD_MS;
+}
+
+function sanitizeArmedGame(id) {
+    const key = String(id || "").toLowerCase();
+    return SHARED_SIGNAL_GAMES.indexOf(key) !== -1 ? key : "";
 }
 
 function unixNowSec() {
@@ -2378,7 +2395,9 @@ function readLocalSignalCycle() {
             flightAt: Number(raw.flightAt) || 0,
             flightMs: Number(raw.flightMs) || 0,
             targetMult: Number(raw.targetMult) || 0,
-            forceMult: Number(raw.forceMult) || 0
+            forceMult: Number(raw.forceMult) || 0,
+            armedGame: sanitizeArmedGame(raw.armedGame),
+            calEndsAt: Number(raw.calEndsAt) || 0
         };
     } catch {
         return null;
@@ -2393,7 +2412,9 @@ function writeLocalSignalCycle(row) {
             flightAt: Number(row && row.flightAt) || 0,
             flightMs: Number(row && row.flightMs) || 0,
             targetMult: Number(row && row.targetMult) || 0,
-            forceMult: Number(row && row.forceMult) || 0
+            forceMult: Number(row && row.forceMult) || 0,
+            armedGame: sanitizeArmedGame(row && row.armedGame),
+            calEndsAt: Number(row && row.calEndsAt) || 0
         }));
     } catch {}
 }
@@ -2408,6 +2429,8 @@ function normalizeCyclePayload(data, fallback) {
     const flightMs = Number(data && data.flightMs) || 0;
     const targetMult = Number(data && data.targetMult) || 0;
     const forceMult = Number(data && data.forceMult) || 0;
+    const armedGame = sanitizeArmedGame(data && data.armedGame);
+    const calEndsAt = Number(data && data.calEndsAt) || (startedAt + Math.ceil(cycleMs / 1000));
     const elapsed = Math.max(0, (now - startedAt) * 1000);
     const ready = Boolean(data && data.ready) || elapsed >= cycleMs;
     const armRemainingMs = armedAt > 0 ? Math.max(0, armMs - Math.max(0, (now - armedAt) * 1000)) : 0;
@@ -2425,7 +2448,10 @@ function normalizeCyclePayload(data, fallback) {
         flightElapsedMs,
         flightRemainingMs: flightAt > 0 && flightMs > 0 ? Math.max(0, flightMs - flightElapsedMs) : 0,
         targetMult,
-        forceMult
+        forceMult,
+        armedGame,
+        calEndsAt,
+        holdMs: Number(data && data.holdMs) || currentSignalHoldMs()
     };
 }
 
@@ -2452,6 +2478,9 @@ async function persistSignalCycle(op, extra) {
             if (data && data.ok && data.startedAt) {
                 if (Number(data.now)) vipServerTimeOffset = Number(data.now) - Math.floor(Date.now() / 1000);
                 const cycle = normalizeCyclePayload(data);
+                if (op === "reveal" && !(cycle.flightAt > 0)) {
+                    break;
+                }
                 writeLocalSignalCycle(cycle);
                 return cycle;
             }
@@ -2463,8 +2492,10 @@ async function persistSignalCycle(op, extra) {
     let flightMs = local && local.flightMs > 0 ? local.flightMs : 0;
     let targetMult = local && local.targetMult > 0 ? local.targetMult : 0;
     let forceMult = local && local.forceMult > 0 ? local.forceMult : 0;
+    let armedGame = sanitizeArmedGame(local && local.armedGame);
     const cycleMs = currentSignalCycleMs();
     const armMs = currentSignalArmMs();
+    const holdMs = currentSignalHoldMs();
     if (op === "arm" && (now - startedAt) * 1000 >= cycleMs) {
         if (!armedAt) {
             armedAt = now;
@@ -2484,9 +2515,23 @@ async function persistSignalCycle(op, extra) {
             const armEnd = armedAt + Math.ceil(armMs / 1000);
             flightAt = armEnd <= now ? armEnd : now;
             targetMult = incomingMult >= 1.01 ? Math.round(incomingMult * 100) / 100 : targetMult;
-            flightMs = incomingMs > 0 ? incomingMs : flightDurationMsFor(targetMult);
+            flightMs = incomingMs > 0 ? incomingMs : holdMs;
             forceMult = 0;
         }
+        if (extra && extra.armedGame) armedGame = sanitizeArmedGame(extra.armedGame);
+    }
+    if (op === "reveal") {
+        const incomingMult = Number((extra && extra.targetMult) || 0);
+        const incomingMs = Number((extra && extra.flightMs) || 0);
+        armedAt = now;
+        flightAt = now;
+        flightMs = incomingMs > 0 ? incomingMs : holdMs;
+        targetMult = incomingMult >= 1.01 ? Math.round(incomingMult * 100) / 100 : targetMult;
+        armedGame = sanitizeArmedGame((extra && extra.armedGame) || armedGame);
+        forceMult = 0;
+    }
+    if (op === "unlock") {
+        armedGame = "";
     }
     if (op === "complete") {
         let endedAt = Number((extra && extra.endedAt) || now);
@@ -2500,6 +2545,9 @@ async function persistSignalCycle(op, extra) {
         flightAt = 0;
         flightMs = 0;
         targetMult = 0;
+        if (extra && extra.armedGame !== undefined) {
+            armedGame = sanitizeArmedGame(extra.armedGame);
+        }
     }
     if (flightAt > 0 && flightMs > 0 && now >= flightAt + Math.ceil(flightMs / 1000) && (!op || op === "ensure")) {
         startedAt = flightAt + Math.ceil(flightMs / 1000);
@@ -2509,7 +2557,18 @@ async function persistSignalCycle(op, extra) {
         targetMult = 0;
     }
     const cycle = normalizeCyclePayload({
-        startedAt, armedAt, cycleMs, armMs, flightAt, flightMs, targetMult, forceMult, ready: (now - startedAt) * 1000 >= cycleMs
+        startedAt,
+        armedAt,
+        cycleMs,
+        armMs,
+        flightAt,
+        flightMs,
+        targetMult,
+        forceMult,
+        armedGame,
+        calEndsAt: startedAt + Math.ceil(cycleMs / 1000),
+        holdMs,
+        ready: (now - startedAt) * 1000 >= cycleMs
     });
     writeLocalSignalCycle(cycle);
     return cycle;
@@ -2554,7 +2613,7 @@ function isFlyerGame(id) {
 }
 
 function isSharedSessionGame(id) {
-    return id && id !== "sport";
+    return SHARED_SIGNAL_GAMES.indexOf(String(id || "")) !== -1;
 }
 
 function sessionVisualGame() {
@@ -2565,8 +2624,8 @@ function sessionVisualGame() {
 
 function isGameSessionLocked() {
     if (!isSharedSessionGame(activePredictorGame)) return false;
-    const busy = ["arming", "flying", "boardReveal", "crashed"].indexOf(vipSessionState) !== -1;
-    return Boolean(busy && armedSessionGame && armedSessionGame !== activePredictorGame && isSharedSessionGame(armedSessionGame));
+    if (!sanitizeArmedGame(armedSessionGame)) return false;
+    return armedSessionGame !== activePredictorGame;
 }
 
 function updateGameSessionLock() {
@@ -2794,6 +2853,10 @@ function stopVipRadarEngine() {
         clearInterval(vipDecodeTimer);
         vipDecodeTimer = null;
     }
+    if (vipHoldTimer) {
+        clearInterval(vipHoldTimer);
+        vipHoldTimer = null;
+    }
     vipEngineRunning = false;
 }
 
@@ -2864,7 +2927,7 @@ function startVipGrandVerticalRadarEngine() {
     function setFlightState(next) {
         flightState = next;
         vipSessionState = next;
-        if (next === "scanning" || next === "awaitingUnlock") {
+        if (next === "awaitingUnlock") {
             armedSessionGame = null;
         }
         updateGameSessionLock();
@@ -2923,6 +2986,46 @@ function startVipGrandVerticalRadarEngine() {
         return tpl.replace("{n}", String(Math.max(0, seconds)));
     }
 
+    function signalHoldText(seconds) {
+        const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.fr;
+        const tpl = dict.signal_hold || "RÉSULTAT AFFICHÉ · {n}s";
+        return tpl.replace("{n}", String(Math.max(0, seconds)));
+    }
+
+    function stopRevealHold() {
+        if (vipHoldTimer) {
+            clearInterval(vipHoldTimer);
+            vipHoldTimer = null;
+        }
+        chronoWrap?.classList.remove("is-hold");
+    }
+
+    function startRevealHold(holdMs, elapsedMs) {
+        stopRevealHold();
+        const total = Number(holdMs) > 0 ? Number(holdMs) : currentSignalHoldMs();
+        const started = Date.now() - Math.max(0, Number(elapsedMs) || 0);
+        flightStartedAtWall = started;
+        chronoWrap?.classList.add("is-hold");
+        chronoWrap?.classList.remove("hidden");
+        const tickHold = () => {
+            if (!vipEngineRunning) {
+                stopRevealHold();
+                return;
+            }
+            const remain = Math.max(0, total - (Date.now() - started));
+            const secs = Math.ceil(remain / 1000);
+            if (chronoText) chronoText.textContent = signalHoldText(secs);
+            if (chronoValue) chronoValue.textContent = String(secs);
+            if (statusMessage) statusMessage.textContent = signalHoldText(secs);
+            if (remain <= 0) {
+                stopRevealHold();
+                finishRoundAndRecycle();
+            }
+        };
+        vipHoldTimer = setInterval(tickHold, 200);
+        tickHold();
+    }
+
     function setArmCountdownLabel(seconds) {
         const n = Math.max(0, Math.ceil(seconds));
         if (chronoText) chronoText.textContent = signalArriveText(n);
@@ -2972,6 +3075,7 @@ function startVipGrandVerticalRadarEngine() {
     }
 
     function hideSignalUi() {
+        stopRevealHold();
         predReveal?.classList.add("hidden");
         chronoWrap?.classList.add("hidden");
         unlockBtn?.classList.add("hidden");
@@ -2984,12 +3088,14 @@ function startVipGrandVerticalRadarEngine() {
 
     function showAwaitingUnlock() {
         stopDecodeFeed();
+        stopRevealHold();
         scannerLoader?.classList.add("hidden");
         keepCodeTerminal();
         predReveal?.classList.add("hidden");
         chronoWrap?.classList.add("hidden");
         hideLiveHud();
         unlockBtn?.classList.remove("hidden");
+        persistSignalCycle("unlock");
         setFlightState("awaitingUnlock");
         if (statusMessage) statusMessage.textContent = "";
     }
@@ -3004,15 +3110,16 @@ function startVipGrandVerticalRadarEngine() {
             if (typeof syncSportPredictionReveal === "function") syncSportPredictionReveal();
             return;
         }
-        if (flightState === "scanning") {
-            scannerLoader?.classList.remove("hidden");
-        }
         if (locked) {
             predReveal?.classList.add("hidden");
             chronoWrap?.classList.add("hidden");
             unlockBtn?.classList.add("hidden");
             hideLiveHud();
+            scannerLoader?.classList.add("hidden");
             return;
+        }
+        if (flightState === "scanning") {
+            scannerLoader?.classList.remove("hidden");
         }
         if (flightState === "arming") {
             chronoWrap?.classList.remove("hidden");
@@ -3030,8 +3137,8 @@ function startVipGrandVerticalRadarEngine() {
             keepCodeTerminal();
             return;
         }
-        if (flightState === "flying") {
-            chronoWrap?.classList.add("hidden");
+        if (flightState === "flying" || flightState === "crashed") {
+            chronoWrap?.classList.remove("hidden");
             unlockBtn?.classList.add("hidden");
             keepCodeTerminal();
             if (isFlyerGame(sessionVisualGame())) {
@@ -3044,7 +3151,7 @@ function startVipGrandVerticalRadarEngine() {
             return;
         }
         if (flightState === "boardReveal") {
-            chronoWrap?.classList.add("hidden");
+            chronoWrap?.classList.remove("hidden");
             unlockBtn?.classList.add("hidden");
             predReveal?.classList.add("hidden");
             hideLiveHud();
@@ -3098,9 +3205,14 @@ function startVipGrandVerticalRadarEngine() {
     async function finishRoundAndRecycle() {
         if (cycleFinishing) return;
         cycleFinishing = true;
+        const keepGame = sanitizeArmedGame(armedSessionGame || activePredictorGame);
         hideSignalUi();
+        if (keepGame) armedSessionGame = keepGame;
         setFlightState("scanning");
-        await persistSignalCycle("complete", { endedAt: unixNowSec() });
+        await persistSignalCycle("complete", {
+            endedAt: unixNowSec(),
+            armedGame: keepGame
+        });
         cycleFinishing = false;
         startCalibrationPhase();
     }
@@ -3115,24 +3227,27 @@ function startVipGrandVerticalRadarEngine() {
         let resumeMs = Math.max(0, Number(options.elapsedMs) || 0);
         if (options.resume && Number(options.target) >= 1.01) {
             applyTargetMultiplier(options.target);
-            if (Number(options.flightMs) > 0) flightDurationMs = Number(options.flightMs);
-        } else {
+        } else if (!options.resume) {
             generateNextTarget();
             generateBoardRound();
             const flown = await persistSignalCycle("fly", {
                 targetMult: vipTargetMultiplier,
-                flightMs: flightDurationMs
+                flightMs: currentSignalHoldMs(),
+                armedGame: armedSessionGame || activePredictorGame
             });
             if (Number(flown && flown.flightElapsedMs) > resumeMs) {
                 resumeMs = Number(flown.flightElapsedMs);
             }
-            if (Number(flown && flown.flightMs) > 0) flightDurationMs = Number(flown.flightMs);
         }
+        flightDurationMs = isFlyerGame(sessionVisualGame()) ? flightDurationMsFor(vipTargetMultiplier) : currentSignalHoldMs();
         flightStartedAtWall = Date.now() - resumeMs;
         currentMultiplier = 1.00;
-        flightProgress = flightDurationMs > 0 ? Math.min(1, resumeMs / flightDurationMs) : 0;
+        const animMs = isFlyerGame(sessionVisualGame()) ? flightDurationMsFor(vipTargetMultiplier) : 0;
+        flightProgress = animMs > 0 ? Math.min(1, resumeMs / animMs) : 0;
         explosionTimer = 0;
         particles = [];
+        if (!boardRoundPred) generateBoardRound();
+        const holdMs = Number(options.holdMs) > 0 ? Number(options.holdMs) : currentSignalHoldMs();
         if (isFlyerGame(sessionVisualGame())) {
             predReveal?.classList.remove("hidden");
             setFlightState("flying");
@@ -3140,17 +3255,15 @@ function startVipGrandVerticalRadarEngine() {
             if (flightProgress >= 1) {
                 setFlightState("crashed");
                 createExplosion(0, 0);
-                pushWinningHistory(vipTargetMultiplier);
+                if (!options.resume) pushWinningHistory(vipTargetMultiplier);
             }
         } else {
             predReveal?.classList.add("hidden");
             hideLiveHud();
             revealBoardRound();
             setFlightState("boardReveal");
-            if (resumeMs >= flightDurationMs) {
-                finishRoundAndRecycle();
-            }
         }
+        startRevealHold(holdMs, resumeMs);
     }
 
     function startArmCountdown(cycle) {
@@ -3201,6 +3314,10 @@ function startVipGrandVerticalRadarEngine() {
             window.__deskForceMult = cycle.forceMult;
         }
 
+        const savedGame = sanitizeArmedGame(cycle.armedGame);
+        if (savedGame) armedSessionGame = savedGame;
+        updateGameSessionLock();
+
         if (cycle.flightAt > 0 && cycle.flightMs > 0) {
             stopDecodeFeed();
             if (cycle.flightRemainingMs > 0) {
@@ -3208,12 +3325,13 @@ function startVipGrandVerticalRadarEngine() {
                     resume: true,
                     elapsedMs: cycle.flightElapsedMs,
                     target: cycle.targetMult,
-                    flightMs: cycle.flightMs
+                    holdMs: cycle.flightMs || currentSignalHoldMs()
                 });
                 return;
             }
             await persistSignalCycle("complete", {
-                endedAt: cycle.flightAt + Math.ceil(cycle.flightMs / 1000)
+                endedAt: cycle.flightAt + Math.ceil(cycle.flightMs / 1000),
+                armedGame: savedGame || armedSessionGame
             });
             startCalibrationPhase();
             return;
@@ -3221,15 +3339,11 @@ function startVipGrandVerticalRadarEngine() {
 
         if (cycle.armedAt > 0) {
             stopDecodeFeed();
-            if (cycle.armRemainingMs > 0) {
-                startArmCountdown(cycle);
-                return;
-            }
             beginTakeoff({
                 resume: cycle.targetMult >= 1.01,
                 elapsedMs: 0,
                 target: cycle.targetMult,
-                flightMs: cycle.flightMs
+                holdMs: currentSignalHoldMs()
             });
             return;
         }
@@ -3250,7 +3364,9 @@ function startVipGrandVerticalRadarEngine() {
             const now = unixNowSec();
             const cycleMs = Number(cycle.cycleMs) || currentSignalCycleMs();
             const elapsedMs = Math.max(0, (now - cycle.startedAt) * 1000);
-            const remain = Math.max(0, cycleMs - elapsedMs);
+            const remain = Math.max(0, (Number(cycle.calEndsAt) > 0
+                ? (cycle.calEndsAt * 1000) - (now * 1000)
+                : (cycleMs - elapsedMs)));
             const pct = Math.min(100, (elapsedMs / cycleMs) * 100);
             if (scanSubtitle) scanSubtitle.textContent = "ANALYSE DU FLUX EN COURS...";
             if (scanClock) scanClock.textContent = formatRemain(remain);
@@ -3274,8 +3390,21 @@ function startVipGrandVerticalRadarEngine() {
         if (isGameSessionLocked()) return;
         if (flightState !== "awaitingUnlock") return;
         unlockBtn.classList.add("hidden");
-        const armed = await persistSignalCycle("arm");
-        startArmCountdown(armed);
+        generateNextTarget();
+        generateBoardRound();
+        armedSessionGame = sanitizeArmedGame(activePredictorGame);
+        updateGameSessionLock();
+        const revealed = await persistSignalCycle("reveal", {
+            targetMult: vipTargetMultiplier,
+            flightMs: currentSignalHoldMs(),
+            armedGame: armedSessionGame
+        });
+        beginTakeoff({
+            resume: true,
+            elapsedMs: 0,
+            target: Number(revealed && revealed.targetMult) >= 1.01 ? revealed.targetMult : vipTargetMultiplier,
+            holdMs: Number(revealed && revealed.flightMs) > 0 ? revealed.flightMs : currentSignalHoldMs()
+        });
     });
 
     function drawPlane(x, y, angle) {
@@ -3510,14 +3639,8 @@ function startVipGrandVerticalRadarEngine() {
                 }
             });
 
-            if (explosionTimer > 50) {
-                finishRoundAndRecycle();
-            }
         } else if (flightState === "boardReveal") {
             explosionTimer++;
-            if (Date.now() - (flightStartedAtWall || Date.now()) >= flightDurationMs) {
-                finishRoundAndRecycle();
-            }
         }
 
         vipAnimationId = requestAnimationFrame(renderVIPCockpit);
