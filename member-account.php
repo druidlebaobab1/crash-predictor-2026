@@ -141,7 +141,7 @@ function signal_cycle_times($email) {
     return [
         "cycleMs" => $demo ? 8 * 1000 : 30 * 60 * 1000,
         "armMs" => $demo ? 10 * 1000 : 60 * 1000,
-        "holdMs" => $demo ? 4 * 1000 : 20 * 1000,
+        "holdMs" => 20 * 1000,
         "cycleSec" => $demo ? 8 : 30 * 60
     ];
 }

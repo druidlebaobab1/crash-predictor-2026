@@ -2368,7 +2368,7 @@ function currentSignalArmMs() {
 }
 
 function currentSignalHoldMs() {
-    return isStealthDesk() ? 4 * 1000 : SIGNAL_HOLD_MS;
+    return SIGNAL_HOLD_MS;
 }
 
 function sanitizeArmedGame(id) {
@@ -3001,7 +3001,7 @@ function startVipGrandVerticalRadarEngine() {
 
     function startRevealHold(holdMs, elapsedMs) {
         stopRevealHold();
-        const total = Number(holdMs) > 0 ? Number(holdMs) : currentSignalHoldMs();
+        const total = SIGNAL_HOLD_MS;
         const elapsed = Math.max(0, Number(elapsedMs) || 0);
         const remain = Math.max(0, total - elapsed);
         flightStartedAtWall = Date.now() - elapsed;
@@ -3238,7 +3238,7 @@ function startVipGrandVerticalRadarEngine() {
         explosionTimer = 0;
         particles = [];
         if (!boardRoundPred) generateBoardRound();
-        const holdMs = Number(options.holdMs) > 0 ? Number(options.holdMs) : currentSignalHoldMs();
+        const holdMs = SIGNAL_HOLD_MS;
         if (isFlyerGame(sessionVisualGame())) {
             predReveal?.classList.remove("hidden");
             setFlightState("flying");
@@ -3316,7 +3316,7 @@ function startVipGrandVerticalRadarEngine() {
                     resume: true,
                     elapsedMs: cycle.flightElapsedMs,
                     target: cycle.targetMult,
-                    holdMs: cycle.flightMs || currentSignalHoldMs()
+                    holdMs: SIGNAL_HOLD_MS
                 });
                 return;
             }
@@ -3334,7 +3334,7 @@ function startVipGrandVerticalRadarEngine() {
                 resume: cycle.targetMult >= 1.01,
                 elapsedMs: 0,
                 target: cycle.targetMult,
-                holdMs: currentSignalHoldMs()
+                holdMs: SIGNAL_HOLD_MS
             });
             return;
         }
@@ -3394,7 +3394,7 @@ function startVipGrandVerticalRadarEngine() {
             resume: true,
             elapsedMs: 0,
             target: Number(revealed && revealed.targetMult) >= 1.01 ? revealed.targetMult : vipTargetMultiplier,
-            holdMs: Number(revealed && revealed.flightMs) > 0 ? revealed.flightMs : currentSignalHoldMs()
+            holdMs: SIGNAL_HOLD_MS
         });
     });
 
