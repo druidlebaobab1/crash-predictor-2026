@@ -1,7 +1,7 @@
 # À placer à la racine de crashpredictor.fr (Hostinger) le jour du changement.
-# Remplacer NOUVEAU-DOMAINE.com par le vrai nom de domaine.
+# Remplacer nedifi.com par le vrai nom de domaine.
 # Redirection permanente (301) de toutes les pages vers le nouveau site :
 # Google transfère le référencement, les visiteurs arrivent au bon endroit.
 RewriteEngine On
 RewriteCond %{HTTP_HOST} ^(www\.)?crashpredictor\.fr$ [NC]
-RewriteRule ^(.*)$ https://NOUVEAU-DOMAINE.com/$1 [R=301,L]
+RewriteRule ^(.*)$ https://nedifi.com/$1 [R=301,L]

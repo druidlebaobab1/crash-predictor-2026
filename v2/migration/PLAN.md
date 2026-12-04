@@ -7,10 +7,10 @@ L'état des cycles de signaux est dans `data/members.json` sur le serveur (à co
 - [ ] Valider la nouvelle version (`v2/`).
 - [ ] Acheter le domaine (Cloudflare OK pour le domaine).
 - [ ] Hébergement PHP : ajouter le nouveau domaine sur Hostinger (pas de nouvel hébergeur nécessaire).
-- [ ] Dans Supabase > Authentication > URL Configuration : ajouter `https://NOUVEAU-DOMAINE.com` aux URL autorisées.
+- [ ] Dans Supabase > Authentication > URL Configuration : ajouter `https://nedifi.com` aux URL autorisées.
 - [ ] MaketoU : mettre à jour les URL de retour et de webhook vers le nouveau domaine.
 - [ ] Nettoyer la liste email (service de vérification) avant l'annonce.
-- [ ] Afficher pendant 7 jours sur l'ancien site : « Nous déménageons vers NOUVEAU-DOMAINE.com ».
+- [ ] Afficher pendant 7 jours sur l'ancien site : « Nous déménageons vers nedifi.com ».
 
 ## 2. Jour J
 - [ ] Mettre le nouveau site en ligne sur le nouveau domaine (HTTPS actif).
