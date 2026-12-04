@@ -23,7 +23,7 @@ svg{display:block}
 .top{display:flex;align-items:center;gap:12px;padding:env(safe-area-inset-top) 18px 0;border-bottom:1px solid var(--ln)}
 .wm b{display:block;font-weight:800;font-size:18px;letter-spacing:3px;line-height:1}
 .wm b em{font-style:normal;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
-.wm small{display:block;font-size:9.5px;letter-spacing:3.4px;color:var(--mu);margin-top:4px;font-weight:700}
+.wm small{display:block;white-space:nowrap;font-size:9px;letter-spacing:2.2px;color:var(--mu);margin-top:4px;font-weight:700}
 .top .sp{flex:1}
 .age{font-size:10.5px;font-weight:800;border:1px solid var(--ln2);color:var(--mu);border-radius:6px;padding:3px 6px}
 .av{width:36px;height:36px;border-radius:50%;border:1px solid var(--ln2);display:grid;place-items:center;color:var(--g1);font-weight:800}
@@ -110,6 +110,32 @@ nav .mid{justify-content:flex-end;padding-bottom:12px}
 .chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--mu)}.chk input{width:18px;height:18px;margin-top:1px;accent-color:#d9a441}
 .terms p{font-size:13.5px;color:#cfcac2}.terms b{color:var(--tx)}
 a{color:var(--g1)}
+/* splash, motion, extras */
+#splash{position:fixed;inset:0;background:#000;z-index:20;display:grid;place-items:center;transition:opacity .5s}
+#splash.out{opacity:0;pointer-events:none}
+#splash .in{display:flex;flex-direction:column;align-items:center;gap:16px}
+#splash .ld{width:120px;height:2px;background:var(--p2);border-radius:2px;overflow:hidden}
+#splash .ld div{height:100%;width:40%;background:var(--gold);animation:ld 1s ease-in-out infinite}
+@keyframes ld{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+.view.act{animation:fv .28s ease}
+@keyframes fv{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tile,.btn,.gm,nav button,.li.tap{transition:transform .12s}
+.tile:active,.btn:active,.gm:active,nav button:active,.li.tap:active{transform:scale(.96)}
+@media(prefers-reduced-motion:reduce){.view.act,#splash .ld div{animation:none}}
+.bell{position:relative;width:36px;height:36px;border-radius:50%;border:1px solid var(--ln2);display:grid;place-items:center;color:var(--tx)}
+.bell i{position:absolute;top:7px;right:8px;width:7px;height:7px;border-radius:50%;background:var(--g1);box-shadow:0 0 0 2px #000}
+.match{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;text-align:center;margin:12px 0 10px}
+.crest{width:42px;height:42px;border-radius:50%;margin:0 auto 6px;display:grid;place-items:center;font-weight:800;font-size:14px;border:1px solid var(--ln2);background:radial-gradient(circle at 50% 30%,#1c1c21,#08080a)}
+.match small{font-size:12px;font-weight:700}
+.vs{font-size:12px;color:var(--mu);font-weight:800}
+.pick{display:flex;justify-content:space-between;align-items:center;background:var(--p2);border:1px solid var(--ln2);border-radius:12px;padding:11px 13px}
+.pick b{color:var(--g1)}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kv div{background:var(--p2);border:1px solid var(--ln2);border-radius:12px;padding:11px}
+.kv span{display:block;font-size:11px;color:var(--mu);font-weight:700}
+.kv b{font-size:16px}
+.ico{width:34px;height:34px;border-radius:10px;background:var(--p2);border:1px solid var(--ln2);display:grid;place-items:center;font-weight:800;font-size:11px;color:var(--g1)}
+.empty{text-align:center;padding:22px 10px;color:var(--mu);font-size:13px}
 </style>
 </head>
 <body>
@@ -134,6 +160,7 @@ a{color:var(--g1)}
   <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></symbol>
   <symbol id="i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 5c3-1 5.5-1 8 1 2.5-2 5-2 8-1v14c-3-1-5.5-1-8 1-2.5-2-5-2-8-1z"/><path d="M12 6v14"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
   <!-- game emblems (dessins originaux) -->
   <symbol id="g-aviator" viewBox="0 0 48 48"><path d="M6 27c8-1 14-3 20-7l9-6c2-1 5-1 6 0s0 3-2 4l-9 7 2 11-3 2-5-9-7 4 1 5-2 1-3-6-6-2 1-2 5 1z" fill="url(#rd)"/><path d="M26 20l9-6c2-1 5-1 6 0" fill="none" stroke="#ffd2cc" stroke-width="1.2" opacity=".7"/></symbol>
@@ -148,12 +175,14 @@ a{color:var(--g1)}
  </defs>
 </svg>
 
+<div id="splash"><div class="in"><svg width="72" height="72"><use href="#logo"/></svg><div class="wm" style="text-align:center"><b id="wm2" style="font-size:22px"></b><small>SIGNALS · ANALYSES</small></div><div class="ld"><div></div></div></div></div>
 <div class="app">
  <header class="top">
   <svg width="38" height="38"><use href="#logo"/></svg>
   <div class="wm"><b id="wm"></b><small>SIGNALS · ANALYSES</small></div>
   <div class="sp"></div>
   <span class="age">18+</span>
+  <button class="bell" data-open="notif" aria-label="Notifications"><svg width="18" height="18"><use href="#i-bell"/></svg><i id="bellDot"></i></button>
   <button class="av" id="av" aria-label="Compte"><svg width="18" height="18"><use href="#i-user"/></svg></button>
  </header>
 
@@ -197,13 +226,17 @@ a{color:var(--g1)}
     <div class="stat"><span class="lbl">Délai de sécurité</span><span class="n">30 min</span></div>
     <div class="stat"><span class="lbl">Positions aujourd'hui</span><span class="n" id="posToday">0</span></div>
    </div>
+   <div class="card"><span class="lbl">CONSEIL · <span id="tipGame"></span></span><p style="margin-top:6px;font-size:14px" id="tipTxt"></p></div>
+   <div class="ttl"><h2 style="font-size:18px">Mon historique</h2><span>Sur cet appareil</span></div>
+   <div class="list" id="hist"></div>
   </section>
 
   <!-- SPORT -->
   <section class="view" id="v-sport">
    <div class="ttl"><h2>Sport</h2><span>Analyses de l'équipe</span></div>
    <div class="g3" id="sportStats"></div>
-   <div class="list" id="sportList"></div>
+   <div class="seg" id="sportSeg"></div>
+   <div id="sportList" style="display:flex;flex-direction:column;gap:10px"></div>
    <p class="mu" style="font-size:12px">Exemples de démonstration — remplacés par tes analyses publiées depuis l'admin.</p>
   </section>
 
@@ -248,6 +281,10 @@ a{color:var(--g1)}
   <section class="view" id="v-account">
    <div class="card row"><div class="av on" style="width:48px;height:48px;font-size:18px" id="accAv">?</div>
     <div><b id="accName">Visiteur</b><div class="mu" id="accSub">Aucun abonnement</div></div></div>
+   <div class="goldc" id="subCard" style="padding:16px">
+    <div class="k">Mon abonnement</div><div class="v" style="font-size:24px;margin-bottom:8px" id="subState">Premium</div>
+    <div class="split"><div>Formule<b>Mensuelle</b></div><div style="text-align:right">Renouvellement<b id="subDate">—</b></div></div>
+   </div>
    <div class="g3">
     <button class="tile" data-go="discipline"><svg><use href="#i-shield"/></svg>Discipline</button>
     <button class="tile" data-open="signup" id="tSub"><svg><use href="#i-card"/></svg>Abonnement</button>
@@ -288,6 +325,13 @@ a{color:var(--g1)}
  <button class="btn" data-close>J'ai compris</button>
 </div></div>
 
+<div class="modal" id="m-notif"><div class="sheet"><h3>Notifications</h3><div class="list" id="notifList"></div><button class="btn dk" data-close>Fermer</button></div></div>
+<div class="modal" id="m-mkt"><div class="sheet">
+ <div class="row"><span class="ico" id="mkIco"></span><div><h3 id="mkT"></h3><div class="mu" id="mkN"></div></div></div>
+ <div id="mkBody"></div>
+ <p class="mu" style="font-size:12px">Le trading comporte un risque de perte en capital. Les signaux sont des avis, pas des garanties.</p>
+ <button class="btn dk" data-close>Fermer</button>
+</div></div>
 <div class="modal" id="m-contact"><div class="sheet"><h3>Contact</h3><p class="mu">Support WhatsApp et email — coordonnées ajoutées au lancement.</p><button class="btn dk" data-close>Fermer</button></div></div>
 <div class="modal" id="m-install"><div class="sheet"><h3>Installer l'application</h3><p class="mu">iPhone : bouton Partager › « Sur l'écran d'accueil ».<br>Android : menu ⋮ › « Installer l'application ».</p><button class="btn dk" data-close>Fermer</button></div></div>
 
@@ -297,7 +341,8 @@ const CFG={name:"Tizuna",cool:30};
 const $=s=>document.querySelector(s);
 const st={g:(k,d)=>{try{return JSON.parse(localStorage.getItem("tz_"+k))??d}catch{return d}},s:(k,v)=>{try{localStorage.setItem("tz_"+k,JSON.stringify(v))}catch{}}};
 let member=st.g("member",false);
-$("#wm").innerHTML=CFG.name.toUpperCase().replace(/^(...)/,"$1<em>")+"</em>";
+$("#wm").innerHTML=$("#wm2").innerHTML=CFG.name.toUpperCase().replace(/^(...)/,"$1<em>")+"</em>";
+setTimeout(()=>$("#splash").classList.add("out"),900);
 document.querySelectorAll(".bn").forEach(e=>e.textContent=CFG.name);
 
 function go(v){document.querySelectorAll(".view").forEach(e=>e.classList.toggle("act",e.id==="v-"+v));
@@ -309,7 +354,7 @@ document.addEventListener("click",e=>{
 });
 $("#av").onclick=()=>go("account");
 $("#suT").onchange=e=>$("#suGo").disabled=!e.target.checked;
-$("#suGo").onclick=()=>{member=true;st.s("member",true);$("#m-signup").classList.remove("open");render()};
+$("#suGo").onclick=()=>{member=true;st.s("member",true);st.s("since",Date.now());$("#m-signup").classList.remove("open");render()};
 $("#logout").onclick=()=>{member=false;st.s("member",false);render()};
 
 /* casino */
@@ -336,9 +381,15 @@ function renderSig(){
  $("#gRisk").innerHTML=p?`<span class="risk r${p.l}">${RISK[p.l]}</span>`:"";
  $("#sigBody").innerHTML=p?p.h:`<span class="mu">Prêt quand tu l'es.<br>Une position, puis une pause de ${CFG.cool} minutes.</span>`;
  $("#sigCard").classList.toggle("locked",!member);tick();
+ $("#tipGame").textContent=game[1];$("#tipTxt").textContent=TIPS[game[2]];
+ const H=st.g("hist",[]);
+ $("#hist").innerHTML=H.length?H.slice(0,8).map(h=>`<div class="li"><div><b>${h.g} · ${h.s}</b><div class="mu">${new Date(h.at).toLocaleString("fr-FR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})}</div></div><span class="risk r${h.l}">${RISK[h.l].replace("RISQUE ","")}</span></div>`).join(""):`<div class="empty">Aucune position pour l'instant.</div>`;
 }
+const TIPS={crash:"Encaisse à l'objectif, même si la courbe continue. Ne relance pas avant la fin de la pause.",mines:"Peu de cases = moins de risque. Encaisse dès que les cases suggérées sont ouvertes.",penalty:"Une seule frappe par position. Ne double pas la mise après un arrêt.",apple:"Arrête-toi au 3e étage : la difficulté augmente à chaque niveau.",dice:"Reste près de 50 % de chances : les gros multiplicateurs vident le budget.",plinko:"Garde un niveau de risque faible et un nombre de billes limité."};
 $("#getSig").onclick=()=>{if(!member){$("#m-signup").classList.add("open");return}
  const p=pos(game[2]);p.at=Date.now();st.s("p_"+game[0],p);
+ const tmp=document.createElement("div");tmp.innerHTML=p.h;const sm=[...tmp.querySelectorAll(".x")].map(e=>e.textContent).join(" ")||game[2]==="mines"&&tmp.querySelector(".mu").textContent;
+ const H=st.g("hist",[]);H.unshift({g:game[1],s:sm,l:p.l,at:p.at});st.s("hist",H.slice(0,20));
  const d=new Date().toDateString(),c=st.g("cnt",{d,n:0});st.s("cnt",{d,n:(c.d===d?c.n:0)+1});renderSig();renderCnt()};
 function renderCnt(){const c=st.g("cnt",{d:"",n:0});$("#posToday").textContent=c.d===new Date().toDateString()?c.n:0}
 function tick(){const p=st.g("p_"+game[0],null),ms=CFG.cool*6e4,left=p?p.at+ms-Date.now():0;
@@ -348,13 +399,35 @@ function tick(){const p=st.g("p_"+game[0],null),ms=CFG.cool*6e4,left=p?p.at+ms-D
 setInterval(tick,1000);
 
 /* sport */
-const ANA=[["Équipe A – Équipe B","Victoire Équipe A",1.55,"p"],["Équipe C – Équipe D","Plus de 1,5 but",1.40,"w"],["Équipe E – Équipe F","Double chance 1X",1.35,"l"],["Équipe G – Équipe H","Victoire Équipe G",1.62,"w"]];
+/* exemples de démonstration — remplacés par les publications de l'admin */
+const ANA=[
+ {lg:"Ligue exemple",t:"Aujourd'hui · 21:00",h:"Équipe A",a:"Équipe B",p:"Victoire Équipe A",c:1.55,s:"p"},
+ {lg:"Ligue exemple",t:"Aujourd'hui · 19:00",h:"Équipe G",a:"Équipe H",p:"Double chance 1X",c:1.32,s:"p"},
+ {lg:"Coupe exemple",t:"Hier · 20:45",h:"Équipe C",a:"Équipe D",p:"Plus de 1,5 but",c:1.40,s:"w"},
+ {lg:"Ligue exemple",t:"Hier · 18:00",h:"Équipe E",a:"Équipe F",p:"Victoire Équipe E",c:1.48,s:"l"}];
 const TAG={p:["EN ATTENTE","t-p"],w:["GAGNÉ","t-w"],l:["PERDU","t-l"]};
-const anaRow=a=>`<div class="li ${!member&&a[3]==="p"?"locked":""}"><div><b>${a[0]}</b><div class="mu">${a[1]} · cote ${a[2].toFixed(2)}</div></div><span class="tag ${TAG[a[3]][1]}">${TAG[a[3]][0]}</span></div>`;
+let sf="all";
+const ini=n=>n.split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase();
+const anaRow=a=>`<div class="li ${!member&&a.s==="p"?"locked":""}"><div><b>${a.h} – ${a.a}</b><div class="mu">${a.p} · cote ${a.c.toFixed(2)}</div></div><span class="tag ${TAG[a.s][1]}">${TAG[a.s][0]}</span></div>`;
+const anaCard=a=>`<div class="card"><div class="row"><span class="lbl">${a.lg} · ${a.t}</span><span class="tag ${TAG[a.s][1]}" style="margin-left:auto">${TAG[a.s][0]}</span></div>
+ <div class="match"><div><div class="crest">${ini(a.h.replace("Équipe ",""))}</div><small>${a.h}</small></div><span class="vs">VS</span><div><div class="crest">${ini(a.a.replace("Équipe ",""))}</div><small>${a.a}</small></div></div>
+ <div class="${!member&&a.s==="p"?"locked":""}"><div class="pick"><span>${a.p}</span><b>cote ${a.c.toFixed(2)}</b></div></div></div>`;
+function renderSport(){
+ const F=[["all","Tous"],["p","En attente"],["w","Gagnés"],["l","Perdus"]];
+ $("#sportSeg").innerHTML=F.map(f=>`<button class="${f[0]===sf?"on":""}" data-f="${f[0]}">${f[1]}</button>`).join("");
+ $("#sportSeg").querySelectorAll("button").forEach(b=>b.onclick=()=>{sf=b.dataset.f;renderSport()});
+ const L=ANA.filter(a=>sf==="all"||a.s===sf);
+ $("#sportList").innerHTML=L.length?L.map(anaCard).join(""):`<div class="empty">Aucune analyse dans cette catégorie.</div>`;
+}
 
 /* trading */
 const MK=[["BTC","Bitcoin"],["ETH","Ethereum"],["USDT","Tether"],["XAU","Or"],["EUR/USD","Euro / Dollar"],["SPX","S&P 500"],["NDX","Nasdaq 100"],["WTI","Pétrole"],["SOL","Solana"],["BNB","BNB"]];
-function renderMk(){$("#mkts").innerHTML=MK.map(m=>`<div class="li"><div><b>${m[0]}</b><div class="mu">${m[1]}</div></div><span class="${member?"tag t-p":"mu"}">${member?"SIGNAL":"Membres"}</span></div>`).join("")}
+function renderMk(){$("#mkts").innerHTML=MK.map((m,i)=>`<div class="li tap" data-m="${i}" style="grid-template-columns:auto minmax(0,1fr) auto;cursor:pointer"><span class="ico">${m[0].slice(0,3)}</span><div><b>${m[0]}</b><div class="mu">${m[1]}</div></div><span class="${member?"tag t-p":"mu"}">${member?"VOIR ›":"Membres"}</span></div>`).join("");
+ $("#mkts").querySelectorAll("[data-m]").forEach(r=>r.onclick=()=>{const m=MK[+r.dataset.m];
+  $("#mkIco").textContent=m[0].slice(0,3);$("#mkT").textContent=m[0];$("#mkN").textContent=m[1];
+  $("#mkBody").innerHTML=`<div class="${member?"":"locked"}"><div class="kv"><div><span>Direction</span><b>—</b></div><div><span>Entrée</span><b>—</b></div><div><span>Objectif</span><b>—</b></div><div><span>Stop</span><b>—</b></div></div>
+   <p class="mu" style="margin-top:10px">Aucun signal actif. Tu seras notifié dès que l'équipe en publie un.</p></div>`;
+  $("#m-mkt").classList.add("open")})}
 
 /* loterie */
 const LOT=["EuroMillions","Loto","Powerball","Mega Millions","Primitiva"];let lot=LOT[0];
@@ -380,8 +453,12 @@ const AC=[["Une position, puis une pause","Le délai évite de rejouer sous le c
 
 function render(){
  renderGames();renderSig();renderCnt();renderMk();renderLot();renderD();
- $("#sportList").innerHTML=ANA.map(anaRow).join("");$("#homeAna").innerHTML=ANA.slice(0,3).map(anaRow).join("");
- const w=ANA.filter(a=>a[3]==="w").length,l=ANA.filter(a=>a[3]==="l").length;
+ renderSport();$("#homeAna").innerHTML=ANA.slice(0,3).map(anaRow).join("");
+ const w=ANA.filter(a=>a.s==="w").length,l=ANA.filter(a=>a.s==="l").length;
+ const since=st.g("since",Date.now());$("#subCard").style.display=member?"":"none";
+ $("#subDate").textContent=new Date(since+30*864e5).toLocaleDateString("fr-FR",{day:"2-digit",month:"short"});
+ const N=[["Bienvenue sur "+CFG.name,"Active le Mode Discipline avant ta première session."],["Nouvelle analyse (exemple)","Équipe A – Équipe B · Victoire Équipe A"],["Rappel","Une position, puis une pause. C'est la méthode."]];
+ $("#notifList").innerHTML=N.map(n=>`<div class="li"><div><b>${n[0]}</b><div class="mu">${n[1]}</div></div></div>`).join("");
  $("#sportStats").innerHTML=`<div class="stat"><span class="lbl">Gagnés</span><span class="n up">${w}</span></div><div class="stat"><span class="lbl">Perdus</span><span class="n dn">${l}</span></div><div class="stat"><span class="lbl">En cours</span><span class="n">${ANA.length-w-l}</span></div>`;
  $("#acad").innerHTML=AC.map(a=>`<div class="li"><div><b>${a[0]}</b><div class="mu">${a[1]}</div></div></div>`).join("");
  $("#av").classList.toggle("on",member);$("#heroCta").style.display=member?"none":"";
