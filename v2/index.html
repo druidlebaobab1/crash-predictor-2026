@@ -3,393 +3,394 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#07090d">
+<meta name="theme-color" content="#000000">
 <title>Tizuna</title>
 <link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#07090d; --panel:#0f131a; --panel2:#151a23; --line:#222a36;
-  --txt:#e8edf4; --mut:#8a96a8; --gold:#e3b54f; --gold2:#f4d58a;
-  --teal:#21c08b; --amber:#f0a73a; --red:#ef5a5a;
-  --r:14px; --nav:66px; --top:58px;
-}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--txt);
-  font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+/* VOICE sérieux, premium, nuit · IDEA un terminal privé de salle de marché · PICTURE emblèmes de jeux dessinés, carte or
+   COLOUR noir pur, or brossé, vert/rouge uniquement pour le risque · TYPE Manrope · LAYOUT app plein écran, barre basse à bouton central */
+:root{--bg:#000;--p1:#0a0a0b;--p2:#111113;--ln:#1d1d21;--ln2:#2a2a30;--tx:#f4f2ee;--mu:#8d8b88;
+  --g1:#f6d27a;--g2:#d9a441;--g3:#9c6a1d;--gold:linear-gradient(135deg,#f6d27a 0%,#d9a441 45%,#9c6a1d 100%);
+  --ok:#2fd08a;--mid:#f2a93b;--hi:#ff5d5d;--r:16px;--nav:76px;--top:64px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--tx);font:15px/1.45 Manrope,system-ui,sans-serif}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-.app{height:100dvh;display:grid;grid-template-rows:var(--top) 1fr var(--nav);max-width:560px;margin:0 auto;
-  border-left:1px solid var(--line);border-right:1px solid var(--line)}
-/* top bar */
-.top{display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid var(--line);background:#0a0d12}
-.logo{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--gold),#a77a1c);
-  display:grid;place-items:center;font-weight:800;color:#141008}
-.brand{font-weight:800;letter-spacing:.5px;font-size:17px}
+svg{display:block}
+.app{height:100dvh;display:grid;grid-template-rows:calc(var(--top) + env(safe-area-inset-top)) 1fr calc(var(--nav) + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;position:relative}
+/* top */
+.top{display:flex;align-items:center;gap:12px;padding:env(safe-area-inset-top) 18px 0;border-bottom:1px solid var(--ln)}
+.wm b{display:block;font-weight:800;font-size:18px;letter-spacing:3px;line-height:1}
+.wm b em{font-style:normal;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wm small{display:block;font-size:9.5px;letter-spacing:3.4px;color:var(--mu);margin-top:4px;font-weight:700}
 .top .sp{flex:1}
-.chip{font-size:12px;padding:6px 11px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}
-.chip.on{border-color:var(--gold);color:var(--gold2)}
+.age{font-size:10.5px;font-weight:800;border:1px solid var(--ln2);color:var(--mu);border-radius:6px;padding:3px 6px}
+.av{width:36px;height:36px;border-radius:50%;border:1px solid var(--ln2);display:grid;place-items:center;color:var(--g1);font-weight:800}
+.av.on{background:var(--gold);color:#1a1205;border:0}
 /* views */
 main{position:relative;overflow:hidden}
-.view{position:absolute;inset:0;display:none;flex-direction:column;padding:14px 14px 10px;gap:12px}
-.view.act{display:flex}
-.h{font-size:20px;font-weight:750}
-.sub{color:var(--mut);font-size:13px}
-.scroll{flex:1;overflow:auto;display:flex;flex-direction:column;gap:10px;padding-bottom:6px;scrollbar-width:thin}
-.scroll>*{flex-shrink:0}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.view{position:absolute;inset:0;display:none;flex-direction:column;gap:14px;padding:16px 16px 12px;overflow:auto;scrollbar-width:none}
+.view::-webkit-scrollbar{display:none}
+.view.act{display:flex}.view>*{flex-shrink:0}
+.ttl{display:flex;align-items:flex-end;justify-content:space-between}
+.ttl h2{font-size:24px;font-weight:800;letter-spacing:-.3px}
+.ttl span{font-size:12px;color:var(--mu)}
+.lbl{font-size:12px;color:var(--mu);font-weight:700;letter-spacing:.4px}
+.card{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:16px}
+.goldc{background:var(--gold);color:#140d03;border:0;border-radius:var(--r);padding:18px;position:relative;overflow:hidden}
+.goldc::after{content:"";position:absolute;right:-40px;top:-60px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.12)}
+.goldc .k{font-size:13px;font-weight:700;opacity:.8}
+.goldc .v{font-size:32px;font-weight:800;letter-spacing:-.5px;margin:2px 0 10px}
+.goldc .split{display:flex;justify-content:space-between;border-top:1px solid rgba(20,13,3,.2);padding-top:10px;font-size:12px;font-weight:700}
+.goldc .split b{display:block;font-size:16px}
+.cta{background:#0b0703;color:var(--g1);font-weight:800;border-radius:12px;padding:11px 16px;position:absolute;right:16px;top:16px;z-index:1}
+.btn{display:block;width:100%;background:var(--gold);color:#140d03;font-weight:800;border-radius:14px;padding:15px;text-align:center;font-size:15px}
+.btn.dk{background:var(--p2);color:var(--tx);border:1px solid var(--ln2)}
+.btn:disabled{background:var(--p2);color:var(--mu);border:1px solid var(--ln2);cursor:not-allowed}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:16px 10px;display:flex;flex-direction:column;align-items:center;gap:10px;font-weight:700;font-size:13.5px;text-align:center}
+.tile svg{width:28px;height:28px;color:var(--g2)}
+.tile.on{border-color:var(--g3);background:linear-gradient(180deg,rgba(217,164,65,.12),rgba(217,164,65,.02))}
+.stat{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;justify-content:space-between;min-height:92px}
+.stat .n{font-size:24px;font-weight:800}
+/* game emblems */
+.games{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px;scroll-snap-type:x mandatory}
+.games::-webkit-scrollbar{display:none}
+.gm{flex:none;width:76px;display:flex;flex-direction:column;align-items:center;gap:7px;scroll-snap-align:start;font-size:10.5px;font-weight:800;letter-spacing:.8px;color:var(--mu)}
+.gm .e{width:62px;height:62px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#1a1a1e,#050506);border:1px solid var(--ln2);display:grid;place-items:center;transition:.2s}
+.gm .e svg{width:40px;height:40px}
+.gm.on{color:var(--g1)}
+.gm.on .e{border-color:var(--g2);box-shadow:0 0 0 3px rgba(217,164,65,.12),0 8px 24px rgba(217,164,65,.18)}
+/* signal */
+.sig{display:grid;place-items:center;min-height:170px;text-align:center;gap:6px}
+.sig .x{font-size:58px;font-weight:800;letter-spacing:-2px;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.sig .x.sm{font-size:32px;letter-spacing:-.5px}
+.risk{font-size:10.5px;font-weight:800;letter-spacing:1px;padding:5px 10px;border-radius:99px;border:1px solid}
+.r0{color:var(--ok);border-color:rgba(47,208,138,.35);background:rgba(47,208,138,.07)}
+.r1{color:var(--mid);border-color:rgba(242,169,59,.35);background:rgba(242,169,59,.07)}
+.r2{color:var(--hi);border-color:rgba(255,93,93,.35);background:rgba(255,93,93,.07)}
+.mines{display:grid;grid-template-columns:repeat(5,34px);gap:6px}
+.mines i{height:34px;border-radius:8px;background:var(--p2);border:1px solid var(--ln2)}
+.mines i.s{background:linear-gradient(135deg,rgba(246,210,122,.35),rgba(156,106,29,.25));border-color:var(--g2)}
+.bar{height:6px;border-radius:9px;background:var(--p2);overflow:hidden}.bar>div{height:100%;background:var(--gold);width:0;transition:width .5s}
 .row{display:flex;align-items:center;gap:10px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.tile{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px;text-align:left;
-  display:flex;flex-direction:column;gap:6px;min-height:96px;transition:border-color .15s}
-.tile:hover,.tile:active{border-color:var(--gold)}
-.tile .ic{font-size:22px}
-.tile b{font-size:15px}
-.tile span{color:var(--mut);font-size:12px}
-.btn{background:var(--gold);color:#16110a;font-weight:750;border-radius:12px;padding:12px 16px;text-align:center}
-.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.pill{font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;letter-spacing:.3px}
-.r-low{background:rgba(33,192,139,.14);color:var(--teal)}
-.r-mid{background:rgba(240,167,58,.14);color:var(--amber)}
-.r-high{background:rgba(239,90,90,.14);color:var(--red)}
-.hero{background:radial-gradient(120% 140% at 100% 0%,rgba(227,181,79,.18),transparent 55%),var(--panel);}
-.hero .big{font-size:22px;font-weight:800;line-height:1.2}
-.lock{position:relative}
-.lock::after{content:"🔒  Réservé aux membres";position:absolute;inset:0;display:grid;place-items:center;
-  background:rgba(7,9,13,.78);backdrop-filter:blur(3px);border-radius:var(--r);font-weight:700;color:var(--gold2)}
-.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex-shrink:0}
-.tab{padding:8px 13px;border-radius:99px;border:1px solid var(--line);color:var(--mut);white-space:nowrap;font-size:13px}
-.tab.act{background:var(--gold);border-color:var(--gold);color:#16110a;font-weight:700}
-.signal{font-size:44px;font-weight:850;letter-spacing:-1px;color:var(--gold2)}
-.mines{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:260px}
-.mines i{aspect-ratio:1;border-radius:8px;background:var(--panel2);border:1px solid var(--line)}
-.mines i.s{background:rgba(33,192,139,.25);border-color:var(--teal)}
-.bar{height:8px;border-radius:9px;background:var(--panel2);overflow:hidden}
-.bar>div{height:100%;background:var(--gold);width:0}
-input{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--txt);font:inherit}
-label{font-size:12px;color:var(--mut)}
-.mkt{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:11px 12px}
-.up{color:var(--teal)} .dn{color:var(--red)}
-.foot{font-size:11px;color:var(--mut);text-align:center;flex-shrink:0}
-.foot a{color:var(--mut)}
-/* bottom nav */
-nav{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line);background:#0a0d12;padding-bottom:env(safe-area-inset-bottom)}
-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;color:var(--mut)}
-nav button .ic{font-size:19px;filter:grayscale(1);opacity:.75}
-nav button.act{color:var(--gold2)}
-nav button.act .ic{filter:none;opacity:1}
-/* modal */
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:flex-end;justify-content:center;z-index:9}
+.mu{color:var(--mu);font-size:13px}
+.locked{position:relative}
+.locked>*{filter:blur(6px);opacity:.5;pointer-events:none}
+.locked::after{content:"Réservé aux membres";position:absolute;inset:0;display:grid;place-items:center;font-weight:800;color:var(--g1);letter-spacing:.3px}
+/* lists */
+.list{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);overflow:hidden}
+.li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:14px 16px;align-items:center}
+.li+.li{border-top:1px solid var(--ln)}
+.li b{font-size:14px}.li .mu{font-size:12px}
+.tag{font-size:10px;font-weight:800;letter-spacing:.8px;padding:4px 8px;border-radius:6px}
+.t-w{color:var(--ok);background:rgba(47,208,138,.1)}.t-l{color:var(--hi);background:rgba(255,93,93,.1)}.t-p{color:var(--g1);background:rgba(217,164,65,.12)}
+.up{color:var(--ok)}.dn{color:var(--hi)}
+.seg{display:flex;background:var(--p1);border:1px solid var(--ln);border-radius:14px;padding:4px;gap:4px;overflow-x:auto;scrollbar-width:none}
+.seg button{flex:1;white-space:nowrap;padding:9px 12px;border-radius:10px;color:var(--mu);font-weight:700;font-size:13px}
+.seg button.on{background:var(--p2);color:var(--g1);border:1px solid var(--ln2)}
+input{width:100%;background:var(--p2);border:1px solid var(--ln2);border-radius:12px;padding:13px 14px;color:var(--tx);font:600 16px Manrope,sans-serif}
+input:focus{outline:2px solid var(--g3)}
+/* nav */
+nav{display:grid;grid-template-columns:repeat(5,1fr);align-items:end;border-top:1px solid var(--ln);background:#000;padding:0 6px env(safe-area-inset-bottom)}
+nav button{height:var(--nav);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:11px;font-weight:700;color:var(--mu)}
+nav button svg{width:23px;height:23px}
+nav button.act{color:var(--g1)}
+nav .mid{position:relative}
+nav .mid .orb{width:58px;height:58px;border-radius:18px;background:var(--gold);display:grid;place-items:center;color:#140d03;margin-top:-26px;box-shadow:0 10px 26px rgba(217,164,65,.25),0 0 0 5px #000}
+nav .mid .orb svg{width:28px;height:28px}
+nav .mid{justify-content:flex-end;padding-bottom:12px}
+/* sheet */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:flex-end;justify-content:center;z-index:9}
 .modal.open{display:flex}
-.sheet{background:var(--panel);border:1px solid var(--line);border-radius:20px 20px 0 0;width:100%;max-width:560px;padding:18px;display:flex;flex-direction:column;gap:12px;max-height:85dvh;overflow:auto}
-.check{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--mut)}
-.check input{width:auto;margin-top:3px}
+.sheet{background:var(--p1);border:1px solid var(--ln2);border-bottom:0;border-radius:22px 22px 0 0;width:100%;max-width:520px;padding:22px 18px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;max-height:88dvh;overflow:auto}
+.sheet h3{font-size:20px;font-weight:800}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--mu)}.chk input{width:18px;height:18px;margin-top:1px;accent-color:#d9a441}
+.terms p{font-size:13.5px;color:#cfcac2}.terms b{color:var(--tx)}
+a{color:var(--g1)}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6d27a"/><stop offset=".5" stop-color="#d9a441"/><stop offset="1" stop-color="#9c6a1d"/></linearGradient>
+  <linearGradient id="rd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a5c"/><stop offset="1" stop-color="#b3162a"/></linearGradient>
+  <linearGradient id="bl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7cc4ff"/><stop offset="1" stop-color="#2d5bd8"/></linearGradient>
+  <linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cf0b0"/><stop offset="1" stop-color="#14935a"/></linearGradient>
+  <linearGradient id="pu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9a2ff"/><stop offset="1" stop-color="#6a2fd8"/></linearGradient>
+  <!-- line icons -->
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-ball" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m12 7.5 4 2.9-1.5 4.7h-5L8 10.4zM12 7.5V3.2M16 10.4l4.2-1.4M14.5 15.1l2.6 3.6M9.5 15.1l-2.6 3.6M8 10.4 3.8 9"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 3v3.5M12 17.5V21M3 12h3.5M17.5 12H21M5.6 5.6l2.5 2.5M15.9 15.9l2.5 2.5M5.6 18.4l2.5-2.5M15.9 8.1l2.5-2.5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-7"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 8a2 2 0 0 0 0 4v0a2 2 0 0 1 0 4v2h18v-2a2 2 0 0 1 0-4 2 2 0 0 0 0-4V6H3z"/><path d="M14 6v12" stroke-dasharray="2 2"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 5c3-1 5.5-1 8 1 2.5-2 5-2 8-1v14c-3-1-5.5-1-8 1-2.5-2-5-2-8-1z"/><path d="M12 6v14"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <!-- game emblems (dessins originaux) -->
+  <symbol id="g-aviator" viewBox="0 0 48 48"><path d="M6 27c8-1 14-3 20-7l9-6c2-1 5-1 6 0s0 3-2 4l-9 7 2 11-3 2-5-9-7 4 1 5-2 1-3-6-6-2 1-2 5 1z" fill="url(#rd)"/><path d="M26 20l9-6c2-1 5-1 6 0" fill="none" stroke="#ffd2cc" stroke-width="1.2" opacity=".7"/></symbol>
+  <symbol id="g-jet" viewBox="0 0 48 48"><path d="M24 4c6 5 8 12 8 19v9H16v-9c0-7 2-14 8-19z" fill="url(#bl)"/><circle cx="24" cy="19" r="4" fill="#0b1630" stroke="#cfe8ff" stroke-width="1.5"/><path d="M16 26l-6 7v4l6-3zM32 26l6 7v4l-6-3z" fill="#2d5bd8"/><path d="M19 33h10l-2 7-3 5-3-5z" fill="url(#gd)"/></symbol>
+  <symbol id="g-crash" viewBox="0 0 48 48"><path d="M5 41h38" stroke="#2a2a30" stroke-width="2"/><path d="M6 40c12 0 20-6 27-24" fill="none" stroke="url(#gd)" stroke-width="3.5" stroke-linecap="round"/><path d="M6 40c12 0 20-6 27-24v24z" fill="url(#gd)" opacity=".18"/><path d="m29 13 7-3-1 8" fill="none" stroke="#f6d27a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="g-mines" viewBox="0 0 48 48"><path d="M14 9h20l8 10-18 22L6 19z" fill="url(#gr)"/><path d="M6 19h36M14 9l10 32 10-32M18 19l6-10 6 10" fill="none" stroke="#c9ffe3" stroke-width="1.2" opacity=".75"/></symbol>
+  <symbol id="g-penalty" viewBox="0 0 48 48"><path d="M4 30V10h40v20" fill="none" stroke="#e9e9e9" stroke-width="2.2"/><path d="M4 16h40M4 22h40M12 10v20M20 10v20M28 10v20M36 10v20" stroke="#e9e9e9" stroke-width=".8" opacity=".35"/><circle cx="24" cy="36" r="8" fill="#f4f4f4"/><path d="m24 31.5 3.2 2.3-1.2 3.8h-4l-1.2-3.8z" fill="#111"/></symbol>
+  <symbol id="g-apple" viewBox="0 0 48 48"><path d="M24 15c-4-3-14-3-15 8-1 9 5 19 10 19 2 0 3-1 5-1s3 1 5 1c5 0 11-10 10-19-1-11-11-11-15-8z" fill="url(#rd)"/><path d="M24 15c0-4 1-7 4-9" stroke="#7a4a1e" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M26 10c3-3 8-3 10-1-3 3-7 3-10 1z" fill="#2fd08a"/><ellipse cx="16" cy="22" rx="2.5" ry="4" fill="#fff" opacity=".35"/></symbol>
+  <symbol id="g-dice" viewBox="0 0 48 48"><rect x="8" y="8" width="32" height="32" rx="7" fill="url(#pu)"/><g fill="#fff"><circle cx="16" cy="16" r="2.8"/><circle cx="32" cy="16" r="2.8"/><circle cx="24" cy="24" r="2.8"/><circle cx="16" cy="32" r="2.8"/><circle cx="32" cy="32" r="2.8"/></g></symbol>
+  <symbol id="g-plinko" viewBox="0 0 48 48"><g fill="#d9a441"><circle cx="24" cy="9" r="2"/><circle cx="18" cy="16" r="2"/><circle cx="30" cy="16" r="2"/><circle cx="12" cy="23" r="2"/><circle cx="24" cy="23" r="2"/><circle cx="36" cy="23" r="2"/><circle cx="6" cy="30" r="2"/><circle cx="18" cy="30" r="2"/><circle cx="30" cy="30" r="2"/><circle cx="42" cy="30" r="2"/></g><circle cx="21" cy="12" r="3.2" fill="#ff5d5d"/><g><rect x="3" y="37" width="8" height="6" rx="1.5" fill="#ff5d5d"/><rect x="13" y="37" width="8" height="6" rx="1.5" fill="#f2a93b"/><rect x="23" y="37" width="8" height="6" rx="1.5" fill="#2fd08a"/><rect x="33" y="37" width="8" height="6" rx="1.5" fill="#f2a93b"/></g></symbol>
+  <symbol id="logo" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="none" stroke="url(#gd)" stroke-width="1.5"/><path d="M24 7 38 33H10z" fill="url(#gd)"/><path d="M24 7 31 20l-4 3-3-5-5 8-3-1z" fill="#fff" opacity=".22"/><path d="M14 37h20" stroke="url(#gd)" stroke-width="2.4" stroke-linecap="round"/></symbol>
+ </defs>
+</svg>
+
 <div class="app">
-  <header class="top">
-    <div class="logo" id="logoL">T</div>
-    <div class="brand" id="brand">TIZUNA</div>
-    <div class="sp"></div>
-    <button class="chip" id="memberChip">Se connecter</button>
-  </header>
+ <header class="top">
+  <svg width="38" height="38"><use href="#logo"/></svg>
+  <div class="wm"><b id="wm"></b><small>SIGNALS · ANALYSES</small></div>
+  <div class="sp"></div>
+  <span class="age">18+</span>
+  <button class="av" id="av" aria-label="Compte"><svg width="18" height="18"><use href="#i-user"/></svg></button>
+ </header>
 
-  <main>
-    <!-- ACCUEIL -->
-    <section class="view act" id="v-home">
-      <div class="scroll">
-        <div class="card hero">
-          <div class="big">Joue avec méthode.<br>Pas avec tes émotions.</div>
-          <p class="sub" style="margin-top:8px">Positions casino, analyses sport, signaux trading et outils de discipline — dans une seule application.</p>
-          <button class="btn" style="margin-top:14px;width:100%" data-open="signup">Rejoindre — 10 000 FCFA / 15 $ par mois</button>
-        </div>
-        <div class="grid2">
-          <button class="tile" data-go="casino"><span class="ic">🎰</span><b>Casino</b><span>Positions + délai de sécurité</span></button>
-          <button class="tile" data-go="sport"><span class="ic">⚽</span><b>Sport</b><span>Analyses et résultats</span></button>
-          <button class="tile" data-go="trading"><span class="ic">📈</span><b>Trading</b><span>10 marchés en direct</span></button>
-          <button class="tile" data-go="lotto"><span class="ic">🎟️</span><b>Loterie</b><span>Statistiques des tirages</span></button>
-        </div>
-        <button class="tile" data-go="discipline" style="min-height:0"><div class="row"><span class="ic">🛡️</span><b>Mode Discipline</b><span style="margin-left:auto" class="pill r-low">INCLUS</span></div>
-          <span>Budget du jour, objectif de gain, pause forcée. Ceux qui savent s'arrêter durent plus longtemps.</span></button>
-        <div class="card">
-          <div class="row"><b>Dernières analyses</b><span class="sp" style="flex:1"></span><button class="sub" data-go="sport">Tout voir ›</button></div>
-          <div id="homeAnalyses" style="margin-top:8px;display:flex;flex-direction:column;gap:8px"></div>
-        </div>
-      </div>
-      <p class="foot">18+ · Jouez de façon responsable · <a href="#" data-open="terms">Conditions d'utilisation</a></p>
-    </section>
+ <main>
+  <!-- ACCUEIL -->
+  <section class="view act" id="v-home">
+   <div class="goldc">
+    <button class="cta" data-open="signup" id="heroCta">Rejoindre</button>
+    <div class="k">Accès Premium</div>
+    <div class="v" id="heroPrice">10 000 FCFA</div>
+    <div class="split"><div>Paiement<b>Mobile Money</b></div><div style="text-align:right">ou crypto<b>15 $ / mois</b></div></div>
+   </div>
+   <div class="ttl"><h2 style="font-size:18px">Casino</h2><button class="mu" data-go="casino">Tout voir ›</button></div>
+   <div class="games" id="homeGames"></div>
+   <div class="g3">
+    <button class="tile" data-go="sport"><svg><use href="#i-ball"/></svg>Sport</button>
+    <button class="tile" data-go="trading"><svg><use href="#i-chart"/></svg>Trading</button>
+    <button class="tile" data-go="lotto"><svg><use href="#i-ticket"/></svg>Loterie</button>
+    <button class="tile" data-go="discipline"><svg><use href="#i-shield"/></svg>Discipline</button>
+    <button class="tile" data-go="academy"><svg><use href="#i-book"/></svg>Académie</button>
+    <button class="tile" data-go="account"><svg><use href="#i-card"/></svg>Abonnement</button>
+   </div>
+   <div class="ttl"><h2 style="font-size:18px">Dernières analyses</h2><button class="mu" data-go="sport">Tout voir ›</button></div>
+   <div class="list" id="homeAna"></div>
+  </section>
 
-    <!-- CASINO -->
-    <section class="view" id="v-casino">
-      <div><div class="h">Casino</div><div class="sub">Une position, puis une pause. C'est la méthode.</div></div>
-      <div class="tabs" id="gameTabs"></div>
-      <div class="scroll">
-        <div class="card" id="signalCard">
-          <div class="row"><b id="gameName"></b><span style="margin-left:auto" id="riskPill"></span></div>
-          <div id="signalBody" style="margin:14px 0;display:grid;place-items:center;min-height:120px"></div>
-          <div id="cooldownBox" style="display:none;margin-bottom:10px">
-            <div class="row sub"><span>Prochaine position dans</span><b style="margin-left:auto;color:var(--txt)" id="cdText"></b></div>
-            <div class="bar" style="margin-top:6px"><div id="cdBar"></div></div>
-          </div>
-          <button class="btn" style="width:100%" id="getSignal">Obtenir ma position</button>
-        </div>
-        <div class="card sub">⏱️ Après chaque position, un délai de <b style="color:var(--txt)">30 minutes</b> s'applique. Il évite de rejouer sous le coup de l'émotion — la cause n°1 des grosses pertes.</div>
-      </div>
-      <p class="foot">18+ · Aucun résultat n'est garanti · <a href="#" data-open="terms">Conditions</a></p>
-    </section>
+  <!-- CASINO -->
+  <section class="view" id="v-casino">
+   <div class="ttl"><h2>Casino</h2><span>Une position · puis une pause</span></div>
+   <div class="games" id="games"></div>
+   <div class="card" id="sigCard">
+    <div class="row"><b id="gName" style="font-size:16px"></b><span style="margin-left:auto" id="gRisk"></span></div>
+    <div class="sig" id="sigBody"></div>
+    <div id="cd" style="display:none;margin-bottom:14px">
+     <div class="row mu"><svg width="16" height="16"><use href="#i-clock"/></svg><span>Prochaine position</span><b style="margin-left:auto;color:var(--tx)" id="cdT"></b></div>
+     <div class="bar" style="margin-top:8px"><div id="cdB"></div></div>
+    </div>
+    <button class="btn" id="getSig">Obtenir ma position</button>
+   </div>
+   <div class="g2">
+    <div class="stat"><span class="lbl">Délai de sécurité</span><span class="n">30 min</span></div>
+    <div class="stat"><span class="lbl">Positions aujourd'hui</span><span class="n" id="posToday">0</span></div>
+   </div>
+  </section>
 
-    <!-- SPORT -->
-    <section class="view" id="v-sport">
-      <div><div class="h">Sport</div><div class="sub">Analyses publiées par l'équipe — paris simples, favoris, cotes raisonnables.</div></div>
-      <div class="scroll" id="sportList"></div>
-      <p class="foot">18+ · Analyses = avis d'expert, pas une garantie · <a href="#" data-open="terms">Conditions</a></p>
-    </section>
+  <!-- SPORT -->
+  <section class="view" id="v-sport">
+   <div class="ttl"><h2>Sport</h2><span>Analyses de l'équipe</span></div>
+   <div class="g3" id="sportStats"></div>
+   <div class="list" id="sportList"></div>
+   <p class="mu" style="font-size:12px">Exemples de démonstration — remplacés par tes analyses publiées depuis l'admin.</p>
+  </section>
 
-    <!-- TRADING -->
-    <section class="view" id="v-trading">
-      <div><div class="h">Trading</div><div class="sub">Prix en direct · signaux de l'équipe pour les membres.</div></div>
-      <div class="scroll"><div class="card" style="padding:0" id="mktList"></div>
-        <div class="card sub" id="mktNote">Les prix crypto sont mis à jour en direct. Or, indices et devises seront connectés au lancement.</div>
-      </div>
-      <p class="foot">Le trading comporte un risque de perte en capital · <a href="#" data-open="terms">Conditions</a></p>
-    </section>
+  <!-- TRADING -->
+  <section class="view" id="v-trading">
+   <div class="ttl"><h2>Trading</h2><span>Marchés majeurs</span></div>
+   <div class="list" id="mkts"></div>
+   <p class="mu" style="font-size:12px" id="mktNote">Prix en direct sur le site final. Signaux de l'équipe réservés aux membres.</p>
+  </section>
 
-    <!-- LOTERIE -->
-    <section class="view" id="v-lotto">
-      <div><div class="h">Loterie</div><div class="sub">Statistiques réelles des anciens tirages.</div></div>
-      <div class="tabs" id="lottoTabs"></div>
-      <div class="scroll" id="lottoBody"></div>
-      <p class="foot">18+ · Chaque tirage reste indépendant · <a href="#" data-open="terms">Conditions</a></p>
-    </section>
+  <!-- LOTERIE -->
+  <section class="view" id="v-lotto">
+   <div class="ttl"><h2>Loterie</h2><span>Statistiques des tirages</span></div>
+   <div class="seg" id="lottoSeg"></div>
+   <div id="lottoBody" style="display:flex;flex-direction:column;gap:10px"></div>
+  </section>
 
-    <!-- DISCIPLINE -->
-    <section class="view" id="v-discipline">
-      <div><div class="h">Mode Discipline</div><div class="sub">Fixe tes limites avant de jouer. L'app te rappelle quand t'arrêter.</div></div>
-      <div class="scroll">
-        <div class="card" style="display:flex;flex-direction:column;gap:10px">
-          <div><label>Budget du jour (FCFA)</label><input type="number" id="dBudget" placeholder="ex. 5000"></div>
-          <div><label>Objectif de gain — je m'arrête quand je l'atteins (FCFA)</label><input type="number" id="dGoal" placeholder="ex. 3000"></div>
-          <div class="grid2">
-            <button class="btn ghost" id="addLoss">− Perte</button>
-            <button class="btn ghost" id="addWin">+ Gain</button>
-          </div>
-          <div><label>Montant</label><input type="number" id="dAmt" placeholder="ex. 1000"></div>
-        </div>
-        <div class="card">
-          <div class="row"><b>Aujourd'hui</b><span style="margin-left:auto" id="dNet"></span></div>
-          <div class="bar" style="margin-top:10px"><div id="dBar"></div></div>
-          <p class="sub" id="dMsg" style="margin-top:10px"></p>
-          <button class="btn ghost" style="width:100%;margin-top:10px" id="dReset">Remettre à zéro</button>
-        </div>
-      </div>
-      <p class="foot">Données gardées sur ton téléphone uniquement.</p>
-    </section>
+  <!-- DISCIPLINE -->
+  <section class="view" id="v-discipline">
+   <div class="ttl"><h2>Discipline</h2><span>Tes limites du jour</span></div>
+   <div class="goldc" style="padding:16px">
+    <div class="k">Résultat du jour</div><div class="v" id="dNet" style="margin-bottom:8px">0 FCFA</div>
+    <div class="bar" style="background:rgba(20,13,3,.25)"><div id="dBar" style="background:#140d03"></div></div>
+    <div style="font-size:12.5px;font-weight:700;margin-top:10px" id="dMsg"></div>
+   </div>
+   <div class="g2">
+    <div><span class="lbl">Budget du jour</span><input type="number" id="dBud" placeholder="5 000" style="margin-top:6px"></div>
+    <div><span class="lbl">Objectif de gain</span><input type="number" id="dGoal" placeholder="3 000" style="margin-top:6px"></div>
+   </div>
+   <div><span class="lbl">Montant</span><input type="number" id="dAmt" placeholder="1 000" style="margin-top:6px"></div>
+   <div class="g2"><button class="btn dk" id="dL">− Perte</button><button class="btn" id="dW">+ Gain</button></div>
+   <button class="mu" id="dR" style="align-self:center">Remettre à zéro</button>
+  </section>
 
-    <!-- COMPTE -->
-    <section class="view" id="v-account">
-      <div class="h">Mon compte</div>
-      <div class="scroll" id="accountBody"></div>
-      <p class="foot">18+ · <a href="#" data-open="terms">Conditions d'utilisation</a></p>
-    </section>
-  </main>
+  <!-- ACADEMIE -->
+  <section class="view" id="v-academy">
+   <div class="ttl"><h2>Académie</h2><span>Les règles des joueurs qui durent</span></div>
+   <div class="list" id="acad"></div>
+  </section>
 
-  <nav id="nav">
-    <button data-go="home" class="act"><span class="ic">🏠</span>Accueil</button>
-    <button data-go="casino"><span class="ic">🎰</span>Casino</button>
-    <button data-go="sport"><span class="ic">⚽</span>Sport</button>
-    <button data-go="trading"><span class="ic">📈</span>Trading</button>
-    <button data-go="lotto"><span class="ic">🎟️</span>Loterie</button>
-    <button data-go="account"><span class="ic">👤</span>Compte</button>
-  </nav>
+  <!-- COMPTE -->
+  <section class="view" id="v-account">
+   <div class="card row"><div class="av on" style="width:48px;height:48px;font-size:18px" id="accAv">?</div>
+    <div><b id="accName">Visiteur</b><div class="mu" id="accSub">Aucun abonnement</div></div></div>
+   <div class="g3">
+    <button class="tile" data-go="discipline"><svg><use href="#i-shield"/></svg>Discipline</button>
+    <button class="tile" data-open="signup" id="tSub"><svg><use href="#i-card"/></svg>Abonnement</button>
+    <button class="tile" data-go="academy"><svg><use href="#i-book"/></svg>Académie</button>
+    <button class="tile" data-open="terms"><svg><use href="#i-doc"/></svg>Conditions</button>
+    <button class="tile" data-open="contact"><svg><use href="#i-msg"/></svg>Contact</button>
+    <button class="tile" data-open="install"><svg><use href="#i-phone"/></svg>Installer</button>
+   </div>
+   <button class="btn dk" id="logout" style="display:none"><span class="row" style="justify-content:center"><svg width="18" height="18"><use href="#i-out"/></svg>Se déconnecter</span></button>
+  </section>
+ </main>
+
+ <nav>
+  <button data-go="home" class="act"><svg><use href="#i-home"/></svg>Accueil</button>
+  <button data-go="sport"><svg><use href="#i-ball"/></svg>Sport</button>
+  <button data-go="casino" class="mid"><span class="orb"><svg><use href="#i-chip"/></svg></span>Casino</button>
+  <button data-go="trading"><svg><use href="#i-chart"/></svg>Trading</button>
+  <button data-go="account"><svg><use href="#i-user"/></svg>Compte</button>
+ </nav>
 </div>
 
-<!-- Inscription -->
 <div class="modal" id="m-signup"><div class="sheet">
-  <div class="h">Créer mon compte</div>
-  <input type="email" id="suEmail" placeholder="Adresse email">
-  <input type="password" placeholder="Mot de passe">
-  <label class="check"><input type="checkbox" id="suTerms"> <span>J'ai 18 ans ou plus et j'accepte les <a href="#" data-open="terms" style="color:var(--gold2)">conditions d'utilisation</a>.</span></label>
-  <button class="btn" id="suGo" disabled>Continuer</button>
-  <p class="sub">Un lien de confirmation sera envoyé à ton adresse email.</p>
-  <button class="btn ghost" data-close>Fermer</button>
+ <h3>Créer mon compte</h3>
+ <input type="email" placeholder="Adresse email"><input type="password" placeholder="Mot de passe">
+ <label class="chk"><input type="checkbox" id="suT"><span>J'ai 18 ans ou plus et j'accepte les <a href="#" data-open="terms">conditions d'utilisation</a>.</span></label>
+ <button class="btn" id="suGo" disabled>Continuer</button>
+ <p class="mu" style="font-size:12px;text-align:center">Un lien de confirmation sera envoyé à ton email.</p>
 </div></div>
 
-<!-- Conditions -->
-<div class="modal" id="m-terms"><div class="sheet">
-  <div class="h">Conditions d'utilisation</div>
-  <div class="sub" style="display:flex;flex-direction:column;gap:8px;color:var(--txt)">
-    <p><b>1. Service.</b> <span class="bname">Tizuna</span> fournit des positions suggérées, des analyses et des outils de gestion. Ce n'est ni un casino, ni un bookmaker, ni un conseiller financier agréé.</p>
-    <p><b>2. Aucune garantie.</b> Les jeux de casino en ligne reposent sur des générateurs aléatoires : aucun outil ne peut en prédire le résultat. Les positions casino sont des suggestions, pas des prédictions. Les analyses sport et trading sont des avis et peuvent être fausses.</p>
-    <p><b>3. Risque.</b> Ne misez que ce que vous pouvez vous permettre de perdre. Les performances passées ne préjugent pas des résultats futurs.</p>
-    <p><b>4. Âge.</b> Service réservé aux personnes de 18 ans et plus, dans les pays où les jeux d'argent sont autorisés.</p>
-    <p><b>5. Abonnement.</b> 10 000 FCFA ou 15 $ par mois, sans engagement.</p>
-    <p><b>6. Aide.</b> Si le jeu devient un problème pour vous, faites une pause et parlez-en à un proche ou à un service d'aide aux joueurs.</p>
-  </div>
-  <button class="btn" data-close>J'ai compris</button>
+<div class="modal" id="m-terms"><div class="sheet terms">
+ <h3>Conditions d'utilisation</h3>
+ <p><b>Service.</b> <span class="bn"></span> fournit des positions suggérées, des analyses et des outils de gestion. Ce n'est ni un casino, ni un bookmaker, ni un conseiller financier agréé.</p>
+ <p><b>Aucune garantie.</b> Les jeux de casino en ligne reposent sur des générateurs aléatoires : aucun outil ne peut en prédire le résultat. Les positions casino sont des suggestions, pas des prédictions. Les analyses sport et trading sont des avis et peuvent se tromper.</p>
+ <p><b>Risque.</b> Ne misez que ce que vous pouvez vous permettre de perdre. Les résultats passés ne garantissent pas les résultats futurs.</p>
+ <p><b>Âge.</b> Réservé aux 18 ans et plus, dans les pays où les jeux d'argent sont autorisés.</p>
+ <p><b>Abonnement.</b> 10 000 FCFA ou 15 $ par mois, sans engagement.</p>
+ <p><b>Aide.</b> Si le jeu devient un problème, faites une pause et parlez-en à un proche ou à un service d'aide aux joueurs.</p>
+ <button class="btn" data-close>J'ai compris</button>
 </div></div>
+
+<div class="modal" id="m-contact"><div class="sheet"><h3>Contact</h3><p class="mu">Support WhatsApp et email — coordonnées ajoutées au lancement.</p><button class="btn dk" data-close>Fermer</button></div></div>
+<div class="modal" id="m-install"><div class="sheet"><h3>Installer l'application</h3><p class="mu">iPhone : bouton Partager › « Sur l'écran d'accueil ».<br>Android : menu ⋮ › « Installer l'application ».</p><button class="btn dk" data-close>Fermer</button></div></div>
 
 <script>
-/* ====== CONFIG — changer le nom ici ====== */
-const CFG = { name:"Tizuna", priceFcfa:"10 000 FCFA", priceUsd:"15 $", cooldownMin:30 };
+{
+const CFG={name:"Tizuna",cool:30};
+const $=s=>document.querySelector(s);
+const st={g:(k,d)=>{try{return JSON.parse(localStorage.getItem("tz_"+k))??d}catch{return d}},s:(k,v)=>{try{localStorage.setItem("tz_"+k,JSON.stringify(v))}catch{}}};
+let member=st.g("member",false);
+$("#wm").innerHTML=CFG.name.toUpperCase().replace(/^(...)/,"$1<em>")+"</em>";
+document.querySelectorAll(".bn").forEach(e=>e.textContent=CFG.name);
 
-document.title = CFG.name;
-document.getElementById("brand").textContent = CFG.name.toUpperCase();
-document.getElementById("logoL").textContent = CFG.name[0].toUpperCase();
-document.querySelectorAll(".bname").forEach(e=>e.textContent=CFG.name);
-
-const $ = s=>document.querySelector(s);
-const store = { get:(k,d)=>{try{return JSON.parse(localStorage.getItem("tz_"+k))??d}catch{return d}}, set:(k,v)=>localStorage.setItem("tz_"+k,JSON.stringify(v)) };
-let member = store.get("member", false);  // DÉMO : remplacé par Supabase au lancement
-
-/* ---------- navigation ---------- */
-function go(v){
-  document.querySelectorAll(".view").forEach(e=>e.classList.toggle("act", e.id==="v-"+v));
-  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("act", b.dataset.go===v));
-  if(v==="trading") loadMarkets();
-}
-document.addEventListener("click", e=>{
-  const g=e.target.closest("[data-go]"); if(g){ go(g.dataset.go); return; }
-  const o=e.target.closest("[data-open]"); if(o){ e.preventDefault(); $("#m-"+o.dataset.open).classList.add("open"); return; }
-  if(e.target.closest("[data-close]") || e.target.classList.contains("modal")) e.target.closest(".modal").classList.remove("open");
+function go(v){document.querySelectorAll(".view").forEach(e=>e.classList.toggle("act",e.id==="v-"+v));
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("act",b.dataset.go===v));}
+document.addEventListener("click",e=>{
+ const g=e.target.closest("[data-go]");if(g){go(g.dataset.go);return}
+ const o=e.target.closest("[data-open]");if(o){e.preventDefault();document.querySelectorAll(".modal").forEach(m=>m.classList.remove("open"));$("#m-"+o.dataset.open).classList.add("open");return}
+ if(e.target.closest("[data-close]")||e.target.classList.contains("modal"))e.target.closest(".modal").classList.remove("open");
 });
-$("#suTerms").onchange = e=> $("#suGo").disabled = !e.target.checked;
-$("#suGo").onclick = ()=>{ member=true; store.set("member",true); $("#m-signup").classList.remove("open"); renderAll(); };
-$("#memberChip").onclick = ()=> member ? go("account") : $("#m-signup").classList.add("open");
+$("#av").onclick=()=>go("account");
+$("#suT").onchange=e=>$("#suGo").disabled=!e.target.checked;
+$("#suGo").onclick=()=>{member=true;st.s("member",true);$("#m-signup").classList.remove("open");render()};
+$("#logout").onclick=()=>{member=false;st.s("member",false);render()};
 
-/* ---------- casino ---------- */
-const GAMES = [
-  {id:"aviator",n:"Aviator",t:"crash"},{id:"luckyjet",n:"Lucky Jet",t:"crash"},{id:"crash",n:"Crash",t:"crash"},
-  {id:"mines",n:"Mines",t:"mines"},{id:"penalty",n:"Penalty",t:"penalty"},{id:"apple",n:"Apple of Fortune",t:"apple"},
-  {id:"dice",n:"Dice",t:"dice"},{id:"plinko",n:"Plinko",t:"plinko"}
-];
-let game = GAMES[0];
-function riskOf(level){ return level<1?["FAIBLE","r-low"]:level<2?["MOYEN","r-mid"]:["ÉLEVÉ","r-high"]; }
-function pill(level){ const [t,c]=riskOf(level); return `<span class="pill ${c}">RISQUE ${t}</span>`; }
-function newPosition(g){
-  const R=Math.random;
-  if(g.t==="crash"){ const x=+(1.3+R()*1.9).toFixed(2); return {lvl:x<1.7?0:x<2.4?1:2, html:`<div class="sub">Encaisser à</div><div class="signal">×${x.toFixed(2)}</div>`}; }
-  if(g.t==="mines"){ const k=2+Math.floor(R()*3), s=new Set(); while(s.size<k) s.add(Math.floor(R()*25));
-    return {lvl:k<=2?0:k<=3?1:2, html:`<div class="mines">${Array.from({length:25},(_,i)=>`<i class="${s.has(i)?"s":""}"></i>`).join("")}</div><div class="sub" style="margin-top:8px">${k} cases · 3 mines</div>`}; }
-  if(g.t==="penalty"){ const z=["Haut gauche","Haut droite","Bas gauche","Bas droite","Centre"][Math.floor(R()*5)]; return {lvl:1, html:`<div class="sub">Tirer</div><div class="signal" style="font-size:30px">${z}</div>`}; }
-  if(g.t==="apple"){ const p=Array.from({length:3},()=>1+Math.floor(R()*5)); return {lvl:0, html:`<div class="sub">Colonnes, étage par étage</div><div class="signal" style="font-size:34px">${p.join(" · ")}</div><div class="sub">S'arrêter après 3 étages</div>`}; }
-  if(g.t==="dice"){ const u=R()<.5; const v=u?55+Math.floor(R()*10):35+Math.floor(R()*10); return {lvl:0, html:`<div class="sub">${u?"Moins de":"Plus de"}</div><div class="signal">${u?v:v}</div>`}; }
-  const r=["Faible","Faible","Moyen"][Math.floor(R()*3)]; return {lvl:r==="Faible"?0:1, html:`<div class="sub">Niveau de risque conseillé</div><div class="signal" style="font-size:32px">${r}</div><div class="sub">8 à 10 billes max par session</div>`};
+/* casino */
+const GAMES=[["aviator","AVIATOR","crash"],["jet","LUCKY JET","crash"],["crash","CRASH","crash"],["mines","MINES","mines"],["penalty","PENALTY","penalty"],["apple","APPLE","apple"],["dice","DICE","dice"],["plinko","PLINKO","plinko"]];
+let game=GAMES[0];
+const RISK=["RISQUE FAIBLE","RISQUE MOYEN","RISQUE ÉLEVÉ"];
+const emb=(g,on)=>`<button class="gm ${on?"on":""}" data-g="${g[0]}"><span class="e"><svg><use href="#g-${g[0]}"/></svg></span>${g[1]}</button>`;
+function pos(t){const R=Math.random;
+ if(t==="crash"){const x=1.3+R()*1.9;return{l:x<1.7?0:x<2.4?1:2,h:`<span class="mu">Encaisser à</span><span class="x">×${x.toFixed(2)}</span>`}}
+ if(t==="mines"){const k=2+Math.floor(R()*3),s=new Set();while(s.size<k)s.add(Math.floor(R()*25));
+  return{l:k-2,h:`<div class="mines">${Array.from({length:25},(_,i)=>`<i class="${s.has(i)?"s":""}"></i>`).join("")}</div><span class="mu">${k} cases · 3 mines</span>`}}
+ if(t==="penalty"){const z=["Haut gauche","Haut droite","Bas gauche","Bas droite","Centre"][Math.floor(R()*5)];return{l:1,h:`<span class="mu">Tirer</span><span class="x sm">${z}</span>`}}
+ if(t==="apple"){return{l:0,h:`<span class="mu">Colonnes, étage par étage</span><span class="x sm">${Array.from({length:3},()=>1+Math.floor(R()*5)).join(" · ")}</span><span class="mu">Encaisser après 3 étages</span>`}}
+ if(t==="dice"){const u=R()<.5,v=u?55+Math.floor(R()*10):35+Math.floor(R()*10);return{l:0,h:`<span class="mu">${u?"Moins de":"Plus de"}</span><span class="x">${v}</span>`}}
+ return{l:Math.floor(R()*2),h:`<span class="mu">Niveau conseillé</span><span class="x sm">${R()<.6?"Faible":"Moyen"}</span><span class="mu">10 billes max par session</span>`};}
+function renderGames(){
+ $("#games").innerHTML=GAMES.map(g=>emb(g,g===game)).join("");
+ $("#homeGames").innerHTML=GAMES.map(g=>emb(g,false)).join("");
+ document.querySelectorAll(".gm").forEach(b=>b.onclick=()=>{game=GAMES.find(g=>g[0]===b.dataset.g);go("casino");renderGames();renderSig()});
 }
-function renderTabs(){
-  $("#gameTabs").innerHTML = GAMES.map(g=>`<button class="tab ${g.id===game.id?"act":""}" data-g="${g.id}">${g.n}</button>`).join("");
-  $("#gameTabs").querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{game=GAMES.find(x=>x.id===b.dataset.g);renderTabs();renderSignal();});
+function renderSig(){
+ const p=st.g("p_"+game[0],null);
+ $("#gName").textContent=game[1].charAt(0)+game[1].slice(1).toLowerCase();
+ $("#gRisk").innerHTML=p?`<span class="risk r${p.l}">${RISK[p.l]}</span>`:"";
+ $("#sigBody").innerHTML=p?p.h:`<span class="mu">Prêt quand tu l'es.<br>Une position, puis une pause de ${CFG.cool} minutes.</span>`;
+ $("#sigCard").classList.toggle("locked",!member);tick();
 }
-function renderSignal(){
-  $("#gameName").textContent = game.n;
-  const last = store.get("pos_"+game.id, null);
-  $("#riskPill").innerHTML = last? pill(last.lvl):"";
-  $("#signalBody").innerHTML = last? last.html : `<div class="sub" style="text-align:center">Lance ta session quand tu es prêt.<br>Une position · puis une pause.</div>`;
-  $("#signalCard").classList.toggle("lock", !member);
-  tick();
-}
-$("#getSignal").onclick = ()=>{
-  if(!member){ $("#m-signup").classList.add("open"); return; }
-  const p = newPosition(game); p.at = Date.now(); store.set("pos_"+game.id,p); renderSignal();
-};
-function tick(){
-  const last = store.get("pos_"+game.id,null), ms = CFG.cooldownMin*60e3;
-  const left = last? last.at+ms-Date.now():0;
-  $("#cooldownBox").style.display = left>0?"block":"none";
-  $("#getSignal").disabled = left>0;
-  $("#getSignal").textContent = left>0?"Pause en cours":"Obtenir ma position";
-  if(left>0){ const m=Math.floor(left/60e3), s=Math.floor(left%60e3/1e3);
-    $("#cdText").textContent = `${m}:${String(s).padStart(2,"0")}`; $("#cdBar").style.width = (100-left/ms*100)+"%"; }
-}
+$("#getSig").onclick=()=>{if(!member){$("#m-signup").classList.add("open");return}
+ const p=pos(game[2]);p.at=Date.now();st.s("p_"+game[0],p);
+ const d=new Date().toDateString(),c=st.g("cnt",{d,n:0});st.s("cnt",{d,n:(c.d===d?c.n:0)+1});renderSig();renderCnt()};
+function renderCnt(){const c=st.g("cnt",{d:"",n:0});$("#posToday").textContent=c.d===new Date().toDateString()?c.n:0}
+function tick(){const p=st.g("p_"+game[0],null),ms=CFG.cool*6e4,left=p?p.at+ms-Date.now():0;
+ $("#cd").style.display=left>0?"block":"none";$("#getSig").disabled=left>0&&member;
+ $("#getSig").textContent=left>0&&member?"Pause en cours":"Obtenir ma position";
+ if(left>0){$("#cdT").textContent=Math.floor(left/6e4)+":"+String(Math.floor(left%6e4/1e3)).padStart(2,"0");$("#cdB").style.width=(100-left/ms*100)+"%"}}
 setInterval(tick,1000);
 
-/* ---------- sport (publié depuis l'admin — exemples de démo) ---------- */
-const ANALYSES = [
-  {m:"Exemple · Équipe A – Équipe B", p:"Victoire Équipe A", c:1.55, s:"attente"},
-  {m:"Exemple · Équipe C – Équipe D", p:"Plus de 1,5 but", c:1.40, s:"gagné"},
-  {m:"Exemple · Équipe E – Équipe F", p:"Double chance 1X", c:1.35, s:"perdu"}
-];
-function anaHTML(a,locked){
-  const st = a.s==="gagné"?'<span class="pill r-low">GAGNÉ</span>':a.s==="perdu"?'<span class="pill r-high">PERDU</span>':'<span class="pill r-mid">EN ATTENTE</span>';
-  return `<div class="card ${locked&&a.s==="attente"?"lock":""}"><div class="row"><b style="font-size:14px">${a.m}</b><span style="margin-left:auto">${st}</span></div>
-    <div class="row sub" style="margin-top:6px"><span>${a.p}</span><b style="margin-left:auto;color:var(--gold2)">cote ${a.c.toFixed(2)}</b></div></div>`;
-}
+/* sport */
+const ANA=[["Équipe A – Équipe B","Victoire Équipe A",1.55,"p"],["Équipe C – Équipe D","Plus de 1,5 but",1.40,"w"],["Équipe E – Équipe F","Double chance 1X",1.35,"l"],["Équipe G – Équipe H","Victoire Équipe G",1.62,"w"]];
+const TAG={p:["EN ATTENTE","t-p"],w:["GAGNÉ","t-w"],l:["PERDU","t-l"]};
+const anaRow=a=>`<div class="li ${!member&&a[3]==="p"?"locked":""}"><div><b>${a[0]}</b><div class="mu">${a[1]} · cote ${a[2].toFixed(2)}</div></div><span class="tag ${TAG[a[3]][1]}">${TAG[a[3]][0]}</span></div>`;
 
-/* ---------- trading ---------- */
-const MKTS = [
-  {s:"BTC",n:"Bitcoin",cg:"bitcoin"},{s:"ETH",n:"Ethereum",cg:"ethereum"},{s:"USDT",n:"Tether",cg:"tether"},
-  {s:"BNB",n:"BNB",cg:"binancecoin"},{s:"SOL",n:"Solana",cg:"solana"},{s:"XRP",n:"XRP",cg:"ripple"},
-  {s:"XAU",n:"Or (via PAXG)",cg:"pax-gold"},{s:"EUR/USD",n:"Euro / Dollar"},{s:"SPX",n:"S&P 500"},{s:"NDX",n:"Nasdaq 100"}
-];
-let mktLoaded=0;
-function renderMkts(data){
-  $("#mktList").innerHTML = MKTS.map((m,i)=>{ const d=data&&m.cg&&data[m.cg];
-    const px = d? "$"+d.usd.toLocaleString("en-US",{maximumFractionDigits:d.usd<10?4:2}) : "—";
-    const ch = d? d.usd_24h_change:null;
-    return `<div class="mkt" style="${i?"border-top:1px solid var(--line)":""}"><div><b>${m.s}</b><div class="sub">${m.n}</div></div>
-      <b>${px}</b><span class="${ch==null?"sub":ch>=0?"up":"dn"}" style="min-width:62px;text-align:right">${ch==null?"bientôt":(ch>=0?"+":"")+ch.toFixed(2)+"%"}</span></div>`;}).join("");
-}
-function loadMarkets(){
-  if(Date.now()-mktLoaded<60e3) return; mktLoaded=Date.now();
-  const ids = MKTS.filter(m=>m.cg).map(m=>m.cg).join(",");
-  fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${ids}&vs_currencies=usd&include_24hr_change=true`)
-    .then(r=>r.json()).then(renderMkts).catch(()=>{ $("#mktNote").textContent="Prix indisponibles pour le moment."; });
-}
-renderMkts(null);
+/* trading */
+const MK=[["BTC","Bitcoin"],["ETH","Ethereum"],["USDT","Tether"],["XAU","Or"],["EUR/USD","Euro / Dollar"],["SPX","S&P 500"],["NDX","Nasdaq 100"],["WTI","Pétrole"],["SOL","Solana"],["BNB","BNB"]];
+function renderMk(){$("#mkts").innerHTML=MK.map(m=>`<div class="li"><div><b>${m[0]}</b><div class="mu">${m[1]}</div></div><span class="${member?"tag t-p":"mu"}">${member?"SIGNAL":"Membres"}</span></div>`).join("")}
 
-/* ---------- loterie ---------- */
-const LOTTOS = ["EuroMillions","Loto (FR)","Powerball","Mega Millions","Primitiva (ES)"];
-let lotto = LOTTOS[0];
-function renderLotto(){
-  $("#lottoTabs").innerHTML = LOTTOS.map(l=>`<button class="tab ${l===lotto?"act":""}">${l}</button>`).join("");
-  $("#lottoTabs").querySelectorAll(".tab").forEach(b=>b.onclick=()=>{lotto=b.textContent;renderLotto();});
-  $("#lottoBody").innerHTML = `
-    <div class="card ${member?"":"lock"}"><b>Numéros les plus sortis</b><p class="sub" style="margin-top:6px">Calculés sur l'historique officiel des tirages de ${lotto}. Données connectées au lancement.</p></div>
-    <div class="card ${member?"":"lock"}"><b>Numéros les plus en retard</b><p class="sub" style="margin-top:6px">Depuis combien de tirages chaque numéro n'est pas sorti.</p></div>
-    <div class="card sub">Rappel : chaque tirage est indépendant. Les statistiques aident à choisir, elles ne prédisent pas.</div>`;
-}
+/* loterie */
+const LOT=["EuroMillions","Loto","Powerball","Mega Millions","Primitiva"];let lot=LOT[0];
+function renderLot(){$("#lottoSeg").innerHTML=LOT.map(l=>`<button class="${l===lot?"on":""}">${l}</button>`).join("");
+ $("#lottoSeg").querySelectorAll("button").forEach(b=>b.onclick=()=>{lot=b.textContent;renderLot()});
+ $("#lottoBody").innerHTML=`<div class="card ${member?"":"locked"}"><div><b>Numéros les plus sortis</b><p class="mu" style="margin-top:6px">Historique officiel ${lot} — données branchées au lancement.</p></div></div>
+ <div class="card ${member?"":"locked"}"><div><b>Numéros les plus en retard</b><p class="mu" style="margin-top:6px">Nombre de tirages depuis la dernière sortie.</p></div></div>`}
 
-/* ---------- discipline ---------- */
-let D = store.get("disc", {budget:0,goal:0,net:0,lost:0,day:new Date().toDateString()});
-if(D.day!==new Date().toDateString()) D={...D,net:0,lost:0,day:new Date().toDateString()};
-$("#dBudget").value=D.budget||""; $("#dGoal").value=D.goal||"";
-$("#dBudget").oninput=e=>{D.budget=+e.target.value;saveD();}; $("#dGoal").oninput=e=>{D.goal=+e.target.value;saveD();};
-$("#addLoss").onclick=()=>{const a=+$("#dAmt").value; if(a>0){D.net-=a;D.lost+=a;saveD();}};
-$("#addWin").onclick=()=>{const a=+$("#dAmt").value; if(a>0){D.net+=a;saveD();}};
-$("#dReset").onclick=()=>{D.net=0;D.lost=0;saveD();};
-function saveD(){ store.set("disc",D); renderD(); }
-function renderD(){
-  const f=n=>n.toLocaleString("fr-FR")+" FCFA";
-  $("#dNet").innerHTML=`<b class="${D.net>=0?"up":"dn"}">${D.net>=0?"+":""}${f(D.net)}</b>`;
-  const used = D.budget? Math.min(100,D.lost/D.budget*100):0;
-  $("#dBar").style.width=used+"%"; $("#dBar").style.background = used>=100?"var(--red)":used>70?"var(--amber)":"var(--gold)";
-  let msg = D.budget?`Budget utilisé : ${Math.round(used)}%.`:"Indique ton budget pour activer les alertes.";
-  if(D.budget && D.lost>=D.budget) msg="🛑 Budget atteint. Arrête pour aujourd'hui — demain est un autre jour.";
-  else if(D.goal && D.net>=D.goal) msg="✅ Objectif atteint ! Encaisse et arrête-toi : c'est comme ça qu'on reste gagnant.";
-  $("#dMsg").textContent=msg;
-}
+/* discipline */
+let D=st.g("disc",{b:0,g:0,n:0,lo:0,d:""});const today=new Date().toDateString();if(D.d!==today)D={...D,n:0,lo:0,d:today};
+$("#dBud").value=D.b||"";$("#dGoal").value=D.g||"";
+$("#dBud").oninput=e=>{D.b=+e.target.value;sv()};$("#dGoal").oninput=e=>{D.g=+e.target.value;sv()};
+$("#dL").onclick=()=>{const a=+$("#dAmt").value;if(a>0){D.n-=a;D.lo+=a;sv()}};
+$("#dW").onclick=()=>{const a=+$("#dAmt").value;if(a>0){D.n+=a;sv()}};
+$("#dR").onclick=()=>{D.n=0;D.lo=0;sv()};
+function sv(){st.s("disc",D);renderD()}
+function renderD(){$("#dNet").textContent=(D.n>0?"+":"")+D.n.toLocaleString("fr-FR")+" FCFA";
+ const u=D.b?Math.min(100,D.lo/D.b*100):0;$("#dBar").style.width=u+"%";
+ $("#dMsg").textContent=D.b&&D.lo>=D.b?"Budget atteint. Arrête pour aujourd'hui.":D.g&&D.n>=D.g?"Objectif atteint. Encaisse et arrête-toi.":D.b?`Budget utilisé : ${Math.round(u)} %`:"Fixe ton budget pour activer les alertes."}
 
-/* ---------- compte ---------- */
-function renderAccount(){
-  $("#memberChip").textContent = member?"Membre":"Se connecter"; $("#memberChip").classList.toggle("on",member);
-  $("#accountBody").innerHTML = member? `
-    <div class="card"><b>Abonnement actif</b><p class="sub" style="margin-top:4px">Accès complet : casino, sport, trading, loterie.</p></div>
-    <button class="tile" data-go="discipline" style="min-height:0"><b>🛡️ Mode Discipline</b><span>Mes limites du jour</span></button>
-    <button class="btn ghost" id="logout">Se déconnecter (démo)</button>` : `
-    <div class="card hero"><b style="font-size:17px">Débloque tout</b><p class="sub" style="margin-top:6px">Positions casino, analyses sport, signaux trading, statistiques loterie et Mode Discipline.</p>
-      <div class="grid2" style="margin-top:12px"><div class="card" style="text-align:center"><b>${CFG.priceFcfa}</b><div class="sub">/ mois · Mobile Money</div></div>
-      <div class="card" style="text-align:center"><b>${CFG.priceUsd}</b><div class="sub">/ mois · Crypto</div></div></div>
-      <button class="btn" style="width:100%;margin-top:12px" data-open="signup">Créer mon compte</button></div>`;
-  const lo=$("#logout"); if(lo) lo.onclick=()=>{member=false;store.set("member",false);renderAll();};
-}
+/* académie */
+const AC=[["Une position, puis une pause","Le délai évite de rejouer sous le coup de l'émotion."],["Encaisse tôt","Un petit gain encaissé vaut mieux qu'un gros gain espéré."],["Paris simples","Les combinés multiplient les risques bien plus que les gains."],["Budget fixé d'avance","Décide combien tu peux perdre avant de commencer, jamais pendant."],["Ne cours pas après tes pertes","Doubler la mise pour se refaire est la cause n°1 des grosses pertes."]];
 
-function renderAll(){
-  renderTabs(); renderSignal(); renderLotto(); renderD(); renderAccount();
-  $("#sportList").innerHTML = ANALYSES.map(a=>anaHTML(a,!member)).join("");
-  $("#homeAnalyses").innerHTML = ANALYSES.slice(0,2).map(a=>anaHTML(a,!member)).join("");
+function render(){
+ renderGames();renderSig();renderCnt();renderMk();renderLot();renderD();
+ $("#sportList").innerHTML=ANA.map(anaRow).join("");$("#homeAna").innerHTML=ANA.slice(0,3).map(anaRow).join("");
+ const w=ANA.filter(a=>a[3]==="w").length,l=ANA.filter(a=>a[3]==="l").length;
+ $("#sportStats").innerHTML=`<div class="stat"><span class="lbl">Gagnés</span><span class="n up">${w}</span></div><div class="stat"><span class="lbl">Perdus</span><span class="n dn">${l}</span></div><div class="stat"><span class="lbl">En cours</span><span class="n">${ANA.length-w-l}</span></div>`;
+ $("#acad").innerHTML=AC.map(a=>`<div class="li"><div><b>${a[0]}</b><div class="mu">${a[1]}</div></div></div>`).join("");
+ $("#av").classList.toggle("on",member);$("#heroCta").style.display=member?"none":"";
+ $("#accAv").textContent=member?"M":"?";$("#accName").textContent=member?"Membre":"Visiteur";
+ $("#accSub").textContent=member?"Premium actif":"Aucun abonnement";$("#logout").style.display=member?"block":"none";
 }
-renderAll();
-if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+render();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
 </script>
 </body>
 </html>
