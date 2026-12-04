@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07090d">
+<title>Tizuna</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{
+  --bg:#07090d; --panel:#0f131a; --panel2:#151a23; --line:#222a36;
+  --txt:#e8edf4; --mut:#8a96a8; --gold:#e3b54f; --gold2:#f4d58a;
+  --teal:#21c08b; --amber:#f0a73a; --red:#ef5a5a;
+  --r:14px; --nav:66px; --top:58px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--txt);
+  font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.app{height:100dvh;display:grid;grid-template-rows:var(--top) 1fr var(--nav);max-width:560px;margin:0 auto;
+  border-left:1px solid var(--line);border-right:1px solid var(--line)}
+/* top bar */
+.top{display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid var(--line);background:#0a0d12}
+.logo{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--gold),#a77a1c);
+  display:grid;place-items:center;font-weight:800;color:#141008}
+.brand{font-weight:800;letter-spacing:.5px;font-size:17px}
+.top .sp{flex:1}
+.chip{font-size:12px;padding:6px 11px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}
+.chip.on{border-color:var(--gold);color:var(--gold2)}
+/* views */
+main{position:relative;overflow:hidden}
+.view{position:absolute;inset:0;display:none;flex-direction:column;padding:14px 14px 10px;gap:12px}
+.view.act{display:flex}
+.h{font-size:20px;font-weight:750}
+.sub{color:var(--mut);font-size:13px}
+.scroll{flex:1;overflow:auto;display:flex;flex-direction:column;gap:10px;padding-bottom:6px;scrollbar-width:thin}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.row{display:flex;align-items:center;gap:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px;text-align:left;
+  display:flex;flex-direction:column;gap:6px;min-height:96px;transition:border-color .15s}
+.tile:hover,.tile:active{border-color:var(--gold)}
+.tile .ic{font-size:22px}
+.tile b{font-size:15px}
+.tile span{color:var(--mut);font-size:12px}
+.btn{background:var(--gold);color:#16110a;font-weight:750;border-radius:12px;padding:12px 16px;text-align:center}
+.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.pill{font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;letter-spacing:.3px}
+.r-low{background:rgba(33,192,139,.14);color:var(--teal)}
+.r-mid{background:rgba(240,167,58,.14);color:var(--amber)}
+.r-high{background:rgba(239,90,90,.14);color:var(--red)}
+.hero{background:radial-gradient(120% 140% at 100% 0%,rgba(227,181,79,.18),transparent 55%),var(--panel);}
+.hero .big{font-size:22px;font-weight:800;line-height:1.2}
+.lock{position:relative}
+.lock::after{content:"🔒  Réservé aux membres";position:absolute;inset:0;display:grid;place-items:center;
+  background:rgba(7,9,13,.78);backdrop-filter:blur(3px);border-radius:var(--r);font-weight:700;color:var(--gold2)}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex-shrink:0}
+.tab{padding:8px 13px;border-radius:99px;border:1px solid var(--line);color:var(--mut);white-space:nowrap;font-size:13px}
+.tab.act{background:var(--gold);border-color:var(--gold);color:#16110a;font-weight:700}
+.signal{font-size:44px;font-weight:850;letter-spacing:-1px;color:var(--gold2)}
+.mines{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:260px}
+.mines i{aspect-ratio:1;border-radius:8px;background:var(--panel2);border:1px solid var(--line)}
+.mines i.s{background:rgba(33,192,139,.25);border-color:var(--teal)}
+.bar{height:8px;border-radius:9px;background:var(--panel2);overflow:hidden}
+.bar>div{height:100%;background:var(--gold);width:0}
+input{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--txt);font:inherit}
+label{font-size:12px;color:var(--mut)}
+.mkt{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:11px 12px}
+.up{color:var(--teal)} .dn{color:var(--red)}
+.foot{font-size:11px;color:var(--mut);text-align:center;flex-shrink:0}
+.foot a{color:var(--mut)}
+/* bottom nav */
+nav{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line);background:#0a0d12;padding-bottom:env(safe-area-inset-bottom)}
+nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;color:var(--mut)}
+nav button .ic{font-size:19px;filter:grayscale(1);opacity:.75}
+nav button.act{color:var(--gold2)}
+nav button.act .ic{filter:none;opacity:1}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:flex-end;justify-content:center;z-index:9}
+.modal.open{display:flex}
+.sheet{background:var(--panel);border:1px solid var(--line);border-radius:20px 20px 0 0;width:100%;max-width:560px;padding:18px;display:flex;flex-direction:column;gap:12px;max-height:85dvh;overflow:auto}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--mut)}
+.check input{width:auto;margin-top:3px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="logo" id="logoL">T</div>
+    <div class="brand" id="brand">TIZUNA</div>
+    <div class="sp"></div>
+    <button class="chip" id="memberChip">Se connecter</button>
+  </header>
+
+  <main>
+    <!-- ACCUEIL -->
+    <section class="view act" id="v-home">
+      <div class="scroll">
+        <div class="card hero">
+          <div class="big">Joue avec méthode.<br>Pas avec tes émotions.</div>
+          <p class="sub" style="margin-top:8px">Positions casino, analyses sport, signaux trading et outils de discipline — dans une seule application.</p>
+          <button class="btn" style="margin-top:14px;width:100%" data-open="signup">Rejoindre — 10 000 FCFA / 15 $ par mois</button>
+        </div>
+        <div class="grid2">
+          <button class="tile" data-go="casino"><span class="ic">🎰</span><b>Casino</b><span>Positions + délai de sécurité</span></button>
+          <button class="tile" data-go="sport"><span class="ic">⚽</span><b>Sport</b><span>Analyses et résultats</span></button>
+          <button class="tile" data-go="trading"><span class="ic">📈</span><b>Trading</b><span>10 marchés en direct</span></button>
+          <button class="tile" data-go="lotto"><span class="ic">🎟️</span><b>Loterie</b><span>Statistiques des tirages</span></button>
+        </div>
+        <button class="tile" data-go="discipline" style="min-height:0"><div class="row"><span class="ic">🛡️</span><b>Mode Discipline</b><span style="margin-left:auto" class="pill r-low">INCLUS</span></div>
+          <span>Budget du jour, objectif de gain, pause forcée. Ceux qui savent s'arrêter durent plus longtemps.</span></button>
+        <div class="card">
+          <div class="row"><b>Dernières analyses</b><span class="sp" style="flex:1"></span><button class="sub" data-go="sport">Tout voir ›</button></div>
+          <div id="homeAnalyses" style="margin-top:8px;display:flex;flex-direction:column;gap:8px"></div>
+        </div>
+      </div>
+      <p class="foot">18+ · Jouez de façon responsable · <a href="#" data-open="terms">Conditions d'utilisation</a></p>
+    </section>
+
+    <!-- CASINO -->
+    <section class="view" id="v-casino">
+      <div><div class="h">Casino</div><div class="sub">Une position, puis une pause. C'est la méthode.</div></div>
+      <div class="tabs" id="gameTabs"></div>
+      <div class="scroll">
+        <div class="card" id="signalCard">
+          <div class="row"><b id="gameName"></b><span style="margin-left:auto" id="riskPill"></span></div>
+          <div id="signalBody" style="margin:14px 0;display:grid;place-items:center;min-height:120px"></div>
+          <div id="cooldownBox" style="display:none;margin-bottom:10px">
+            <div class="row sub"><span>Prochaine position dans</span><b style="margin-left:auto;color:var(--txt)" id="cdText"></b></div>
+            <div class="bar" style="margin-top:6px"><div id="cdBar"></div></div>
+          </div>
+          <button class="btn" style="width:100%" id="getSignal">Obtenir ma position</button>
+        </div>
+        <div class="card sub">⏱️ Après chaque position, un délai de <b style="color:var(--txt)">30 minutes</b> s'applique. Il évite de rejouer sous le coup de l'émotion — la cause n°1 des grosses pertes.</div>
+      </div>
+      <p class="foot">18+ · Aucun résultat n'est garanti · <a href="#" data-open="terms">Conditions</a></p>
+    </section>
+
+    <!-- SPORT -->
+    <section class="view" id="v-sport">
+      <div><div class="h">Sport</div><div class="sub">Analyses publiées par l'équipe — paris simples, favoris, cotes raisonnables.</div></div>
+      <div class="scroll" id="sportList"></div>
+      <p class="foot">18+ · Analyses = avis d'expert, pas une garantie · <a href="#" data-open="terms">Conditions</a></p>
+    </section>
+
+    <!-- TRADING -->
+    <section class="view" id="v-trading">
+      <div><div class="h">Trading</div><div class="sub">Prix en direct · signaux de l'équipe pour les membres.</div></div>
+      <div class="scroll"><div class="card" style="padding:0" id="mktList"></div>
+        <div class="card sub" id="mktNote">Les prix crypto sont mis à jour en direct. Or, indices et devises seront connectés au lancement.</div>
+      </div>
+      <p class="foot">Le trading comporte un risque de perte en capital · <a href="#" data-open="terms">Conditions</a></p>
+    </section>
+
+    <!-- LOTERIE -->
+    <section class="view" id="v-lotto">
+      <div><div class="h">Loterie</div><div class="sub">Statistiques réelles des anciens tirages.</div></div>
+      <div class="tabs" id="lottoTabs"></div>
+      <div class="scroll" id="lottoBody"></div>
+      <p class="foot">18+ · Chaque tirage reste indépendant · <a href="#" data-open="terms">Conditions</a></p>
+    </section>
+
+    <!-- DISCIPLINE -->
+    <section class="view" id="v-discipline">
+      <div><div class="h">Mode Discipline</div><div class="sub">Fixe tes limites avant de jouer. L'app te rappelle quand t'arrêter.</div></div>
+      <div class="scroll">
+        <div class="card" style="display:flex;flex-direction:column;gap:10px">
+          <div><label>Budget du jour (FCFA)</label><input type="number" id="dBudget" placeholder="ex. 5000"></div>
+          <div><label>Objectif de gain — je m'arrête quand je l'atteins (FCFA)</label><input type="number" id="dGoal" placeholder="ex. 3000"></div>
+          <div class="grid2">
+            <button class="btn ghost" id="addLoss">− Perte</button>
+            <button class="btn ghost" id="addWin">+ Gain</button>
+          </div>
+          <div><label>Montant</label><input type="number" id="dAmt" placeholder="ex. 1000"></div>
+        </div>
+        <div class="card">
+          <div class="row"><b>Aujourd'hui</b><span style="margin-left:auto" id="dNet"></span></div>
+          <div class="bar" style="margin-top:10px"><div id="dBar"></div></div>
+          <p class="sub" id="dMsg" style="margin-top:10px"></p>
+          <button class="btn ghost" style="width:100%;margin-top:10px" id="dReset">Remettre à zéro</button>
+        </div>
+      </div>
+      <p class="foot">Données gardées sur ton téléphone uniquement.</p>
+    </section>
+
+    <!-- COMPTE -->
+    <section class="view" id="v-account">
+      <div class="h">Mon compte</div>
+      <div class="scroll" id="accountBody"></div>
+      <p class="foot">18+ · <a href="#" data-open="terms">Conditions d'utilisation</a></p>
+    </section>
+  </main>
+
+  <nav id="nav">
+    <button data-go="home" class="act"><span class="ic">🏠</span>Accueil</button>
+    <button data-go="casino"><span class="ic">🎰</span>Casino</button>
+    <button data-go="sport"><span class="ic">⚽</span>Sport</button>
+    <button data-go="trading"><span class="ic">📈</span>Trading</button>
+    <button data-go="lotto"><span class="ic">🎟️</span>Loterie</button>
+    <button data-go="account"><span class="ic">👤</span>Compte</button>
+  </nav>
+</div>
+
+<!-- Inscription -->
+<div class="modal" id="m-signup"><div class="sheet">
+  <div class="h">Créer mon compte</div>
+  <input type="email" id="suEmail" placeholder="Adresse email">
+  <input type="password" placeholder="Mot de passe">
+  <label class="check"><input type="checkbox" id="suTerms"> <span>J'ai 18 ans ou plus et j'accepte les <a href="#" data-open="terms" style="color:var(--gold2)">conditions d'utilisation</a>.</span></label>
+  <button class="btn" id="suGo" disabled>Continuer</button>
+  <p class="sub">Un lien de confirmation sera envoyé à ton adresse email.</p>
+  <button class="btn ghost" data-close>Fermer</button>
+</div></div>
+
+<!-- Conditions -->
+<div class="modal" id="m-terms"><div class="sheet">
+  <div class="h">Conditions d'utilisation</div>
+  <div class="sub" style="display:flex;flex-direction:column;gap:8px;color:var(--txt)">
+    <p><b>1. Service.</b> <span class="bname">Tizuna</span> fournit des positions suggérées, des analyses et des outils de gestion. Ce n'est ni un casino, ni un bookmaker, ni un conseiller financier agréé.</p>
+    <p><b>2. Aucune garantie.</b> Les jeux de casino en ligne reposent sur des générateurs aléatoires : aucun outil ne peut en prédire le résultat. Les positions casino sont des suggestions, pas des prédictions. Les analyses sport et trading sont des avis et peuvent être fausses.</p>
+    <p><b>3. Risque.</b> Ne misez que ce que vous pouvez vous permettre de perdre. Les performances passées ne préjugent pas des résultats futurs.</p>
+    <p><b>4. Âge.</b> Service réservé aux personnes de 18 ans et plus, dans les pays où les jeux d'argent sont autorisés.</p>
+    <p><b>5. Abonnement.</b> 10 000 FCFA ou 15 $ par mois, sans engagement.</p>
+    <p><b>6. Aide.</b> Si le jeu devient un problème pour vous, faites une pause et parlez-en à un proche ou à un service d'aide aux joueurs.</p>
+  </div>
+  <button class="btn" data-close>J'ai compris</button>
+</div></div>
+
+<script>
+/* ====== CONFIG — changer le nom ici ====== */
+const CFG = { name:"Tizuna", priceFcfa:"10 000 FCFA", priceUsd:"15 $", cooldownMin:30 };
+
+document.title = CFG.name;
+document.getElementById("brand").textContent = CFG.name.toUpperCase();
+document.getElementById("logoL").textContent = CFG.name[0].toUpperCase();
+document.querySelectorAll(".bname").forEach(e=>e.textContent=CFG.name);
+
+const $ = s=>document.querySelector(s);
+const store = { get:(k,d)=>{try{return JSON.parse(localStorage.getItem("tz_"+k))??d}catch{return d}}, set:(k,v)=>localStorage.setItem("tz_"+k,JSON.stringify(v)) };
+let member = store.get("member", false);  // DÉMO : remplacé par Supabase au lancement
+
+/* ---------- navigation ---------- */
+function go(v){
+  document.querySelectorAll(".view").forEach(e=>e.classList.toggle("act", e.id==="v-"+v));
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("act", b.dataset.go===v));
+  if(v==="trading") loadMarkets();
+}
+document.addEventListener("click", e=>{
+  const g=e.target.closest("[data-go]"); if(g){ go(g.dataset.go); return; }
+  const o=e.target.closest("[data-open]"); if(o){ e.preventDefault(); $("#m-"+o.dataset.open).classList.add("open"); return; }
+  if(e.target.closest("[data-close]") || e.target.classList.contains("modal")) e.target.closest(".modal").classList.remove("open");
+});
+$("#suTerms").onchange = e=> $("#suGo").disabled = !e.target.checked;
+$("#suGo").onclick = ()=>{ member=true; store.set("member",true); $("#m-signup").classList.remove("open"); renderAll(); };
+$("#memberChip").onclick = ()=> member ? go("account") : $("#m-signup").classList.add("open");
+
+/* ---------- casino ---------- */
+const GAMES = [
+  {id:"aviator",n:"Aviator",t:"crash"},{id:"luckyjet",n:"Lucky Jet",t:"crash"},{id:"crash",n:"Crash",t:"crash"},
+  {id:"mines",n:"Mines",t:"mines"},{id:"penalty",n:"Penalty",t:"penalty"},{id:"apple",n:"Apple of Fortune",t:"apple"},
+  {id:"dice",n:"Dice",t:"dice"},{id:"plinko",n:"Plinko",t:"plinko"}
+];
+let game = GAMES[0];
+function riskOf(level){ return level<1?["FAIBLE","r-low"]:level<2?["MOYEN","r-mid"]:["ÉLEVÉ","r-high"]; }
+function pill(level){ const [t,c]=riskOf(level); return `<span class="pill ${c}">RISQUE ${t}</span>`; }
+function newPosition(g){
+  const R=Math.random;
+  if(g.t==="crash"){ const x=+(1.3+R()*1.9).toFixed(2); return {lvl:x<1.7?0:x<2.4?1:2, html:`<div class="sub">Encaisser à</div><div class="signal">×${x.toFixed(2)}</div>`}; }
+  if(g.t==="mines"){ const k=2+Math.floor(R()*3), s=new Set(); while(s.size<k) s.add(Math.floor(R()*25));
+    return {lvl:k<=2?0:k<=3?1:2, html:`<div class="mines">${Array.from({length:25},(_,i)=>`<i class="${s.has(i)?"s":""}"></i>`).join("")}</div><div class="sub" style="margin-top:8px">${k} cases · 3 mines</div>`}; }
+  if(g.t==="penalty"){ const z=["Haut gauche","Haut droite","Bas gauche","Bas droite","Centre"][Math.floor(R()*5)]; return {lvl:1, html:`<div class="sub">Tirer</div><div class="signal" style="font-size:30px">${z}</div>`}; }
+  if(g.t==="apple"){ const p=Array.from({length:3},()=>1+Math.floor(R()*5)); return {lvl:0, html:`<div class="sub">Colonnes, étage par étage</div><div class="signal" style="font-size:34px">${p.join(" · ")}</div><div class="sub">S'arrêter après 3 étages</div>`}; }
+  if(g.t==="dice"){ const u=R()<.5; const v=u?55+Math.floor(R()*10):35+Math.floor(R()*10); return {lvl:0, html:`<div class="sub">${u?"Moins de":"Plus de"}</div><div class="signal">${u?v:v}</div>`}; }
+  const r=["Faible","Faible","Moyen"][Math.floor(R()*3)]; return {lvl:r==="Faible"?0:1, html:`<div class="sub">Niveau de risque conseillé</div><div class="signal" style="font-size:32px">${r}</div><div class="sub">8 à 10 billes max par session</div>`};
+}
+function renderTabs(){
+  $("#gameTabs").innerHTML = GAMES.map(g=>`<button class="tab ${g.id===game.id?"act":""}" data-g="${g.id}">${g.n}</button>`).join("");
+  $("#gameTabs").querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{game=GAMES.find(x=>x.id===b.dataset.g);renderTabs();renderSignal();});
+}
+function renderSignal(){
+  $("#gameName").textContent = game.n;
+  const last = store.get("pos_"+game.id, null);
+  $("#riskPill").innerHTML = last? pill(last.lvl):"";
+  $("#signalBody").innerHTML = last? last.html : `<div class="sub" style="text-align:center">Lance ta session quand tu es prêt.<br>Une position · puis une pause.</div>`;
+  $("#signalCard").classList.toggle("lock", !member);
+  tick();
+}
+$("#getSignal").onclick = ()=>{
+  if(!member){ $("#m-signup").classList.add("open"); return; }
+  const p = newPosition(game); p.at = Date.now(); store.set("pos_"+game.id,p); renderSignal();
+};
+function tick(){
+  const last = store.get("pos_"+game.id,null), ms = CFG.cooldownMin*60e3;
+  const left = last? last.at+ms-Date.now():0;
+  $("#cooldownBox").style.display = left>0?"block":"none";
+  $("#getSignal").disabled = left>0;
+  $("#getSignal").textContent = left>0?"Pause en cours":"Obtenir ma position";
+  if(left>0){ const m=Math.floor(left/60e3), s=Math.floor(left%60e3/1e3);
+    $("#cdText").textContent = `${m}:${String(s).padStart(2,"0")}`; $("#cdBar").style.width = (100-left/ms*100)+"%"; }
+}
+setInterval(tick,1000);
+
+/* ---------- sport (publié depuis l'admin — exemples de démo) ---------- */
+const ANALYSES = [
+  {m:"Exemple · Équipe A – Équipe B", p:"Victoire Équipe A", c:1.55, s:"attente"},
+  {m:"Exemple · Équipe C – Équipe D", p:"Plus de 1,5 but", c:1.40, s:"gagné"},
+  {m:"Exemple · Équipe E – Équipe F", p:"Double chance 1X", c:1.35, s:"perdu"}
+];
+function anaHTML(a,locked){
+  const st = a.s==="gagné"?'<span class="pill r-low">GAGNÉ</span>':a.s==="perdu"?'<span class="pill r-high">PERDU</span>':'<span class="pill r-mid">EN ATTENTE</span>';
+  return `<div class="card ${locked&&a.s==="attente"?"lock":""}"><div class="row"><b style="font-size:14px">${a.m}</b><span style="margin-left:auto">${st}</span></div>
+    <div class="row sub" style="margin-top:6px"><span>${a.p}</span><b style="margin-left:auto;color:var(--gold2)">cote ${a.c.toFixed(2)}</b></div></div>`;
+}
+
+/* ---------- trading ---------- */
+const MKTS = [
+  {s:"BTC",n:"Bitcoin",cg:"bitcoin"},{s:"ETH",n:"Ethereum",cg:"ethereum"},{s:"USDT",n:"Tether",cg:"tether"},
+  {s:"BNB",n:"BNB",cg:"binancecoin"},{s:"SOL",n:"Solana",cg:"solana"},{s:"XRP",n:"XRP",cg:"ripple"},
+  {s:"XAU",n:"Or (via PAXG)",cg:"pax-gold"},{s:"EUR/USD",n:"Euro / Dollar"},{s:"SPX",n:"S&P 500"},{s:"NDX",n:"Nasdaq 100"}
+];
+let mktLoaded=0;
+function renderMkts(data){
+  $("#mktList").innerHTML = MKTS.map((m,i)=>{ const d=data&&m.cg&&data[m.cg];
+    const px = d? "$"+d.usd.toLocaleString("en-US",{maximumFractionDigits:d.usd<10?4:2}) : "—";
+    const ch = d? d.usd_24h_change:null;
+    return `<div class="mkt" style="${i?"border-top:1px solid var(--line)":""}"><div><b>${m.s}</b><div class="sub">${m.n}</div></div>
+      <b>${px}</b><span class="${ch==null?"sub":ch>=0?"up":"dn"}" style="min-width:62px;text-align:right">${ch==null?"bientôt":(ch>=0?"+":"")+ch.toFixed(2)+"%"}</span></div>`;}).join("");
+}
+function loadMarkets(){
+  if(Date.now()-mktLoaded<60e3) return; mktLoaded=Date.now();
+  const ids = MKTS.filter(m=>m.cg).map(m=>m.cg).join(",");
+  fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${ids}&vs_currencies=usd&include_24hr_change=true`)
+    .then(r=>r.json()).then(renderMkts).catch(()=>{ $("#mktNote").textContent="Prix indisponibles pour le moment."; });
+}
+renderMkts(null);
+
+/* ---------- loterie ---------- */
+const LOTTOS = ["EuroMillions","Loto (FR)","Powerball","Mega Millions","Primitiva (ES)"];
+let lotto = LOTTOS[0];
+function renderLotto(){
+  $("#lottoTabs").innerHTML = LOTTOS.map(l=>`<button class="tab ${l===lotto?"act":""}">${l}</button>`).join("");
+  $("#lottoTabs").querySelectorAll(".tab").forEach(b=>b.onclick=()=>{lotto=b.textContent;renderLotto();});
+  $("#lottoBody").innerHTML = `
+    <div class="card ${member?"":"lock"}"><b>Numéros les plus sortis</b><p class="sub" style="margin-top:6px">Calculés sur l'historique officiel des tirages de ${lotto}. Données connectées au lancement.</p></div>
+    <div class="card ${member?"":"lock"}"><b>Numéros les plus en retard</b><p class="sub" style="margin-top:6px">Depuis combien de tirages chaque numéro n'est pas sorti.</p></div>
+    <div class="card sub">Rappel : chaque tirage est indépendant. Les statistiques aident à choisir, elles ne prédisent pas.</div>`;
+}
+
+/* ---------- discipline ---------- */
+let D = store.get("disc", {budget:0,goal:0,net:0,lost:0,day:new Date().toDateString()});
+if(D.day!==new Date().toDateString()) D={...D,net:0,lost:0,day:new Date().toDateString()};
+$("#dBudget").value=D.budget||""; $("#dGoal").value=D.goal||"";
+$("#dBudget").oninput=e=>{D.budget=+e.target.value;saveD();}; $("#dGoal").oninput=e=>{D.goal=+e.target.value;saveD();};
+$("#addLoss").onclick=()=>{const a=+$("#dAmt").value; if(a>0){D.net-=a;D.lost+=a;saveD();}};
+$("#addWin").onclick=()=>{const a=+$("#dAmt").value; if(a>0){D.net+=a;saveD();}};
+$("#dReset").onclick=()=>{D.net=0;D.lost=0;saveD();};
+function saveD(){ store.set("disc",D); renderD(); }
+function renderD(){
+  const f=n=>n.toLocaleString("fr-FR")+" FCFA";
+  $("#dNet").innerHTML=`<b class="${D.net>=0?"up":"dn"}">${D.net>=0?"+":""}${f(D.net)}</b>`;
+  const used = D.budget? Math.min(100,D.lost/D.budget*100):0;
+  $("#dBar").style.width=used+"%"; $("#dBar").style.background = used>=100?"var(--red)":used>70?"var(--amber)":"var(--gold)";
+  let msg = D.budget?`Budget utilisé : ${Math.round(used)}%.`:"Indique ton budget pour activer les alertes.";
+  if(D.budget && D.lost>=D.budget) msg="🛑 Budget atteint. Arrête pour aujourd'hui — demain est un autre jour.";
+  else if(D.goal && D.net>=D.goal) msg="✅ Objectif atteint ! Encaisse et arrête-toi : c'est comme ça qu'on reste gagnant.";
+  $("#dMsg").textContent=msg;
+}
+
+/* ---------- compte ---------- */
+function renderAccount(){
+  $("#memberChip").textContent = member?"Membre":"Se connecter"; $("#memberChip").classList.toggle("on",member);
+  $("#accountBody").innerHTML = member? `
+    <div class="card"><b>Abonnement actif</b><p class="sub" style="margin-top:4px">Accès complet : casino, sport, trading, loterie.</p></div>
+    <button class="tile" data-go="discipline" style="min-height:0"><b>🛡️ Mode Discipline</b><span>Mes limites du jour</span></button>
+    <button class="btn ghost" id="logout">Se déconnecter (démo)</button>` : `
+    <div class="card hero"><b style="font-size:17px">Débloque tout</b><p class="sub" style="margin-top:6px">Positions casino, analyses sport, signaux trading, statistiques loterie et Mode Discipline.</p>
+      <div class="grid2" style="margin-top:12px"><div class="card" style="text-align:center"><b>${CFG.priceFcfa}</b><div class="sub">/ mois · Mobile Money</div></div>
+      <div class="card" style="text-align:center"><b>${CFG.priceUsd}</b><div class="sub">/ mois · Crypto</div></div></div>
+      <button class="btn" style="width:100%;margin-top:12px" data-open="signup">Créer mon compte</button></div>`;
+  const lo=$("#logout"); if(lo) lo.onclick=()=>{member=false;store.set("member",false);renderAll();};
+}
+
+function renderAll(){
+  renderTabs(); renderSignal(); renderLotto(); renderD(); renderAccount();
+  $("#sportList").innerHTML = ANALYSES.map(a=>anaHTML(a,!member)).join("");
+  $("#homeAnalyses").innerHTML = ANALYSES.slice(0,2).map(a=>anaHTML(a,!member)).join("");
+}
+renderAll();
+if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
