@@ -191,6 +191,15 @@ body.mem .u .lk{display:none}
 .perks{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;background:linear-gradient(120deg,rgba(212,175,55,.12),transparent);border:1px solid rgba(212,175,55,.3);border-radius:14px;padding:12px;font-size:12px;font-weight:600}
 .perks span{display:flex;align-items:center;gap:6px}.perks svg{width:15px;height:15px;color:var(--g2);flex:none}
 .pm i.cr{width:28px;height:28px;border-radius:50%;font-size:14px}
+.gm .e{border-radius:18px;overflow:hidden;background:#000}.gm .e img{width:100%;height:100%;object-fit:cover;display:block}
+.gm.on .e{box-shadow:0 0 0 2px var(--g2),0 8px 24px rgba(212,175,55,.25)}
+.u[data-go=paris],.u[data-go=casino],.u[data-go=lotto],.u[data-go=trading],.u[data-go=results]{background-size:cover;background-position:center;border-color:rgba(212,175,55,.22)}
+.u[data-go=paris]{background-image:linear-gradient(90deg,rgba(0,0,0,.9) 30%,rgba(0,0,0,.25)),url(img/u-paris.jpg)}
+.u[data-go=casino]{background-image:linear-gradient(90deg,rgba(0,0,0,.92) 35%,rgba(0,0,0,.4)),url(img/u-casino.jpg)}
+.u[data-go=lotto]{background-image:linear-gradient(90deg,rgba(0,0,0,.92) 35%,rgba(0,0,0,.4)),url(img/u-lotto.jpg)}
+.u[data-go=trading]{background-image:linear-gradient(90deg,rgba(0,0,0,.92) 35%,rgba(0,0,0,.4)),url(img/u-trading.jpg)}
+.u[data-go=results]{background-image:linear-gradient(90deg,rgba(0,0,0,.92) 35%,rgba(0,0,0,.4)),url(img/u-results.jpg)}
+.u .ic{background:rgba(0,0,0,.55);border:1px solid rgba(212,175,55,.3)}
 </style>
 </head>
 <body>
@@ -447,7 +456,7 @@ $("#logout").onclick=()=>{member=false;st.s("member",false);render()};
 const GAMES=[["aviator","AVIATOR","crash"],["jet","LUCKY JET","crash"],["crash","CRASH","crash"],["mines","MINES","mines"],["penalty","PENALTY","penalty"],["apple","APPLE","apple"],["dice","DICE","dice"],["plinko","PLINKO","plinko"],["roulette","ROULETTE","roulette"],["blackjack","BLACKJACK","blackjack"],["baccarat","BACCARAT","baccarat"],["slots","SLOTS","slots"],["jetx","JETX","crash"],["spaceman","SPACEMAN","crash"],["chicken","CHICKEN ROAD","steps"],["goal","GOAL","mines"],["balloon","BALLOON","crash"],["limbo","LIMBO","crash"],["tower","TOWER","steps"],["hilo","HI-LO","hilo"],["keno","KENO","keno"],["wheel","ROUE","wheel"],["coin","PILE OU FACE","coin"],["thimbles","BONNETEAU","thimbles"],["dragon","DRAGON TIGRE","dragon"],["poker","POKER","poker"],["fruits","FRUITS","slots"],["sicbo","SIC BO","sicbo"]];
 let game=GAMES[0];
 const RISK=["RISQUE FAIBLE","RISQUE MOYEN","RISQUE ÉLEVÉ"];
-const emb=(g,on)=>`<button class="gm ${on?"on":""}" data-g="${g[0]}"><span class="e"><svg><use href="#g-${g[0]}"/></svg></span>${g[1]}</button>`;
+const emb=(g,on)=>`<button class="gm ${on?"on":""}" data-g="${g[0]}"><span class="e"><img src="img/g/${g[0]}.jpg" alt="" loading="lazy"></span>${g[1]}</button>`;
 function pos(t){const R=Math.random;
  if(t==="steps"){const n=2+Math.floor(R()*3);return{l:n-2,h:`<span class="mu">Avancer de</span><span class="x">${n} pas</span><span class="mu">Puis encaisser</span>`}}
  if(t==="hilo"){const c=2+Math.floor(R()*12),n=["","","2","3","4","5","6","7","8","9","10","Valet","Dame","Roi"][c];return{l:c>=6&&c<=9?1:0,h:`<span class="mu">Carte affichée : ${n}</span><span class="x sm">${c<=7?"Plus haut":"Plus bas"}</span>`}}
