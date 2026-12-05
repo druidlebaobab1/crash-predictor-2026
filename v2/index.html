@@ -497,11 +497,7 @@ setInterval(tick,1000);
 
 /* sport */
 /* exemples de démonstration — remplacés par les publications de l'admin */
-const ANA=[
- {lg:"Ligue exemple",t:"Aujourd'hui · 21:00",h:"Équipe A",a:"Équipe B",p:"Victoire Équipe A",c:1.55,s:"p"},
- {lg:"Ligue exemple",t:"Aujourd'hui · 19:00",h:"Équipe G",a:"Équipe H",p:"Double chance 1X",c:1.32,s:"p"},
- {lg:"Coupe exemple",t:"Hier · 20:45",h:"Équipe C",a:"Équipe D",p:"Plus de 1,5 but",c:1.40,s:"w"},
- {lg:"Ligue exemple",t:"Hier · 18:00",h:"Équipe E",a:"Équipe F",p:"Victoire Équipe E",c:1.48,s:"l"}];
+const ANA=[];
 const TAG={p:["EN ATTENTE","t-p"],w:["GAGNÉ","t-w"],l:["PERDU","t-l"]};
 let sf="all";
 const ini=n=>n.split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase();
@@ -514,7 +510,7 @@ function renderSport(){
  $("#sportSeg").innerHTML=F.map(f=>`<button class="${f[0]===sf?"on":""}" data-f="${f[0]}">${f[1]}</button>`).join("");
  $("#sportSeg").querySelectorAll("button").forEach(b=>b.onclick=()=>{sf=b.dataset.f;renderSport()});
  const L=ANA.filter(a=>sf==="all"||a.s===sf);
- $("#sportList").innerHTML=L.length?L.map(anaCard).join(""):`<div class="empty">Aucune analyse dans cette catégorie.</div>`;
+ $("#sportList").innerHTML=L.length?L.map(anaCard).join(""):`<div class="card" style="text-align:center;padding:22px"><b style="font-size:16px">Prédictions du jour</b><p class="mu" style="margin:6px 0 14px">Publiées chaque jour par l’équipe Nedifi, match par match.</p>${member?`<span class="mu">Les prochaines arrivent bientôt. Active les notifications.</span>`:`<button class="btn" data-open="pay">Débloquer Premium</button>`}</div>`;
 }
 
 /* trading */
@@ -570,7 +566,7 @@ function renderLot(){
 function renderRes(){
  const done=ANA.filter(a=>a.s!=="p"),w=done.filter(a=>a.s==="w").length;
  $("#resStats").innerHTML=`<div class="stat"><span class="lbl">Gagnés</span><span class="n up">${w}</span></div><div class="stat"><span class="lbl">Perdus</span><span class="n dn">${done.length-w}</span></div><div class="stat"><span class="lbl">Réussite</span><span class="n">${done.length?Math.round(w/done.length*100):0} %</span></div>`;
- $("#resList").innerHTML=done.map(anaRow).join("")||`<div class="empty">Les résultats apparaîtront ici.</div>`;
+ $("#resList").innerHTML=done.map(anaRow).join("")||`<div class="empty">Chaque prédiction publiée apparaîtra ici avec son résultat.</div>`;
 }
 const PM={card:[["VISA","#1a1f71"],["MC","#eb001b"],["AMEX","#2e77bb"],["Apple Pay","#000","Pay"],["Google Pay","#fff","G Pay"],["PayPal","#003087","PP"]],
 mobile:[["Orange","#ff7900","OM"],["MTN","#ffcc00","MoMo"],["Wave","#1dc8f2","W"],["Moov","#0a5bd3","MM"],["Free","#cd0000","FM"],["T-Money","#ffd200","T"],["M-Pesa","#46b04a","MP"],["Airtel","#e40000","AM"],["Flooz","#00a651","F"]],
