@@ -188,6 +188,9 @@ body.mem .u .lk{display:none}
 .steps i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#140d03;font-weight:800;font-size:12px;display:grid;place-items:center;margin-bottom:4px}
 .steps span{font-size:10.5px;color:var(--mu)}
 @media(max-height:780px){#v-home .steps{display:none}}@media(max-height:700px){#v-home .g4{display:none}}
+.perks{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;background:linear-gradient(120deg,rgba(212,175,55,.12),transparent);border:1px solid rgba(212,175,55,.3);border-radius:14px;padding:12px;font-size:12px;font-weight:600}
+.perks span{display:flex;align-items:center;gap:6px}.perks svg{width:15px;height:15px;color:var(--g2);flex:none}
+.pm i.cr{width:28px;height:28px;border-radius:50%;font-size:14px}
 </style>
 </head>
 <body>
@@ -306,9 +309,9 @@ body.mem .u .lk{display:none}
 
   <!-- TRADING -->
   <section class="view" id="v-trading">
-   <div class="ttl"><h2>Trading</h2><span>Marchés majeurs</span></div>
+   <div class="ttl"><h2>Trading</h2><span>Top 10 des marchés les plus tradés</span></div>
    <div class="list" id="mkts"></div>
-   <p class="mu" style="font-size:12px" id="mktNote">Prix en direct sur le site final. Signaux de l'équipe réservés aux membres.</p>
+   <p class="mu" style="font-size:12px" id="mktNote">Signaux : direction, entrée, objectif et stop. Réservés aux membres Premium.</p>
   </section>
 
   <!-- LOTERIE -->
@@ -390,19 +393,21 @@ body.mem .u .lk{display:none}
 </div></div>
 
 <div class="modal" id="m-pay"><div class="sheet">
- <h3>Débloquer Premium</h3>
+ <h3>Débloquer Nedifi Premium</h3>
+ <div class="perks"><span><svg><use href="#i-check"/></svg>Paris sportifs · tous les sports</span><span><svg><use href="#i-check"/></svg>28 jeux casino</span><span><svg><use href="#i-check"/></svg>Loterie · combinaisons</span><span><svg><use href="#i-check"/></svg>Signaux trading · top 10</span><span><svg><use href="#i-check"/></svg>Alertes en temps réel</span><span><svg><use href="#i-check"/></svg>Sans engagement</span></div>
  <div class="seg" id="paySeg"><button class="on" data-c="usd">15 $</button><button data-c="eur">14 €</button><button data-c="xof">10 000 FCFA</button></div>
  <span class="lbl">CARTE BANCAIRE</span><div class="pm" id="pmCard"></div>
  <span class="lbl">MOBILE MONEY</span><div class="pm" id="pmMobile"></div>
+ <span class="lbl">AMÉRIQUE LATINE</span><div class="pm" id="pmLatam"></div>
  <span class="lbl">CRYPTO</span><div class="pm" id="pmCrypto"></div>
- <p class="mu" style="font-size:12px;text-align:center">Paiement sécurisé · Accès activé dès confirmation · Sans engagement</p>
+ <p class="mu" id="payNote" style="font-size:12px;text-align:center">Paiement sécurisé · Accès activé dès confirmation · Sans engagement</p>
  <button class="btn dk" data-close>Fermer</button>
 </div></div>
 <div class="modal" id="m-notif"><div class="sheet"><h3>Notifications</h3><div class="list" id="notifList"></div><button class="btn dk" data-close>Fermer</button></div></div>
 <div class="modal" id="m-mkt"><div class="sheet">
  <div class="row"><span class="ico" id="mkIco"></span><div><h3 id="mkT"></h3><div class="mu" id="mkN"></div></div></div>
  <div id="mkBody"></div>
- <p class="mu" style="font-size:12px">Le trading comporte un risque de perte en capital. Les signaux sont des avis, pas des garanties.</p>
+ <p class="mu" style="font-size:12px">Le trading comporte un risque de perte en capital.</p>
  <button class="btn dk" data-close>Fermer</button>
 </div></div>
 <div class="modal" id="m-contact"><div class="sheet"><h3>Contact</h3><p class="mu">Support WhatsApp et email — coordonnées ajoutées au lancement.</p><button class="btn dk" data-close>Fermer</button></div></div>
@@ -414,7 +419,7 @@ body.mem .u .lk{display:none}
 const toast=t=>{let e=document.getElementById("toast");if(!e){e=document.createElement("div");e.id="toast";document.body.appendChild(e)}e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2200)};
 document.getElementById("shareBtn").onclick=async()=>{const d={title:"Nedifi",text:"Prédictions paris sportifs, casino, loterie et trading. Rejoins-moi sur Nedifi !",url:"https://nedifi.com"};try{if(navigator.share){await navigator.share(d)}else{await navigator.clipboard.writeText(d.url);toast("Lien copié")}}catch(e){}};
 
-let AC;const chime=()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;[660,880,1320].forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(0,t+i*.09);g.gain.linearRampToValueAtTime(.12,t+i*.09+.02);g.gain.exponentialRampToValueAtTime(.001,t+i*.09+.35);o.connect(g).connect(AC.destination);o.start(t+i*.09);o.stop(t+i*.09+.4)})}catch(e){}};
+let ACX;const chime=()=>{try{const AC=ACX=ACX||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;[660,880,1320].forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(0,t+i*.09);g.gain.linearRampToValueAtTime(.12,t+i*.09+.02);g.gain.exponentialRampToValueAtTime(.001,t+i*.09+.35);o.connect(g).connect(AC.destination);o.start(t+i*.09);o.stop(t+i*.09+.4)})}catch(e){}};
 document.getElementById("getSig").addEventListener("click",()=>{if(member)chime()});
 const CFG={name:"Nedifi",cool:30};
 const $=s=>document.querySelector(s);
@@ -513,12 +518,14 @@ function renderSport(){
 }
 
 /* trading */
-const MK=[["BTC","Bitcoin"],["ETH","Ethereum"],["USDT","Tether"],["XAU","Or"],["EUR/USD","Euro / Dollar"],["SPX","S&P 500"],["NDX","Nasdaq 100"],["WTI","Pétrole"],["SOL","Solana"],["BNB","BNB"]];
-function renderMk(){$("#mkts").innerHTML=MK.map((m,i)=>`<div class="li tap" data-m="${i}" style="grid-template-columns:auto minmax(0,1fr) auto;cursor:pointer"><span class="ico">${m[0].slice(0,3)}</span><div><b>${m[0]}</b><div class="mu">${m[1]}</div></div><span class="${member?"tag t-p":"mu"}">${member?"VOIR ›":"Membres"}</span></div>`).join("");
+const MK=[["EUR/USD","Euro / Dollar","Forex","🇪🇺🇺🇸",""],["GBP/USD","Livre / Dollar","Forex","🇬🇧🇺🇸",""],["USD/JPY","Dollar / Yen","Forex","🇺🇸🇯🇵",""],["XAU/USD","Or","Matières premières","Au","#D4AF37"],["WTI","Pétrole brut","Matières premières","OIL","#2a2a30"],["BTC/USD","Bitcoin","Crypto","₿","#f7931a"],["ETH/USD","Ethereum","Crypto","Ξ","#627eea"],["NAS100","Nasdaq 100","Indices","N","#1f6feb"],["US500","S&P 500","Indices","500","#d6283a"],["US30","Dow Jones","Indices","30","#0d6b3c"]];
+const mkIco=m=>m[4]?`<span class="ico" style="background:${m[4]};color:${m[4]==="#D4AF37"?"#140d03":"#fff"};font-weight:800">${m[3]}</span>`:`<span class="ico" style="background:#141414;font-size:14px;letter-spacing:-2px">${m[3]}</span>`;
+function renderMk(){$("#mkts").innerHTML=MK.map((m,i)=>`<div class="li tap" data-m="${i}" style="grid-template-columns:auto minmax(0,1fr) auto;cursor:pointer">${mkIco(m)}<div><b>${m[0]}</b><div class="mu">${m[1]} · ${m[2]}</div></div><span class="tag t-p">${member?"SIGNAL ›":"🔒"}</span></div>`).join("");
  $("#mkts").querySelectorAll("[data-m]").forEach(r=>r.onclick=()=>{const m=MK[+r.dataset.m];
-  $("#mkIco").textContent=m[0].slice(0,3);$("#mkT").textContent=m[0];$("#mkN").textContent=m[1];
-  $("#mkBody").innerHTML=`<div class="${member?"":"locked"}"><div class="kv"><div><span>Direction</span><b>—</b></div><div><span>Entrée</span><b>—</b></div><div><span>Objectif</span><b>—</b></div><div><span>Stop</span><b>—</b></div></div>
-   <p class="mu" style="margin-top:10px">Aucun signal actif. Tu seras notifié dès que l'équipe en publie un.</p></div>`;
+  if(!member){$("#m-pay").classList.add("open");return}
+  $("#mkIco").innerHTML=m[3];$("#mkT").textContent=m[0];$("#mkN").textContent=m[1];
+  $("#mkBody").innerHTML=`<div class="kv"><div><span>Direction</span><b>—</b></div><div><span>Entrée</span><b>—</b></div><div><span>Objectif</span><b>—</b></div><div><span>Stop</span><b>—</b></div></div>
+   <p class="mu" style="margin-top:10px">Prochain signal ${m[0]} en préparation. Tu seras notifié dès sa publication.</p>`;
   $("#m-mkt").classList.add("open")})}
 
 /* loterie */
@@ -565,10 +572,14 @@ function renderRes(){
  $("#resStats").innerHTML=`<div class="stat"><span class="lbl">Gagnés</span><span class="n up">${w}</span></div><div class="stat"><span class="lbl">Perdus</span><span class="n dn">${done.length-w}</span></div><div class="stat"><span class="lbl">Réussite</span><span class="n">${done.length?Math.round(w/done.length*100):0} %</span></div>`;
  $("#resList").innerHTML=done.map(anaRow).join("")||`<div class="empty">Les résultats apparaîtront ici.</div>`;
 }
-const PM={card:[["VISA","#1a1f71"],["MC","#eb001b"],["AMEX","#2e77bb"]],mobile:[["Orange","#ff7900","OM"],["MTN","#ffcc00","MoMo"],["Wave","#1dc8f2","W"],["Moov","#0a5bd3","MM"],["M-Pesa","#46b04a","MP"],["Airtel","#e40000","AM"]],crypto:[["BTC","#f7931a"],["ETH","#627eea"],["USDT","#26a17b"],["BNB","#f3ba2f"],["SOL","#9945ff"],["TRX","#ef0027"]]};
-const pmNames={MC:"Mastercard",AMEX:"Amex",Orange:"Orange Money",MTN:"MTN MoMo",Wave:"Wave",Moov:"Moov Money","M-Pesa":"M-Pesa",Airtel:"Airtel Money"};
-function renderPay(){[["card","#pmCard"],["mobile","#pmMobile"],["crypto","#pmCrypto"]].forEach(([k,id])=>{$(id).innerHTML=PM[k].map(m=>`<button><i style="background:${m[1]};${m[1]==="#ffcc00"?"color:#111":""}">${m[2]||m[0]}</i>${pmNames[m[0]]||m[0]}</button>`).join("");
- $(id).querySelectorAll("button").forEach(b=>b.onclick=()=>{b.closest(".sheet").querySelector(".mu").textContent="Paiement en cours d'activation — disponible très bientôt."})});
+const PM={card:[["VISA","#1a1f71"],["MC","#eb001b"],["AMEX","#2e77bb"],["Apple Pay","#000","Pay"],["Google Pay","#fff","G Pay"],["PayPal","#003087","PP"]],
+mobile:[["Orange","#ff7900","OM"],["MTN","#ffcc00","MoMo"],["Wave","#1dc8f2","W"],["Moov","#0a5bd3","MM"],["Free","#cd0000","FM"],["T-Money","#ffd200","T"],["M-Pesa","#46b04a","MP"],["Airtel","#e40000","AM"],["Flooz","#00a651","F"]],
+latam:[["PIX","#32bcad"],["Mercado Pago","#00b1ea","MP"],["Nequi","#ca0080","N"],["OXXO","#e30613","OXXO"],["Yape","#742284","Y"],["PSE","#0a4f9c"]],
+crypto:[["BTC","#f7931a","₿"],["ETH","#627eea","Ξ"],["USDT","#26a17b","₮"],["USDC","#2775ca","$"],["BNB","#f3ba2f","B"],["SOL","#9945ff","S"],["TRX","#ef0027","T"],["LTC","#345d9d","Ł"],["TON","#0098ea","◆"]]};
+const pmNames={MC:"Mastercard",AMEX:"Amex",Orange:"Orange Money",MTN:"MTN MoMo",Wave:"Wave",Moov:"Moov Money",Free:"Free Money","M-Pesa":"M-Pesa",Airtel:"Airtel Money",BTC:"Bitcoin",ETH:"Ethereum",USDT:"Tether",USDC:"USD Coin",SOL:"Solana",TRX:"Tron",LTC:"Litecoin",TON:"Toncoin"};
+const light=c=>["#ffcc00","#ffd200","#fff","#f3ba2f"].includes(c);
+function renderPay(){[["card","#pmCard"],["mobile","#pmMobile"],["latam","#pmLatam"],["crypto","#pmCrypto"]].forEach(([k,id])=>{$(id).innerHTML=PM[k].map(m=>`<button><i class="${k==="crypto"?"cr":""}" style="background:${m[1]};color:${light(m[1])?"#111":"#fff"}">${m[2]||m[0]}</i>${pmNames[m[0]]||m[0]}</button>`).join("");
+ $(id).querySelectorAll("button").forEach(b=>b.onclick=()=>{$("#payNote").textContent="Paiement en cours d'activation — disponible très bientôt."})});
  $("#paySeg").querySelectorAll("button").forEach(b=>b.onclick=()=>{$("#paySeg").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))});}
 /* discipline */
 let D=st.g("disc",{b:0,g:0,n:0,lo:0,d:""});const today=new Date().toDateString();if(D.d!==today)D={...D,n:0,lo:0,d:today};
