@@ -106,7 +106,7 @@ main{position:relative;overflow:hidden}
 .tag{font-size:10px;font-weight:800;letter-spacing:.8px;padding:4px 8px;border-radius:6px}
 .t-w{color:var(--ok);background:rgba(47,208,138,.1)}.t-l{color:var(--hi);background:rgba(255,93,93,.1)}.t-p{color:var(--g1);background:rgba(217,164,65,.12)}
 .up{color:var(--ok)}.dn{color:var(--hi)}
-.seg{display:flex;background:var(--p1);border:1px solid var(--ln);border-radius:14px;padding:4px;gap:4px;overflow-x:auto;scrollbar-width:none}
+.seg{flex:none;display:flex;background:var(--p1);border:1px solid var(--ln);border-radius:14px;padding:4px;gap:4px;overflow-x:auto;scrollbar-width:none}
 .seg button{flex:1 0 auto;white-space:nowrap;padding:9px 12px;border-radius:10px;color:var(--mu);font-weight:700;font-size:13px}
 .seg button.on{background:var(--p2);color:var(--g1);border:1px solid var(--ln2)}
 input{width:100%;background:var(--p2);border:1px solid var(--ln2);border-radius:12px;padding:13px 14px;color:var(--tx);font:600 16px Manrope,sans-serif}
@@ -160,7 +160,7 @@ a{color:var(--g1)}
 .u.big{grid-column:1/-1;background:radial-gradient(120% 140% at 100% 0%,rgba(217,164,65,.16),transparent 60%),var(--p1);border-color:var(--ln2)}
 .u.big b{font-size:18px}
 .fl{font-size:20px;line-height:1}
-.pm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pm{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .pm button{background:var(--p2);border:1px solid var(--ln2);border-radius:12px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;font-weight:700}
 .pm button:active{border-color:var(--g2)}
 .pm i{width:34px;height:22px;border-radius:5px;display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:800;color:#fff}
@@ -394,7 +394,7 @@ body.mem .u .lk{display:none}
 
 <div class="modal" id="m-pay"><div class="sheet">
  <h3>Débloquer Nedifi Premium</h3>
- <div class="perks"><span><svg><use href="#i-check"/></svg>Paris sportifs · tous les sports</span><span><svg><use href="#i-check"/></svg>28 jeux casino</span><span><svg><use href="#i-check"/></svg>Loterie · combinaisons</span><span><svg><use href="#i-check"/></svg>Signaux trading · top 10</span><span><svg><use href="#i-check"/></svg>Alertes en temps réel</span><span><svg><use href="#i-check"/></svg>Sans engagement</span></div>
+ <div class="perks" style="flex:none"><span><svg><use href="#i-check"/></svg>Paris sportifs · tous les sports</span><span><svg><use href="#i-check"/></svg>28 jeux casino</span><span><svg><use href="#i-check"/></svg>Loterie · combinaisons</span><span><svg><use href="#i-check"/></svg>Signaux trading · top 10</span><span><svg><use href="#i-check"/></svg>Alertes en temps réel</span><span><svg><use href="#i-check"/></svg>Sans engagement</span></div>
  <div class="seg" id="paySeg"><button class="on" data-c="usd">15 $</button><button data-c="eur">14 €</button><button data-c="xof">10 000 FCFA</button></div>
  <span class="lbl">CARTE BANCAIRE</span><div class="pm" id="pmCard"></div>
  <span class="lbl">MOBILE MONEY</span><div class="pm" id="pmMobile"></div>
