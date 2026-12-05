@@ -200,6 +200,15 @@ body.mem .u .lk{display:none}
 .u[data-go=trading]{background-image:linear-gradient(90deg,rgba(0,0,0,.92) 35%,rgba(0,0,0,.4)),url(img/u-trading.jpg)}
 .u[data-go=results]{background-image:linear-gradient(90deg,rgba(0,0,0,.92) 35%,rgba(0,0,0,.4)),url(img/u-results.jpg)}
 .u .ic{background:rgba(0,0,0,.55);border:1px solid rgba(212,175,55,.3)}
+.gi{width:30px;height:30px;border-radius:9px;vertical-align:middle;margin-right:10px;object-fit:cover}
+.gen{display:flex;gap:6px;justify-content:center;margin:8px 0 10px}.gen i{width:10px;height:10px;border-radius:50%;background:var(--g2);animation:gb 1s infinite}.gen i:nth-child(2){animation-delay:.15s}.gen i:nth-child(3){animation-delay:.3s}
+@keyframes gb{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}
+.fly{width:100%;align-self:stretch;flex:none;position:relative;height:96px;margin:2px 0 8px;border-radius:12px;background:#070707;overflow:hidden;border:1px solid var(--ln)}
+.fly svg{position:absolute;inset:0;width:100%;height:100%;stroke-dasharray:400;animation:dr 1.6s ease-out forwards}
+.fly img{position:absolute;width:30px;height:30px;border-radius:50%;offset-path:path("M0 88Q170 86 292 8");offset-rotate:0deg;animation:fl 1.6s ease-out forwards;left:0;top:0}
+.fly b{position:absolute;left:12px;top:8px;font-size:15px;color:var(--g1);opacity:0;animation:fi .3s 1.5s forwards}
+@keyframes dr{from{stroke-dashoffset:400}to{stroke-dashoffset:0}}@keyframes fl{from{offset-distance:0%}to{offset-distance:96%}}@keyframes fi{to{opacity:1}}
+.meta{display:flex;justify-content:center;gap:14px;margin-top:10px;font-size:11.5px;color:var(--mu)}.meta span{background:#111;border:1px solid var(--ln);border-radius:20px;padding:4px 10px}
 </style>
 </head>
 <body>
@@ -431,7 +440,7 @@ const toast=t=>{let e=document.getElementById("toast");if(!e){e=document.createE
 document.getElementById("shareBtn").onclick=async()=>{const d={title:"Nedifi",text:"Prédictions paris sportifs, casino, loterie et trading. Rejoins-moi sur Nedifi !",url:"https://nedifi.com"};try{if(navigator.share){await navigator.share(d)}else{await navigator.clipboard.writeText(d.url);toast("Lien copié")}}catch(e){}};
 
 let ACX;const chime=()=>{try{const AC=ACX=ACX||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;[660,880,1320].forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(0,t+i*.09);g.gain.linearRampToValueAtTime(.12,t+i*.09+.02);g.gain.exponentialRampToValueAtTime(.001,t+i*.09+.35);o.connect(g).connect(AC.destination);o.start(t+i*.09);o.stop(t+i*.09+.4)})}catch(e){}};
-document.getElementById("getSig").addEventListener("click",()=>{if(member)chime()});
+
 const CFG={name:"Nedifi",cool:30};
 const $=s=>document.querySelector(s);
 const st={g:(k,d)=>{try{return JSON.parse(localStorage.getItem("tz_"+k))??d}catch{return d}},s:(k,v)=>{try{localStorage.setItem("tz_"+k,JSON.stringify(v))}catch{}}};
@@ -453,11 +462,13 @@ $("#suGo").onclick=()=>{member=true;st.s("member",true);st.s("since",Date.now())
 $("#logout").onclick=()=>{member=false;st.s("member",false);render()};
 
 /* casino */
-const GAMES=[["aviator","AVIATOR","crash"],["jet","LUCKY JET","crash"],["crash","CRASH","crash"],["mines","MINES","mines"],["penalty","PENALTY","penalty"],["apple","APPLE","apple"],["dice","DICE","dice"],["plinko","PLINKO","plinko"],["roulette","ROULETTE","roulette"],["blackjack","BLACKJACK","blackjack"],["baccarat","BACCARAT","baccarat"],["slots","SLOTS","slots"],["jetx","JETX","crash"],["spaceman","SPACEMAN","crash"],["chicken","CHICKEN ROAD","steps"],["goal","GOAL","mines"],["balloon","BALLOON","crash"],["limbo","LIMBO","crash"],["tower","TOWER","steps"],["hilo","HI-LO","hilo"],["keno","KENO","keno"],["wheel","ROUE","wheel"],["coin","PILE OU FACE","coin"],["thimbles","BONNETEAU","thimbles"],["dragon","DRAGON TIGRE","dragon"],["poker","POKER","poker"],["fruits","FRUITS","slots"],["sicbo","SIC BO","sicbo"]];
+const GAMES=[["aviator","AVIATOR","crash"],["jet","LUCKY JET","crash"],["jetx","JETX","crash"],["spaceman","SPACEMAN","crash"],["rocketqueen","ROCKET QUEEN","crash"],["aviatrix","AVIATRIX","crash"],["crash","CRASH X","crash"],["chicken","CHICKEN ROAD","steps"],["mines","MINES","mines"],["penalty","PENALTY SHOOT-OUT","penalty"],["apple","APPLE OF FORTUNE","apple"],["goal","GOAL","mines"],["plinko","PLINKO","plinko"],["dice","DICE","dice"],["limbo","LIMBO","crash"],["balloon","BALLOON","crash"],["cashcrash","CASH OR CRASH","crash"],["tower","TOWER","steps"],["hilo","HI-LO","hilo"],["coin","PILE OU FACE","coin"],["thimbles","BONNETEAU","thimbles"],["crazytime","CRAZY TIME","wheel"],["funkytime","FUNKY TIME","wheel"],["monopoly","MONOPOLY LIVE","wheel"],["dreamcatcher","DREAM CATCHER","wheel"],["wheel","ROUE DE LA FORTUNE","wheel"],["roulette","ROULETTE","roulette"],["lightroul","LIGHTNING ROULETTE","roulette"],["blackjack","BLACKJACK","blackjack"],["baccarat","BACCARAT","baccarat"],["dragon","DRAGON TIGER","dragon"],["fstudio","FOOTBALL STUDIO","duel"],["sicbo","SIC BO","sicbo"],["teenpatti","TEEN PATTI","poker"],["andarbahar","ANDAR BAHAR","andar"],["poker","POKER","poker"],["keno","KENO","keno"],["megaball","MEGA BALL","keno"],["sweetbonanza","SWEET BONANZA","slots"],["gatesolympus","GATES OF OLYMPUS","slots"],["sugarrush","SUGAR RUSH","slots"],["bigbass","BIG BASS BONANZA","slots"],["bookdead","BOOK OF DEAD","slots"],["starburst","STARBURST","slots"],["megamoolah","MEGA MOOLAH","slots"],["fortunetiger","FORTUNE TIGER","slots"],["fortuneox","FORTUNE OX","slots"],["mahjong","MAHJONG WAYS","slots"],["fruits","FRUITS","slots"],["slots","777 SLOTS","slots"]];
 let game=GAMES[0];
 const RISK=["RISQUE FAIBLE","RISQUE MOYEN","RISQUE ÉLEVÉ"];
 const emb=(g,on)=>`<button class="gm ${on?"on":""}" data-g="${g[0]}"><span class="e"><img src="img/g/${g[0]}.jpg" alt="" loading="lazy"></span>${g[1]}</button>`;
 function pos(t){const R=Math.random;
+ if(t==="duel"){return{l:0,h:`<span class="mu">Miser sur</span><span class="x sm">${R()<.5?"Domicile":"Extérieur"}</span><span class="mu">Jamais sur l’égalité</span>`}}
+ if(t==="andar"){return{l:0,h:`<span class="mu">Miser sur</span><span class="x sm">${R()<.52?"Andar":"Bahar"}</span>`}}
  if(t==="steps"){const n=2+Math.floor(R()*3);return{l:n-2,h:`<span class="mu">Avancer de</span><span class="x">${n} pas</span><span class="mu">Puis encaisser</span>`}}
  if(t==="hilo"){const c=2+Math.floor(R()*12),n=["","","2","3","4","5","6","7","8","9","10","Valet","Dame","Roi"][c];return{l:c>=6&&c<=9?1:0,h:`<span class="mu">Carte affichée : ${n}</span><span class="x sm">${c<=7?"Plus haut":"Plus bas"}</span>`}}
  if(t==="keno"){const s=new Set();while(s.size<4)s.add(1+Math.floor(R()*80));return{l:1,h:`<span class="mu">Numéros conseillés</span><span class="x sm">${[...s].sort((a,b)=>a-b).join(" · ")}</span>`}}
@@ -485,7 +496,7 @@ function renderGames(){
 }
 function renderSig(){
  const p=st.g("p_"+game[0],null);
- $("#gName").textContent=game[1].charAt(0)+game[1].slice(1).toLowerCase();
+ $("#gName").innerHTML=`<img class="gi" src="img/g/${game[0]}.jpg" alt="">${gTitle(game[1])}`;
  $("#gRisk").innerHTML=p?`<span class="risk r${p.l}">${RISK[p.l]}</span>`:"";
  $("#sigBody").innerHTML=p?p.h:`<span class="mu">Prêt quand tu l'es.<br>Une position, puis une pause de ${CFG.cool} minutes.</span>`;
  $("#sigCard").classList.toggle("locked",!member);tick();
@@ -493,12 +504,18 @@ function renderSig(){
  const H=st.g("hist",[]);
  $("#hist").innerHTML=H.length?H.slice(0,8).map(h=>`<div class="li"><div><b>${h.g} · ${h.s}</b><div class="mu">${new Date(h.at).toLocaleString("fr-FR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})}</div></div><span class="risk r${h.l}">${RISK[h.l].replace("RISQUE ","")}</span></div>`).join(""):`<div class="empty">Aucune position pour l'instant.</div>`;
 }
-const TIPS={steps:"Avance du nombre de pas indiqué puis encaisse, sans chercher plus loin.",hilo:"Suis la position une seule fois, puis encaisse.",keno:"Garde les mêmes numéros sur une courte série.",wheel:"Une mise fixe sur le segment indiqué.",coin:"Une seule mise par position.",thimbles:"Une seule mise, montant fixe.",dragon:"Mise fixe, jamais sur l’égalité.",poker:"Joue peu de mains, mais joue-les fort.",sicbo:"Petit ou Grand uniquement, mise fixe.",crash:"Encaisse à l'objectif, même si la courbe continue. Ne relance pas avant la fin de la pause.",mines:"Peu de cases = moins de risque. Encaisse dès que les cases suggérées sont ouvertes.",penalty:"Une seule frappe par position. Ne double pas la mise après un arrêt.",apple:"Arrête-toi au 3e étage : la difficulté augmente à chaque niveau.",dice:"Reste près de 50 % de chances : les gros multiplicateurs vident le budget.",roulette:"Les chances simples (rouge, noir, pair) sont les moins risquées.",blackjack:"Suis la stratégie de base, ne prends jamais l'assurance.",baccarat:"Le Banquier a le meilleur taux ; évite l'égalité.",slots:"Fixe un nombre de tours et une mise, et ne les change pas.",plinko:"Garde un niveau de risque faible et un nombre de billes limité."};
-$("#getSig").onclick=()=>{if(!member){$("#m-signup").classList.add("open");return}
- const p=pos(game[2]);p.at=Date.now();st.s("p_"+game[0],p);
+const TIPS={duel:"Mise fixe sur le côté indiqué, jamais sur l’égalité.",andar:"Une mise, puis la pause.",steps:"Avance du nombre de pas indiqué puis encaisse, sans chercher plus loin.",hilo:"Suis la position une seule fois, puis encaisse.",keno:"Garde les mêmes numéros sur une courte série.",wheel:"Une mise fixe sur le segment indiqué.",coin:"Une seule mise par position.",thimbles:"Une seule mise, montant fixe.",dragon:"Mise fixe, jamais sur l’égalité.",poker:"Joue peu de mains, mais joue-les fort.",sicbo:"Petit ou Grand uniquement, mise fixe.",crash:"Encaisse à l'objectif, même si la courbe continue. Ne relance pas avant la fin de la pause.",mines:"Peu de cases = moins de risque. Encaisse dès que les cases suggérées sont ouvertes.",penalty:"Une seule frappe par position. Ne double pas la mise après un arrêt.",apple:"Arrête-toi au 3e étage : la difficulté augmente à chaque niveau.",dice:"Reste près de 50 % de chances : les gros multiplicateurs vident le budget.",roulette:"Les chances simples (rouge, noir, pair) sont les moins risquées.",blackjack:"Suis la stratégie de base, ne prends jamais l'assurance.",baccarat:"Le Banquier a le meilleur taux ; évite l'égalité.",slots:"Fixe un nombre de tours et une mise, et ne les change pas.",plinko:"Garde un niveau de risque faible et un nombre de billes limité."};
+$("#getSig").onclick=()=>{if(!member){$("#m-pay").classList.add("open");return}
+ if($("#getSig").disabled)return;$("#getSig").disabled=true;$("#sigBody").innerHTML=`<div class="gen"><i></i><i></i><i></i></div><span class="mu">Génération de la position ${gTitle(game[1])}…</span>`;
+ setTimeout(()=>{$("#getSig").disabled=false;doSig();chime()},1300)};
+const gTitle=n=>n.toLowerCase().replace(/(^|[\s-])\S/g,c=>c.toUpperCase());
+function doSig(){
+ const p=pos(game[2]);p.at=Date.now();
+ if(game[2]==="crash"){const m=p.h.match(/×([\d.]+)/);p.h=`<div class="fly"><svg viewBox="0 0 300 90" preserveAspectRatio="none"><path d="M0 88Q170 86 292 8" fill="none" stroke="url(#gd)" stroke-width="3"/><path d="M0 88Q170 86 292 8V90H0Z" fill="rgba(212,175,55,.12)"/></svg><img src="img/g/${game[0]}.jpg" alt=""><b>${m?"×"+m[1]:""}</b></div>`+p.h}
+ p.h+=`<div class="meta"><span>Mise : ${[2,1.5,1][p.l]} % du budget</span><span>Valable 3 min</span></div>`;st.s("p_"+game[0],p);
  const tmp=document.createElement("div");tmp.innerHTML=p.h;const sm=[...tmp.querySelectorAll(".x")].map(e=>e.textContent).join(" ")||game[2]==="mines"&&tmp.querySelector(".mu").textContent;
  const H=st.g("hist",[]);H.unshift({g:game[1],s:sm,l:p.l,at:p.at});st.s("hist",H.slice(0,20));
- const d=new Date().toDateString(),c=st.g("cnt",{d,n:0});st.s("cnt",{d,n:(c.d===d?c.n:0)+1});renderSig();renderCnt()};
+ const d=new Date().toDateString(),c=st.g("cnt",{d,n:0});st.s("cnt",{d,n:(c.d===d?c.n:0)+1});renderSig();renderCnt()}
 function renderCnt(){const c=st.g("cnt",{d:"",n:0});$("#posToday").textContent=c.d===new Date().toDateString()?c.n:0}
 function tick(){const p=st.g("p_"+game[0],null),ms=CFG.cool*6e4,left=p?p.at+ms-Date.now():0;
  $("#cd").style.display=left>0?"block":"none";$("#getSig").disabled=left>0&&member;
