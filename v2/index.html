@@ -327,7 +327,8 @@ body.mem .u .lk{display:none}
 
   <!-- TRADING -->
   <section class="view" id="v-trading">
-   <div class="ttl"><h2>Trading</h2><span>Top 10 des marchés les plus tradés</span></div>
+   <div class="ttl"><h2>Trading</h2><span>31 marchés les plus tradés</span></div>
+   <div class="seg" id="mkSeg"></div>
    <div class="list" id="mkts"></div>
    <p class="mu" style="font-size:12px" id="mktNote">Signaux : direction, entrée, objectif et stop. Réservés aux membres Premium.</p>
   </section>
@@ -542,9 +543,15 @@ function renderSport(){
 }
 
 /* trading */
-const MK=[["EUR/USD","Euro / Dollar","Forex","🇪🇺🇺🇸",""],["GBP/USD","Livre / Dollar","Forex","🇬🇧🇺🇸",""],["USD/JPY","Dollar / Yen","Forex","🇺🇸🇯🇵",""],["XAU/USD","Or","Matières premières","Au","#D4AF37"],["WTI","Pétrole brut","Matières premières","OIL","#2a2a30"],["BTC/USD","Bitcoin","Crypto","₿","#f7931a"],["ETH/USD","Ethereum","Crypto","Ξ","#627eea"],["NAS100","Nasdaq 100","Indices","N","#1f6feb"],["US500","S&P 500","Indices","500","#d6283a"],["US30","Dow Jones","Indices","30","#0d6b3c"]];
-const mkIco=m=>m[4]?`<span class="ico" style="background:${m[4]};color:${m[4]==="#D4AF37"?"#140d03":"#fff"};font-weight:800">${m[3]}</span>`:`<span class="ico" style="background:#141414;font-size:14px;letter-spacing:-2px">${m[3]}</span>`;
-function renderMk(){$("#mkts").innerHTML=MK.map((m,i)=>`<div class="li tap" data-m="${i}" style="grid-template-columns:auto minmax(0,1fr) auto;cursor:pointer">${mkIco(m)}<div><b>${m[0]}</b><div class="mu">${m[1]} · ${m[2]}</div></div><span class="tag t-p">${member?"SIGNAL ›":"🔒"}</span></div>`).join("");
+const MK=[["EUR/USD","Euro / Dollar","Forex","🇪🇺🇺🇸",""],["GBP/USD","Livre / Dollar","Forex","🇬🇧🇺🇸",""],["USD/JPY","Dollar / Yen","Forex","🇺🇸🇯🇵",""],["AUD/USD","Dollar australien / Dollar","Forex","🇦🇺🇺🇸",""],["USD/CAD","Dollar / Dollar canadien","Forex","🇺🇸🇨🇦",""],["USD/CHF","Dollar / Franc suisse","Forex","🇺🇸🇨🇭",""],["NZD/USD","Dollar néo-zélandais / Dollar","Forex","🇳🇿🇺🇸",""],["EUR/GBP","Euro / Livre","Forex","🇪🇺🇬🇧",""],
+["XAU/USD","Or","Matières premières","Au","#D4AF37"],["XAG/USD","Argent","Matières premières","Ag","#9ea3a8"],["WTI","Pétrole WTI","Matières premières","OIL","#2a2a30"],["BRENT","Pétrole Brent","Matières premières","BR","#3a3a42"],["NATGAS","Gaz naturel","Matières premières","GAS","#1f6feb"],
+["NAS100","Nasdaq 100","Indices","🇺🇸",""],["US500","S&P 500","Indices","🇺🇸",""],["US30","Dow Jones","Indices","🇺🇸",""],["GER40","DAX 40","Indices","🇩🇪",""],["UK100","FTSE 100","Indices","🇬🇧",""],["JP225","Nikkei 225","Indices","🇯🇵",""],
+["BTC/USD","Bitcoin","Crypto","₿","#f7931a"],["ETH/USD","Ethereum","Crypto","Ξ","#627eea"],["SOL/USD","Solana","Crypto","S","#9945ff"],["XRP/USD","XRP","Crypto","X","#23292f"],["BNB/USD","BNB","Crypto","B","#f3ba2f"],["DOGE/USD","Dogecoin","Crypto","Ð","#c2a633"],
+["AAPL","Apple","Actions","AAPL","#555"],["TSLA","Tesla","Actions","TSLA","#cc0000"],["NVDA","Nvidia","Actions","NVDA","#76b900"],["AMZN","Amazon","Actions","AMZN","#ff9900"],["MSFT","Microsoft","Actions","MSFT","#00a4ef"],["META","Meta","Actions","META","#0866ff"]];
+let mkCat="Tous";
+const mkIco=m=>m[4]?`<span class="ico" style="background:${m[4]};color:${["#D4AF37","#f3ba2f","#ff9900"].includes(m[4])?"#140d03":"#fff"};font-weight:800;font-size:${m[3].length>3?"9px":"13px"}">${m[3]}</span>`:`<span class="ico" style="background:#141414;font-size:14px;letter-spacing:-2px">${m[3]}</span>`;
+function renderMk(){const C=["Tous","Forex","Matières premières","Indices","Crypto","Actions"];$("#mkSeg").innerHTML=C.map(c=>`<button class="${c===mkCat?"on":""}" data-c="${c}">${c==="Matières premières"?"Matières":c}</button>`).join("");$("#mkSeg").querySelectorAll("button").forEach(b=>b.onclick=()=>{mkCat=b.dataset.c;renderMk()});
+ $("#mkts").innerHTML=MK.map((m,i)=>[m,i]).filter(([m])=>mkCat==="Tous"||m[2]===mkCat).map(([m,i])=>`<div class="li tap" data-m="${i}" style="grid-template-columns:auto minmax(0,1fr) auto;cursor:pointer">${mkIco(m)}<div><b>${m[0]}</b><div class="mu">${m[1]} · ${m[2]}</div></div><span class="tag t-p">${member?"SIGNAL ›":"🔒"}</span></div>`).join("");
  $("#mkts").querySelectorAll("[data-m]").forEach(r=>r.onclick=()=>{const m=MK[+r.dataset.m];
   if(!member){$("#m-pay").classList.add("open");return}
   $("#mkIco").innerHTML=m[3];$("#mkT").textContent=m[0];$("#mkN").textContent=m[1];
