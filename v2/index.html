@@ -467,7 +467,7 @@ $("#suT").onchange=e=>$("#suGo").disabled=!e.target.checked;
 $("#suGo").onclick=()=>{const n=$("#suN").value.trim(),e=$("#suE").value.trim(),p=$("#suP").value;
  if(n.length<2)return toast("Choisis un pseudo");if(!/^\S+@\S+\.\S+$/.test(e))return toast("Adresse email invalide");if(p.length<6)return toast("Mot de passe trop court");
  st.s("user",{n,e,at:Date.now()});$("#m-signup").classList.remove("open");toast("Compte créé · Bienvenue "+n);render();setTimeout(()=>$("#m-pay").classList.add("open"),700)};
-if(new URLSearchParams(location.search).get("demo")==="premium"){member=true;st.s("member",true)}
+
 const resize=(f,cb)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas"),z=160;c.width=c.height=z;const k=Math.max(z/im.width,z/im.height),w=im.width*k,h=im.height*k;c.getContext("2d").drawImage(im,(z-w)/2,(z-h)/2,w,h);cb(c.toDataURL("image/jpeg",.85))};im.src=r.result};r.readAsDataURL(f)};
 $("#accFile").onchange=e=>{const f=e.target.files[0];if(!f)return;resize(f,d=>{try{st.s("photo",d);toast("Photo de profil mise à jour")}catch(x){toast("Image trop lourde")}render()})};
 $("#accAv").addEventListener("click",e=>{if(!st.g("user",null)){e.preventDefault();$("#m-signup").classList.add("open")}});
