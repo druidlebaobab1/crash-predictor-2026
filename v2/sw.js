@@ -1,4 +1,4 @@
-const C = "nedifi-v9";
+const C = "nedifi-v10";
 self.addEventListener("install", e => e.waitUntil(caches.open(C).then(c => c.addAll(["./", "index.html", "manifest.json"]))));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== C).map(x => caches.delete(x))))));
 self.addEventListener("fetch", e => {
