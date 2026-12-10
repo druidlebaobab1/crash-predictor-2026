@@ -11,6 +11,7 @@
 <meta property="og:title" content="Ovofa : Prédictions Paris Sportifs, Casino, Loterie et Trading">
 <meta property="og:description" content="Des prédictions tous les jours en paris sportifs, casino, loterie et trading. Analyses précises et signaux en temps réel, réunis au même endroit. Rejoins Ovofa.">
 <meta property="og:image" content="https://ovofa.com/icon-512.png">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Ovofa","url":"https://ovofa.com","logo":"https://ovofa.com/icon-512.png"}</script>
 <script>
 (function(){
@@ -417,11 +418,20 @@ body.mem .u .lk{display:none}
 </div>
 
 <div class="modal" id="m-signup"><div class="sheet">
- <h3>Créer mon compte</h3>
- <input id="suN" type="text" placeholder="Pseudo" maxlength="24"><input id="suE" type="email" placeholder="Adresse email"><input id="suP" type="password" placeholder="Mot de passe (6 caractères min.)">
- <label class="chk"><input type="checkbox" id="suT"><span>J'ai 18 ans ou plus et j'accepte les <a href="#" data-open="terms">conditions d'utilisation</a>.</span></label>
- <button class="btn" id="suGo" disabled>Continuer</button>
- <p class="mu" style="font-size:12px;text-align:center">Un lien de confirmation sera envoyé à ton email.</p>
+ <div id="su1">
+ <h3 id="suH">Créer mon compte</h3>
+ <input id="suN" type="text" placeholder="Pseudo" maxlength="24" autocomplete="nickname"><input id="suE" type="email" placeholder="Adresse email" autocomplete="email">
+ <label class="chk" id="suTw"><input type="checkbox" id="suT"><span>J'ai 18 ans ou plus et j'accepte les <a href="#" data-open="terms">conditions d'utilisation</a>.</span></label>
+ <button class="btn" id="suGo" disabled>Recevoir mon code</button>
+ <p class="mu" style="font-size:13px;text-align:center"><a href="#" id="suSw" style="color:var(--g1)">J'ai déjà un compte · Se connecter</a></p>
+ </div>
+ <div id="su2" style="display:none">
+ <h3>Vérifie ton email</h3>
+ <p class="mu" style="font-size:14px">Entre le code envoyé à <b id="suTo" style="color:var(--tx)"></b></p>
+ <input id="suC" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Code" style="text-align:center;letter-spacing:8px;font-size:22px">
+ <button class="btn" id="suV">Valider</button>
+ <p class="mu" style="font-size:13px;text-align:center"><a href="#" id="suBk" style="color:var(--g1)">Changer d'email</a> · <a href="#" id="suRe" style="color:var(--g1)">Renvoyer le code</a></p>
+ </div>
 </div></div>
 
 <div class="modal" id="m-terms"><div class="sheet terms">
@@ -437,7 +447,7 @@ body.mem .u .lk{display:none}
 
 <div class="modal" id="m-pay"><div class="sheet">
  <h3>Débloquer Ovofa Premium</h3>
- <div class="perks" style="flex:none"><span><svg><use href="#i-check"/></svg>Paris sportifs · tous les sports</span><span><svg><use href="#i-check"/></svg>28 jeux casino</span><span><svg><use href="#i-check"/></svg>Loterie · combinaisons</span><span><svg><use href="#i-check"/></svg>Signaux trading · top 10</span><span><svg><use href="#i-check"/></svg>Alertes en temps réel</span><span><svg><use href="#i-check"/></svg>Sans engagement</span></div>
+ <div class="perks" style="flex:none"><span><svg><use href="#i-check"/></svg>Paris sportifs · tous les sports</span><span><svg><use href="#i-check"/></svg>50 jeux casino</span><span><svg><use href="#i-check"/></svg>Loterie · combinaisons</span><span><svg><use href="#i-check"/></svg>Signaux trading · top 10</span><span><svg><use href="#i-check"/></svg>Alertes en temps réel</span><span><svg><use href="#i-check"/></svg>Sans engagement</span></div>
  <div class="seg" id="paySeg"><button class="on" data-c="usd">15 $</button><button data-c="eur">14 €</button><button data-c="xof">10 000 FCFA</button></div>
  <span class="lbl">CARTE BANCAIRE</span><div class="pm" id="pmCard"></div>
  <span class="lbl">AFRIQUE FRANCOPHONE</span><div class="pm" id="pmMobile"></div>
@@ -488,16 +498,42 @@ document.addEventListener("click",e=>{
  if(e.target.closest("[data-close]")||e.target.classList.contains("modal"))e.target.closest(".modal").classList.remove("open");
 });
 $("#av").onclick=()=>go("account");
+const SB=window.supabase?window.supabase.createClient("https://femfenzmuboggbxvdbvm.supabase.co","sb_publishable_lJVw2blPJNhAk7vdlgtDiw_gcMgKA4s"):null;
+let suMode="up",suMail="",CC="";
+fetch("/cdn-cgi/trace").then(r=>r.text()).then(t=>{const m=t.match(/loc=([A-Z]{2})/);if(m)CC=m[1]}).catch(()=>{});
+const suSet=m=>{suMode=m;$("#suH").textContent=m==="up"?"Créer mon compte":"Se connecter";$("#suN").style.display=$("#suTw").style.display=m==="up"?"":"none";$("#suGo").disabled=m==="up"&&!$("#suT").checked;$("#suSw").textContent=m==="up"?"J'ai déjà un compte · Se connecter":"Pas encore de compte · Créer un compte";$("#su1").style.display="";$("#su2").style.display="none"};
+$("#suSw").onclick=e=>{e.preventDefault();suSet(suMode==="up"?"in":"up")};
+$("#suBk").onclick=e=>{e.preventDefault();suSet(suMode)};
 $("#suT").onchange=e=>$("#suGo").disabled=!e.target.checked;
-$("#suGo").onclick=()=>{const n=$("#suN").value.trim(),e=$("#suE").value.trim(),p=$("#suP").value;
- if(n.length<2)return toast("Choisis un pseudo");if(!/^\S+@\S+\.\S+$/.test(e))return toast("Adresse email invalide");if(p.length<6)return toast("Mot de passe trop court");
- st.s("user",{n,e,at:Date.now()});$("#m-signup").classList.remove("open");toast("Compte créé · Bienvenue "+n);render();setTimeout(()=>$("#m-pay").classList.add("open"),700)};
-
+const busy=(b,on,t)=>{b.disabled=on;if(t)b.textContent=t};
+const sendCode=async()=>{const n=$("#suN").value.trim(),e=$("#suE").value.trim().toLowerCase();
+ if(suMode==="up"&&n.length<2)return toast("Choisis un pseudo");if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e))return toast("Adresse email invalide");
+ if(!SB)return toast("Connexion impossible, réessaie");
+ busy($("#suGo"),true,"Envoi…");
+ const {error}=await SB.auth.signInWithOtp({email:e,options:{shouldCreateUser:suMode==="up",data:suMode==="up"?{pseudo:n,country:CC}:undefined}});
+ busy($("#suGo"),false,"Recevoir mon code");
+ if(error){const m=(error.message||"").toLowerCase();return toast(m.includes("signups not allowed")||m.includes("not found")?"Aucun compte avec cet email":m.includes("rate")||m.includes("seconds")?"Patiente un instant avant de redemander un code":"Envoi impossible, réessaie")}
+ suMail=e;$("#suTo").textContent=e;$("#su1").style.display="none";$("#su2").style.display="";$("#suC").value="";setTimeout(()=>$("#suC").focus(),100)};
+$("#suGo").onclick=sendCode;
+$("#suRe").onclick=async e=>{e.preventDefault();if(!SB||!suMail)return;const {error}=await SB.auth.signInWithOtp({email:suMail,options:{shouldCreateUser:false}});toast(error?"Patiente un instant avant de redemander un code":"Nouveau code envoyé")};
+$("#suV").onclick=async()=>{const c=$("#suC").value.replace(/\D/g,"");if(c.length<6)return toast("Entre le code reçu");
+ busy($("#suV"),true,"Vérification…");const {data,error}=await SB.auth.verifyOtp({email:suMail,token:c,type:"email"});busy($("#suV"),false,"Valider");
+ if(error)return toast("Code incorrect ou expiré");
+ $("#m-signup").classList.remove("open");await loadMe(data.session);toast("Bienvenue "+(st.g("user",{}).n||""));if(!member)setTimeout(()=>$("#m-pay").classList.add("open"),700)};
+$("#suC").oninput=e=>{const v=e.target.value.replace(/\D/g,"");e.target.value=v};
+const loadMe=async s=>{if(!SB)return;if(!s){const r=await SB.auth.getSession();s=r.data.session}
+ if(!s){localStorage.removeItem("tz_user");member=false;st.s("member",false);render();return}
+ const {data:p}=await SB.from("profiles").select("pseudo,email,premium_until,created_at").eq("id",s.user.id).maybeSingle();
+ const u={n:(p&&p.pseudo)||(s.user.user_metadata||{}).pseudo||s.user.email.split("@")[0],e:s.user.email,at:p?Date.parse(p.created_at):Date.now()};
+ st.s("user",u);member=!!(p&&p.premium_until&&Date.parse(p.premium_until)>Date.now());st.s("member",member);render();
+ SB.rpc("touch_me").then(()=>{},()=>{})};
+setTimeout(()=>loadMe(),0);
+const openAuth=m=>{suSet(m||"up");$("#m-signup").classList.add("open")};
 const resize=(f,cb)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas"),z=160;c.width=c.height=z;const k=Math.max(z/im.width,z/im.height),w=im.width*k,h=im.height*k;c.getContext("2d").drawImage(im,(z-w)/2,(z-h)/2,w,h);cb(c.toDataURL("image/jpeg",.85))};im.src=r.result};r.readAsDataURL(f)};
 $("#accFile").onchange=e=>{const f=e.target.files[0];if(!f)return;resize(f,d=>{try{st.s("photo",d);toast("Photo de profil mise à jour")}catch(x){toast("Image trop lourde")}render()})};
-$("#accAv").addEventListener("click",e=>{if(!st.g("user",null)){e.preventDefault();$("#m-signup").classList.add("open")}});
-$("#accEdit").onclick=()=>{const u=st.g("user",null);if(!u)return $("#m-signup").classList.add("open");const n=prompt("Nouveau pseudo",u.n);if(n&&n.trim().length>1){u.n=n.trim().slice(0,24);st.s("user",u);render()}};
-$("#logout").onclick=()=>{member=false;st.s("member",false);localStorage.removeItem("tz_user");localStorage.removeItem("tz_photo");render();toast("Déconnecté")};
+$("#accAv").addEventListener("click",e=>{if(!st.g("user",null)){e.preventDefault();openAuth()}});
+$("#accEdit").onclick=()=>{const u=st.g("user",null);if(!u)return openAuth();const n=prompt("Nouveau pseudo",u.n);if(n&&n.trim().length>1){u.n=n.trim().slice(0,24);st.s("user",u);render();SB&&SB.auth.getUser().then(r=>r.data.user&&SB.from("profiles").update({pseudo:u.n}).eq("id",r.data.user.id))}};
+$("#logout").onclick=()=>{SB&&SB.auth.signOut();member=false;st.s("member",false);localStorage.removeItem("tz_user");localStorage.removeItem("tz_photo");render();toast("Déconnecté")};
 
 /* casino */
 const GAMES=[["aviator","AVIATOR","crash"],["jet","LUCKY JET","crash"],["jetx","JETX","crash"],["spaceman","SPACEMAN","crash"],["rocketqueen","ROCKET QUEEN","crash"],["aviatrix","AVIATRIX","crash"],["crash","CRASH X","crash"],["chicken","CHICKEN ROAD","steps"],["mines","MINES","mines"],["penalty","PENALTY SHOOT-OUT","penalty"],["apple","APPLE OF FORTUNE","apple"],["goal","GOAL","mines"],["plinko","PLINKO","plinko"],["dice","DICE","dice"],["limbo","LIMBO","crash"],["balloon","BALLOON","crash"],["cashcrash","CASH OR CRASH","crash"],["tower","TOWER","steps"],["hilo","HI-LO","hilo"],["coin","PILE OU FACE","coin"],["thimbles","BONNETEAU","thimbles"],["crazytime","CRAZY TIME","wheel"],["funkytime","FUNKY TIME","wheel"],["monopoly","MONOPOLY LIVE","wheel"],["dreamcatcher","DREAM CATCHER","wheel"],["wheel","ROUE DE LA FORTUNE","wheel"],["roulette","ROULETTE","roulette"],["lightroul","LIGHTNING ROULETTE","roulette"],["blackjack","BLACKJACK","blackjack"],["baccarat","BACCARAT","baccarat"],["dragon","DRAGON TIGER","dragon"],["fstudio","FOOTBALL STUDIO","duel"],["sicbo","SIC BO","sicbo"],["teenpatti","TEEN PATTI","poker"],["andarbahar","ANDAR BAHAR","andar"],["poker","POKER","poker"],["keno","KENO","keno"],["megaball","MEGA BALL","keno"],["sweetbonanza","SWEET BONANZA","slots"],["gatesolympus","GATES OF OLYMPUS","slots"],["sugarrush","SUGAR RUSH","slots"],["bigbass","BIG BASS BONANZA","slots"],["bookdead","BOOK OF DEAD","slots"],["starburst","STARBURST","slots"],["megamoolah","MEGA MOOLAH","slots"],["fortunetiger","FORTUNE TIGER","slots"],["fortuneox","FORTUNE OX","slots"],["mahjong","MAHJONG WAYS","slots"],["fruits","FRUITS","slots"],["slots","777 SLOTS","slots"]];
@@ -649,7 +685,7 @@ crypto:[["BTC","#f7931a","₿"],["ETH","#627eea","Ξ"],["USDT","#26a17b","₮"],
 const pmNames={MC:"Mastercard",AMEX:"Amex",Orange:"Orange Money",MTN:"MTN MoMo",Wave:"Wave",Moov:"Moov Money",Free:"Free Money","M-Pesa":"M-Pesa",Airtel:"Airtel Money",BTC:"Bitcoin",ETH:"Ethereum",USDT:"Tether",USDC:"USD Coin",SOL:"Solana",TRX:"Tron",LTC:"Litecoin",TON:"Toncoin"};
 const light=c=>["#ffcc00","#ffd200","#fff","#f3ba2f"].includes(c);
 function renderPay(){[["card","#pmCard"],["mobile","#pmMobile"],["afen","#pmAfen"],["asia","#pmAsia"],["latam","#pmLatam"],["crypto","#pmCrypto"]].forEach(([k,id])=>{$(id).innerHTML=PM[k].map(m=>`<button><i class="${k==="crypto"?"cr":""}" style="background:${m[1]};color:${light(m[1])?"#111":"#fff"}">${m[2]||m[0]}</i>${pmNames[m[0]]||m[0]}</button>`).join("");
- $(id).querySelectorAll("button").forEach(b=>b.onclick=()=>{$("#payNote").textContent="Paiement en cours d'activation — disponible très bientôt."})});
+ $(id).querySelectorAll("button").forEach(b=>b.onclick=()=>{if(!st.g("user",null)){$("#m-pay").classList.remove("open");toast("Crée ton compte d'abord");return openAuth()}$("#payNote").textContent="Paiement en cours d'activation — disponible très bientôt."})});
  $("#paySeg").querySelectorAll("button").forEach(b=>b.onclick=()=>{$("#paySeg").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))});}
 /* discipline */
 let D=st.g("disc",{b:0,g:0,n:0,lo:0,d:""});const today=new Date().toDateString();if(D.d!==today)D={...D,n:0,lo:0,d:today};
