@@ -108,13 +108,13 @@ create or replace function public.admin_traffic(p_days int) returns table(day da
 begin
   if not public.is_admin() then raise exception 'not admin'; end if;
   return query
-  select d.day::date,
-    (select count(*) from public.visits v where v.day = d.day),
-    (select count(distinct v.user_id) from public.visits v where v.day = d.day and v.user_id is not null),
-    (select count(*) from public.profiles p where p.created_at::date = d.day),
-    (select count(*) from public.profiles p where p.created_at::date = d.day and exists (select 1 from public.payments x where x.user_id = p.id)),
-    (select count(*) from public.payments x where x.created_at::date = d.day and not exists (select 1 from public.payments y where y.user_id = x.user_id and y.created_at < x.created_at))
-  from generate_series(current_date - (p_days - 1), current_date, interval '1 day') as d(day)
+  select g.dd::date,
+    (select count(*) from public.visits v where v.day = g.dd::date),
+    (select count(distinct v.user_id) from public.visits v where v.day = g.dd::date and v.user_id is not null),
+    (select count(*) from public.profiles p where p.created_at::date = g.dd::date),
+    (select count(*) from public.profiles p where p.created_at::date = g.dd::date and exists (select 1 from public.payments x where x.user_id = p.id)),
+    (select count(*) from public.payments x where x.created_at::date = g.dd::date and not exists (select 1 from public.payments y where y.user_id = x.user_id and y.created_at < x.created_at))
+  from generate_series(current_date - (p_days - 1), current_date, interval '1 day') as g(dd)
   order by 1 desc;
 end $$;
 grant execute on function public.admin_traffic(int) to authenticated;
