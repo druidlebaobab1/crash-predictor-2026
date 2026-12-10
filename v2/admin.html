@@ -77,7 +77,17 @@ td{padding:11px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
  .kpis{grid-template-columns:1fr 1fr}.grid2,.form{grid-template-columns:1fr}
  .mob{display:block}.tbl{overflow-x:auto}
 }
-</style></head><body>
+.bd:empty{display:none}
+#login{position:fixed;inset:0;z-index:99;background:#070708;display:flex;align-items:center;justify-content:center;padding:20px}
+#login form{width:100%;max-width:360px;background:#141416;border:1px solid #2a2a2e;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:12px}
+#login img{width:64px;height:64px;margin:0 auto}#login h2{text-align:center;margin:0 0 6px;letter-spacing:3px}
+#login input{background:#0b0b0c;border:1px solid #2a2a2e;border-radius:12px;padding:13px 14px;color:#fff;font:600 16px inherit}
+#login .err{color:#ff6b6b;font-size:13px;text-align:center;min-height:16px}
+body.locked .app,body.locked>main{visibility:hidden}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+</head><body class="locked">
+<div id="login"><form id="lgF"><img src="logo.png" alt=""><h2>OVO<span style="color:#D4AF37">FA</span></h2><input id="lgE" type="email" placeholder="E-mail admin" autocomplete="username" required><input id="lgP" type="password" placeholder="Mot de passe" autocomplete="current-password" required><button class="btn" type="submit">Se connecter</button><div class="err" id="lgErr"></div></form></div>
 <svg width="0" height="0" style="position:absolute"><defs>
 <symbol id="i-dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></symbol>
 <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c1-4 4-6 7-6s6 2 7 6"/><path d="M16 4a3.5 3.5 0 010 7M18 14c2 1 3.5 3 4 6"/></symbol>
@@ -95,10 +105,10 @@ td{padding:11px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
  <button class="nav" data-v="pub"><svg><use href="#i-pub"/></svg>Publier</button>
  <button class="nav" data-v="res"><svg><use href="#i-res"/></svg>Résultats</button>
  <button class="nav" data-v="msgs"><svg><use href="#i-msg"/></svg>Messages<span class="bd" id="bdMsg"></span></button>
- <div class="foot">Données de démonstration.<br>Branchement Supabase à venir.</div>
+ <div class="foot">Données en direct · Supabase</div>
 </aside>
 <main>
- <div class="top"><h1 id="ttl">Vue d'ensemble</h1><span class="demo">Démo</span></div>
+ <div class="top"><h1 id="ttl">Vue d'ensemble</h1><span class="demo" id="demoTag" style="display:none">Démo</span><button class="btn s ghost" id="outBtn" style="margin-left:auto">Déconnexion</button></div>
 
  <section class="view on" id="v-dash">
   <div class="kpis" id="kpis"></div>
@@ -159,30 +169,35 @@ td{padding:11px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
 {
 const $=s=>document.querySelector(s),st={g:(k,d)=>{try{return JSON.parse(localStorage.getItem("ad_"+k))??d}catch(e){return d}},s:(k,v)=>localStorage.setItem("ad_"+k,JSON.stringify(v))};
 const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2200)};
-const flag=c=>c.toUpperCase().replace(/./g,x=>String.fromCodePoint(127397+x.charCodeAt()));
+const flag=c=>!c?"🏳️":c.toUpperCase().replace(/./g,x=>String.fromCodePoint(127397+x.charCodeAt()));
 let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647,pk=a=>a[Math.floor(rnd()*a.length)];
 const CO=[["FR","France"],["US","États-Unis"],["GB","Royaume-Uni"],["ES","Espagne"],["BR","Brésil"],["CA","Canada"],["BE","Belgique"],["CH","Suisse"],["DE","Allemagne"],["IT","Italie"],["PT","Portugal"],["MX","Mexique"],["CI","Côte d'Ivoire"],["SN","Sénégal"],["CM","Cameroun"],["MA","Maroc"],["NG","Nigeria"],["AE","Émirats"],["TR","Turquie"],["CO","Colombie"]];
 const FN=["Lucas","Emma","Noah","Sofia","Liam","Inès","Adam","Léa","Mateo","Yasmine","Ethan","Chloé","Omar","Maya","Hugo","Aya","Daniel","Sara","Kevin","Nina","Ibrahim","Julia","Marco","Lina","Samuel","Amira","David","Zoé","Karim","Elena"];
 const LN=["Martin","Silva","Johnson","Diallo","García","Rossi","Müller","Kone","Dupont","Santos","Brown","Traoré","López","Bernard","Costa","Mensah","Fischer","Ndiaye","Moreau","Ferreira"];
 const PM=["Carte Visa","Mastercard","Orange Money","MTN MoMo","Wave","M-Pesa","USDT","Bitcoin"];
-const now=Date.now(),D=864e5,fd=t=>new Date(t).toLocaleDateString("fr-FR",{day:"2-digit",month:"short"});
+let now=Date.now();const D=864e5,fd=t=>new Date(t).toLocaleDateString("fr-FR",{day:"2-digit",month:"short"});
 const ago=t=>{const m=Math.round((now-t)/6e4);return m<60?`il y a ${m} min`:m<1440?`il y a ${Math.round(m/60)} h`:`il y a ${Math.round(m/1440)} j`};
 const STAT={paid:["Payé","t-paid"],renew:["2e paiement","t-renew"],wait:["En attente","t-wait"],free:["Inscrit","t-free"],exp:["Expiré","t-ko"]};
-let M=st.g("m",null);
-if(!M){M=[];for(let i=0;i<64;i++){const c=pk(CO),f=pk(FN),l=pk(LN),j=Math.floor(rnd()*40*D*rnd()),r=rnd(),s=r<.32?"paid":r<.47?"renew":r<.57?"wait":r<.9?"free":"exp";M.push({id:i,n:f+" "+l,e:(f+"."+l).toLowerCase().normalize("NFD").replace(/[^a-z.]/g,"")+"@mail.com",c:c[0],cn:c[1],s,j:now-j-Math.floor(rnd()*D),x:s==="paid"||s==="renew"?now+Math.floor(rnd()*30*D):s==="exp"?now-Math.floor(rnd()*9*D):0,on:rnd()<.2,pm:pk(PM)})}M.sort((a,b)=>b.j-a.j);st.s("m",M)}
-let PUB=st.g("pub",[{id:1,u:"Paris sportifs",lg:"Premier League",ev:"Arsenal – Chelsea",p:"Les deux équipes marquent",c:"1,72",r:"Moyen",t:now-3*36e5,res:null},{id:2,u:"Trading",lg:"BTC/USD",ev:"Bitcoin",p:"Hausse vers 102 000",c:"",r:"Moyen",t:now-6*36e5,res:"win"},{id:3,u:"Paris sportifs",lg:"LaLiga",ev:"Real Madrid – Séville",p:"Real Madrid gagne",c:"1,45",r:"Faible",t:now-D,res:"win"},{id:4,u:"Paris sportifs",lg:"NBA",ev:"Lakers – Celtics",p:"Plus de 221,5 points",c:"1,90",r:"Élevé",t:now-D-5e6,res:"loss"}]);
-let MSG=st.g("msg",[{id:1,n:"Lucas Martin",c:"FR",s:"Paiement non reçu",b:"Bonjour, j'ai payé par carte mais mon compte n'est pas encore activé.",t:now-25*6e4,r:false},{id:2,n:"Sofia García",c:"ES",s:"Renouvellement",b:"¿Puedo pagar 3 meses de una vez?",t:now-3*36e5,r:false},{id:3,n:"Omar Diallo",c:"SN",s:"Question loterie",b:"Les combinaisons sont mises à jour à quelle heure ?",t:now-D,r:true}]);
-const save=()=>{st.s("m",M);st.s("pub",PUB);st.s("msg",MSG)};
+let M=[],ME="";
+const SB=supabase.createClient("https://femfenzmuboggbxvdbvm.supabase.co","sb_publishable_lJVw2blPJNhAk7vdlgtDiw_gcMgKA4s");
+const CN=(()=>{try{const d=new Intl.DisplayNames(["fr"],{type:"region"});return c=>{try{return c?d.of(c):"—"}catch(e){return c}}}catch(e){return c=>c||"—"}})();
+const load=async()=>{const {data,error}=await SB.from("profiles").select("id,email,pseudo,country,premium_until,created_at,last_seen").order("created_at",{ascending:false}).limit(5000);
+ if(error){toast("Erreur de chargement");return}
+ const t=Date.now();M=data.filter(r=>r.id!==ME).map(r=>{const x=r.premium_until?Date.parse(r.premium_until):0;return {id:r.id,n:r.pseudo||r.email,e:r.email,c:r.country||"",cn:CN(r.country),s:x>t?"paid":x?"exp":"free",j:Date.parse(r.created_at),x,on:t-Date.parse(r.last_seen)<5*6e4,pm:"—"}});
+ dash();members();pays()};
+let PUB=st.g("pub2",[]);
+let MSG=st.g("msg2",[]);
+const save=()=>{st.s("pub2",PUB);st.s("msg2",MSG)};
 const usd=n=>n.toLocaleString("fr-FR")+" $";
 const tag=s=>`<span class="tag ${STAT[s][1]}">${STAT[s][0]}</span>`;
 const mRow=m=>`<div class="row"><span class="fl" title="${m.cn}">${flag(m.c)}</span><div class="nm"><b>${m.on?'<i class="on-dot"></i>':""}${m.n}</b><small>${m.cn} · ${ago(m.j)}</small></div>${tag(m.s)}</div>`;
 function dash(){
  const today=M.filter(m=>now-m.j<D).length,yest=M.filter(m=>now-m.j>=D&&now-m.j<2*D).length,act=M.filter(m=>m.s==="paid"||m.s==="renew"),ren=M.filter(m=>m.s==="renew").length,wait=M.filter(m=>m.s==="wait").length,soon=act.filter(m=>m.x-now<3*D).length,on=M.filter(m=>m.on).length;
- $("#kpis").innerHTML=[["En ligne maintenant",on,"sur le site","gold"],["Inscrits aujourd'hui",today,`hier : ${yest}`],["Abonnés actifs",act.length,`dont ${ren} au 2e paiement`],["Paiements en attente",wait,"à valider"],["Expirent sous 3 jours",soon,"à relancer"],["Revenus aujourd'hui",usd(today*15),"estimation"],["Revenus 7 jours",usd(act.filter(m=>now-m.j<7*D).length*15+ren*15),"estimation"],["Total membres",M.length,"tous statuts"]].map(k=>`<div class="k ${k[3]||""}"><small>${k[0]}</small><b>${k[1]}</b><i>${k[2]}</i></div>`).join("");
+ $("#kpis").innerHTML=[["En ligne maintenant",on,"sur le site","gold"],["Inscrits aujourd'hui",today,`hier : ${yest}`],["Abonnés actifs",act.length,`dont ${ren} au 2e paiement`],["Paiements en attente",wait,"à valider"],["Expirent sous 3 jours",soon,"à relancer"],["Revenu mensuel",usd(act.length*15),"abonnés × 15 $"],["Gratuits",M.filter(m=>m.s==="free").length,"inscrits sans abonnement"],["Total membres",M.length,"tous statuts"]].map(k=>`<div class="k ${k[3]||""}"><small>${k[0]}</small><b>${k[1]}</b><i>${k[2]}</i></div>`).join("");
  $("#recent").innerHTML=M.slice(0,8).map(mRow).join("");
  const O=M.filter(m=>m.on);$("#onN").textContent=O.length;$("#online").innerHTML=O.slice(0,6).map(mRow).join("")||'<p style="color:var(--mu)">Personne pour l\'instant.</p>';
- const days=[...Array(7)].map((_,i)=>{const a=now-(6-i)*D;return {l:new Date(a).toLocaleDateString("fr-FR",{weekday:"short"}).slice(0,3),v:M.filter(m=>(m.s==="paid"||m.s==="renew")&&Math.abs(m.j-a)<D/2).length*15+5}});
- const mx=Math.max(...days.map(d=>d.v));$("#bars").innerHTML=days.map(d=>`<div style="height:${d.v/mx*100}%" title="${d.v} $"><span>${d.l}</span></div>`).join("");
+ const days=[...Array(7)].map((_,i)=>{const a=now-(6-i)*D;return {l:new Date(a).toLocaleDateString("fr-FR",{weekday:"short"}).slice(0,3),v:M.filter(m=>(m.s==="paid"||m.s==="renew")&&Math.abs(m.j-a)<D/2).length*15}});
+ const mx=Math.max(1,...days.map(d=>d.v));$("#bars").innerHTML=days.map(d=>`<div style="height:${d.v/mx*100}%" title="${d.v} $"><span>${d.l}</span></div>`).join("");
  $("#bdPay").textContent=wait||"";$("#bdMsg").textContent=MSG.filter(m=>!m.r).length||"";
 }
 let mf="all";
@@ -192,8 +207,8 @@ function members(){
  document.querySelectorAll("#mChips .chip").forEach(b=>b.onclick=()=>{mf=b.dataset.f;members()});
  const q=$("#q").value.trim().toLowerCase(),fn=MF.find(f=>f[0]===mf)[2];
  $("#mBody").innerHTML=M.filter(fn).filter(m=>!q||(m.n+m.e+m.cn).toLowerCase().includes(q)).map(m=>`<tr><td class="fl">${flag(m.c)}</td><td><b>${m.on?'<i class="on-dot"></i>':""}${m.n}</b><br><small style="color:var(--mu)">${m.e}</small></td><td>${m.cn}</td><td>${tag(m.s)}</td><td>${fd(m.j)}</td><td>${m.x?fd(m.x):"—"}</td><td>${m.s==="paid"||m.s==="renew"?`<button class="btn s red" data-off="${m.id}">Suspendre</button>`:`<button class="btn s" data-act="${m.id}">Activer</button>`}</td></tr>`).join("");
- document.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>{const m=M.find(x=>x.id==b.dataset.act);m.s=m.s==="exp"?"renew":"paid";m.x=now+30*D;save();members();dash();toast("Abonnement activé pour "+m.n)});
- document.querySelectorAll("[data-off]").forEach(b=>b.onclick=()=>{const m=M.find(x=>x.id==b.dataset.off);m.s="exp";m.x=now;save();members();dash();toast("Abonnement suspendu")});
+ document.querySelectorAll("[data-act]").forEach(b=>b.onclick=async()=>{const m=M.find(x=>x.id==b.dataset.act);const base=Math.max(Date.now(),m.x||0);const {error}=await SB.rpc("set_premium",{uid:m.id,until:new Date(base+30*D).toISOString()});if(error)return toast("Échec : "+error.message);toast("Premium 30 jours activé pour "+m.n);load()});
+ document.querySelectorAll("[data-off]").forEach(b=>b.onclick=async()=>{const m=M.find(x=>x.id==b.dataset.off);if(!confirm("Suspendre "+m.n+" ?"))return;const {error}=await SB.rpc("set_premium",{uid:m.id,until:null});if(error)return toast("Échec : "+error.message);toast("Abonnement suspendu");load()});
 }
 $("#q").oninput=members;
 function pays(){
@@ -214,7 +229,7 @@ function res(){
  document.querySelectorAll("[data-rs]").forEach(b=>b.onclick=()=>{const p=PUB.find(x=>x.id==b.dataset.rs);p.res=b.dataset.v||null;save();res();pub()});
 }
 function msgs(){
- $("#inbox").innerHTML=MSG.map(m=>`<div class="msg ${m.r?"":"new"}" data-m="${m.id}"><div style="display:flex;justify-content:space-between;gap:8px"><b>${flag(m.c)} ${m.n}</b><small style="color:var(--mu)">${ago(m.t)}</small></div><div style="font-weight:600;margin-top:4px">${m.s}</div><p>${m.b.slice(0,70)}${m.b.length>70?"…":""}</p></div>`).join("");
+ $("#inbox").innerHTML=(MSG.length?"":'<p style="color:var(--mu)">Aucun message.</p>')+MSG.map(m=>`<div class="msg ${m.r?"":"new"}" data-m="${m.id}"><div style="display:flex;justify-content:space-between;gap:8px"><b>${flag(m.c)} ${m.n}</b><small style="color:var(--mu)">${ago(m.t)}</small></div><div style="font-weight:600;margin-top:4px">${m.s}</div><p>${m.b.slice(0,70)}${m.b.length>70?"…":""}</p></div>`).join("");
  document.querySelectorAll("[data-m]").forEach(d=>d.onclick=()=>{const m=MSG.find(x=>x.id==d.dataset.m);m.r=true;save();msgs();dash();
   $("#reader").innerHTML=`<h3>${m.s}</h3><div class="row"><span class="fl">${flag(m.c)}</span><div class="nm"><b>${m.n}</b><small>${ago(m.t)}</small></div></div><p style="margin:12px 0 16px;line-height:1.6">${m.b}</p><form class="form" id="rep"><label class="full">Réponse<textarea rows="4" required></textarea></label><div class="full"><button class="btn">Envoyer</button></div></form>`;
   $("#rep").onsubmit=e=>{e.preventDefault();e.target.reset();toast("Réponse envoyée (démo)")}});
@@ -223,8 +238,13 @@ const TT={dash:"Vue d'ensemble",members:"Membres",pays:"Paiements",pub:"Publier"
 const go=v=>{document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("on",b.dataset.v===v));document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));$("#ttl").textContent=TT[v];scrollTo(0,0)};
 document.querySelectorAll(".nav").forEach(b=>b.onclick=()=>go(b.dataset.v));
 document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
-setInterval(()=>{M.forEach(m=>{if(rnd()<.06)m.on=!m.on});dash()},8000);
-dash();members();pays();pub();res();msgs();
+const start=async()=>{const {data:{session}}=await SB.auth.getSession();if(!session)return;
+ const {data:ad}=await SB.from("admins").select("id").eq("id",session.user.id).maybeSingle();
+ ME=session.user.id;if(!ad){await SB.auth.signOut();$("#lgErr").textContent="Accès refusé";return}
+ document.body.classList.remove("locked");$("#login").style.display="none";pub();res();msgs();await load();setInterval(()=>{now=Date.now();load()},30000)};
+$("#lgF").onsubmit=async e=>{e.preventDefault();$("#lgErr").textContent="";const {error}=await SB.auth.signInWithPassword({email:$("#lgE").value.trim(),password:$("#lgP").value});if(error){$("#lgErr").textContent="Identifiants incorrects";return}start()};
+$("#outBtn").onclick=async()=>{await SB.auth.signOut();location.reload()};
+start();
 }
 </script>
 </body></html>

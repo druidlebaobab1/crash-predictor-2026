@@ -527,6 +527,7 @@ const loadMe=async s=>{if(!SB)return;if(!s){const r=await SB.auth.getSession();s
  const u={n:(p&&p.pseudo)||(s.user.user_metadata||{}).pseudo||s.user.email.split("@")[0],e:s.user.email,at:p?Date.parse(p.created_at):Date.now()};
  st.s("user",u);member=!!(p&&p.premium_until&&Date.parse(p.premium_until)>Date.now());st.s("member",member);render();
  SB.rpc("touch_me").then(()=>{},()=>{})};
+setInterval(()=>{SB&&st.g("user",null)&&SB.rpc("touch_me").then(()=>{},()=>{})},120000);
 setTimeout(()=>loadMe(),0);
 const openAuth=m=>{suSet(m||"up");$("#m-signup").classList.add("open")};
 const resize=(f,cb)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas"),z=160;c.width=c.height=z;const k=Math.max(z/im.width,z/im.height),w=im.width*k,h=im.height*k;c.getContext("2d").drawImage(im,(z-w)/2,(z-h)/2,w,h);cb(c.toDataURL("image/jpeg",.85))};im.src=r.result};r.readAsDataURL(f)};

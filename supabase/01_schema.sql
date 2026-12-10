@@ -52,3 +52,12 @@ create policy "admin lit admins" on public.admins for select using (public.is_ad
 revoke update on public.profiles from authenticated, anon;
 grant update (pseudo) on public.profiles to authenticated;
 grant execute on function public.touch_me() to authenticated;
+
+-- admin : activer / suspendre le premium
+create or replace function public.set_premium(uid uuid, until timestamptz) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if not public.is_admin() then raise exception 'not admin'; end if;
+  update public.profiles set premium_until = until where id = uid;
+end $$;
+grant execute on function public.set_premium(uuid, timestamptz) to authenticated;
