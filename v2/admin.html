@@ -78,6 +78,9 @@ td{padding:11px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
  .mob{display:block}.tbl{overflow-x:auto}
 }
 .bd:empty{display:none}
+.thr{display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow-y:auto;margin:10px 0}.thr div{max-width:82%;padding:9px 12px;border-radius:12px;font-size:14px;white-space:pre-wrap;word-break:break-word}.thr small{display:block;font-size:10px;opacity:.6;margin-top:3px}
+.thr .u{align-self:flex-start;background:#141416;border:1px solid var(--line)}.thr .a{align-self:flex-end;background:var(--gold);color:#000}
+.msg{padding:10px;border-radius:12px;cursor:pointer;border:1px solid transparent}.msg:hover,.msg.sel{border-color:var(--line);background:#111}.msg.new b:after{content:" ●";color:var(--g)}
 .onl{display:flex;align-items:center;justify-content:center;gap:14px;flex-direction:column;background:linear-gradient(180deg,rgba(47,208,138,.12),rgba(47,208,138,.04));border:1px solid rgba(47,208,138,.45);border-radius:18px;padding:18px;margin-bottom:14px;text-align:center}
 .onl b{font-size:40px;color:var(--ok);display:flex;align-items:center;gap:10px}.onl b:before{content:"";width:12px;height:12px;border-radius:50%;background:var(--ok);box-shadow:0 0 12px var(--ok)}.onl small{color:var(--ok);letter-spacing:2px;font-weight:700;font-size:12px}
 .per{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.per input{background:#0e0e10;border:1px solid var(--line);border-radius:10px;padding:7px 9px;color:var(--tx)}
@@ -95,6 +98,7 @@ body.locked .app,body.locked>main{visibility:hidden}
 </head><body class="locked">
 <div id="login"><form id="lgF"><img src="logo.png" alt=""><h2>OVO<span style="color:#D4AF37">FA</span></h2><input id="lgE" type="email" placeholder="E-mail admin" autocomplete="username" required><input id="lgP" type="password" placeholder="Mot de passe" autocomplete="current-password" required><button class="btn" type="submit">Se connecter</button><div class="err" id="lgErr"></div></form></div>
 <svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="i-traf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
 <symbol id="i-dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></symbol>
 <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c1-4 4-6 7-6s6 2 7 6"/><path d="M16 4a3.5 3.5 0 010 7M18 14c2 1 3.5 3 4 6"/></symbol>
 <symbol id="i-pay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></symbol>
@@ -106,6 +110,7 @@ body.locked .app,body.locked>main{visibility:hidden}
 <aside>
  <div class="brand"><img src="logo.png" width="38" height="38" alt=""><div><b>OVOFA</b><small>ADMINISTRATION</small></div></div>
  <button class="nav on" data-v="dash"><svg><use href="#i-dash"/></svg>Accueil</button>
+ <button class="nav" data-v="traf"><svg><use href="#i-traf"/></svg>Fréquentation</button>
  <button class="nav" data-v="members"><svg><use href="#i-users"/></svg>Membres</button>
  <button class="nav" data-v="pays"><svg><use href="#i-pay"/></svg>Paiements<span class="bd" id="bdPay"></span></button>
  <button class="nav" data-v="pub"><svg><use href="#i-pub"/></svg>Publier</button>
@@ -117,7 +122,7 @@ body.locked .app,body.locked>main{visibility:hidden}
  <div class="top"><h1 id="ttl">Tableau de bord</h1><span class="demo" id="demoTag" style="display:none">Démo</span><button class="btn s ghost" id="outBtn" style="margin-left:auto">Déconnexion</button></div>
 
  <section class="view on" id="v-dash">
-  <div class="onl"><b id="onBig">0</b><small>PERSONNES CONNECTÉES EN DIRECT SUR LE SITE</small></div>
+  <div class="onl"><b id="onBig">0</b><small>PERSONNES EN DIRECT SUR LE SITE</small><span id="onSplit" style="color:var(--mu);font-size:13px"></span></div>
   <div class="per" id="per"></div>
   <div class="tot"><span>Total des paiements <small id="perL" style="font-weight:600;opacity:.7"></small></span><b id="perT">0 $</b></div>
   <div class="kpis" id="kpis"></div>
@@ -129,6 +134,14 @@ body.locked .app,body.locked>main{visibility:hidden}
     <div class="card"><h3>Paiements · 7 jours</h3><div class="bars" id="bars"></div><div style="height:18px"></div></div>
    </div>
   </div>
+ </section>
+
+ <section class="view" id="v-traf">
+  <p style="color:var(--mu);margin:-4px 0 12px" id="trSub"></p>
+  <div class="chips" id="trPer"></div>
+  <div class="kpis" id="trK"></div>
+  <div class="card tbl"><h3>Jour par jour</h3><table><thead><tr><th>Date</th><th>Visiteurs</th><th>Connectés</th><th>Inscrits</th><th>Sans paiement</th><th>1ers paiements</th></tr></thead><tbody id="trBody"></tbody></table></div>
+  <p style="color:var(--mu);font-size:12px;margin-top:10px">Visiteurs = appareils qui ont ouvert le site (1 par appareil et par jour). Connectés = comptes membres qui ont ouvert le site.</p>
  </section>
 
  <section class="view" id="v-members">
@@ -144,7 +157,8 @@ body.locked .app,body.locked>main{visibility:hidden}
    <form class="form" id="payF"><label>E-mail du membre<input name="e" type="email" required></label><label>Montant<input name="a" inputmode="decimal" value="15" required></label>
    <label>Devise<select name="c"><option>USD</option><option>EUR</option><option>XOF</option></select></label><label>Moyen<select name="m"><option>Carte</option><option>Mobile Money</option><option>Crypto</option><option>Autre</option></select></label>
    <label>Durée (jours)<input name="d" inputmode="numeric" value="30"></label><div class="full"><button class="btn">Valider et activer le premium</button></div></form></div>
-  <div class="card tbl"><h3>Historique des paiements</h3><table><thead><tr><th></th><th>Membre</th><th>Montant</th><th>Moyen</th><th>Date</th></tr></thead><tbody id="payBody"></tbody></table></div>
+  <div class="chips" id="payC"></div>
+  <div class="card tbl"><h3>Historique des paiements</h3><table><thead><tr><th></th><th>Membre</th><th>Montant</th><th>Moyen</th><th>Date</th><th>Statut premium</th></tr></thead><tbody id="payBody"></tbody></table></div>
  </section>
 
  <section class="view" id="v-pub">
@@ -173,8 +187,8 @@ body.locked .app,body.locked>main{visibility:hidden}
 
  <section class="view" id="v-msgs">
   <div class="grid2">
-   <div class="card"><h3>Boîte de réception</h3><div id="inbox"></div></div>
-   <div class="card" id="reader"><h3>Message</h3><p style="color:var(--mu)">Choisis un message à gauche.</p></div>
+   <div class="card"><h3>Conversations</h3><div id="inbox"></div></div>
+   <div class="card" id="reader"><h3>Message</h3><p style="color:var(--mu)">Choisis une conversation.</p></div>
   </div>
  </section>
 </main>
@@ -225,7 +239,7 @@ function dash(){
  const [a,b,l,pa,pb]=rng(),inR=(t,x,y)=>t>=x&&t<y;
  const S=M.filter(m=>inR(m.j,a,b)),Sp=M.filter(m=>inR(m.j,pa,pb)),PP=P.filter(p=>inR(p.t,a,b)),Pp=P.filter(p=>inR(p.t,pa,pb));
  const act=M.filter(m=>m.s==="paid"),soon=act.filter(m=>m.x-now<3*D).length,on=M.filter(m=>m.on);
- perUI("#per");$("#perL").textContent=l;$("#perT").textContent=usd2(sumP(PP));$("#onBig").textContent=on.length;
+ perUI("#per");$("#perL").textContent=l;$("#perT").textContent=usd2(sumP(PP));$("#onBig").textContent=Math.max(LV.v,on.length);$("#onSplit").innerHTML=`${LV.v} visiteur(s) · <b style="color:var(--tx)">${on.length}</b> membre(s) connecté(s) dont <b style="color:var(--g)">${on.filter(m=>m.s==="paid").length}</b> premium et ${on.filter(m=>m.s!=="paid").length} gratuit(s)`;
  const cmp=per!=="all";
  $("#kpis").innerHTML=[["Inscriptions",S.length,cmp?"période précédente : "+Sp.length+" "+delta(S.length,Sp.length):"au total"],["Paiements",PP.length,cmp?"précédente : "+Pp.length+" "+delta(PP.length,Pp.length):"au total"],["Montant encaissé",usd2(sumP(PP)),cmp?"précédente : "+usd2(sumP(Pp)):"au total","gold"],["Panier moyen",PP.length?usd2(sumP(PP)/PP.length):"—","par paiement"],
   ["Abonnés actifs",act.length,"premium en cours"],["Expirent sous 3 jours",soon,"à relancer"],["Gratuits",M.filter(m=>m.s==="free").length,"sans abonnement"],["Total membres",M.length,"tous statuts"],
@@ -236,22 +250,27 @@ function dash(){
  $("#ctys").innerHTML=CS.map(([c,n])=>`<div class="cty"><span>${flag(c)} ${CN(c)}</span><i style="width:${Math.max(6,n/cm*90)}px"></i><b>${n}</b></div>`).join("")||'<p style="color:var(--mu)">—</p>';
  const d0=new Date();d0.setHours(0,0,0,0);const days=[...Array(7)].map((_,i)=>{const s0=d0.getTime()-(6-i)*D;return {l:new Date(s0).toLocaleDateString("fr-FR",{weekday:"short"}).slice(0,3),v:sumP(P.filter(p=>p.t>=s0&&p.t<s0+D))}});
  const mx=Math.max(1,...days.map(d=>d.v));$("#bars").innerHTML=days.map(d=>`<div style="height:${d.v/mx*100}%" title="${usd2(d.v)}"><span>${d.l}</span></div>`).join("");
- $("#bdMsg").textContent=MSG.filter(m=>!m.r).length||"";
+
 }
 let mf="all";
-const MF=[["all","Tous",()=>1],["on","En ligne",m=>m.on],["paid","Payés",m=>m.s==="paid"],["renew","2e paiement",m=>m.s==="renew"],["wait","En attente",m=>m.s==="wait"],["free","Inscrits",m=>m.s==="free"],["exp","Expirés",m=>m.s==="exp"]];
+const MF=[["all","Tous",()=>1],["on","En ligne",m=>m.on],["onp","En ligne premium",m=>m.on&&m.s==="paid"],["onf","En ligne gratuits",m=>m.on&&m.s!=="paid"],["paid","Payés",m=>m.s==="paid"],["renew","2e paiement",m=>m.s==="renew"],["wait","En attente",m=>m.s==="wait"],["free","Inscrits",m=>m.s==="free"],["exp","Expirés",m=>m.s==="exp"]];
 function members(){
  $("#mChips").innerHTML=MF.map(f=>`<button class="chip ${f[0]===mf?"on":""}" data-f="${f[0]}">${f[1]}<em>${M.filter(f[2]).length}</em></button>`).join("");
  document.querySelectorAll("#mChips .chip").forEach(b=>b.onclick=()=>{mf=b.dataset.f;members()});
  const q=$("#q").value.trim().toLowerCase(),fn=MF.find(f=>f[0]===mf)[2];
  $("#mBody").innerHTML=M.filter(fn).filter(m=>!q||(m.n+m.e+m.cn).toLowerCase().includes(q)).map(m=>`<tr><td class="fl">${flag(m.c)}</td><td><b>${m.on?'<i class="on-dot"></i>':""}${m.n}</b><br><small style="color:var(--mu)">${m.e}</small></td><td>${m.cn}</td><td>${tag(m.s)}</td><td>${fd(m.j)}</td><td>${m.x?fd(m.x):"—"}</td><td>${m.s==="paid"||m.s==="renew"?`<button class="btn s red" data-off="${m.id}">Suspendre</button>`:`<button class="btn s" data-act="${m.id}">Activer</button>`}</td></tr>`).join("");
- document.querySelectorAll("[data-act]").forEach(b=>b.onclick=async()=>{const m=M.find(x=>x.id==b.dataset.act);const base=Math.max(Date.now(),m.x||0);const {error}=await SB.rpc("set_premium",{uid:m.id,until:new Date(base+30*D).toISOString()});if(error)return toast("Échec : "+error.message);toast("Premium 30 jours activé pour "+m.n);load()});
+ bindAct();
  document.querySelectorAll("[data-off]").forEach(b=>b.onclick=async()=>{const m=M.find(x=>x.id==b.dataset.off);if(!confirm("Suspendre "+m.n+" ?"))return;const {error}=await SB.rpc("set_premium",{uid:m.id,until:null});if(error)return toast("Échec : "+error.message);toast("Abonnement suspendu");load()});
+}
+function bindAct(){document.querySelectorAll("[data-act]").forEach(b=>b.onclick=async()=>{const m=M.find(x=>x.id==b.dataset.act);const base=Math.max(Date.now(),m.x||0);const {error}=await SB.rpc("set_premium",{uid:m.id,until:new Date(base+30*D).toISOString()});if(error)return toast("Échec : "+error.message);toast("Premium 30 jours activé pour "+m.n);load()});
 }
 $("#q").oninput=members;
 function pays(){
  const [a,b,l]=rng(),PP=P.filter(p=>p.t>=a&&p.t<b);perUI("#per2");$("#perL2").textContent=l;$("#perT2").textContent=usd2(sumP(PP));
- $("#payBody").innerHTML=PP.map(p=>{const m=M.find(x=>x.id===p.u)||{};return `<tr><td class="fl">${flag(m.c||"")}</td><td><b>${m.n||p.e}</b><br><small style="color:var(--mu)">${p.e}</small></td><td><b>${p.a} ${p.cur}</b></td><td>${p.m}</td><td>${new Date(p.t).toLocaleString("fr-FR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})}</td></tr>`}).join("")||'<tr><td colspan="5" style="color:var(--mu)">Aucun paiement sur cette période.</td></tr>';
+ const CC2={};PP.forEach(p=>{const m=M.find(x=>x.id===p.u)||{},k=m.c||"";(CC2[k]=CC2[k]||[0,0]);CC2[k][0]++;CC2[k][1]+=sumP([p])});
+ $("#payC").innerHTML=Object.entries(CC2).sort((x,y)=>y[1][1]-x[1][1]).map(([c,v])=>`<span class="chip">${flag(c)} ${CN(c)} <b style="color:var(--g)">${v[0]}×</b> <em>${usd2(v[1])}</em></span>`).join("");
+ $("#payBody").innerHTML=PP.map(p=>{const m=M.find(x=>x.id===p.u)||{};return `<tr><td class="fl">${flag(m.c||"")}</td><td><b>${m.n||p.e}</b><br><small style="color:var(--mu)">${p.e}</small></td><td><b>${p.a} ${p.cur}</b></td><td>${p.m}</td><td>${new Date(p.t).toLocaleString("fr-FR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})}</td><td>${m.s==="paid"?'<span class="tag t-paid">Actif</span>':m.id?`<button class="btn s" data-act="${m.id}">Payé · Activer</button>`:"—"}</td></tr>`}).join("")||'<tr><td colspan="6" style="color:var(--mu)">Aucun paiement sur cette période.</td></tr>';
+ bindAct();
 }
 $("#payF").onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));const {error}=await SB.rpc("admin_add_payment",{p_email:f.e.trim().toLowerCase(),p_amount:parseFloat(String(f.a).replace(",",".")),p_currency:f.c,p_method:f.m,p_days:parseInt(f.d)||30});
  if(error)return toast(error.message.includes("no user")?"Aucun membre avec cet e-mail":"Échec : "+error.message);e.target.reset();toast("Paiement enregistré · premium activé");load()};
@@ -265,20 +284,40 @@ function res(){
  $("#resBody").innerHTML=PUB.map(p=>`<tr><td>${p.u}</td><td><b>${p.ev}</b></td><td>${p.p}</td><td>${p.c||"—"}</td><td>${p.res?`<span class="tag ${p.res==="win"?"t-paid":"t-ko"}">${p.res==="win"?"Gagné":"Perdu"}</span> <button class="btn s ghost" data-rs="${p.id}" data-v="">Annuler</button>`:`<button class="btn s" data-rs="${p.id}" data-v="win">Gagné</button> <button class="btn s red" data-rs="${p.id}" data-v="loss">Perdu</button>`}</td></tr>`).join("");
  document.querySelectorAll("[data-rs]").forEach(b=>b.onclick=()=>{const p=PUB.find(x=>x.id==b.dataset.rs);p.res=b.dataset.v||null;save();res();pub()});
 }
+let MS=[],cur=null;
 function msgs(){
- $("#inbox").innerHTML=(MSG.length?"":'<p style="color:var(--mu)">Aucun message.</p>')+MSG.map(m=>`<div class="msg ${m.r?"":"new"}" data-m="${m.id}"><div style="display:flex;justify-content:space-between;gap:8px"><b>${flag(m.c)} ${m.n}</b><small style="color:var(--mu)">${ago(m.t)}</small></div><div style="font-weight:600;margin-top:4px">${m.s}</div><p>${m.b.slice(0,70)}${m.b.length>70?"…":""}</p></div>`).join("");
- document.querySelectorAll("[data-m]").forEach(d=>d.onclick=()=>{const m=MSG.find(x=>x.id==d.dataset.m);m.r=true;save();msgs();dash();
-  $("#reader").innerHTML=`<h3>${m.s}</h3><div class="row"><span class="fl">${flag(m.c)}</span><div class="nm"><b>${m.n}</b><small>${ago(m.t)}</small></div></div><p style="margin:12px 0 16px;line-height:1.6">${m.b}</p><form class="form" id="rep"><label class="full">Réponse<textarea rows="4" required></textarea></label><div class="full"><button class="btn">Envoyer</button></div></form>`;
-  $("#rep").onsubmit=e=>{e.preventDefault();e.target.reset();toast("Réponse envoyée (démo)")}});
+ const T={};MS.forEach(x=>{(T[x.u]=T[x.u]||[]).push(x)});const L=Object.entries(T).map(([u,a])=>({u,a,last:a[a.length-1],un:a.filter(x=>!x.ad&&!x.r).length})).sort((x,y)=>y.last.t-x.last.t);
+ $("#bdMsg").textContent=L.reduce((n,c)=>n+c.un,0)||"";
+ $("#inbox").innerHTML=L.map(c=>{const m=M.find(x=>x.id===c.u)||{n:"Membre",c:""};return `<div class="msg ${c.un?"new":""} ${c.u===cur?"sel":""}" data-m="${c.u}"><div style="display:flex;justify-content:space-between;gap:8px"><b>${flag(m.c)} ${m.n}</b><small style="color:var(--mu)">${ago(c.last.t)}</small></div><p style="color:var(--mu);margin:4px 0 0">${c.last.ad?"Vous : ":""}${esc(c.last.b.slice(0,70))}</p></div>`}).join("")||'<p style="color:var(--mu)">Aucun message pour l\'instant.</p>';
+ document.querySelectorAll("[data-m]").forEach(d=>d.onclick=()=>{cur=d.dataset.m;openThr()});
+ if(cur)openThr(true);
 }
-const TT={dash:"Tableau de bord",members:"Membres",pays:"Paiements",pub:"Publier",res:"Résultats",msgs:"Messages"};
+async function openThr(keep){const T=MS.filter(x=>x.u===cur),m=M.find(x=>x.id===cur)||{n:"Membre",e:"",c:""};
+ $("#reader").innerHTML=`<div class="row" style="border:0"><span class="fl">${flag(m.c)}</span><div class="nm"><b>${m.n}</b><small>${m.e||""} · ${m.s==="paid"?"Premium":"Gratuit"}</small></div></div><div class="thr" id="thr">${T.map(x=>`<div class="${x.ad?"a":"u"}">${esc(x.b)}<small>${new Date(x.t).toLocaleString("fr-FR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})}</small></div>`).join("")}</div><form class="form" id="rep" style="grid-template-columns:1fr"><textarea rows="3" required placeholder="Ta réponse…"></textarea><button class="btn">Envoyer</button></form>`;
+ $("#thr").scrollTop=1e6;
+ $("#rep").onsubmit=async e=>{e.preventDefault();const t=e.target.querySelector("textarea").value.trim();if(!t)return;const {error}=await SB.from("messages").insert({user_id:cur,from_admin:true,body:t});if(error)return toast("Échec : "+error.message);await loadMsgs()};
+ const un=T.filter(x=>!x.ad&&!x.r).map(x=>x.id);if(un.length){await SB.from("messages").update({read:true}).in("id",un);un.forEach(id=>{const x=MS.find(y=>y.id===id);if(x)x.r=true});if(!keep)msgs()}}
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+async function loadMsgs(){const {data}=await SB.from("messages").select("id,user_id,from_admin,body,read,created_at").order("created_at").limit(5000);MS=(data||[]).map(x=>({id:x.id,u:x.user_id,ad:x.from_admin,b:x.body,r:x.read,t:Date.parse(x.created_at)}));msgs()}
+let TR=[],trD=1;const LV={v:0};
+async function loadTraf(){const r=await SB.rpc("admin_traffic",{p_days:30});TR=r.data||[];const l=await SB.rpc("admin_live");LV.v=(l.data&&l.data[0]&&+l.data[0].visitors)||0;traf();dash()}
+function traf(){
+ $("#trPer").innerHTML=[[1,"Aujourd'hui"],[2,"Hier"],[7,"7 jours"],[30,"30 jours"]].map(x=>`<button class="chip ${x[0]===trD?"on":""}" data-d="${x[0]}">${x[1]}</button>`).join("");
+ $("#trPer").querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{trD=+b.dataset.d;traf()});
+ const R=trD===2?TR.slice(1,2):TR.slice(0,trD),sm=k=>R.reduce((n,r)=>n+(+r[k]||0),0);
+ const sig=sm("signups"),ps=sm("paid_signups");
+ $("#trSub").innerHTML=`En ligne maintenant : <b style="color:var(--ok)">${LV.v}</b> · Inscrits sans paiement (tous) : <b style="color:var(--ko)">${M.filter(m=>m.s==="free").length}</b> sur ${M.length}`;
+ $("#trK").innerHTML=[["Visiteurs",sm("visitors"),"appareils, inscrits ou non"],["Membres connectés",sm("members"),"comptes qui ont ouvert le site"],["Nouveaux inscrits",sig,sm("first_payments")+" premiers paiements","gold"],["Inscrits sans paiement",sig-ps,"sur les "+sig+" nouveaux"]].map(k=>`<div class="k ${k[3]||""}"><small>${k[0]}</small><b>${k[1]}</b><i>${k[2]}</i></div>`).join("");
+ $("#trBody").innerHTML=TR.slice(0,30).map(r=>`<tr><td>${new Date(r.day+"T12:00:00").toLocaleDateString("fr-FR",{weekday:"short",day:"2-digit",month:"2-digit"})}</td><td style="color:#5aa9ff"><b>${r.visitors}</b></td><td style="color:var(--ok)"><b>${r.members}</b></td><td style="color:var(--g)"><b>${r.signups}</b></td><td style="color:var(--ko)">${r.signups-r.paid_signups}</td><td>${r.first_payments}</td></tr>`).join("")||'<tr><td colspan="6" style="color:var(--mu)">Pas encore de données.</td></tr>';
+}
+const TT={traf:"Fréquentation",dash:"Tableau de bord",members:"Membres",pays:"Paiements",pub:"Publier",res:"Résultats",msgs:"Messages"};
 const go=v=>{document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("on",b.dataset.v===v));document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));$("#ttl").textContent=TT[v];scrollTo(0,0)};
 document.querySelectorAll(".nav").forEach(b=>b.onclick=()=>go(b.dataset.v));
 document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
 const start=async()=>{const {data:{session}}=await SB.auth.getSession();if(!session)return;
  const {data:ad}=await SB.from("admins").select("id").eq("id",session.user.id).maybeSingle();
  ME=session.user.id;if(!ad){await SB.auth.signOut();$("#lgErr").textContent="Accès refusé";return}
- document.body.classList.remove("locked");$("#login").style.display="none";pub();res();msgs();await load();setInterval(()=>{now=Date.now();load()},30000)};
+ document.body.classList.remove("locked");$("#login").style.display="none";pub();res();await load();loadMsgs();loadTraf();setInterval(()=>{now=Date.now();load();loadMsgs();loadTraf()},30000)};
 $("#lgF").onsubmit=async e=>{e.preventDefault();$("#lgErr").textContent="";const {error}=await SB.auth.signInWithPassword({email:$("#lgE").value.trim(),password:$("#lgP").value});if(error){$("#lgErr").textContent="Identifiants incorrects";return}start()};
 $("#outBtn").onclick=async()=>{await SB.auth.signOut();location.reload()};
 start();

@@ -84,3 +84,47 @@ begin
   update public.profiles set premium_until = greatest(now(), coalesce(premium_until, now())) + make_interval(days => p_days) where id = u;
 end $$;
 grant execute on function public.admin_add_payment(text, numeric, text, text, int) to authenticated;
+
+-- fréquentation
+create table if not exists public.visits (day date not null default current_date, device text not null, user_id uuid, country text, first_at timestamptz not null default now(), last_at timestamptz not null default now(), primary key (day, device));
+alter table public.visits enable row level security;
+drop policy if exists "admin visites" on public.visits;
+create policy "admin visites" on public.visits for select using (public.is_admin());
+create or replace function public.track(p_device text, p_country text) returns void language plpgsql security definer set search_path = public as $$
+begin
+  if p_device is null or length(p_device) > 64 then return; end if;
+  insert into public.visits(day, device, user_id, country) values (current_date, p_device, auth.uid(), nullif(upper(left(p_country, 2)), ''))
+  on conflict (day, device) do update set last_at = now(), user_id = coalesce(auth.uid(), visits.user_id);
+  if auth.uid() is not null then update public.profiles set last_seen = now() where id = auth.uid(); end if;
+end $$;
+grant execute on function public.track(text, text) to anon, authenticated;
+create or replace function public.admin_live() returns table(visitors bigint) language plpgsql security definer set search_path = public as $$
+begin
+  if not public.is_admin() then raise exception 'not admin'; end if;
+  return query select count(*) from public.visits where last_at > now() - interval '5 minutes';
+end $$;
+grant execute on function public.admin_live() to authenticated;
+create or replace function public.admin_traffic(p_days int) returns table(day date, visitors bigint, members bigint, signups bigint, paid_signups bigint, first_payments bigint) language plpgsql security definer set search_path = public as $$
+begin
+  if not public.is_admin() then raise exception 'not admin'; end if;
+  return query
+  select d.day::date,
+    (select count(*) from public.visits v where v.day = d.day),
+    (select count(distinct v.user_id) from public.visits v where v.day = d.day and v.user_id is not null),
+    (select count(*) from public.profiles p where p.created_at::date = d.day),
+    (select count(*) from public.profiles p where p.created_at::date = d.day and exists (select 1 from public.payments x where x.user_id = p.id)),
+    (select count(*) from public.payments x where x.created_at::date = d.day and not exists (select 1 from public.payments y where y.user_id = x.user_id and y.created_at < x.created_at))
+  from generate_series(current_date - (p_days - 1), current_date, interval '1 day') as d(day)
+  order by 1 desc;
+end $$;
+grant execute on function public.admin_traffic(int) to authenticated;
+
+-- messagerie
+create table if not exists public.messages (id bigserial primary key, user_id uuid not null references auth.users(id) on delete cascade, from_admin boolean not null default false, body text not null check (length(body) between 1 and 2000), read boolean not null default false, created_at timestamptz not null default now());
+alter table public.messages enable row level security;
+drop policy if exists "lire messages" on public.messages;
+create policy "lire messages" on public.messages for select using (user_id = auth.uid() or public.is_admin());
+drop policy if exists "ecrire message" on public.messages;
+create policy "ecrire message" on public.messages for insert with check ((user_id = auth.uid() and from_admin = false) or public.is_admin());
+drop policy if exists "marquer lu" on public.messages;
+create policy "marquer lu" on public.messages for update using (public.is_admin());
