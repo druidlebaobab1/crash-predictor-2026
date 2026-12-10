@@ -342,6 +342,48 @@ nav .mid.act:after{display:none}
 .gsb{display:block;margin-top:2px;font-size:10px;font-weight:600;color:#9a8f78;letter-spacing:.3px}
 .ggrid{row-gap:16px}
 
+
+.psheet>div{display:flex;flex-direction:column;gap:12px;flex-shrink:0}
+.sheet>*{flex-shrink:0}
+.sheet{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.pmx{max-height:none;overflow:visible}
+.pmx .lo.pi img,.lo.pi img{width:100%;height:100%;filter:none;object-fit:cover}
+.pmx button span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.pl ul{gap:4px}.pl{padding-bottom:12px}
+.pmore{background:none;border:1px solid var(--ln2);border-radius:12px;padding:10px;font-weight:700;font-size:13px;color:var(--g1)}
+.pmh{display:flex;align-items:center;gap:10px;flex:1;margin:0 10px;min-width:0}.pmh .lo{width:40px;height:40px;flex:none}.pmh b{display:block;font-size:16px}.pmh .mu{font-size:11.5px;display:block}
+.pamt{text-align:center;background:linear-gradient(135deg,#17130a,#0b0b0c);border:1px solid rgba(212,175,55,.4);border-radius:16px;padding:14px}
+.pamt small{display:block;font-size:11px;letter-spacing:1.2px;color:var(--mu);font-weight:800}.pamt b{display:block;font-size:34px;font-weight:800;color:var(--g1)}.pamt span{font-size:12.5px;color:#d9d4ca}
+.psteps{margin:0;padding-left:20px;font-size:13px;color:#d9d4ca;display:flex;flex-direction:column;gap:4px}.psteps b{color:#fff}
+.qrw{display:grid;place-items:center}.qrw #payQR{width:180px;height:180px;background:#fff;border-radius:14px;padding:8px}.qrw svg{width:100%;height:100%;display:block}
+.pok{text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center;padding:30px 0}.pok .ck{width:64px;height:64px;border-radius:50%;background:rgba(34,197,94,.15);color:var(--ok);font-size:32px;display:grid;place-items:center;font-weight:900}
+
+#gch{display:none!important}
+.gt b{font-size:11.5px!important;top:4px;padding:8px 5px 0;letter-spacing:.4px}
+.gt.l1 b{font-size:10px!important}.gt.l2 b{font-size:8.5px!important}
+.gt .pv{font-size:7px;padding:1px 6px}
+.gt:before{background:linear-gradient(180deg,rgba(0,0,0,.7),rgba(0,0,0,.15) 22%,rgba(0,0,0,0) 40%,rgba(0,0,0,0) 80%,rgba(0,0,0,.4))!important}
+#v-home{display:flex;flex-direction:column;gap:10px}
+#v-home.view:not(.act){display:none}
+.hero{min-height:0!important;height:clamp(196px,30dvh,250px);padding:14px 16px!important;gap:7px!important;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.55) 45%,rgba(0,0,0,.94)),url(img/hero.jpg) center/cover!important}
+.hero h1{font-size:23px!important}
+.hero p{font-size:12px!important;letter-spacing:.3px;color:var(--g1)!important}
+.hero .bdg{font-size:9.5px!important;padding:4px 8px!important}
+.hero .btn{padding:12px 10px!important;font-size:14px!important}.hero .btn.dk{padding:12px 14px!important}
+.cats{grid-template-columns:1fr 1fr!important;gap:8px!important}
+.cat{min-height:0!important;height:clamp(92px,15dvh,124px);padding:10px!important;border-radius:16px!important;background-size:cover!important;background-position:center!important}
+.cat b{font-size:15px!important}.cat span{font-size:10.5px!important}
+.lk img{width:11px;height:13px}
+.lki{width:12px;height:14px;vertical-align:-2px;margin-right:4px}
+.g4 .tile{padding:10px 4px!important}
+
+.lban{position:relative;border-radius:18px;overflow:hidden;padding:16px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;min-height:120px;background:linear-gradient(90deg,rgba(0,0,0,.92),rgba(0,0,0,.35)),url(img/u-lotto.jpg) center/cover;border:1px solid rgba(212,175,55,.35);margin-bottom:10px}
+.lban b{display:block;font-size:17px;font-weight:800;line-height:1.2;margin-top:6px;max-width:220px}.lban small{font-size:11.5px;color:var(--mu)}
+.bdg2{font-size:9.5px;font-weight:800;letter-spacing:1.2px;color:var(--g1);background:rgba(0,0,0,.6);border:1px solid rgba(212,175,55,.5);padding:3px 8px;border-radius:20px}
+.lb3{display:flex;gap:4px}.lb3 i,.balls i{font-style:normal}
+.lb3 i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;color:#1a1205;background:radial-gradient(circle at 35% 30%,#fff6d0,#e8c25a 55%,#9a6b12);box-shadow:0 4px 10px rgba(0,0,0,.5)}
+.lb3 i.x{background:radial-gradient(circle at 35% 30%,#ffd0d0,#e84d4d 55%,#8a1010);color:#fff}
+#lottoBody .fl{font-size:26px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#16161a;border:1px solid var(--ln2)}
 </style>
 </head>
 <body>
@@ -404,27 +446,22 @@ nav .mid.act:after{display:none}
    <div class="hero" id="heroCta">
     <span class="bdg"><i></i>SIGNAUX EN DIRECT</span>
     <h1>Les signaux des pros,<br><em>chaque jour.</em></h1>
-    <p>Casino, paris sportifs, loterie et trading : des positions claires, prêtes à suivre en quelques secondes.</p>
-    <div class="cta2"><button class="btn" data-open="pay">Débloquer dès 10 $</button><button class="btn dk" data-go="casino">Voir les jeux</button></div>
+    <p>Casino · Paris sportifs · Loterie · Trading</p>
+    <div class="cta2"><button class="btn" data-open="pay">Débloquer dès 10 $</button><button class="btn dk" data-go="casino">Les jeux</button></div>
    </div>
-   <div class="trust"><div><b>110</b><span>jeux suivis</span></div><div><b>4</b><span>univers</span></div><div><b>7j/7</b><span>support</span></div></div>
    <div class="cats">
-    <button class="cat w" data-go="casino"><i class="lk"><svg><use href="#i-lock2"/></svg>PREMIUM</i><b>Casino</b><span>Lucky Jet, Aviator, Crash 1xBet et 107 autres jeux</span></button>
-    <button class="cat" data-go="paris"><i class="lk"><svg><use href="#i-lock2"/></svg>PREMIUM</i><b>Paris sportifs</b><span>Foot, basket, tennis</span></button>
-    <button class="cat" data-go="trading"><i class="lk"><svg><use href="#i-lock2"/></svg>PREMIUM</i><b>Trading</b><span>Forex, or, crypto</span></button>
-    <button class="cat w" data-go="lotto" style="min-height:96px"><i class="lk"><svg><use href="#i-lock2"/></svg>PREMIUM</i><b>Loterie</b><span>Combinaisons par pays</span></button>
+    <button class="cat" data-go="casino" style="background-image:url(img/u-casino.jpg)"><i class="lk"><img src="img/lock.svg" alt="">PREMIUM</i><b>Casino</b><span>114 jeux · Aviator, Lucky Jet</span></button>
+    <button class="cat" data-go="paris" style="background-image:url(img/u-paris.jpg)"><i class="lk"><img src="img/lock.svg" alt="">PREMIUM</i><b>Paris sportifs</b><span>Coupon du jour</span></button>
+    <button class="cat" data-go="lotto" style="background-image:url(img/u-lotto.jpg)"><i class="lk"><img src="img/lock.svg" alt="">PREMIUM</i><b>Loterie</b><span>Numéros par pays</span></button>
+    <button class="cat" data-go="trading" style="background-image:url(img/u-trading.jpg)"><i class="lk"><img src="img/lock.svg" alt="">PREMIUM</i><b>Trading</b><span>Crypto, forex, or</span></button>
    </div>
-   <div class="sh"><h2>Jeux les plus joués</h2><button data-go="casino">Voir les 110 jeux ›</button></div>
-   <div class="ggrid" id="homeGames"></div>
-   <div class="sh"><h2>Nos formules</h2><button data-open="pay">Comparer ›</button></div>
-   <div class="plans" id="homePlans"></div>
    <div class="g4">
     <button class="tile" data-go="results"><svg><use href="#i-check"/></svg>Résultats</button>
     <button class="tile" data-go="tools"><svg><use href="#i-calc"/></svg>Outils</button>
     <button class="tile" data-go="academy"><svg><use href="#i-book"/></svg>Académie</button>
     <button class="tile" id="shareBtn"><svg><use href="#i-share"/></svg>Partager</button>
    </div>
-   <p class="mu" style="font-size:11px;text-align:center;padding:4px 10px 70px">Réservé aux 18 ans et plus. Les signaux sont des analyses : aucun gain n'est garanti. Joue avec modération.</p>
+   <p class="mu" style="font-size:10.5px;text-align:center;padding:0 10px 80px">Réservé aux 18 ans et plus. Les signaux sont des analyses : aucun gain n'est garanti. Joue avec modération.</p>
    <div id="homeAna" hidden></div>
   </section>
 
@@ -445,7 +482,7 @@ nav .mid.act:after{display:none}
 
   <!-- CASINO -->
   <section class="view" id="v-casino">
-   <div class="gf"><div class="ttl"><h2>Casino</h2><span id="gCount">110 jeux</span></div><label class="gs"><svg><use href="#i-search"/></svg><input id="gq" placeholder="Rechercher un jeu : Aviator, Mines…" autocomplete="off"></label><div class="gch" id="gch"></div></div>
+   <div class="gf"><div class="ttl"><h2>Casino</h2><span id="gCount">114 jeux</span></div><label class="gs"><svg><use href="#i-search"/></svg><input id="gq" placeholder="Rechercher un jeu : Aviator, Mines…" autocomplete="off"></label><div class="gch" id="gch"></div></div>
    <div class="ggrid" id="games"></div>
    
    <div class="ttl"><h2 style="font-size:18px">Mon historique</h2><span>Sur cet appareil</span></div>
@@ -479,6 +516,7 @@ nav .mid.act:after{display:none}
   <!-- LOTERIE -->
   <section class="view" id="v-lotto">
    <div class="ttl"><h2>Loterie</h2><span>Combinaisons par pays</span></div>
+   <div class="lban"><div><span class="bdg2">TIRAGES DU JOUR</span><b>Tes numéros, analysés pour chaque tirage</b><small>Monde · Afrique · Keno</small></div><div class="lb3"><i>7</i><i>19</i><i>23</i><i class="x">4</i></div></div>
    <div class="seg" id="lottoSeg"></div>
    <div class="list" id="lottoBody"></div>
   </section>
@@ -543,7 +581,7 @@ nav .mid.act:after{display:none}
  <form id="auF" autocomplete="on">
   <h3 id="auH">Content de te revoir</h3>
   <input id="suN" type="text" placeholder="Pseudo" maxlength="24" autocomplete="nickname">
-  <input id="suE" name="email" type="email" placeholder="Adresse e-mail" autocomplete="username">
+  <input id="suE" name="email" type="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Adresse e-mail" autocomplete="username">
   <input id="suP" name="password" type="password" placeholder="Mot de passe" autocomplete="current-password">
   <label class="chk" id="suTw"><input type="checkbox" id="suT"><span>J'ai 18 ans ou plus et j'accepte les <a href="#" data-open="terms">conditions d'utilisation</a>.</span></label>
   <button class="btn" id="suGo" type="submit">Se connecter</button>
@@ -570,17 +608,18 @@ nav .mid.act:after{display:none}
  <button class="btn" data-close>J'ai compris</button>
 </div></div>
 
-<div class="modal" id="m-pay"><div class="sheet">
- <div class="row"><h3>Choisis ta formule</h3><button class="aux2" data-close aria-label="Fermer">×</button></div>
+<div class="modal" id="m-pay"><div class="sheet psheet">
+ <div id="payS1">
+ <div class="row"><div><h3>Débloque OVOFA</h3><span class="mu" style="font-size:12.5px">Choisis ta formule et ton moyen de paiement</span></div><button class="aux2" data-close aria-label="Fermer">×</button></div>
  <div class="plans" id="payPlans"></div>
- <span class="lbl">DURÉE</span>
  <div class="durs" id="payDur"></div>
  <div class="sum"><div><small>Total à payer</small><b id="payTot">10 $</b></div><div style="text-align:right"><small id="payPer"></small><small id="payFc"></small></div></div>
- <span class="lbl">MOYEN DE PAIEMENT</span>
  <div class="ptab" id="payTab"><button class="on" data-t="crypto">Crypto</button><button data-t="mobile">Mobile Money</button><button data-t="card">Carte</button></div>
  <div class="pmx" id="payM"></div>
- <div id="payBox"></div>
+ <button class="pmore" id="payMore"></button>
  <div class="secure"><span>🔒 Paiement sécurisé</span><span>⚡ Activation rapide</span><span>↺ Sans engagement</span></div>
+ </div>
+ <div id="payS2" style="display:none"></div>
 </div></div>
 <div class="modal gmod" id="m-game"><div class="sheet"><div class="gmh"><img id="gmImg" alt=""><div><b id="gmName"></b><div class="mu" id="gmCat"></div></div><button class="aux2" data-close aria-label="Fermer">×</button></div><div class="card" id="sigCard">
     <div class="row"><b id="gName" style="font-size:16px"></b><span style="margin-left:auto" id="gRisk"></span></div>
@@ -696,7 +735,7 @@ $("#cinF").onsubmit=async e=>{e.preventDefault();const t=$("#cin").value.trim();
  $("#cin").value="";const {error}=await SB.from("messages").insert({user_id:user.id,body:t});if(error)return toast("Envoi impossible, réessaie");chLoad()};
 setTimeout(()=>loadMe(),0);
 const openAuth=(m,next)=>{auNext=!!next;suSet(m||"in");$("#m-signup").classList.add("open")};
-const openPay=()=>{document.querySelectorAll(".modal").forEach(x=>x.classList.remove("open"));$("#m-pay").classList.add("open")};
+const openPay=()=>{document.querySelectorAll(".modal").forEach(x=>x.classList.remove("open"));payBack();$("#m-pay").classList.add("open")};
 const resize=(f,cb)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas"),z=320;c.width=c.height=z;const k=Math.max(z/im.width,z/im.height),w=im.width*k,h=im.height*k;c.getContext("2d").drawImage(im,(z-w)/2,(z-h)/2,w,h);cb(c.toDataURL("image/jpeg",.85))};im.src=r.result};r.readAsDataURL(f)};
 $("#accFile").onchange=e=>{const f=e.target.files[0];if(!f)return;resize(f,async d=>{st.s("photo",d);render();if(!SB)return;const {data:{user}}=await SB.auth.getUser();if(!user)return;
  const blob=await (await fetch(d)).blob(),path=user.id+"/avatar.jpg";const up=await SB.storage.from("avatars").upload(path,blob,{upsert:true,contentType:"image/jpeg",cacheControl:"31536000"});
@@ -707,11 +746,11 @@ $("#accEdit").onclick=()=>{const u=st.g("user",null);if(!u)return openAuth("in")
 $("#logout").onclick=()=>{$("#admBtn").style.display="none";SB&&SB.auth.signOut();member=false;st.s("member",false);localStorage.removeItem("tz_user");localStorage.removeItem("tz_photo");render();toast("Déconnecté")};
 
 /* casino */
-const GAMES=[["luckyjet", "LUCKY JET", "crash", "crash", "1win"], ["aviator", "AVIATOR", "crash", "crash", ""], ["rocketqueen1w", "ROCKET QUEEN", "crash", "crash", "1win"], ["crash1x", "CRASH", "crash", "crash", "1xbet"], ["chicken", "CHICKEN ROAD", "steps", "mini", ""], ["applefortune", "APPLE OF FORTUNE", "apple", "mini", "1xbet"], ["speedncash", "SPEED N CASH", "crash", "crash", "1win"], ["underover7", "UNDER AND OVER 7", "dice", "mini", "1xbet"], ["rocketx", "ROCKET X", "crash", "crash", "1win"], ["mines1w", "MINES", "mines", "mini", "1win"], ["spaceman", "SPACEMAN", "crash", "crash", ""], ["crystal", "CRYSTAL", "slots", "slots", "1xbet"], ["coinflip", "COINFLIP", "coin", "mini", "1win"], ["crashpoint", "CRASH POINT", "crash", "crash", "1xbet"], ["limbo1w", "LIMBO", "crash", "mini", "1win"], ["jetx", "JETX", "crash", "crash", ""], ["crash1w", "CRASH", "crash", "crash", "1win"], ["luckyroad", "LUCKY ROAD", "steps", "mini", "1win"], ["burninghot", "BURNING HOT", "slots", "slots", "1xbet"], ["aviamasters", "AVIAMASTERS", "crash", "crash", ""], ["dice1w", "DICE", "dice", "mini", "1win"], ["towers", "TOWERS", "steps", "mini", "1win"], ["penalty1w", "PENALTY", "penalty", "mini", "1win"], ["crazytime", "CRAZY TIME", "wheel", "live", ""], ["minesclassic", "MINES CLASSIC", "mines", "mini", "1win"], ["cryptomines", "CRYPTO MINES", "mines", "mini", "1win"], ["twentyone", "21", "blackjack", "live", "1xbet"], ["sweetbonanza", "SWEET BONANZA", "slots", "slots", ""], ["solitaire", "SOLITAIRE", "poker", "mini", "1xbet"], ["westernslot", "WESTERN SLOT", "slots", "slots", "1xbet"], ["midgardzombies", "MIDGARD ZOMBIES", "slots", "slots", "1xbet"], ["gatesolympus", "GATES OF OLYMPUS", "slots", "slots", ""], ["vampirecurse", "VAMPIRE CURSE", "slots", "slots", "1xbet"], ["gemsodyssey", "GEMS ODYSSEY", "slots", "slots", "1xbet"], ["spinandwin", "SPIN AND WIN", "wheel", "slots", "1xbet"], ["zeppelin", "ZEPPELIN", "crash", "crash", ""], ["lasvegas", "LAS VEGAS", "slots", "slots", "1xbet"], ["mayantomb", "MAYAN TOMB", "slots", "slots", "1xbet"], ["scratchcard", "SCRATCH CARD", "slots", "mini", "1xbet"], ["lightroul", "LIGHTNING ROULETTE", "roulette", "live", ""], ["volcanogold", "VOLCANO GOLD", "slots", "slots", "1xbet"], ["indianpoker", "INDIAN POKER", "poker", "live", "1xbet"], ["wildheist", "WILD HEIST SHOWDOWN", "slots", "slots", "1xbet"], ["monopoly", "MONOPOLY LIVE", "wheel", "live", ""], ["fruitcocktail", "FRUIT COCKTAIL", "slots", "slots", "1xbet"], ["gemsmines", "GEMS & MINES", "mines", "mini", "1xbet"], ["kamikaze", "KAMIKAZE", "crash", "crash", "1xbet"], ["fortunetiger", "FORTUNE TIGER", "slots", "slots", ""], ["stormcoin", "STORM COIN DELUXE", "slots", "slots", "1xbet"], ["buffalocoin", "BUFFALO COIN FEVER", "slots", "slots", "1xbet"], ["goal1x", "GOAL!", "duel", "mini", "1xbet"], ["sugarrush", "SUGAR RUSH", "slots", "slots", ""], ["respinslot", "RESPIN SLOT", "slots", "slots", "1xbet"], ["zombiecrash", "ZOMBIE CRASH", "crash", "crash", "1xbet"], ["redrocket", "RED ROCKET CRASH", "crash", "crash", "1xbet"], ["bigbasssplash", "BIG BASS SPLASH", "slots", "slots", ""], ["blackjack1w", "BLACKJACK", "blackjack", "live", "1win"], ["cashgirls", "CASH GIRLS", "wheel", "live", "1win"], ["cryptomerge", "CRYPTO MERGE", "slots", "mini", "1win"], ["aviatrix", "AVIATRIX", "crash", "crash", ""], ["hilo1w", "HILO", "hilo", "mini", "1win"], ["keno1w", "KENO", "keno", "mini", "1win"], ["plinko1w", "PLINKO", "plinko", "mini", "1win"], ["spacexy", "SPACE XY", "crash", "crash", ""], ["poker1w", "POKER", "poker", "live", "1win"], ["instantdouble", "INSTANT DOUBLE", "wheel", "mini", "1win"], ["crownanchor", "CROWN & ANCHOR", "dice", "live", "1xbet"], ["wildwestgold", "WILD WEST GOLD", "slots", "slots", ""], ["wonderland", "WONDERLAND", "slots", "slots", "1xbet"], ["battleroyale", "BATTLE ROYALE", "slots", "slots", "1xbet"], ["sharpshooter", "SHARP SHOOTER", "dice", "mini", "1xbet"], ["andarbahar", "ANDAR BAHAR", "andar", "live", ""], ["piratechest", "PIRATE CHEST", "thimbles", "mini", "1xbet"], ["poseidon", "POSEIDON", "slots", "slots", "1xbet"], ["island", "ISLAND", "slots", "mini", "1xbet"], ["funkytime", "FUNKY TIME", "wheel", "live", ""], ["sherlock", "SHERLOCK'S SECRET", "slots", "slots", "1xbet"], ["kingsmove", "KING'S MOVE", "slots", "mini", "1xbet"], ["shootouts", "SHOOTOUTS", "penalty", "mini", "1xbet"], ["roulette", "ROULETTE", "roulette", "live", ""], ["ufosheep", "UFO SHEEP DEFENDER", "slots", "mini", "1xbet"], ["eggcatcher", "EGG CATCHER", "steps", "mini", "1xbet"], ["headsortails", "HEADS OR TAILS", "coin", "mini", "1xbet"], ["baccarat", "BACCARAT", "baccarat", "live", ""], ["fivedicepoker", "FIVE DICE POKER", "dice", "mini", "1xbet"], ["muffins", "MUFFINS", "slots", "slots", "1xbet"], ["treasurefright", "TREASURE FRIGHT", "slots", "slots", "1xbet"], ["dragon", "DRAGON TIGER", "dragon", "live", ""], ["circuspoker", "CIRCUS POKER", "poker", "mini", "1xbet"], ["footballcup", "FOOTBALL CUP", "slots", "mini", "1xbet"], ["fortune18", "FORTUNE 18", "slots", "slots", "1xbet"], ["fstudio", "FOOTBALL STUDIO", "duel", "live", ""], ["russianroulette", "RUSSIAN ROULETTE", "coin", "mini", "1xbet"], ["fishing", "FISHING", "slots", "slots", "1xbet"], ["treasuretomb", "TREASURE TOMB", "slots", "slots", "1xbet"], ["lightdice", "LIGHTNING DICE", "dice", "live", ""], ["royalhilo", "ROYAL HI-LO", "hilo", "mini", "1xbet"], ["texas", "TEXAS", "poker", "live", "1xbet"], ["starlotto", "STAR LOTTO", "keno", "mini", "1xbet"], ["megawheel", "MEGA WHEEL", "wheel", "live", ""], ["flipcard", "FLIP CARD", "hilo", "mini", "1xbet"], ["minesweeper", "MINESWEEPER", "mines", "mini", "1xbet"], ["nervesofsteel", "NERVES OF STEEL", "slots", "mini", "1xbet"], ["bigbass", "BIG BASS BONANZA", "slots", "slots", ""], ["guesswhichhand", "GUESS WHICH HAND", "thimbles", "mini", "1xbet"], ["jetx3", "JETX3", "crash", "crash", ""], ["chicken2", "CHICKEN ROAD 2", "steps", "mini", ""], ["balloon", "BALLOON", "crash", "crash", ""], ["sicbo", "SIC BO", "sicbo", "live", ""], ["fortuneox", "FORTUNE OX", "slots", "slots", ""]];
+const GAMES=[["luckyjet", "LUCKY JET", "crash", "crash", "1win"], ["aviator", "AVIATOR", "crash", "crash", ""], ["rocketqueen1w", "ROCKET QUEEN", "crash", "crash", "1win"], ["crash1x", "CRASH", "crash", "crash", "1xbet"], ["chicken", "CHICKEN ROAD", "steps", "mini", ""], ["applefortune", "APPLE OF FORTUNE", "apple", "mini", "1xbet"], ["speedncash", "SPEED N CASH", "crash", "crash", "1win"], ["underover7", "UNDER AND OVER 7", "dice", "mini", "1xbet"], ["rocketx", "ROCKET X", "crash", "crash", "1win"], ["mines1w", "MINES", "mines", "mini", "1win"], ["spaceman", "SPACEMAN", "crash", "crash", ""], ["crystal", "CRYSTAL", "slots", "slots", "1xbet"], ["bookofdead", "BOOK OF DEAD", "slot", "slots", "betclic"], ["starlight", "STARLIGHT PRINCESS", "slot", "slots", "betclic"], ["wanteddead", "WANTED DEAD OR A WILD", "slot", "slots", "betclic"], ["lebandit", "LE BANDIT", "slot", "slots", "betclic"], ["coinflip", "COINFLIP", "coin", "mini", "1win"], ["crashpoint", "CRASH POINT", "crash", "crash", "1xbet"], ["limbo1w", "LIMBO", "crash", "mini", "1win"], ["jetx", "JETX", "crash", "crash", ""], ["crash1w", "CRASH", "crash", "crash", "1win"], ["luckyroad", "LUCKY ROAD", "steps", "mini", "1win"], ["burninghot", "BURNING HOT", "slots", "slots", "1xbet"], ["aviamasters", "AVIAMASTERS", "crash", "crash", ""], ["dice1w", "DICE", "dice", "mini", "1win"], ["towers", "TOWERS", "steps", "mini", "1win"], ["penalty1w", "PENALTY", "penalty", "mini", "1win"], ["crazytime", "CRAZY TIME", "wheel", "live", ""], ["minesclassic", "MINES CLASSIC", "mines", "mini", "1win"], ["cryptomines", "CRYPTO MINES", "mines", "mini", "1win"], ["twentyone", "21", "blackjack", "live", "1xbet"], ["sweetbonanza", "SWEET BONANZA", "slots", "slots", ""], ["solitaire", "SOLITAIRE", "poker", "mini", "1xbet"], ["westernslot", "WESTERN SLOT", "slots", "slots", "1xbet"], ["midgardzombies", "MIDGARD ZOMBIES", "slots", "slots", "1xbet"], ["gatesolympus", "GATES OF OLYMPUS", "slots", "slots", ""], ["vampirecurse", "VAMPIRE CURSE", "slots", "slots", "1xbet"], ["gemsodyssey", "GEMS ODYSSEY", "slots", "slots", "1xbet"], ["spinandwin", "SPIN AND WIN", "wheel", "slots", "1xbet"], ["zeppelin", "ZEPPELIN", "crash", "crash", ""], ["lasvegas", "LAS VEGAS", "slots", "slots", "1xbet"], ["mayantomb", "MAYAN TOMB", "slots", "slots", "1xbet"], ["scratchcard", "SCRATCH CARD", "slots", "mini", "1xbet"], ["lightroul", "LIGHTNING ROULETTE", "roulette", "live", ""], ["volcanogold", "VOLCANO GOLD", "slots", "slots", "1xbet"], ["indianpoker", "INDIAN POKER", "poker", "live", "1xbet"], ["wildheist", "WILD HEIST SHOWDOWN", "slots", "slots", "1xbet"], ["monopoly", "MONOPOLY LIVE", "wheel", "live", ""], ["fruitcocktail", "FRUIT COCKTAIL", "slots", "slots", "1xbet"], ["gemsmines", "GEMS & MINES", "mines", "mini", "1xbet"], ["kamikaze", "KAMIKAZE", "crash", "crash", "1xbet"], ["fortunetiger", "FORTUNE TIGER", "slots", "slots", ""], ["stormcoin", "STORM COIN DELUXE", "slots", "slots", "1xbet"], ["buffalocoin", "BUFFALO COIN FEVER", "slots", "slots", "1xbet"], ["goal1x", "GOAL!", "duel", "mini", "1xbet"], ["sugarrush", "SUGAR RUSH", "slots", "slots", ""], ["respinslot", "RESPIN SLOT", "slots", "slots", "1xbet"], ["zombiecrash", "ZOMBIE CRASH", "crash", "crash", "1xbet"], ["redrocket", "RED ROCKET CRASH", "crash", "crash", "1xbet"], ["bigbasssplash", "BIG BASS SPLASH", "slots", "slots", ""], ["blackjack1w", "BLACKJACK", "blackjack", "live", "1win"], ["cashgirls", "CASH GIRLS", "wheel", "live", "1win"], ["cryptomerge", "CRYPTO MERGE", "slots", "mini", "1win"], ["aviatrix", "AVIATRIX", "crash", "crash", ""], ["hilo1w", "HILO", "hilo", "mini", "1win"], ["keno1w", "KENO", "keno", "mini", "1win"], ["plinko1w", "PLINKO", "plinko", "mini", "1win"], ["spacexy", "SPACE XY", "crash", "crash", ""], ["poker1w", "POKER", "poker", "live", "1win"], ["instantdouble", "INSTANT DOUBLE", "wheel", "mini", "1win"], ["crownanchor", "CROWN & ANCHOR", "dice", "live", "1xbet"], ["wildwestgold", "WILD WEST GOLD", "slots", "slots", ""], ["wonderland", "WONDERLAND", "slots", "slots", "1xbet"], ["battleroyale", "BATTLE ROYALE", "slots", "slots", "1xbet"], ["sharpshooter", "SHARP SHOOTER", "dice", "mini", "1xbet"], ["andarbahar", "ANDAR BAHAR", "andar", "live", ""], ["piratechest", "PIRATE CHEST", "thimbles", "mini", "1xbet"], ["poseidon", "POSEIDON", "slots", "slots", "1xbet"], ["island", "ISLAND", "slots", "mini", "1xbet"], ["funkytime", "FUNKY TIME", "wheel", "live", ""], ["sherlock", "SHERLOCK'S SECRET", "slots", "slots", "1xbet"], ["kingsmove", "KING'S MOVE", "slots", "mini", "1xbet"], ["shootouts", "SHOOTOUTS", "penalty", "mini", "1xbet"], ["roulette", "ROULETTE", "roulette", "live", ""], ["ufosheep", "UFO SHEEP DEFENDER", "slots", "mini", "1xbet"], ["eggcatcher", "EGG CATCHER", "steps", "mini", "1xbet"], ["headsortails", "HEADS OR TAILS", "coin", "mini", "1xbet"], ["baccarat", "BACCARAT", "baccarat", "live", ""], ["fivedicepoker", "FIVE DICE POKER", "dice", "mini", "1xbet"], ["muffins", "MUFFINS", "slots", "slots", "1xbet"], ["treasurefright", "TREASURE FRIGHT", "slots", "slots", "1xbet"], ["dragon", "DRAGON TIGER", "dragon", "live", ""], ["circuspoker", "CIRCUS POKER", "poker", "mini", "1xbet"], ["footballcup", "FOOTBALL CUP", "slots", "mini", "1xbet"], ["fortune18", "FORTUNE 18", "slots", "slots", "1xbet"], ["fstudio", "FOOTBALL STUDIO", "duel", "live", ""], ["russianroulette", "RUSSIAN ROULETTE", "coin", "mini", "1xbet"], ["fishing", "FISHING", "slots", "slots", "1xbet"], ["treasuretomb", "TREASURE TOMB", "slots", "slots", "1xbet"], ["lightdice", "LIGHTNING DICE", "dice", "live", ""], ["royalhilo", "ROYAL HI-LO", "hilo", "mini", "1xbet"], ["texas", "TEXAS", "poker", "live", "1xbet"], ["starlotto", "STAR LOTTO", "keno", "mini", "1xbet"], ["megawheel", "MEGA WHEEL", "wheel", "live", ""], ["flipcard", "FLIP CARD", "hilo", "mini", "1xbet"], ["minesweeper", "MINESWEEPER", "mines", "mini", "1xbet"], ["nervesofsteel", "NERVES OF STEEL", "slots", "mini", "1xbet"], ["bigbass", "BIG BASS BONANZA", "slots", "slots", ""], ["guesswhichhand", "GUESS WHICH HAND", "thimbles", "mini", "1xbet"], ["jetx3", "JETX3", "crash", "crash", ""], ["chicken2", "CHICKEN ROAD 2", "steps", "mini", ""], ["balloon", "BALLOON", "crash", "crash", ""], ["sicbo", "SIC BO", "sicbo", "live", ""], ["fortuneox", "FORTUNE OX", "slots", "slots", ""]];
 let game=GAMES[0];
 const RISK=["RISQUE FAIBLE","RISQUE MOYEN","RISQUE ÉLEVÉ"];
 const CATN={crash:"Crash",mini:"Mini-jeu",live:"Live & tables",slots:"Machine à sous"};
-const emb=(g,i)=>`<button class="gw" data-g="${g[0]}"><span class="gt ${g[1].length>14?"l2":g[1].length>9?"l1":""}"><img src="img/g/${g[0]}.jpg" alt="${g[1]}" loading="lazy">${g[4]?`<span class="pv">${g[4]==="1win"?"1WIN":"1XBET"}</span>`:""}<b>${g[1]}</b>${i<6?'<span class="hot">🔥 TOP</span>':""}</span><span class="gnm">${g[1].toLowerCase()}</span><span class="gsb">${CATN[g[3]]||"Casino"}</span></button>`;
+const emb=(g,i)=>`<button class="gw" data-g="${g[0]}"><span class="gt ${g[1].length>14?"l2":g[1].length>9?"l1":""}"><img src="img/g/${g[0]}.jpg" alt="${g[1]}" loading="lazy">${g[4]?`<span class="pv">${g[4].toUpperCase()}</span>`:""}<b>${g[1]}</b>${i<6?'<span class="hot">🔥 TOP</span>':""}</span><span class="gnm">${g[1].toLowerCase()}</span><span class="gsb">${CATN[g[3]]||"Casino"}</span></button>`;
 const GCAT=[["all","Tous"],["crash","Crash"],["mini","Mini-jeux"],["live","Live & tables"],["slots","Machines à sous"]];let gcat="all";
 function pos(t){const R=Math.random;
  if(t==="duel"){return{l:0,h:`<span class="mu">Miser sur</span><span class="x sm">${R()<.5?"Domicile":"Extérieur"}</span><span class="mu">Jamais sur l’égalité</span>`}}
@@ -742,7 +781,7 @@ function renderGames(){
  $("#gch").querySelectorAll("button").forEach(b=>b.onclick=()=>{gcat=b.dataset.c;renderGames()});
  $("#gCount").textContent=L.length+" jeux";
  $("#games").innerHTML=L.map((g,i)=>emb(g,gcat==="all"&&!q?i:99)).join("")||'<div class="empty" style="grid-column:1/-1">Aucun jeu trouvé.</div>';
- $("#homeGames").innerHTML=GAMES.slice(0,15).map(emb).join("");
+
  document.querySelectorAll(".gw").forEach(b=>b.onclick=()=>openGame(b.dataset.g));
 }
 const openGame=k=>{game=GAMES.find(g=>g[0]===k);if(!member)return openPay();document.querySelectorAll(".modal").forEach(m=>m.classList.remove("open"));renderSig();$("#m-game").classList.add("open")};
@@ -846,7 +885,7 @@ function renderLot(){
  const L=LOTS.find(z=>z[0]===lz)[1],C=st.g("lc",{});
  $("#lottoBody").innerHTML=L.map((l,i)=>{const c=C[l[1]];return `<div class="li" style="grid-template-columns:auto minmax(0,1fr) auto"><span class="fl">${l[0]}</span><div><b>${l[1]}</b><div class="mu">${l[2]} numéros sur ${l[3]}${l[4]?` + ${l[4]} sur ${l[5]}`:""}</div>
   ${c&&member?`<div class="balls">${c.n.map(x=>`<i>${x}</i>`).join("")}${c.e.map(x=>`<i class="x">${x}</i>`).join("")}</div>`:""}</div>
-  <button class="tag t-p" data-l="${i}">${member?(c?"NOUVELLE":"OBTENIR"):"🔒"}</button></div>`}).join("");
+  <button class="tag t-p" data-l="${i}">${member?(c?"NOUVELLE":"OBTENIR"):'<img class="lki" src="img/lock.svg" alt="">DÉBLOQUER'}</button></div>`}).join("");
  $("#lottoBody").querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{if(!member){openPay();return}
   const l=L[+b.dataset.l],C=st.g("lc",{});C[l[1]]={n:pick(l[2],l[3]),e:l[4]?pick(l[4],l[5]):[]};st.s("lc",C);renderLot()});
 }
@@ -855,11 +894,11 @@ function renderRes(){
  $("#resStats").innerHTML=`<div class="stat"><span class="lbl">Gagnés</span><span class="n up">${w}</span></div><div class="stat"><span class="lbl">Perdus</span><span class="n dn">${done.length-w}</span></div><div class="stat"><span class="lbl">Réussite</span><span class="n">${done.length?Math.round(w/done.length*100):0} %</span></div>`;
  $("#resList").innerHTML=done.map(anaRow).join("")||`<div class="empty">Chaque prédiction publiée apparaîtra ici avec son résultat.</div>`;
 }
-const PLANS={essentiel:{n:"ESSENTIEL",m:10,f:["Casino : 110 jeux","Paris sportifs","Loterie et trading","1 position toutes les 30 min"],x:["Support prioritaire"]},elite:{n:"ÉLITE",m:30,f:["Tout Essentiel inclus","1 position toutes les 10 min","Signaux en avant-première","Support prioritaire 7j/7"],x:[]}};
+const PLANS={essentiel:{n:"ESSENTIEL",m:10,f:["Casino : 114 jeux","Paris sportifs","Loterie et trading","1 position toutes les 30 min"],x:[]},elite:{n:"ÉLITE",m:30,f:["Tout Essentiel inclus","1 position toutes les 10 min","Signaux en avant-première"],x:[]}};
 const DUR=[[1,1,""],[3,.9,"−10 %"],[12,.75,"−25 %"]];let pPlan="elite",pDur=1,pTab="crypto",pSel="",VAULT={};
 const price=(k,d)=>Math.round(PLANS[k].m*d*DUR.find(x=>x[0]===d)[1]);
 const plCard=(k,sel)=>{const P2=PLANS[k];return `<button class="pl ${sel?"on":""}" data-pl="${k}">${k==="elite"?'<span class="rib">RECOMMANDÉ</span>':""}<span class="nm2">${P2.n}</span><span class="pr">${P2.m} $<small> /mois</small></span><ul>${P2.f.map(t=>`<li>${t}</li>`).join("")}${P2.x.map(t=>`<li class="no">${t}</li>`).join("")}</ul></button>`};
-const SI="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/";
+const SI="img/si/";
 const PMX={crypto:[["usdt_trc20", "USDT · TRC20", "#26a17b", "tether", "rd", "", "", "Réseau TRON (TRC20)"], ["usdt_bep20", "USDT · BEP20", "#26a17b", "tether", "rd", "", "", "Réseau BNB Chain (BEP20)"], ["usdt_erc20", "USDT · ERC20", "#26a17b", "tether", "rd", "", "", "Réseau Ethereum (ERC20)"], ["usdt_ton", "USDT · TON", "#26a17b", "tether", "rd", "", "", "Réseau TON"], ["usdt_sol", "USDT · Solana", "#26a17b", "tether", "rd", "", "", "Réseau Solana"], ["usdc_erc20", "USDC · ERC20", "#2775ca", "", "rd", "USDC", "", "Réseau Ethereum"], ["usdc_bep20", "USDC · BEP20", "#2775ca", "", "rd", "USDC", "", "Réseau BNB Chain"], ["btc", "Bitcoin", "#f7931a", "bitcoin", "rd", "", "", "Réseau Bitcoin"], ["eth", "Ethereum", "#627eea", "ethereum", "rd", "", "", "Réseau Ethereum"], ["bnb", "BNB", "#f3ba2f", "binance", "rd", "", "", "Réseau BNB Chain"], ["sol", "Solana", "#111", "solana", "rd", "", "", "Réseau Solana"], ["xrp", "XRP", "#23292f", "xrp", "rd", "", "", "Réseau XRP Ledger"], ["doge", "Dogecoin", "#c2a633", "dogecoin", "rd", "", "", "Réseau Dogecoin"], ["trx", "TRON", "#ef0027", "", "rd", "TRX", "", "Réseau TRON"], ["ton", "Toncoin", "#0098ea", "ton", "rd", "", "", "Réseau TON"], ["ada", "Cardano", "#0033ad", "cardano", "rd", "", "", "Réseau Cardano"], ["avax", "Avalanche", "#e84142", "", "rd", "AVAX", "", "Réseau Avalanche C-Chain"], ["shib", "Shiba Inu", "#e0681c", "", "rd", "SHIB", "", "Réseau Ethereum"], ["dot", "Polkadot", "#e6007a", "polkadot", "rd", "", "", "Réseau Polkadot"], ["link", "Chainlink", "#2a5ada", "chainlink", "rd", "", "", "Réseau Ethereum"], ["ltc", "Litecoin", "#345d9d", "litecoin", "rd", "", "", "Réseau Litecoin"], ["bch", "Bitcoin Cash", "#0ac18e", "bitcoincash", "rd", "", "", "Réseau Bitcoin Cash"], ["pol", "Polygon", "#7b3fe4", "polygon", "rd", "", "", "Réseau Polygon"], ["xlm", "Stellar", "#111", "stellar", "rd", "", "", "Réseau Stellar"], ["near", "NEAR", "#111", "near", "rd", "", "", "Réseau NEAR"], ["xmr", "Monero", "#f26822", "monero", "rd", "", "", "Réseau Monero"], ["sui", "Sui", "#4da2ff", "sui", "rd", "", "", "Réseau Sui"], ["hbar", "Hedera", "#222", "hedera", "rd", "", "", "Réseau Hedera"], ["icp", "Internet Computer", "#29abe2", "internetcomputer", "rd", "", "", "Réseau ICP"], ["atom", "Cosmos", "#2e3148", "", "rd", "ATOM", "", "Réseau Cosmos"], ["apt", "Aptos", "#111", "", "rd", "APT", "", "Réseau Aptos"], ["arb", "Arbitrum", "#28a0f0", "", "rd", "ARB", "", "Réseau Arbitrum"], ["op", "Optimism", "#ff0420", "optimism", "rd", "", "", "Réseau Optimism"], ["etc", "Ethereum Classic", "#328332", "", "rd", "ETC", "", "Réseau ETC"], ["dai", "DAI", "#f5ac37", "", "rd", "DAI", "", "Réseau Ethereum"], ["pepe", "Pepe", "#3d8f2b", "", "rd", "PEPE", "", "Réseau Ethereum"], ["fil", "Filecoin", "#0090ff", "", "rd", "FIL", "", "Réseau Filecoin"], ["kas", "Kaspa", "#49eacb", "", "rd", "KAS", "#000", "Réseau Kaspa"], ["uni", "Uniswap", "#ff007a", "", "rd", "UNI", "", "Réseau Ethereum"], ["busd", "FDUSD", "#111", "", "rd", "FDUSD", "", "Réseau BNB Chain"]],
 mobile:[["orange", "Orange Money", "#ff7900", "orange", "", "", "", "Côte d'Ivoire, Sénégal, Mali, Cameroun…"], ["mtn", "MTN MoMo", "#ffcc00", "", "", "MTN", "#004f71", "Côte d'Ivoire, Cameroun, Bénin, Ghana…"], ["wave", "Wave", "#1dc8f2", "", "", "wave", "", "Sénégal, Côte d'Ivoire, Mali, Burkina…"], ["moov", "Moov Money", "#0a5bd3", "", "", "moov", "", "Côte d'Ivoire, Bénin, Togo, Niger…"], ["flooz", "Flooz", "#00a651", "", "", "Flooz", "", "Togo, Bénin"], ["tmoney", "T-Money", "#ffd200", "", "", "T-Money", "#111", "Togo"], ["free", "Free Money", "#cd0000", "", "", "free", "", "Sénégal"], ["emoney", "E-Money", "#0072bc", "", "", "E-Money", "", "Sénégal (Expresso)"], ["wizall", "Wizall Money", "#e4003a", "", "", "Wizall", "", "Sénégal, Côte d'Ivoire"], ["celtiis", "Celtiis Cash", "#00a3e0", "", "", "Celtiis", "", "Bénin"], ["mobicash", "Mobicash", "#f39200", "", "", "Mobicash", "", "Mali, Burkina Faso"], ["coris", "Coris Money", "#00539b", "", "", "Coris", "", "Burkina Faso"], ["sank", "Sank Money", "#e30613", "", "", "Sank", "", "Burkina Faso"], ["telecelbf", "Telecel Money", "#e60000", "", "", "Telecel", "", "Burkina Faso"], ["airtel", "Airtel Money", "#e40000", "", "", "airtel", "", "Niger, Tchad, Congo, Gabon…"], ["eu", "Express Union", "#00843d", "", "", "EU", "", "Cameroun"], ["djamo", "Djamo", "#111", "", "", "Djamo", "", "Côte d'Ivoire, Sénégal"], ["push", "Push CI", "#5b2dce", "", "", "Push", "", "Côte d'Ivoire"], ["mvola", "MVola", "#ffd100", "", "", "MVola", "#111", "Madagascar"], ["lumicash", "Lumicash", "#ff6600", "", "", "Lumicash", "", "Burundi"], ["mpesa", "M-Pesa", "#46b04a", "", "", "M-PESA", "", "RD Congo, Kenya, Tanzanie…"], ["afrimoney", "Afrimoney", "#e31e24", "", "", "Afri", "", "RD Congo, Gambie"], ["telecelgh", "Telecel Cash", "#e60000", "", "", "Telecel", "", "Ghana"], ["atmoney", "AT Money", "#003da5", "", "", "AT", "", "Ghana"], ["opay", "OPay", "#1dcf9f", "", "", "OPay", "#04342a", "Nigeria"], ["palmpay", "PalmPay", "#6c2bd9", "", "", "PalmPay", "", "Nigeria"]],
 card:[["visa","Visa","#1a1f71","visa",""],["mc","Mastercard","#111","mastercard",""],["apple","Apple Pay","#000","applepay",""],["google","Google Pay","#fff","googlepay","dk"],["paypal","PayPal","#003087","paypal",""],["amex","Amex","#2e77bb","","","AMEX"]]};
@@ -872,19 +911,35 @@ function renderPay(){
  $("#payDur").innerHTML=DUR.map(([d,k,l])=>`<button class="${d===pDur?"on":""}" data-d="${d}">${d} mois${l?`<small>${l}</small>`:"<span>sans engagement</span>"}${l?`<span>${Math.round(PLANS[pPlan].m*k*10)/10} $/mois</span>`:""}</button>`).join("");
  $("#payDur").querySelectorAll("button").forEach(b=>b.onclick=()=>{pDur=+b.dataset.d;renderPay()});
  const t=price(pPlan,pDur),full=PLANS[pPlan].m*pDur;$("#payTot").textContent=t+" $";$("#payPer").textContent=(PLANS[pPlan].n[0]+PLANS[pPlan].n.slice(1).toLowerCase())+" · "+pDur+" mois";$("#payFc").textContent=(full>t?"Tu économises "+(full-t)+" $ · ":"")+"≈ "+(t*600).toLocaleString("fr-FR")+" FCFA";
- $("#payTab").querySelectorAll("button").forEach(b=>{b.classList.toggle("on",b.dataset.t===pTab);b.onclick=()=>{pTab=b.dataset.t;pSel="";renderPay()}});
- $("#payM").innerHTML=PMX[pTab].map(m=>`<button class="${m[0]===pSel?"on":""}" data-m="${m[0]}">${lo(m)}${m[1]}</button>`).join("");
- $("#payM").querySelectorAll("button").forEach(b=>b.onclick=()=>{pSel=b.dataset.m;renderPay();setTimeout(()=>$("#payBox").scrollIntoView({behavior:"smooth",block:"nearest"}),50)});
- const m=PMX[pTab].find(x=>x[0]===pSel),v=VAULT[pSel];
- $("#payBox").innerHTML=!m?"":v?`<div class="addr"><span class="mu" style="font-size:12px">${pTab==="crypto"?"Envoie exactement <b style='color:#fff'>"+t+" $</b> en "+m[1]+" à cette adresse :":"Envoie <b style='color:#fff'>"+(t*600).toLocaleString("fr-FR")+" FCFA</b> par "+m[1]+" à ce numéro :"}</span><code id="payAd">${v.replace(/</g,"")}</code>
- ${pTab==="crypto"?`<div class="warn">Utilise uniquement le réseau indiqué (${m[7]}). Un autre réseau entraîne la perte des fonds.</div>`:""}
- <div class="row2"><button class="btn dk" id="payCp">Copier</button></div><input id="payPr" placeholder="${pTab==="crypto"?"ID de la transaction (TxID)":"ID de la transaction ou ton numéro"}"><button class="btn" id="payGo">J'ai payé · Activer mon accès</button><span class="mu" style="font-size:11.5px;text-align:center">Ton accès est activé dès la vérification du paiement.</span></div>`
- :`<div class="addr"><b>${pTab==="crypto"?"Adresse "+m[1]+" bientôt disponible.":m[1]+" arrive très bientôt."}</b><span class="mu" style="font-size:12.5px">Écris au support : un conseiller t'aide à payer tout de suite.</span><button class="btn dk" id="paySup">Écrire au support</button></div>`;
- if($("#payCp"))$("#payCp").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(v);toast("Copié")};
+ $("#payTab").querySelectorAll("button").forEach(b=>{b.classList.toggle("on",b.dataset.t===pTab);b.onclick=()=>{pTab=b.dataset.t;pAll=false;renderPay()}});
+ const L=PMX[pTab],N=pAll?L.length:8;
+ $("#payM").innerHTML=L.slice(0,N).map(m=>`<button data-m="${m[0]}">${lo(m)}<span>${m[1]}</span></button>`).join("");
+ $("#payMore").style.display=L.length>8?"":"none";$("#payMore").textContent=pAll?"Voir moins":"Voir les "+L.length+" moyens "+(pTab==="crypto"?"crypto":pTab==="mobile"?"mobile money":"");
+ $("#payMore").onclick=()=>{pAll=!pAll;renderPay()};
+ $("#payM").querySelectorAll("button").forEach(b=>b.onclick=()=>payStep2(b.dataset.m));
+}
+let pAll=false,QRL=null;
+const loadQR=()=>QRL||(QRL=new Promise(r=>{const sc=document.createElement("script");sc.src="qr.js";sc.onload=r;document.head.appendChild(sc)}));
+function payBack(){$("#payS2").style.display="none";$("#payS1").style.display="";}
+async function payStep2(id){
+ const m=PMX[pTab].find(x=>x[0]===id),v=VAULT[id],t=price(pPlan,pDur),fc=(t*600).toLocaleString("fr-FR")+" FCFA",cr=pTab==="crypto";
+ const S2=$("#payS2");$("#payS1").style.display="none";S2.style.display="";$("#m-pay .sheet").scrollTop=0;
+ const head=`<div class="row"><button class="aux2" id="payBk" aria-label="Retour">‹</button><div class="pmh">${lo(m)}<div><b>${m[1]}</b><span class="mu">${m[7]||"Paiement par carte"}</span></div></div><button class="aux2" data-close aria-label="Fermer">×</button></div>
+ <div class="pamt"><small>${PLANS[pPlan].n} · ${pDur} mois</small><b>${t} $</b>${!cr?`<span>soit ${fc}</span>`:`<span>≈ ${fc}</span>`}</div>`;
+ if(!v){S2.innerHTML=head+`<div class="addr"><b>${cr?"Adresse "+m[1]+" bientôt disponible.":m[1]+" arrive très bientôt."}</b><span class="mu" style="font-size:12.5px">Écris au support : un conseiller t'aide à payer tout de suite.</span><button class="btn" id="paySup">Écrire au support</button></div>`}
+ else{S2.innerHTML=head+`<ol class="psteps"><li>${cr?`Envoie exactement <b>${t} $</b> en ${m[1]}`:`Envoie <b>${fc}</b> par ${m[1]}`}</li><li>Colle l'ID de la transaction ci-dessous</li><li>Ton accès s'active dès la vérification</li></ol>
+ <div class="qrw"><div id="payQR"></div></div>
+ <div class="addr"><span class="mu" style="font-size:12px">${cr?"Adresse "+m[1]:"Numéro "+m[1]}</span><code id="payAd">${v.replace(/</g,"")}</code><button class="btn dk" id="payCp">Copier ${cr?"l'adresse":"le numéro"}</button></div>
+ ${cr?`<div class="warn">Utilise uniquement le réseau indiqué : ${m[7]}. Un autre réseau entraîne la perte des fonds.</div>`:""}
+ <input id="payPr" placeholder="${cr?"ID de la transaction (TxID)":"ID de la transaction ou ton numéro d'envoi"}"><button class="btn" id="payGo">J'ai payé · Activer mon accès</button>`;
+  loadQR().then(()=>{try{const q=qrcode(0,"M");q.addData(v);q.make();$("#payQR").innerHTML=q.createSvgTag({cellSize:5,margin:2,scalable:true})}catch(e){}});}
+ $("#payBk").onclick=payBack;S2.querySelector("[data-close]").onclick=()=>$("#m-pay").classList.remove("open");
  if($("#paySup"))$("#paySup").onclick=()=>{$("#m-pay").classList.remove("open");$("#tChat").click()};
+ if($("#payCp"))$("#payCp").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(v);toast("Copié")};
  if($("#payGo"))$("#payGo").onclick=async()=>{const pr=$("#payPr").value.trim();if(pr.length<4)return toast("Colle l'ID de ta transaction");const {data:{user}}=await SB.auth.getUser();if(!user){$("#m-pay").classList.remove("open");return openAuth("up",true)}
-  const {error}=await SB.from("pay_requests").insert({user_id:user.id,email:user.email,plan:pPlan,months:pDur,amount:t,currency:"USD",method:m[1],proof:pr});
-  if(error)return toast("Envoi impossible, écris au support");$("#m-pay").classList.remove("open");toast("Paiement reçu, activation en cours");SB.from("messages").insert({user_id:user.id,body:"Paiement envoyé : "+PLANS[pPlan].n+" "+pDur+" mois · "+t+" $ · "+m[1]+" · "+pr})};
+  const B=$("#payGo");B.disabled=true;const {error}=await SB.from("pay_requests").insert({user_id:user.id,email:user.email,plan:pPlan,months:pDur,amount:t,currency:"USD",method:m[1],proof:pr});B.disabled=false;
+  if(error)return toast("Envoi impossible, écris au support");SB.from("messages").insert({user_id:user.id,body:"Paiement envoyé : "+PLANS[pPlan].n+" "+pDur+" mois · "+t+" $ · "+m[1]+" · "+pr});
+  S2.innerHTML=`<div class="pok"><div class="ck">✓</div><h3>Paiement envoyé</h3><p class="mu">Nous vérifions ta transaction. Ton accès ${PLANS[pPlan].n} s'active automatiquement, en général en quelques minutes.</p><button class="btn" data-close>Compris</button></div>`;S2.querySelector("[data-close]").onclick=()=>$("#m-pay").classList.remove("open")};
 }
 const loadVault=()=>SB&&SB.from("vault").select("id,address").then(r=>{VAULT={};(r.data||[]).forEach(x=>{if(x.address)VAULT[x.id]=x.address});renderPay()},()=>{});
 setTimeout(loadVault,1200);

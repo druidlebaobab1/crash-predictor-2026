@@ -110,7 +110,7 @@ body.locked .app{visibility:hidden}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 </head><body class="locked">
-<div id="login"><form id="lgF"><img src="logo.png" alt=""><h2>OVO<span style="color:#D4AF37">FA</span></h2><input id="lgE" type="email" placeholder="E-mail admin" autocomplete="username" required><input id="lgP" type="password" placeholder="Mot de passe" autocomplete="current-password" required><button class="btn" type="submit">Entrer</button><div class="err" id="lgErr"></div></form></div>
+<div id="login"><form id="lgF"><img src="logo.png" alt=""><h2>OVO<span style="color:#D4AF37">FA</span></h2><input id="lgE" type="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="E-mail admin" autocomplete="username" required><input id="lgP" type="password" placeholder="Mot de passe" autocomplete="current-password" required><button class="btn" type="submit">Entrer</button><div class="err" id="lgErr"></div></form></div>
 <svg width="0" height="0" style="position:absolute"><defs>
 <symbol id="i-traf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
 <symbol id="i-dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></symbol>
@@ -397,7 +397,7 @@ const start=async()=>{const {data:{session}}=await SB.auth.getSession();if(!sess
  const {data:ad}=await SB.from("admins").select("id").eq("id",session.user.id).maybeSingle();
  ME=session.user.id;if(!ad){$("#lgErr").textContent="Ce compte n'a pas accès à l'administration";$("#login").style.display="flex";return}
  document.body.classList.remove("locked");$("#login").style.display="none";go(st.g("v","dash"));pub();res();await refresh();setInterval(()=>refresh(),30000)};
-$("#lgF").onsubmit=async e=>{e.preventDefault();$("#lgErr").textContent="";const {error}=await SB.auth.signInWithPassword({email:$("#lgE").value.trim(),password:$("#lgP").value});if(error){$("#lgErr").textContent="E-mail ou mot de passe incorrect";return}start()};
+$("#lgF").onsubmit=async e=>{e.preventDefault();$("#lgErr").textContent="";const {error}=await SB.auth.signInWithPassword({email:$("#lgE").value.trim().toLowerCase(),password:$("#lgP").value});if(error){$("#lgErr").textContent="E-mail ou mot de passe incorrect";return}start()};
 start();
 }
 </script>
