@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://nedifi.com/sitemap.xml
+Sitemap: https://ovofa.com/sitemap.xml
