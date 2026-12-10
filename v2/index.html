@@ -125,6 +125,7 @@ nav .mid{justify-content:flex-end;padding-bottom:12px}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:flex-end;justify-content:center;z-index:9}
 .modal.open{display:flex}
 .sheet{background:var(--p1);border:1px solid var(--ln2);border-bottom:0;border-radius:22px 22px 0 0;width:100%;max-width:520px;padding:22px 18px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;max-height:88dvh;overflow:auto}
+.au #auF,.au #auC{display:flex;flex-direction:column;gap:12px}.au-l{font-size:13px;text-align:center;color:var(--g1)}.au-l a{color:var(--g1)}.seg button.on{background:var(--p2);color:var(--tx)}
 .sheet h3{font-size:20px;font-weight:800}
 .chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--mu)}.chk input{width:18px;height:18px;margin-top:1px;accent-color:#D4AF37}
 .terms p{font-size:13.5px;color:#cfcac2}.terms b{color:var(--tx)}
@@ -417,20 +418,24 @@ body.mem .u .lk{display:none}
  </nav>
 </div>
 
-<div class="modal" id="m-signup"><div class="sheet">
- <div id="su1">
- <h3 id="suH">Créer mon compte</h3>
- <input id="suN" type="text" placeholder="Pseudo" maxlength="24" autocomplete="nickname"><input id="suE" type="email" placeholder="Adresse email" autocomplete="email">
- <label class="chk" id="suTw"><input type="checkbox" id="suT"><span>J'ai 18 ans ou plus et j'accepte les <a href="#" data-open="terms">conditions d'utilisation</a>.</span></label>
- <button class="btn" id="suGo" disabled>Recevoir mon code</button>
- <p class="mu" style="font-size:13px;text-align:center"><a href="#" id="suSw" style="color:var(--g1)">J'ai déjà un compte · Se connecter</a></p>
+<div class="modal" id="m-signup"><div class="sheet au">
+ <div class="seg" id="auTab"><button data-m="in" class="on">Connexion</button><button data-m="up">Créer un compte</button></div>
+ <div id="auF">
+  <h3 id="auH">Content de te revoir</h3>
+  <input id="suN" type="text" placeholder="Pseudo" maxlength="24" autocomplete="nickname">
+  <input id="suE" type="email" placeholder="Adresse e-mail" autocomplete="email">
+  <input id="suP" type="password" placeholder="Mot de passe" autocomplete="current-password">
+  <label class="chk" id="suTw"><input type="checkbox" id="suT"><span>J'ai 18 ans ou plus et j'accepte les <a href="#" data-open="terms">conditions d'utilisation</a>.</span></label>
+  <button class="btn" id="suGo">Se connecter</button>
+  <a href="#" id="suFg" class="au-l">Mot de passe oublié ?</a>
  </div>
- <div id="su2" style="display:none">
- <h3>Vérifie ton email</h3>
- <p class="mu" style="font-size:14px">Entre le code envoyé à <b id="suTo" style="color:var(--tx)"></b></p>
- <input id="suC" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Code" style="text-align:center;letter-spacing:8px;font-size:22px">
- <button class="btn" id="suV">Valider</button>
- <p class="mu" style="font-size:13px;text-align:center"><a href="#" id="suBk" style="color:var(--g1)">Changer d'email</a> · <a href="#" id="suRe" style="color:var(--g1)">Renvoyer le code</a></p>
+ <div id="auC" style="display:none">
+  <h3 id="auCH">Vérifie ton e-mail</h3>
+  <p class="mu" style="font-size:14px">Code envoyé à <b id="suTo" style="color:var(--tx)"></b></p>
+  <input id="suC" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Code" style="text-align:center;letter-spacing:8px;font-size:22px">
+  <input id="suNP" type="password" placeholder="Nouveau mot de passe (8 caractères min.)" autocomplete="new-password" style="display:none">
+  <button class="btn" id="suV">Valider</button>
+  <p class="au-l"><a href="#" id="suBk">Retour</a> · <a href="#" id="suRe">Renvoyer le code</a></p>
  </div>
 </div></div>
 
@@ -494,33 +499,43 @@ function go(v){document.querySelectorAll(".view").forEach(e=>e.classList.toggle(
  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("act",b.dataset.go===v));}
 document.addEventListener("click",e=>{
  const g=e.target.closest("[data-go]");if(g){go(g.dataset.go);return}
- const o=e.target.closest("[data-open]");if(o){e.preventDefault();document.querySelectorAll(".modal").forEach(m=>m.classList.remove("open"));$("#m-"+o.dataset.open).classList.add("open");return}
+ const o=e.target.closest("[data-open]");if(o&&o.dataset.open==="pay"){e.preventDefault();return openPay()}if(o){e.preventDefault();document.querySelectorAll(".modal").forEach(m=>m.classList.remove("open"));$("#m-"+o.dataset.open).classList.add("open");return}
  if(e.target.closest("[data-close]")||e.target.classList.contains("modal"))e.target.closest(".modal").classList.remove("open");
 });
 $("#av").onclick=()=>go("account");
 const SB=window.supabase?window.supabase.createClient("https://femfenzmuboggbxvdbvm.supabase.co","sb_publishable_lJVw2blPJNhAk7vdlgtDiw_gcMgKA4s"):null;
-let suMode="up",suMail="",CC="";
+let auM="in",auK="",suMail="",CC="";
 fetch("/cdn-cgi/trace").then(r=>r.text()).then(t=>{const m=t.match(/loc=([A-Z]{2})/);if(m)CC=m[1]}).catch(()=>{});
-const suSet=m=>{suMode=m;$("#suH").textContent=m==="up"?"Créer mon compte":"Se connecter";$("#suN").style.display=$("#suTw").style.display=m==="up"?"":"none";$("#suGo").disabled=m==="up"&&!$("#suT").checked;$("#suSw").textContent=m==="up"?"J'ai déjà un compte · Se connecter":"Pas encore de compte · Créer un compte";$("#su1").style.display="";$("#su2").style.display="none"};
-$("#suSw").onclick=e=>{e.preventDefault();suSet(suMode==="up"?"in":"up")};
-$("#suBk").onclick=e=>{e.preventDefault();suSet(suMode)};
-$("#suT").onchange=e=>$("#suGo").disabled=!e.target.checked;
 const busy=(b,on,t)=>{b.disabled=on;if(t)b.textContent=t};
-const sendCode=async()=>{const n=$("#suN").value.trim(),e=$("#suE").value.trim().toLowerCase();
- if(suMode==="up"&&n.length<2)return toast("Choisis un pseudo");if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e))return toast("Adresse email invalide");
- if(!SB)return toast("Connexion impossible, réessaie");
- busy($("#suGo"),true,"Envoi…");
- const {error}=await SB.auth.signInWithOtp({email:e,options:{shouldCreateUser:suMode==="up",data:suMode==="up"?{pseudo:n,country:CC}:undefined}});
- busy($("#suGo"),false,"Recevoir mon code");
- if(error){const m=(error.message||"").toLowerCase();return toast(m.includes("signups not allowed")||m.includes("not found")?"Aucun compte avec cet email":m.includes("rate")||m.includes("seconds")?"Patiente un instant avant de redemander un code":"Envoi impossible, réessaie")}
- suMail=e;$("#suTo").textContent=e;$("#su1").style.display="none";$("#su2").style.display="";$("#suC").value="";setTimeout(()=>$("#suC").focus(),100)};
-$("#suGo").onclick=sendCode;
-$("#suRe").onclick=async e=>{e.preventDefault();if(!SB||!suMail)return;const {error}=await SB.auth.signInWithOtp({email:suMail,options:{shouldCreateUser:false}});toast(error?"Patiente un instant avant de redemander un code":"Nouveau code envoyé")};
-$("#suV").onclick=async()=>{const c=$("#suC").value.replace(/\D/g,"");if(c.length<6)return toast("Entre le code reçu");
- busy($("#suV"),true,"Vérification…");const {data,error}=await SB.auth.verifyOtp({email:suMail,token:c,type:"email"});busy($("#suV"),false,"Valider");
- if(error)return toast("Code incorrect ou expiré");
- $("#m-signup").classList.remove("open");await loadMe(data.session);toast("Bienvenue "+(st.g("user",{}).n||""));if(!member)setTimeout(()=>$("#m-pay").classList.add("open"),700)};
-$("#suC").oninput=e=>{const v=e.target.value.replace(/\D/g,"");e.target.value=v};
+const goLbl=()=>auM==="up"?"Créer mon compte":auM==="fg"?"Recevoir un code":"Se connecter";
+const suSet=m=>{auM=m;document.querySelectorAll("#auTab button").forEach(b=>b.classList.toggle("on",b.dataset.m===(m==="fg"?"in":m)));
+ $("#auH").textContent=m==="up"?"Crée ton compte":m==="fg"?"Mot de passe oublié":"Content de te revoir";
+ $("#suN").style.display=$("#suTw").style.display=m==="up"?"":"none";$("#suP").style.display=m==="fg"?"none":"";$("#suFg").style.display=m==="in"?"":"none";
+ $("#suP").placeholder=m==="up"?"Mot de passe (8 caractères min.)":"Mot de passe";$("#suP").autocomplete=m==="up"?"new-password":"current-password";
+ $("#suGo").textContent=goLbl();$("#auF").style.display="";$("#auC").style.display="none"};
+document.querySelectorAll("#auTab button").forEach(b=>b.onclick=()=>suSet(b.dataset.m));
+$("#suFg").onclick=e=>{e.preventDefault();suSet("fg")};
+$("#suBk").onclick=e=>{e.preventDefault();suSet(auM)};
+const showCode=(k,e)=>{auK=k;suMail=e;$("#suTo").textContent=e;$("#auCH").textContent=k==="reset"?"Nouveau mot de passe":"Vérifie ton e-mail";$("#suNP").style.display=k==="reset"?"":"none";$("#auF").style.display="none";$("#auC").style.display="";$("#suC").value="";setTimeout(()=>$("#suC").focus(),100)};
+const msg=e=>{const m=((e&&e.message)||"").toLowerCase();return m.includes("invalid login")?"E-mail ou mot de passe incorrect":m.includes("already registered")||m.includes("already been registered")?"Un compte existe déjà avec cet e-mail":m.includes("rate")||m.includes("seconds")?"Patiente un instant puis réessaie":m.includes("password")?"Mot de passe trop faible (8 caractères min.)":"Une erreur est survenue, réessaie"};
+const done=async(sess,w)=>{$("#m-signup").classList.remove("open");await loadMe(sess);toast((w||"Bienvenue ")+(st.g("user",{}).n||""));if(!member&&auNext)setTimeout(()=>$("#m-pay").classList.add("open"),600);auNext=false};
+let auNext=false;
+$("#suGo").onclick=async()=>{const n=$("#suN").value.trim(),e=$("#suE").value.trim().toLowerCase(),p=$("#suP").value,B=$("#suGo");
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e))return toast("Adresse e-mail invalide");if(!SB)return toast("Connexion impossible, réessaie");
+ if(auM==="up"){if(n.length<2)return toast("Choisis un pseudo");if(p.length<8)return toast("Mot de passe : 8 caractères minimum");if(!$("#suT").checked)return toast("Confirme que tu as 18 ans ou plus");
+  busy(B,true,"Création…");const {data,error}=await SB.auth.signUp({email:e,password:p,options:{data:{pseudo:n,country:CC}}});busy(B,false,goLbl());
+  if(error)return toast(msg(error));if(data.session)return done(data.session);if(data.user&&data.user.identities&&!data.user.identities.length)return toast("Un compte existe déjà avec cet e-mail");return showCode("signup",e)}
+ if(auM==="in"){if(!p)return toast("Entre ton mot de passe");busy(B,true,"Connexion…");const {data,error}=await SB.auth.signInWithPassword({email:e,password:p});busy(B,false,goLbl());
+  if(error){if(((error.message)||"").toLowerCase().includes("not confirmed")){await SB.auth.resend({type:"signup",email:e});return showCode("signup",e)}return toast(msg(error))}return done(data.session,"Bon retour ")}
+ busy(B,true,"Envoi…");const {error}=await SB.auth.signInWithOtp({email:e,options:{shouldCreateUser:false}});busy(B,false,goLbl());if(error)return toast(msg(error));showCode("reset",e)};
+$("#suRe").onclick=async e=>{e.preventDefault();if(!SB||!suMail)return;const {error}=auK==="signup"?await SB.auth.resend({type:"signup",email:suMail}):await SB.auth.signInWithOtp({email:suMail,options:{shouldCreateUser:false}});toast(error?msg(error):"Nouveau code envoyé")};
+$("#suC").oninput=e=>{e.target.value=e.target.value.replace(/\D/g,"")};
+$("#suV").onclick=async()=>{const c=$("#suC").value,B=$("#suV");if(c.length<6)return toast("Entre le code reçu");
+ if(auK==="reset"&&$("#suNP").value.length<8)return toast("Nouveau mot de passe : 8 caractères minimum");
+ busy(B,true,"Vérification…");const {data,error}=await SB.auth.verifyOtp({email:suMail,token:c,type:auK==="signup"?"signup":"email"});
+ if(error){busy(B,false,"Valider");return toast("Code incorrect ou expiré")}
+ if(auK==="reset"){const r=await SB.auth.updateUser({password:$("#suNP").value});busy(B,false,"Valider");if(r.error)return toast(msg(r.error));return done(data.session,"Mot de passe changé · ")}
+ busy(B,false,"Valider");done(data.session)};
 const loadMe=async s=>{if(!SB)return;if(!s){const r=await SB.auth.getSession();s=r.data.session}
  if(!s){localStorage.removeItem("tz_user");member=false;st.s("member",false);render();return}
  const {data:p}=await SB.from("profiles").select("pseudo,email,premium_until,created_at").eq("id",s.user.id).maybeSingle();
@@ -529,11 +544,12 @@ const loadMe=async s=>{if(!SB)return;if(!s){const r=await SB.auth.getSession();s
  SB.rpc("touch_me").then(()=>{},()=>{})};
 setInterval(()=>{SB&&st.g("user",null)&&SB.rpc("touch_me").then(()=>{},()=>{})},120000);
 setTimeout(()=>loadMe(),0);
-const openAuth=m=>{suSet(m||"up");$("#m-signup").classList.add("open")};
+const openAuth=(m,next)=>{auNext=!!next;suSet(m||"in");$("#m-signup").classList.add("open")};
+const openPay=()=>{document.querySelectorAll(".modal").forEach(x=>x.classList.remove("open"));if(!st.g("user",null))return openAuth("up",true);$("#m-pay").classList.add("open")};
 const resize=(f,cb)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas"),z=160;c.width=c.height=z;const k=Math.max(z/im.width,z/im.height),w=im.width*k,h=im.height*k;c.getContext("2d").drawImage(im,(z-w)/2,(z-h)/2,w,h);cb(c.toDataURL("image/jpeg",.85))};im.src=r.result};r.readAsDataURL(f)};
 $("#accFile").onchange=e=>{const f=e.target.files[0];if(!f)return;resize(f,d=>{try{st.s("photo",d);toast("Photo de profil mise à jour")}catch(x){toast("Image trop lourde")}render()})};
-$("#accAv").addEventListener("click",e=>{if(!st.g("user",null)){e.preventDefault();openAuth()}});
-$("#accEdit").onclick=()=>{const u=st.g("user",null);if(!u)return openAuth();const n=prompt("Nouveau pseudo",u.n);if(n&&n.trim().length>1){u.n=n.trim().slice(0,24);st.s("user",u);render();SB&&SB.auth.getUser().then(r=>r.data.user&&SB.from("profiles").update({pseudo:u.n}).eq("id",r.data.user.id))}};
+$("#accAv").addEventListener("click",e=>{if(!st.g("user",null)){e.preventDefault();openAuth("up")}});
+$("#accEdit").onclick=()=>{const u=st.g("user",null);if(!u)return openAuth("in");const n=prompt("Nouveau pseudo",u.n);if(n&&n.trim().length>1){u.n=n.trim().slice(0,24);st.s("user",u);render();SB&&SB.auth.getUser().then(r=>r.data.user&&SB.from("profiles").update({pseudo:u.n}).eq("id",r.data.user.id))}};
 $("#logout").onclick=()=>{SB&&SB.auth.signOut();member=false;st.s("member",false);localStorage.removeItem("tz_user");localStorage.removeItem("tz_photo");render();toast("Déconnecté")};
 
 /* casino */
@@ -580,7 +596,7 @@ function renderSig(){
  $("#hist").innerHTML=H.length?H.slice(0,8).map(h=>`<div class="li"><div><b>${h.g} · ${h.s}</b><div class="mu">${new Date(h.at).toLocaleString("fr-FR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})}</div></div><span class="risk r${h.l}">${RISK[h.l].replace("RISQUE ","")}</span></div>`).join(""):`<div class="empty">Aucune position pour l'instant.</div>`;
 }
 const TIPS={duel:"Mise fixe sur le côté indiqué, jamais sur l’égalité.",andar:"Une mise, puis la pause.",steps:"Avance du nombre de pas indiqué puis encaisse, sans chercher plus loin.",hilo:"Suis la position une seule fois, puis encaisse.",keno:"Garde les mêmes numéros sur une courte série.",wheel:"Une mise fixe sur le segment indiqué.",coin:"Une seule mise par position.",thimbles:"Une seule mise, montant fixe.",dragon:"Mise fixe, jamais sur l’égalité.",poker:"Joue peu de mains, mais joue-les fort.",sicbo:"Petit ou Grand uniquement, mise fixe.",crash:"Encaisse à l'objectif, même si la courbe continue. Ne relance pas avant la fin de la pause.",mines:"Peu de cases = moins de risque. Encaisse dès que les cases suggérées sont ouvertes.",penalty:"Une seule frappe par position. Ne double pas la mise après un arrêt.",apple:"Arrête-toi au 3e étage : la difficulté augmente à chaque niveau.",dice:"Reste près de 50 % de chances : les gros multiplicateurs vident le budget.",roulette:"Les chances simples (rouge, noir, pair) sont les moins risquées.",blackjack:"Suis la stratégie de base, ne prends jamais l'assurance.",baccarat:"Le Banquier a le meilleur taux ; évite l'égalité.",slots:"Fixe un nombre de tours et une mise, et ne les change pas.",plinko:"Garde un niveau de risque faible et un nombre de billes limité."};
-$("#getSig").onclick=()=>{if(!member){$("#m-pay").classList.add("open");return}
+$("#getSig").onclick=()=>{if(!member){openPay();return}
  if($("#getSig").disabled)return;$("#getSig").disabled=true;$("#sigBody").innerHTML=`<div class="gen"><i></i><i></i><i></i></div><span class="mu">Génération de la position ${gTitle(game[1])}…</span>`;
  setTimeout(()=>{$("#getSig").disabled=false;doSig();chime()},1300)};
 const gTitle=n=>n.toLowerCase().replace(/(^|[\s-])\S/g,c=>c.toUpperCase());
@@ -627,7 +643,7 @@ const mkIco=m=>m[4]?`<span class="ico" style="background:${m[4]};color:${["#D4AF
 function renderMk(){const C=["Tous","Forex","Matières premières","Indices","Crypto","Actions"];$("#mkSeg").innerHTML=C.map(c=>`<button class="${c===mkCat?"on":""}" data-c="${c}">${c==="Matières premières"?"Matières":c}</button>`).join("");$("#mkSeg").querySelectorAll("button").forEach(b=>b.onclick=()=>{mkCat=b.dataset.c;renderMk()});
  $("#mkts").innerHTML=MK.map((m,i)=>[m,i]).filter(([m])=>mkCat==="Tous"||m[2]===mkCat).map(([m,i])=>`<div class="li tap" data-m="${i}" style="grid-template-columns:auto minmax(0,1fr) auto;cursor:pointer">${mkIco(m)}<div><b>${m[0]}</b><div class="mu">${m[1]} · ${m[2]}</div></div><span class="tag t-p">${member?"SIGNAL ›":"🔒"}</span></div>`).join("");
  $("#mkts").querySelectorAll("[data-m]").forEach(r=>r.onclick=()=>{const m=MK[+r.dataset.m];
-  if(!member){$("#m-pay").classList.add("open");return}
+  if(!member){openPay();return}
   $("#mkIco").innerHTML=m[3];$("#mkT").textContent=m[0];$("#mkN").textContent=m[1];
   $("#mkBody").innerHTML=`<div class="kv"><div><span>Direction</span><b>—</b></div><div><span>Entrée</span><b>—</b></div><div><span>Objectif</span><b>—</b></div><div><span>Stop</span><b>—</b></div></div>
    <p class="mu" style="margin-top:10px">Prochain signal ${m[0]} en préparation. Tu seras notifié dès sa publication.</p>`;
@@ -653,7 +669,7 @@ function renderParis(){
  $("#sportSeg2").innerHTML=Object.keys(SPORTS).map(k=>`<button class="${k===sp?"on":""}">${k}</button>`).join("");
  $("#sportSeg2").querySelectorAll("button").forEach(b=>b.onclick=()=>{sp=b.textContent;renderParis()});
  $("#leagues").innerHTML=SPORTS[sp].map(l=>`<div class="li tap" style="grid-template-columns:auto minmax(0,1fr) auto"><span class="fl">${l[0]}</span><div><b>${l[1]}</b><div class="mu">${member?"Prédictions publiées par l'équipe":"Prédictions du jour"}</div></div><span class="${member?"tag t-p":"mu"}">${member?"VOIR ›":"🔒"}</span></div>`).join("");
- $("#leagues").querySelectorAll(".li").forEach(r=>r.onclick=()=>{if(!member)$("#m-pay").classList.add("open")});
+ $("#leagues").querySelectorAll(".li").forEach(r=>r.onclick=()=>{if(!member)openPay()});
 }
 const LOTS=[
  ["Monde",[["🇪🇺","EuroMillions",5,50,2,12],["🇺🇸","Powerball",5,69,1,26],["🇺🇸","Mega Millions",5,70,1,24],["🇬🇧","UK Lotto",6,59,0,0],["🇫🇷","Loto",5,49,1,10],["🇪🇸","La Primitiva",6,49,0,0],["🇮🇹","SuperEnalotto",6,90,0,0],["🇨🇦","Lotto 6/49",6,49,0,0],["🇩🇪","Lotto 6aus49",6,49,0,0],["🇦🇺","Oz Lotto",7,47,0,0]]],
@@ -669,7 +685,7 @@ function renderLot(){
  $("#lottoBody").innerHTML=L.map((l,i)=>{const c=C[l[1]];return `<div class="li" style="grid-template-columns:auto minmax(0,1fr) auto"><span class="fl">${l[0]}</span><div><b>${l[1]}</b><div class="mu">${l[2]} numéros sur ${l[3]}${l[4]?` + ${l[4]} sur ${l[5]}`:""}</div>
   ${c&&member?`<div class="balls">${c.n.map(x=>`<i>${x}</i>`).join("")}${c.e.map(x=>`<i class="x">${x}</i>`).join("")}</div>`:""}</div>
   <button class="tag t-p" data-l="${i}">${member?(c?"NOUVELLE":"OBTENIR"):"🔒"}</button></div>`}).join("");
- $("#lottoBody").querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{if(!member){$("#m-pay").classList.add("open");return}
+ $("#lottoBody").querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{if(!member){openPay();return}
   const l=L[+b.dataset.l],C=st.g("lc",{});C[l[1]]={n:pick(l[2],l[3]),e:l[4]?pick(l[4],l[5]):[]};st.s("lc",C);renderLot()});
 }
 function renderRes(){
@@ -686,7 +702,7 @@ crypto:[["BTC","#f7931a","₿"],["ETH","#627eea","Ξ"],["USDT","#26a17b","₮"],
 const pmNames={MC:"Mastercard",AMEX:"Amex",Orange:"Orange Money",MTN:"MTN MoMo",Wave:"Wave",Moov:"Moov Money",Free:"Free Money","M-Pesa":"M-Pesa",Airtel:"Airtel Money",BTC:"Bitcoin",ETH:"Ethereum",USDT:"Tether",USDC:"USD Coin",SOL:"Solana",TRX:"Tron",LTC:"Litecoin",TON:"Toncoin"};
 const light=c=>["#ffcc00","#ffd200","#fff","#f3ba2f"].includes(c);
 function renderPay(){[["card","#pmCard"],["mobile","#pmMobile"],["afen","#pmAfen"],["asia","#pmAsia"],["latam","#pmLatam"],["crypto","#pmCrypto"]].forEach(([k,id])=>{$(id).innerHTML=PM[k].map(m=>`<button><i class="${k==="crypto"?"cr":""}" style="background:${m[1]};color:${light(m[1])?"#111":"#fff"}">${m[2]||m[0]}</i>${pmNames[m[0]]||m[0]}</button>`).join("");
- $(id).querySelectorAll("button").forEach(b=>b.onclick=()=>{if(!st.g("user",null)){$("#m-pay").classList.remove("open");toast("Crée ton compte d'abord");return openAuth()}$("#payNote").textContent="Paiement en cours d'activation — disponible très bientôt."})});
+ $(id).querySelectorAll("button").forEach(b=>b.onclick=()=>{if(!st.g("user",null))return openPay();$("#payNote").textContent="Paiement en cours d'activation — disponible très bientôt."})});
  $("#paySeg").querySelectorAll("button").forEach(b=>b.onclick=()=>{$("#paySeg").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))});}
 /* discipline */
 let D=st.g("disc",{b:0,g:0,n:0,lo:0,d:""});const today=new Date().toDateString();if(D.d!==today)D={...D,n:0,lo:0,d:today};
@@ -718,7 +734,7 @@ function render(){
  const U=st.g("user",null),PH=st.g("photo",null);
  $("#accIni").textContent=U?U.n[0].toUpperCase():"?";$("#accAv").style.backgroundImage=PH?`url(${PH})`:"";$("#accIni").style.opacity=PH?0:1;
  $("#accName").textContent=U?U.n:"Visiteur";$("#accMail").textContent=U?U.e:"Crée ton compte pour commencer";
- $("#accSub").textContent=member?"PREMIUM ACTIF":U?"COMPTE GRATUIT":"AUCUN COMPTE";$("#accSub").className="tag "+(member?"t-w":"t-p");$("#accEdit").textContent=U?"Modifier":"Créer";
+ $("#accSub").textContent=member?"PREMIUM ACTIF":U?"COMPTE GRATUIT":"AUCUN COMPTE";$("#accSub").className="tag "+(member?"t-w":"t-p");$("#accEdit").textContent=U?"Modifier":"Se connecter";
  $("#av").innerHTML=PH?`<img src="${PH}" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover">`:U?`<b>${U.n[0].toUpperCase()}</b>`:`<svg width="18" height="18"><use href="#i-user"/></svg>`;
  $("#logout").style.display=st.g("user",null)?"block":"none";
 }
