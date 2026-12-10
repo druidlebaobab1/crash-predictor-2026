@@ -384,9 +384,54 @@ nav .mid.act:after{display:none}
 .lb3 i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;color:#1a1205;background:radial-gradient(circle at 35% 30%,#fff6d0,#e8c25a 55%,#9a6b12);box-shadow:0 4px 10px rgba(0,0,0,.5)}
 .lb3 i.x{background:radial-gradient(circle at 35% 30%,#ffd0d0,#e84d4d 55%,#8a1010);color:#fff}
 #lottoBody .fl{font-size:26px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#16161a;border:1px solid var(--ln2)}
+
+.gpage{align-items:stretch!important;background:#050505!important}
+.gp{position:relative;width:100%;max-width:520px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom));overflow:hidden;background:#050505}
+.gph{display:flex;align-items:center;gap:10px}.gph img{width:42px;height:42px;border-radius:11px;object-fit:cover;border:1px solid rgba(212,175,55,.4)}
+.gpt{flex:1;min-width:0}.gpt b{display:block;font-size:17px;font-weight:800;line-height:1.1}.gpt span{font-size:11.5px;color:var(--mu)}
+.xb{width:30px;height:30px;flex:none;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid var(--ln2);color:#d9d4ca;font-size:17px;line-height:1;display:grid;place-items:center}
+.stage{position:relative;flex:1;min-height:0;border-radius:20px;overflow:hidden;border:1px solid rgba(212,175,55,.25);background:#0a0a0c}
+.stbg{position:absolute;inset:0;background:center/cover;opacity:.55;transition:opacity .4s}
+.stage.cr .stbg{opacity:.16;filter:blur(2px)}
+.stage:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.1) 40%,rgba(0,0,0,.85));pointer-events:none}
+#stCv{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.stsp{position:absolute;left:0;top:0;width:60px;height:60px;border-radius:50%;object-fit:cover;border:2px solid #ffe08a;box-shadow:0 0 22px rgba(255,200,80,.6);opacity:0;z-index:2}
+.stmul{position:absolute;left:0;right:0;top:16%;text-align:center;font-size:clamp(48px,15vw,72px);font-weight:900;letter-spacing:-1px;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.8);z-index:2}
+.stmul.ok{color:var(--ok)}
+.stc{position:absolute;left:12px;right:12px;bottom:12px;z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:rgba(10,10,12,.72);backdrop-filter:blur(10px);border:1px solid rgba(212,175,55,.3);border-radius:16px;padding:12px}
+.stc:empty{display:none!important}
+.stc .x{font-size:34px}.stc .x.sm{font-size:22px}
+.gst{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gst div{background:var(--p1);border:1px solid var(--ln);border-radius:14px;padding:8px 12px}.gst span{display:block;font-size:10.5px;color:var(--mu);font-weight:700}.gst b{font-size:16px}
+.gtip{font-size:12px;color:#cfcac2;line-height:1.35;margin:0}.gtip b{color:var(--g1)}
+.aux2{width:30px!important;height:30px!important;font-size:17px!important;flex:none;align-self:flex-start;display:grid;place-items:center;padding:0}
+
+.aban{border-radius:18px;padding:16px;background:linear-gradient(135deg,rgba(212,175,55,.18),rgba(0,0,0,.2)),url(img/u-results.jpg) center/cover;border:1px solid rgba(212,175,55,.35)}
+.aban h2{font-size:22px;margin:8px 0 4px}.aban p{font-size:12.5px;color:#d9d4ca;margin:0}
+#acad{display:flex;flex-direction:column;gap:8px}
+.ac{background:var(--p1);border:1px solid var(--ln);border-radius:16px;overflow:hidden}
+.ac summary{list-style:none;display:flex;gap:12px;align-items:center;padding:12px 14px;cursor:pointer}.ac summary::-webkit-details-marker{display:none}
+.ac summary i{font-style:normal;font-weight:900;font-size:13px;color:#140d03;background:var(--gold);border-radius:10px;width:34px;height:34px;display:grid;place-items:center;flex:none}
+.ac summary b{display:block;font-size:14.5px}.ac summary span{font-size:11.5px;color:var(--mu)}
+.ac[open]{border-color:rgba(212,175,55,.4)}
+.acb{padding:0 14px 14px;font-size:13.5px;line-height:1.6;color:#d9d4ca}.acb p{margin:0 0 10px}.acb b{color:#fff}
+#v-home,#v-account{overflow:hidden!important;overscroll-behavior:none;touch-action:manipulation}
+#v-home{gap:8px!important;padding-bottom:8px!important}
+#v-home .hero{flex:1.15 1 0;height:auto!important;min-height:150px!important}
+#v-home .cats{flex:2 1 0;grid-template-rows:1fr 1fr;min-height:0}
+#v-home .cat{height:auto!important}
+#v-home>p{padding:0 10px 2px!important;margin:0}
+#v-account{gap:10px!important}
+.subx{display:flex;flex-direction:column;gap:6px}.subx .rw{display:flex;justify-content:space-between;align-items:baseline}.subx .dl{font-size:30px;font-weight:900;color:var(--g1)}.subx .bar{height:8px}
+.gt .pv-betclic{background:#e30613}.gt .pv-1win{background:#1b4dd8}.gt .pv-1xbet{background:#0a3d7a}
+
+body.onhome .fab{display:none!important}
+#subCard.goldc{background:linear-gradient(135deg,#1b160a,#0c0c0d)!important;border:1px solid rgba(212,175,55,.45)!important;color:var(--tx)!important}
+#subCard .k{color:var(--g1)!important}#subCard .mu{color:var(--mu)!important}
+#subBar{background:var(--gold);height:100%;border-radius:8px}#subCard .bar{background:rgba(255,255,255,.08);border-radius:8px;overflow:hidden}
+#m-pay{align-items:stretch}#m-pay .sheet{max-width:520px;height:100dvh;max-height:none!important;border-radius:0;border:0;padding-top:calc(16px + env(safe-area-inset-top))}
 </style>
 </head>
-<body>
+<body class="onhome">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <defs>
   <linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9CB66"/><stop offset=".5" stop-color="#D4AF37"/><stop offset="1" stop-color="#B08D2B"/></linearGradient>
@@ -450,7 +495,7 @@ nav .mid.act:after{display:none}
     <div class="cta2"><button class="btn" data-open="pay">Débloquer dès 10 $</button><button class="btn dk" data-go="casino">Les jeux</button></div>
    </div>
    <div class="cats">
-    <button class="cat" data-go="casino" style="background-image:url(img/u-casino.jpg)"><i class="lk"><img src="img/lock.svg" alt="">PREMIUM</i><b>Casino</b><span>114 jeux · Aviator, Lucky Jet</span></button>
+    <button class="cat" data-go="casino" style="background-image:url(img/u-casino.jpg)"><i class="lk"><img src="img/lock.svg" alt="">PREMIUM</i><b>Casino</b><span>120 jeux · 1win, 1xBet, Betclic</span></button>
     <button class="cat" data-go="paris" style="background-image:url(img/u-paris.jpg)"><i class="lk"><img src="img/lock.svg" alt="">PREMIUM</i><b>Paris sportifs</b><span>Coupon du jour</span></button>
     <button class="cat" data-go="lotto" style="background-image:url(img/u-lotto.jpg)"><i class="lk"><img src="img/lock.svg" alt="">PREMIUM</i><b>Loterie</b><span>Numéros par pays</span></button>
     <button class="cat" data-go="trading" style="background-image:url(img/u-trading.jpg)"><i class="lk"><img src="img/lock.svg" alt="">PREMIUM</i><b>Trading</b><span>Crypto, forex, or</span></button>
@@ -459,7 +504,7 @@ nav .mid.act:after{display:none}
     <button class="tile" data-go="results"><svg><use href="#i-check"/></svg>Résultats</button>
     <button class="tile" data-go="tools"><svg><use href="#i-calc"/></svg>Outils</button>
     <button class="tile" data-go="academy"><svg><use href="#i-book"/></svg>Académie</button>
-    <button class="tile" id="shareBtn"><svg><use href="#i-share"/></svg>Partager</button>
+    <button class="tile" onclick="document.getElementById('tChat').click()"><svg><use href="#i-sup"/></svg>Support</button><button id="shareBtn" hidden></button>
    </div>
    <p class="mu" style="font-size:10.5px;text-align:center;padding:0 10px 80px">Réservé aux 18 ans et plus. Les signaux sont des analyses : aucun gain n'est garanti. Joue avec modération.</p>
    <div id="homeAna" hidden></div>
@@ -482,7 +527,7 @@ nav .mid.act:after{display:none}
 
   <!-- CASINO -->
   <section class="view" id="v-casino">
-   <div class="gf"><div class="ttl"><h2>Casino</h2><span id="gCount">114 jeux</span></div><label class="gs"><svg><use href="#i-search"/></svg><input id="gq" placeholder="Rechercher un jeu : Aviator, Mines…" autocomplete="off"></label><div class="gch" id="gch"></div></div>
+   <div class="gf"><div class="ttl"><h2>Casino</h2><span id="gCount">120 jeux</span></div><label class="gs"><svg><use href="#i-search"/></svg><input id="gq" placeholder="Rechercher un jeu : Aviator, Mines…" autocomplete="off"></label><div class="gch" id="gch"></div></div>
    <div class="ggrid" id="games"></div>
    
    <div class="ttl"><h2 style="font-size:18px">Mon historique</h2><span>Sur cet appareil</span></div>
@@ -540,7 +585,7 @@ nav .mid.act:after{display:none}
 
   <!-- ACADEMIE -->
   <section class="view" id="v-academy">
-   <div class="ttl"><h2>Académie</h2><span>Les règles des joueurs qui durent</span></div>
+   <div class="aban"><span class="bdg2">ACCÈS GRATUIT</span><h2>Académie OVOFA</h2><p>12 chapitres pour jouer avec méthode : capital, jeux Crash, Mines, roulette, paris, combinés, loterie et trading.</p></div>
    <div class="list" id="acad"></div>
   </section>
 
@@ -548,9 +593,11 @@ nav .mid.act:after{display:none}
   <section class="view" id="v-account">
    <div class="card prof"><label class="pav" id="accAv"><span id="accIni"><svg><use href="#i-person"/></svg></span><i><svg><use href="#i-cam"/></svg></i><input type="file" accept="image/*" id="accFile" hidden></label>
     <div style="min-width:0;flex:1"><b id="accName" style="font-size:18px">Visiteur</b><div class="mu" id="accMail"></div><span class="tag" id="accSub">Aucun compte</span></div><button class="btn dk sm" id="accEdit" style="width:auto;padding:8px 12px">Modifier</button></div>
-   <div class="goldc" id="subCard" style="padding:16px">
-    <div class="k">Mon abonnement</div><div class="v" style="font-size:24px;margin-bottom:8px" id="subState">Premium</div>
-    <div class="split"><div>Formule<b id="subPlan">Essentiel</b></div><div style="text-align:right">Renouvellement<b id="subDate">—</b></div></div>
+   <div class="goldc subx" id="subCard" style="padding:14px 16px">
+    <div class="rw"><div class="k">Mon abonnement · <span id="subPlan">Essentiel</span></div><span class="tag t-w" id="subState">ACTIF</span></div>
+    <div class="rw"><span class="dl" id="subLeft">30 j</span><span class="mu" style="font-size:12px">jusqu'au <b id="subDate" style="color:#fff">—</b></span></div>
+    <div class="bar"><div id="subBar" style="width:100%"></div></div>
+    <span class="mu" style="font-size:11.5px" id="subHint">Chaque jour compte : renouvelle avant la fin pour garder tes signaux.</span>
    </div>
    <div class="g3">
     <button class="tile" data-go="discipline"><svg><use href="#i-shield"/></svg>Discipline</button>
@@ -617,24 +664,18 @@ nav .mid.act:after{display:none}
  <div class="ptab" id="payTab"><button class="on" data-t="crypto">Crypto</button><button data-t="mobile">Mobile Money</button><button data-t="card">Carte</button></div>
  <div class="pmx" id="payM"></div>
  <button class="pmore" id="payMore"></button>
- <div class="secure"><span>🔒 Paiement sécurisé</span><span>⚡ Activation rapide</span><span>↺ Sans engagement</span></div>
+ <div class="secure"><span><img class="lki" src="img/lock.svg" alt="">Paiement sécurisé</span><span>⚡ Activation rapide</span><span>↺ Sans engagement</span></div>
  </div>
  <div id="payS2" style="display:none"></div>
 </div></div>
-<div class="modal gmod" id="m-game"><div class="sheet"><div class="gmh"><img id="gmImg" alt=""><div><b id="gmName"></b><div class="mu" id="gmCat"></div></div><button class="aux2" data-close aria-label="Fermer">×</button></div><div class="card" id="sigCard">
-    <div class="row"><b id="gName" style="font-size:16px"></b><span style="margin-left:auto" id="gRisk"></span></div>
-    <div class="sig" id="sigBody"></div>
-    <div id="cd" style="display:none;margin-bottom:14px">
-     <div class="row mu"><svg width="16" height="16"><use href="#i-clock"/></svg><span>Prochaine position</span><b style="margin-left:auto;color:var(--tx)" id="cdT"></b></div>
-     <div class="bar" style="margin-top:8px"><div id="cdB"></div></div>
-    </div>
-    <button class="btn" id="getSig">Obtenir ma position</button>
-   </div>
-   <div class="g2">
-    <div class="stat"><span class="lbl">Délai de sécurité</span><span class="n" id="coolTxt">30 min</span></div>
-    <div class="stat"><span class="lbl">Positions aujourd'hui</span><span class="n" id="posToday">0</span></div>
-   </div>
-   <div class="card"><span class="lbl">CONSEIL · <span id="tipGame"></span></span><p style="margin-top:6px;font-size:14px" id="tipTxt"></p></div></div></div>
+<div class="modal gpage" id="m-game"><div class="gp" id="sigCard">
+ <div class="gph"><button class="xb" data-close aria-label="Retour">‹</button><img id="gmImg" alt=""><div class="gpt"><b id="gmName"></b><span id="gmCat"></span></div><span id="gRisk"></span><button class="xb" data-close aria-label="Fermer">×</button></div>
+ <div class="stage" id="stage"><div class="stbg" id="stBg"></div><canvas id="stCv"></canvas><img class="stsp" id="stSp" alt=""><div class="stmul" id="stMul"></div><div class="stc" id="sigBody"></div><b id="gName" hidden></b></div>
+ <div id="cd" style="display:none"><div class="row mu"><svg width="16" height="16"><use href="#i-clock"/></svg><span>Prochaine position dans</span><b style="margin-left:auto;color:var(--tx)" id="cdT"></b></div><div class="bar" style="margin-top:6px"><div id="cdB"></div></div></div>
+ <button class="btn" id="getSig">Obtenir ma position</button>
+ <div class="gst"><div><span>Délai de sécurité</span><b id="coolTxt">30 min</b></div><div><span>Positions aujourd'hui</span><b id="posToday">0</b></div></div>
+ <p class="gtip"><b>Conseil · <span id="tipGame"></span></b> <span id="tipTxt"></span></p>
+</div></div>
 <div class="modal" id="m-notif"><div class="sheet"><h3>Notifications</h3><div class="list" id="notifList"></div><button class="btn dk" data-close>Fermer</button></div></div>
 <div class="modal" id="m-mkt"><div class="sheet">
  <div class="row"><span class="ico" id="mkIco"></span><div><h3 id="mkT"></h3><div class="mu" id="mkN"></div></div></div>
@@ -672,7 +713,7 @@ $("#wm").innerHTML=$("#wm2").innerHTML=CFG.name.toUpperCase().replace(/^(...)/,"
 setTimeout(()=>$("#splash").classList.add("out"),1700);
 document.querySelectorAll(".bn").forEach(e=>e.textContent=CFG.name);
 
-function go(v){document.querySelectorAll(".view").forEach(e=>e.classList.toggle("act",e.id==="v-"+v));
+function go(v){document.body.classList.toggle("onhome",v==="home");document.querySelectorAll(".view").forEach(e=>e.classList.toggle("act",e.id==="v-"+v));
  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("act",b.dataset.go===v));}
 document.addEventListener("click",e=>{
  const g=e.target.closest("[data-go]");if(g){go(g.dataset.go);return}
@@ -746,11 +787,11 @@ $("#accEdit").onclick=()=>{const u=st.g("user",null);if(!u)return openAuth("in")
 $("#logout").onclick=()=>{$("#admBtn").style.display="none";SB&&SB.auth.signOut();member=false;st.s("member",false);localStorage.removeItem("tz_user");localStorage.removeItem("tz_photo");render();toast("Déconnecté")};
 
 /* casino */
-const GAMES=[["luckyjet", "LUCKY JET", "crash", "crash", "1win"], ["aviator", "AVIATOR", "crash", "crash", ""], ["rocketqueen1w", "ROCKET QUEEN", "crash", "crash", "1win"], ["crash1x", "CRASH", "crash", "crash", "1xbet"], ["chicken", "CHICKEN ROAD", "steps", "mini", ""], ["applefortune", "APPLE OF FORTUNE", "apple", "mini", "1xbet"], ["speedncash", "SPEED N CASH", "crash", "crash", "1win"], ["underover7", "UNDER AND OVER 7", "dice", "mini", "1xbet"], ["rocketx", "ROCKET X", "crash", "crash", "1win"], ["mines1w", "MINES", "mines", "mini", "1win"], ["spaceman", "SPACEMAN", "crash", "crash", ""], ["crystal", "CRYSTAL", "slots", "slots", "1xbet"], ["bookofdead", "BOOK OF DEAD", "slot", "slots", "betclic"], ["starlight", "STARLIGHT PRINCESS", "slot", "slots", "betclic"], ["wanteddead", "WANTED DEAD OR A WILD", "slot", "slots", "betclic"], ["lebandit", "LE BANDIT", "slot", "slots", "betclic"], ["coinflip", "COINFLIP", "coin", "mini", "1win"], ["crashpoint", "CRASH POINT", "crash", "crash", "1xbet"], ["limbo1w", "LIMBO", "crash", "mini", "1win"], ["jetx", "JETX", "crash", "crash", ""], ["crash1w", "CRASH", "crash", "crash", "1win"], ["luckyroad", "LUCKY ROAD", "steps", "mini", "1win"], ["burninghot", "BURNING HOT", "slots", "slots", "1xbet"], ["aviamasters", "AVIAMASTERS", "crash", "crash", ""], ["dice1w", "DICE", "dice", "mini", "1win"], ["towers", "TOWERS", "steps", "mini", "1win"], ["penalty1w", "PENALTY", "penalty", "mini", "1win"], ["crazytime", "CRAZY TIME", "wheel", "live", ""], ["minesclassic", "MINES CLASSIC", "mines", "mini", "1win"], ["cryptomines", "CRYPTO MINES", "mines", "mini", "1win"], ["twentyone", "21", "blackjack", "live", "1xbet"], ["sweetbonanza", "SWEET BONANZA", "slots", "slots", ""], ["solitaire", "SOLITAIRE", "poker", "mini", "1xbet"], ["westernslot", "WESTERN SLOT", "slots", "slots", "1xbet"], ["midgardzombies", "MIDGARD ZOMBIES", "slots", "slots", "1xbet"], ["gatesolympus", "GATES OF OLYMPUS", "slots", "slots", ""], ["vampirecurse", "VAMPIRE CURSE", "slots", "slots", "1xbet"], ["gemsodyssey", "GEMS ODYSSEY", "slots", "slots", "1xbet"], ["spinandwin", "SPIN AND WIN", "wheel", "slots", "1xbet"], ["zeppelin", "ZEPPELIN", "crash", "crash", ""], ["lasvegas", "LAS VEGAS", "slots", "slots", "1xbet"], ["mayantomb", "MAYAN TOMB", "slots", "slots", "1xbet"], ["scratchcard", "SCRATCH CARD", "slots", "mini", "1xbet"], ["lightroul", "LIGHTNING ROULETTE", "roulette", "live", ""], ["volcanogold", "VOLCANO GOLD", "slots", "slots", "1xbet"], ["indianpoker", "INDIAN POKER", "poker", "live", "1xbet"], ["wildheist", "WILD HEIST SHOWDOWN", "slots", "slots", "1xbet"], ["monopoly", "MONOPOLY LIVE", "wheel", "live", ""], ["fruitcocktail", "FRUIT COCKTAIL", "slots", "slots", "1xbet"], ["gemsmines", "GEMS & MINES", "mines", "mini", "1xbet"], ["kamikaze", "KAMIKAZE", "crash", "crash", "1xbet"], ["fortunetiger", "FORTUNE TIGER", "slots", "slots", ""], ["stormcoin", "STORM COIN DELUXE", "slots", "slots", "1xbet"], ["buffalocoin", "BUFFALO COIN FEVER", "slots", "slots", "1xbet"], ["goal1x", "GOAL!", "duel", "mini", "1xbet"], ["sugarrush", "SUGAR RUSH", "slots", "slots", ""], ["respinslot", "RESPIN SLOT", "slots", "slots", "1xbet"], ["zombiecrash", "ZOMBIE CRASH", "crash", "crash", "1xbet"], ["redrocket", "RED ROCKET CRASH", "crash", "crash", "1xbet"], ["bigbasssplash", "BIG BASS SPLASH", "slots", "slots", ""], ["blackjack1w", "BLACKJACK", "blackjack", "live", "1win"], ["cashgirls", "CASH GIRLS", "wheel", "live", "1win"], ["cryptomerge", "CRYPTO MERGE", "slots", "mini", "1win"], ["aviatrix", "AVIATRIX", "crash", "crash", ""], ["hilo1w", "HILO", "hilo", "mini", "1win"], ["keno1w", "KENO", "keno", "mini", "1win"], ["plinko1w", "PLINKO", "plinko", "mini", "1win"], ["spacexy", "SPACE XY", "crash", "crash", ""], ["poker1w", "POKER", "poker", "live", "1win"], ["instantdouble", "INSTANT DOUBLE", "wheel", "mini", "1win"], ["crownanchor", "CROWN & ANCHOR", "dice", "live", "1xbet"], ["wildwestgold", "WILD WEST GOLD", "slots", "slots", ""], ["wonderland", "WONDERLAND", "slots", "slots", "1xbet"], ["battleroyale", "BATTLE ROYALE", "slots", "slots", "1xbet"], ["sharpshooter", "SHARP SHOOTER", "dice", "mini", "1xbet"], ["andarbahar", "ANDAR BAHAR", "andar", "live", ""], ["piratechest", "PIRATE CHEST", "thimbles", "mini", "1xbet"], ["poseidon", "POSEIDON", "slots", "slots", "1xbet"], ["island", "ISLAND", "slots", "mini", "1xbet"], ["funkytime", "FUNKY TIME", "wheel", "live", ""], ["sherlock", "SHERLOCK'S SECRET", "slots", "slots", "1xbet"], ["kingsmove", "KING'S MOVE", "slots", "mini", "1xbet"], ["shootouts", "SHOOTOUTS", "penalty", "mini", "1xbet"], ["roulette", "ROULETTE", "roulette", "live", ""], ["ufosheep", "UFO SHEEP DEFENDER", "slots", "mini", "1xbet"], ["eggcatcher", "EGG CATCHER", "steps", "mini", "1xbet"], ["headsortails", "HEADS OR TAILS", "coin", "mini", "1xbet"], ["baccarat", "BACCARAT", "baccarat", "live", ""], ["fivedicepoker", "FIVE DICE POKER", "dice", "mini", "1xbet"], ["muffins", "MUFFINS", "slots", "slots", "1xbet"], ["treasurefright", "TREASURE FRIGHT", "slots", "slots", "1xbet"], ["dragon", "DRAGON TIGER", "dragon", "live", ""], ["circuspoker", "CIRCUS POKER", "poker", "mini", "1xbet"], ["footballcup", "FOOTBALL CUP", "slots", "mini", "1xbet"], ["fortune18", "FORTUNE 18", "slots", "slots", "1xbet"], ["fstudio", "FOOTBALL STUDIO", "duel", "live", ""], ["russianroulette", "RUSSIAN ROULETTE", "coin", "mini", "1xbet"], ["fishing", "FISHING", "slots", "slots", "1xbet"], ["treasuretomb", "TREASURE TOMB", "slots", "slots", "1xbet"], ["lightdice", "LIGHTNING DICE", "dice", "live", ""], ["royalhilo", "ROYAL HI-LO", "hilo", "mini", "1xbet"], ["texas", "TEXAS", "poker", "live", "1xbet"], ["starlotto", "STAR LOTTO", "keno", "mini", "1xbet"], ["megawheel", "MEGA WHEEL", "wheel", "live", ""], ["flipcard", "FLIP CARD", "hilo", "mini", "1xbet"], ["minesweeper", "MINESWEEPER", "mines", "mini", "1xbet"], ["nervesofsteel", "NERVES OF STEEL", "slots", "mini", "1xbet"], ["bigbass", "BIG BASS BONANZA", "slots", "slots", ""], ["guesswhichhand", "GUESS WHICH HAND", "thimbles", "mini", "1xbet"], ["jetx3", "JETX3", "crash", "crash", ""], ["chicken2", "CHICKEN ROAD 2", "steps", "mini", ""], ["balloon", "BALLOON", "crash", "crash", ""], ["sicbo", "SIC BO", "sicbo", "live", ""], ["fortuneox", "FORTUNE OX", "slots", "slots", ""]];
+const GAMES=[["luckyjet", "LUCKY JET", "crash", "crash", "1win"], ["aviator", "AVIATOR", "crash", "crash", ""], ["crash1x", "CRASH", "crash", "crash", "1xbet"], ["bookofdead", "BOOK OF DEAD", "slot", "slots", "betclic"], ["sweetbonanza", "SWEET BONANZA", "slots", "slots", "betclic"], ["rocketqueen1w", "ROCKET QUEEN", "crash", "crash", "1win"], ["chicken", "CHICKEN ROAD", "steps", "mini", ""], ["applefortune", "APPLE OF FORTUNE", "apple", "mini", "1xbet"], ["gatesolympus", "GATES OF OLYMPUS", "slots", "slots", "betclic"], ["speedncash", "SPEED N CASH", "crash", "crash", "1win"], ["underover7", "UNDER AND OVER 7", "dice", "mini", "1xbet"], ["starlight", "STARLIGHT PRINCESS", "slot", "slots", "betclic"], ["crazytime", "CRAZY TIME", "wheel", "live", "betclic"], ["rocketx", "ROCKET X", "crash", "crash", "1win"], ["spaceman", "SPACEMAN", "crash", "crash", ""], ["wanteddead", "WANTED DEAD OR A WILD", "slot", "slots", "betclic"], ["mines1w", "MINES", "mines", "mini", "1win"], ["crystal", "CRYSTAL", "slots", "slots", "1xbet"], ["lebandit", "LE BANDIT", "slot", "slots", "betclic"], ["wolfgold", "WOLF GOLD", "slot", "slots", "betclic"], ["jetx", "JETX", "crash", "crash", ""], ["doghouse", "THE DOG HOUSE", "slot", "slots", "betclic"], ["lightroul", "LIGHTNING ROULETTE", "roulette", "live", ""], ["fruitparty", "FRUIT PARTY", "slot", "slots", "betclic"], ["coinflip", "COINFLIP", "coin", "mini", "1win"], ["crashpoint", "CRASH POINT", "crash", "crash", "1xbet"], ["limbo1w", "LIMBO", "crash", "mini", "1win"], ["crash1w", "CRASH", "crash", "crash", "1win"], ["luckyroad", "LUCKY ROAD", "steps", "mini", "1win"], ["burninghot", "BURNING HOT", "slots", "slots", "1xbet"], ["starburst", "STARBURST", "slot", "slots", "betclic"], ["aviamasters", "AVIAMASTERS", "crash", "crash", ""], ["dice1w", "DICE", "dice", "mini", "1win"], ["towers", "TOWERS", "steps", "mini", "1win"], ["penalty1w", "PENALTY", "penalty", "mini", "1win"], ["minesclassic", "MINES CLASSIC", "mines", "mini", "1win"], ["cryptomines", "CRYPTO MINES", "mines", "mini", "1win"], ["twentyone", "21", "blackjack", "live", "1xbet"], ["solitaire", "SOLITAIRE", "poker", "mini", "1xbet"], ["gonzo", "GONZO'S QUEST", "slot", "slots", "betclic"], ["westernslot", "WESTERN SLOT", "slots", "slots", "1xbet"], ["midgardzombies", "MIDGARD ZOMBIES", "slots", "slots", "1xbet"], ["vampirecurse", "VAMPIRE CURSE", "slots", "slots", "1xbet"], ["gemsodyssey", "GEMS ODYSSEY", "slots", "slots", "1xbet"], ["spinandwin", "SPIN AND WIN", "wheel", "slots", "1xbet"], ["zeppelin", "ZEPPELIN", "crash", "crash", ""], ["lasvegas", "LAS VEGAS", "slots", "slots", "1xbet"], ["mayantomb", "MAYAN TOMB", "slots", "slots", "1xbet"], ["reactoonz", "REACTOONZ", "slot", "slots", "betclic"], ["scratchcard", "SCRATCH CARD", "slots", "mini", "1xbet"], ["volcanogold", "VOLCANO GOLD", "slots", "slots", "1xbet"], ["indianpoker", "INDIAN POKER", "poker", "live", "1xbet"], ["wildheist", "WILD HEIST SHOWDOWN", "slots", "slots", "1xbet"], ["monopoly", "MONOPOLY LIVE", "wheel", "live", ""], ["fruitcocktail", "FRUIT COCKTAIL", "slots", "slots", "1xbet"], ["gemsmines", "GEMS & MINES", "mines", "mini", "1xbet"], ["kamikaze", "KAMIKAZE", "crash", "crash", "1xbet"], ["fortunetiger", "FORTUNE TIGER", "slots", "slots", ""], ["stormcoin", "STORM COIN DELUXE", "slots", "slots", "1xbet"], ["buffalocoin", "BUFFALO COIN FEVER", "slots", "slots", "1xbet"], ["goal1x", "GOAL!", "duel", "mini", "1xbet"], ["sugarrush", "SUGAR RUSH", "slots", "slots", ""], ["respinslot", "RESPIN SLOT", "slots", "slots", "1xbet"], ["zombiecrash", "ZOMBIE CRASH", "crash", "crash", "1xbet"], ["redrocket", "RED ROCKET CRASH", "crash", "crash", "1xbet"], ["bigbasssplash", "BIG BASS SPLASH", "slots", "slots", ""], ["blackjack1w", "BLACKJACK", "blackjack", "live", "1win"], ["cashgirls", "CASH GIRLS", "wheel", "live", "1win"], ["cryptomerge", "CRYPTO MERGE", "slots", "mini", "1win"], ["aviatrix", "AVIATRIX", "crash", "crash", ""], ["hilo1w", "HILO", "hilo", "mini", "1win"], ["keno1w", "KENO", "keno", "mini", "1win"], ["plinko1w", "PLINKO", "plinko", "mini", "1win"], ["spacexy", "SPACE XY", "crash", "crash", ""], ["poker1w", "POKER", "poker", "live", "1win"], ["instantdouble", "INSTANT DOUBLE", "wheel", "mini", "1win"], ["crownanchor", "CROWN & ANCHOR", "dice", "live", "1xbet"], ["wildwestgold", "WILD WEST GOLD", "slots", "slots", ""], ["wonderland", "WONDERLAND", "slots", "slots", "1xbet"], ["battleroyale", "BATTLE ROYALE", "slots", "slots", "1xbet"], ["sharpshooter", "SHARP SHOOTER", "dice", "mini", "1xbet"], ["andarbahar", "ANDAR BAHAR", "andar", "live", ""], ["piratechest", "PIRATE CHEST", "thimbles", "mini", "1xbet"], ["poseidon", "POSEIDON", "slots", "slots", "1xbet"], ["island", "ISLAND", "slots", "mini", "1xbet"], ["funkytime", "FUNKY TIME", "wheel", "live", ""], ["sherlock", "SHERLOCK'S SECRET", "slots", "slots", "1xbet"], ["kingsmove", "KING'S MOVE", "slots", "mini", "1xbet"], ["shootouts", "SHOOTOUTS", "penalty", "mini", "1xbet"], ["roulette", "ROULETTE", "roulette", "live", ""], ["ufosheep", "UFO SHEEP DEFENDER", "slots", "mini", "1xbet"], ["eggcatcher", "EGG CATCHER", "steps", "mini", "1xbet"], ["headsortails", "HEADS OR TAILS", "coin", "mini", "1xbet"], ["baccarat", "BACCARAT", "baccarat", "live", ""], ["fivedicepoker", "FIVE DICE POKER", "dice", "mini", "1xbet"], ["muffins", "MUFFINS", "slots", "slots", "1xbet"], ["treasurefright", "TREASURE FRIGHT", "slots", "slots", "1xbet"], ["dragon", "DRAGON TIGER", "dragon", "live", ""], ["circuspoker", "CIRCUS POKER", "poker", "mini", "1xbet"], ["footballcup", "FOOTBALL CUP", "slots", "mini", "1xbet"], ["fortune18", "FORTUNE 18", "slots", "slots", "1xbet"], ["fstudio", "FOOTBALL STUDIO", "duel", "live", ""], ["russianroulette", "RUSSIAN ROULETTE", "coin", "mini", "1xbet"], ["fishing", "FISHING", "slots", "slots", "1xbet"], ["treasuretomb", "TREASURE TOMB", "slots", "slots", "1xbet"], ["lightdice", "LIGHTNING DICE", "dice", "live", ""], ["royalhilo", "ROYAL HI-LO", "hilo", "mini", "1xbet"], ["texas", "TEXAS", "poker", "live", "1xbet"], ["starlotto", "STAR LOTTO", "keno", "mini", "1xbet"], ["megawheel", "MEGA WHEEL", "wheel", "live", ""], ["flipcard", "FLIP CARD", "hilo", "mini", "1xbet"], ["minesweeper", "MINESWEEPER", "mines", "mini", "1xbet"], ["nervesofsteel", "NERVES OF STEEL", "slots", "mini", "1xbet"], ["bigbass", "BIG BASS BONANZA", "slots", "slots", ""], ["guesswhichhand", "GUESS WHICH HAND", "thimbles", "mini", "1xbet"], ["jetx3", "JETX3", "crash", "crash", ""], ["chicken2", "CHICKEN ROAD 2", "steps", "mini", ""], ["balloon", "BALLOON", "crash", "crash", ""], ["sicbo", "SIC BO", "sicbo", "live", ""], ["fortuneox", "FORTUNE OX", "slots", "slots", ""]];
 let game=GAMES[0];
 const RISK=["RISQUE FAIBLE","RISQUE MOYEN","RISQUE ÉLEVÉ"];
 const CATN={crash:"Crash",mini:"Mini-jeu",live:"Live & tables",slots:"Machine à sous"};
-const emb=(g,i)=>`<button class="gw" data-g="${g[0]}"><span class="gt ${g[1].length>14?"l2":g[1].length>9?"l1":""}"><img src="img/g/${g[0]}.jpg" alt="${g[1]}" loading="lazy">${g[4]?`<span class="pv">${g[4].toUpperCase()}</span>`:""}<b>${g[1]}</b>${i<6?'<span class="hot">🔥 TOP</span>':""}</span><span class="gnm">${g[1].toLowerCase()}</span><span class="gsb">${CATN[g[3]]||"Casino"}</span></button>`;
+const emb=(g,i)=>`<button class="gw" data-g="${g[0]}"><span class="gt ${g[1].length>14?"l2":g[1].length>9?"l1":""}"><img src="img/g/${g[0]}.jpg" alt="${g[1]}" loading="lazy">${g[4]?`<span class="pv pv-${g[4]}">${g[4].toUpperCase()}</span>`:""}<b>${g[1]}</b>${i<6?'<span class="hot">🔥 TOP</span>':""}</span><span class="gnm">${g[1].toLowerCase()}</span><span class="gsb">${CATN[g[3]]||"Casino"}</span></button>`;
 const GCAT=[["all","Tous"],["crash","Crash"],["mini","Mini-jeux"],["live","Live & tables"],["slots","Machines à sous"]];let gcat="all";
 function pos(t){const R=Math.random;
  if(t==="duel"){return{l:0,h:`<span class="mu">Miser sur</span><span class="x sm">${R()<.5?"Domicile":"Extérieur"}</span><span class="mu">Jamais sur l’égalité</span>`}}
@@ -790,21 +831,23 @@ function renderSig(){
  const p=st.g("p_"+game[0],null);
  $("#gName").textContent="Ta position";$("#gmImg").src="img/g/"+game[0]+".jpg";$("#gmName").textContent=gTitle(game[1]);$("#gmCat").textContent=(GCAT.find(c=>c[0]===game[3])||["",""])[1];$("#coolTxt").textContent=CFG.cool?CFG.cool+" min":"Aucun";
  $("#gRisk").innerHTML=p?`<span class="risk r${p.l}">${RISK[p.l]}</span>`:"";
- $("#sigBody").innerHTML=p?p.h:`<span class="mu">Prêt quand tu l'es.<br>Une position, puis une pause de ${CFG.cool} minutes.</span>`;
- $("#sigCard").classList.toggle("locked",!member);tick();
+ $("#stBg").style.backgroundImage=`url(img/g/${game[0]}.jpg)`;$("#stSp").src="img/g/"+game[0]+".jpg";
+ const cr=game[2]==="crash";$("#stage").className="stage"+(cr?" cr":"")+(p?" has":"");
+ if(cr&&p){const tg=parseFloat((p.h.match(/×([\d.]+)/)||[0,2])[1]);$("#sigBody").innerHTML="";flyAnim(tg,p.fresh,p.h);if(p.fresh){p.fresh=0;st.s("p_"+game[0],p)}}
+ else{stopFly();$("#stMul").textContent="";$("#sigBody").innerHTML=p?p.h:`<span class="mu">Prêt quand tu l'es.</span><span class="x sm">${gTitle(game[1])}</span><span class="mu">Touche « Obtenir ma position »</span>`}
+ tick();
  $("#tipGame").textContent=game[1];$("#tipTxt").textContent=TIPS[game[2]];
  const H=st.g("hist",[]);
  $("#hist").innerHTML=H.length?H.slice(0,8).map(h=>`<div class="li"><div><b>${h.g} · ${h.s}</b><div class="mu">${new Date(h.at).toLocaleString("fr-FR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})}</div></div><span class="risk r${h.l}">${RISK[h.l].replace("RISQUE ","")}</span></div>`).join(""):`<div class="empty">Aucune position pour l'instant.</div>`;
 }
 const TIPS={duel:"Mise fixe sur le côté indiqué, jamais sur l’égalité.",andar:"Une mise, puis la pause.",steps:"Avance du nombre de pas indiqué puis encaisse, sans chercher plus loin.",hilo:"Suis la position une seule fois, puis encaisse.",keno:"Garde les mêmes numéros sur une courte série.",wheel:"Une mise fixe sur le segment indiqué.",coin:"Une seule mise par position.",thimbles:"Une seule mise, montant fixe.",dragon:"Mise fixe, jamais sur l’égalité.",poker:"Joue peu de mains, mais joue-les fort.",sicbo:"Petit ou Grand uniquement, mise fixe.",crash:"Encaisse à l'objectif, même si la courbe continue. Ne relance pas avant la fin de la pause.",mines:"Peu de cases = moins de risque. Encaisse dès que les cases suggérées sont ouvertes.",penalty:"Une seule frappe par position. Ne double pas la mise après un arrêt.",apple:"Arrête-toi au 3e étage : la difficulté augmente à chaque niveau.",dice:"Reste près de 50 % de chances : les gros multiplicateurs vident le budget.",roulette:"Les chances simples (rouge, noir, pair) sont les moins risquées.",blackjack:"Suis la stratégie de base, ne prends jamais l'assurance.",baccarat:"Le Banquier a le meilleur taux ; évite l'égalité.",slots:"Fixe un nombre de tours et une mise, et ne les change pas.",plinko:"Garde un niveau de risque faible et un nombre de billes limité."};
 $("#getSig").onclick=()=>{if(!member){openPay();return}
- if($("#getSig").disabled)return;$("#getSig").disabled=true;$("#sigBody").innerHTML=`<div class="gen"><i></i><i></i><i></i></div><span class="mu">Génération de la position ${gTitle(game[1])}…</span>`;
+ if($("#getSig").disabled)return;$("#getSig").disabled=true;stopFly();$("#stMul").textContent="";$("#stage").className="stage";$("#sigBody").innerHTML=`<div class="gen"><i></i><i></i><i></i></div><span class="mu">Analyse ${gTitle(game[1])} en cours…</span>`;
  setTimeout(()=>{$("#getSig").disabled=false;doSig();chime()},1300)};
 const gTitle=n=>n.toLowerCase().replace(/(^|[\s-])\S/g,c=>c.toUpperCase());
 function doSig(){
  const p=pos(game[2]);p.at=Date.now();
- if(game[2]==="crash"){const m=p.h.match(/×([\d.]+)/);p.h=`<div class="fly"><svg viewBox="0 0 300 90" preserveAspectRatio="none"><path d="M0 88Q170 86 292 8" fill="none" stroke="url(#gd)" stroke-width="3"/><path d="M0 88Q170 86 292 8V90H0Z" fill="rgba(212,175,55,.12)"/></svg><img src="img/g/${game[0]}.jpg" alt=""><b>${m?"×"+m[1]:""}</b></div>`+p.h}
- p.h+=`<div class="meta"><span>Mise : ${[2,1.5,1][p.l]} % du budget</span><span>Valable 3 min</span></div>`;st.s("p_"+game[0],p);
+ p.h+=`<div class="meta"><span>Mise : ${[2,1.5,1][p.l]} % du budget</span><span>${CFG.cool?"Prochaine dans "+CFG.cool+" min":"Sans délai"}</span></div>`;p.fresh=1;st.s("p_"+game[0],p);
  const tmp=document.createElement("div");tmp.innerHTML=p.h;const sm=[...tmp.querySelectorAll(".x")].map(e=>e.textContent).join(" ")||game[2]==="mines"&&tmp.querySelector(".mu").textContent;
  const H=st.g("hist",[]);H.unshift({g:game[1],s:sm,l:p.l,at:p.at});st.s("hist",H.slice(0,20));
  const d=new Date().toDateString(),c=st.g("cnt",{d,n:0});st.s("cnt",{d,n:(c.d===d?c.n:0)+1});renderSig();renderCnt()}
@@ -814,6 +857,21 @@ function tick(){const p=st.g("p_"+game[0],null),ms=CFG.cool*6e4,left=p?p.at+ms-D
  $("#getSig").textContent=left>0&&member?"Pause en cours":"Obtenir ma position";
  if(left>0){$("#cdT").textContent=Math.floor(left/6e4)+":"+String(Math.floor(left%6e4/1e3)).padStart(2,"0");$("#cdB").style.width=(100-left/ms*100)+"%"}}
 setInterval(tick,1000);
+let FLY=0;function stopFly(){cancelAnimationFrame(FLY);FLY=0;const c=$("#stCv");c.getContext("2d").clearRect(0,0,c.width,c.height);$("#stSp").style.opacity=0}
+function flyAnim(tg,anim,html){
+ stopFly();const st0=$("#stage"),c=$("#stCv"),d=devicePixelRatio||1,W=st0.clientWidth,H=st0.clientHeight;c.width=W*d;c.height=H*d;const x=c.getContext("2d");x.scale(d,d);
+ const sp=$("#stSp"),M=$("#stMul"),T=anim?7500:1,t0=performance.now(),L=Math.log(tg);
+ const pt=k=>{const m=Math.exp(L*k);return[24+k*(W-90),H-28-(m-1)/(tg-1||1)*(H*.58)]};
+ const step=now=>{let k=Math.min(1,(now-t0)/T);k=1-Math.pow(1-k,1.6);x.clearRect(0,0,W,H);
+  x.strokeStyle="rgba(255,255,255,.05)";x.lineWidth=1;for(let i=1;i<5;i++){x.beginPath();x.moveTo(0,H*i/5);x.lineTo(W,H*i/5);x.stroke()}
+  x.beginPath();let p=pt(0);x.moveTo(p[0],p[1]);for(let j=1;j<=60;j++){p=pt(k*j/60);x.lineTo(p[0],p[1])}
+  const g=x.createLinearGradient(0,0,W,0);g.addColorStop(0,"#9a6b12");g.addColorStop(1,"#ffe08a");x.strokeStyle=g;x.lineWidth=4;x.shadowColor="rgba(255,200,80,.7)";x.shadowBlur=14;x.stroke();x.shadowBlur=0;
+  x.lineTo(p[0],H);x.lineTo(24,H);x.closePath();x.fillStyle="rgba(212,175,55,.12)";x.fill();
+  sp.style.opacity=1;sp.style.transform=`translate(${p[0]-30}px,${p[1]-30}px) rotate(-14deg)`;
+  M.textContent="×"+Math.exp(L*k).toFixed(2);M.classList.toggle("ok",k>=1);
+  if(k<1)FLY=requestAnimationFrame(step);else{$("#sigBody").innerHTML=html;$("#stage").classList.add("has")}};
+ FLY=requestAnimationFrame(step)}
+
 
 /* sport */
 /* exemples de démonstration — remplacés par les publications de l'admin */
@@ -842,7 +900,7 @@ const MK=[["EUR/USD","Euro / Dollar","Forex","🇪🇺🇺🇸",""],["GBP/USD","
 let mkCat="Tous";
 const mkIco=m=>m[4]?`<span class="ico" style="background:${m[4]};color:${["#D4AF37","#f3ba2f","#ff9900"].includes(m[4])?"#140d03":"#fff"};font-weight:800;font-size:${m[3].length>3?"9px":"13px"}">${m[3]}</span>`:(()=>{const f=m[3].match(/\p{RI}\p{RI}/gu)||[m[3]];return f.length>1?`<span class="ico fx"><i>${f[0]}</i><i>${f[1]}</i></span>`:`<span class="ico" style="background:#141414;font-size:18px">${f[0]}</span>`})();
 function renderMk(){const C=["Tous","Forex","Matières premières","Indices","Crypto","Actions"];$("#mkSeg").innerHTML=C.map(c=>`<button class="${c===mkCat?"on":""}" data-c="${c}">${c==="Matières premières"?"Matières":c}</button>`).join("");$("#mkSeg").querySelectorAll("button").forEach(b=>b.onclick=()=>{mkCat=b.dataset.c;renderMk()});
- $("#mkts").innerHTML=MK.map((m,i)=>[m,i]).filter(([m])=>mkCat==="Tous"||m[2]===mkCat).map(([m,i])=>`<div class="li tap" data-m="${i}" style="grid-template-columns:auto minmax(0,1fr) auto;cursor:pointer">${mkIco(m)}<div><b>${m[0]}</b><div class="mu">${m[1]} · ${m[2]}</div></div><span class="tag t-p">${member?"SIGNAL ›":"🔒"}</span></div>`).join("");
+ $("#mkts").innerHTML=MK.map((m,i)=>[m,i]).filter(([m])=>mkCat==="Tous"||m[2]===mkCat).map(([m,i])=>`<div class="li tap" data-m="${i}" style="grid-template-columns:auto minmax(0,1fr) auto;cursor:pointer">${mkIco(m)}<div><b>${m[0]}</b><div class="mu">${m[1]} · ${m[2]}</div></div><span class="tag t-p">${member?"SIGNAL ›":'<img class="lki" src="img/lock.svg" alt="">DÉBLOQUER'}</span></div>`).join("");
  $("#mkts").querySelectorAll("[data-m]").forEach(r=>r.onclick=()=>{const m=MK[+r.dataset.m];
   if(!member){openPay();return}
   $("#mkIco").innerHTML=m[3];$("#mkT").textContent=m[0];$("#mkN").textContent=m[1];
@@ -869,7 +927,7 @@ let sp="Football";
 function renderParis(){
  $("#sportSeg2").innerHTML=Object.keys(SPORTS).map(k=>`<button class="${k===sp?"on":""}">${k}</button>`).join("");
  $("#sportSeg2").querySelectorAll("button").forEach(b=>b.onclick=()=>{sp=b.textContent;renderParis()});
- $("#leagues").innerHTML=SPORTS[sp].map(l=>`<div class="li tap" style="grid-template-columns:auto minmax(0,1fr) auto"><span class="fl">${l[0]}</span><div><b>${l[1]}</b><div class="mu">${member?"Prédictions publiées par l'équipe":"Prédictions du jour"}</div></div><span class="${member?"tag t-p":"mu"}">${member?"VOIR ›":"🔒"}</span></div>`).join("");
+ $("#leagues").innerHTML=SPORTS[sp].map(l=>`<div class="li tap" style="grid-template-columns:auto minmax(0,1fr) auto"><span class="fl">${l[0]}</span><div><b>${l[1]}</b><div class="mu">${member?"Prédictions publiées par l'équipe":"Prédictions du jour"}</div></div><span class="tag t-p">${member?"VOIR ›":'<img class="lki" src="img/lock.svg" alt="">DÉBLOQUER'}</span></div>`).join("");
  $("#leagues").querySelectorAll(".li").forEach(r=>r.onclick=()=>{if(!member)openPay()});
 }
 const LOTS=[
@@ -894,16 +952,16 @@ function renderRes(){
  $("#resStats").innerHTML=`<div class="stat"><span class="lbl">Gagnés</span><span class="n up">${w}</span></div><div class="stat"><span class="lbl">Perdus</span><span class="n dn">${done.length-w}</span></div><div class="stat"><span class="lbl">Réussite</span><span class="n">${done.length?Math.round(w/done.length*100):0} %</span></div>`;
  $("#resList").innerHTML=done.map(anaRow).join("")||`<div class="empty">Chaque prédiction publiée apparaîtra ici avec son résultat.</div>`;
 }
-const PLANS={essentiel:{n:"ESSENTIEL",m:10,f:["Casino : 114 jeux","Paris sportifs","Loterie et trading","1 position toutes les 30 min"],x:[]},elite:{n:"ÉLITE",m:30,f:["Tout Essentiel inclus","1 position toutes les 10 min","Signaux en avant-première"],x:[]}};
+const PLANS={essentiel:{n:"ESSENTIEL",m:10,f:["Casino : 120 jeux","Paris sportifs","Loterie et trading","1 position toutes les 30 min"],x:[]},elite:{n:"ÉLITE",m:30,f:["Tout Essentiel inclus","1 position toutes les 10 min","Signaux en avant-première"],x:[]}};
 const DUR=[[1,1,""],[3,.9,"−10 %"],[12,.75,"−25 %"]];let pPlan="elite",pDur=1,pTab="crypto",pSel="",VAULT={};
 const price=(k,d)=>Math.round(PLANS[k].m*d*DUR.find(x=>x[0]===d)[1]);
 const plCard=(k,sel)=>{const P2=PLANS[k];return `<button class="pl ${sel?"on":""}" data-pl="${k}">${k==="elite"?'<span class="rib">RECOMMANDÉ</span>':""}<span class="nm2">${P2.n}</span><span class="pr">${P2.m} $<small> /mois</small></span><ul>${P2.f.map(t=>`<li>${t}</li>`).join("")}${P2.x.map(t=>`<li class="no">${t}</li>`).join("")}</ul></button>`};
 const SI="img/si/";
 const PMX={crypto:[["usdt_trc20", "USDT · TRC20", "#26a17b", "tether", "rd", "", "", "Réseau TRON (TRC20)"], ["usdt_bep20", "USDT · BEP20", "#26a17b", "tether", "rd", "", "", "Réseau BNB Chain (BEP20)"], ["usdt_erc20", "USDT · ERC20", "#26a17b", "tether", "rd", "", "", "Réseau Ethereum (ERC20)"], ["usdt_ton", "USDT · TON", "#26a17b", "tether", "rd", "", "", "Réseau TON"], ["usdt_sol", "USDT · Solana", "#26a17b", "tether", "rd", "", "", "Réseau Solana"], ["usdc_erc20", "USDC · ERC20", "#2775ca", "", "rd", "USDC", "", "Réseau Ethereum"], ["usdc_bep20", "USDC · BEP20", "#2775ca", "", "rd", "USDC", "", "Réseau BNB Chain"], ["btc", "Bitcoin", "#f7931a", "bitcoin", "rd", "", "", "Réseau Bitcoin"], ["eth", "Ethereum", "#627eea", "ethereum", "rd", "", "", "Réseau Ethereum"], ["bnb", "BNB", "#f3ba2f", "binance", "rd", "", "", "Réseau BNB Chain"], ["sol", "Solana", "#111", "solana", "rd", "", "", "Réseau Solana"], ["xrp", "XRP", "#23292f", "xrp", "rd", "", "", "Réseau XRP Ledger"], ["doge", "Dogecoin", "#c2a633", "dogecoin", "rd", "", "", "Réseau Dogecoin"], ["trx", "TRON", "#ef0027", "", "rd", "TRX", "", "Réseau TRON"], ["ton", "Toncoin", "#0098ea", "ton", "rd", "", "", "Réseau TON"], ["ada", "Cardano", "#0033ad", "cardano", "rd", "", "", "Réseau Cardano"], ["avax", "Avalanche", "#e84142", "", "rd", "AVAX", "", "Réseau Avalanche C-Chain"], ["shib", "Shiba Inu", "#e0681c", "", "rd", "SHIB", "", "Réseau Ethereum"], ["dot", "Polkadot", "#e6007a", "polkadot", "rd", "", "", "Réseau Polkadot"], ["link", "Chainlink", "#2a5ada", "chainlink", "rd", "", "", "Réseau Ethereum"], ["ltc", "Litecoin", "#345d9d", "litecoin", "rd", "", "", "Réseau Litecoin"], ["bch", "Bitcoin Cash", "#0ac18e", "bitcoincash", "rd", "", "", "Réseau Bitcoin Cash"], ["pol", "Polygon", "#7b3fe4", "polygon", "rd", "", "", "Réseau Polygon"], ["xlm", "Stellar", "#111", "stellar", "rd", "", "", "Réseau Stellar"], ["near", "NEAR", "#111", "near", "rd", "", "", "Réseau NEAR"], ["xmr", "Monero", "#f26822", "monero", "rd", "", "", "Réseau Monero"], ["sui", "Sui", "#4da2ff", "sui", "rd", "", "", "Réseau Sui"], ["hbar", "Hedera", "#222", "hedera", "rd", "", "", "Réseau Hedera"], ["icp", "Internet Computer", "#29abe2", "internetcomputer", "rd", "", "", "Réseau ICP"], ["atom", "Cosmos", "#2e3148", "", "rd", "ATOM", "", "Réseau Cosmos"], ["apt", "Aptos", "#111", "", "rd", "APT", "", "Réseau Aptos"], ["arb", "Arbitrum", "#28a0f0", "", "rd", "ARB", "", "Réseau Arbitrum"], ["op", "Optimism", "#ff0420", "optimism", "rd", "", "", "Réseau Optimism"], ["etc", "Ethereum Classic", "#328332", "", "rd", "ETC", "", "Réseau ETC"], ["dai", "DAI", "#f5ac37", "", "rd", "DAI", "", "Réseau Ethereum"], ["pepe", "Pepe", "#3d8f2b", "", "rd", "PEPE", "", "Réseau Ethereum"], ["fil", "Filecoin", "#0090ff", "", "rd", "FIL", "", "Réseau Filecoin"], ["kas", "Kaspa", "#49eacb", "", "rd", "KAS", "#000", "Réseau Kaspa"], ["uni", "Uniswap", "#ff007a", "", "rd", "UNI", "", "Réseau Ethereum"], ["busd", "FDUSD", "#111", "", "rd", "FDUSD", "", "Réseau BNB Chain"]],
 mobile:[["orange", "Orange Money", "#ff7900", "orange", "", "", "", "Côte d'Ivoire, Sénégal, Mali, Cameroun…"], ["mtn", "MTN MoMo", "#ffcc00", "", "", "MTN", "#004f71", "Côte d'Ivoire, Cameroun, Bénin, Ghana…"], ["wave", "Wave", "#1dc8f2", "", "", "wave", "", "Sénégal, Côte d'Ivoire, Mali, Burkina…"], ["moov", "Moov Money", "#0a5bd3", "", "", "moov", "", "Côte d'Ivoire, Bénin, Togo, Niger…"], ["flooz", "Flooz", "#00a651", "", "", "Flooz", "", "Togo, Bénin"], ["tmoney", "T-Money", "#ffd200", "", "", "T-Money", "#111", "Togo"], ["free", "Free Money", "#cd0000", "", "", "free", "", "Sénégal"], ["emoney", "E-Money", "#0072bc", "", "", "E-Money", "", "Sénégal (Expresso)"], ["wizall", "Wizall Money", "#e4003a", "", "", "Wizall", "", "Sénégal, Côte d'Ivoire"], ["celtiis", "Celtiis Cash", "#00a3e0", "", "", "Celtiis", "", "Bénin"], ["mobicash", "Mobicash", "#f39200", "", "", "Mobicash", "", "Mali, Burkina Faso"], ["coris", "Coris Money", "#00539b", "", "", "Coris", "", "Burkina Faso"], ["sank", "Sank Money", "#e30613", "", "", "Sank", "", "Burkina Faso"], ["telecelbf", "Telecel Money", "#e60000", "", "", "Telecel", "", "Burkina Faso"], ["airtel", "Airtel Money", "#e40000", "", "", "airtel", "", "Niger, Tchad, Congo, Gabon…"], ["eu", "Express Union", "#00843d", "", "", "EU", "", "Cameroun"], ["djamo", "Djamo", "#111", "", "", "Djamo", "", "Côte d'Ivoire, Sénégal"], ["push", "Push CI", "#5b2dce", "", "", "Push", "", "Côte d'Ivoire"], ["mvola", "MVola", "#ffd100", "", "", "MVola", "#111", "Madagascar"], ["lumicash", "Lumicash", "#ff6600", "", "", "Lumicash", "", "Burundi"], ["mpesa", "M-Pesa", "#46b04a", "", "", "M-PESA", "", "RD Congo, Kenya, Tanzanie…"], ["afrimoney", "Afrimoney", "#e31e24", "", "", "Afri", "", "RD Congo, Gambie"], ["telecelgh", "Telecel Cash", "#e60000", "", "", "Telecel", "", "Ghana"], ["atmoney", "AT Money", "#003da5", "", "", "AT", "", "Ghana"], ["opay", "OPay", "#1dcf9f", "", "", "OPay", "#04342a", "Nigeria"], ["palmpay", "PalmPay", "#6c2bd9", "", "", "PalmPay", "", "Nigeria"]],
-card:[["visa","Visa","#1a1f71","visa",""],["mc","Mastercard","#111","mastercard",""],["apple","Apple Pay","#000","applepay",""],["google","Google Pay","#fff","googlepay","dk"],["paypal","PayPal","#003087","paypal",""],["amex","Amex","#2e77bb","","","AMEX"]]};
+card:[["card","Carte bancaire","#0f1736","","","","","Visa · Mastercard"]]};
 const PMI=new Set(["afrimoney", "airtel", "amex", "apt", "arb", "atmoney", "atom", "avax", "busd", "celtiis", "coris", "dai", "djamo", "emoney", "etc", "eu", "fil", "flooz", "free", "kas", "lumicash", "mobicash", "moov", "mpesa", "mtn", "mvola", "opay", "orange", "palmpay", "pepe", "push", "sank", "shib", "telecelbf", "telecelgh", "tmoney", "trx", "uni", "usdc_bep20", "usdc_erc20", "wave", "wizall"]);
-const lo=m=>PMI.has(m[0])?`<span class="lo pi"><img src="img/pm/${m[0]}.png" alt="${m[1]}" loading="lazy"></span>`:`<span class="lo ${m[4]}" style="background:${m[2]};${m[6]?"color:"+m[6]:"color:#fff"}">${m[3]?`<img src="${SI+m[3]}.svg" alt="" loading="lazy">`:`<span style="font-size:${(m[5]||"").length>6?8.5:(m[5]||"").length>4?10:12}px">${m[5]}</span>`}</span>`;
+const lo=m=>`<span class="lo pi"><img src="img/pm/${m[0]}.png" alt="${m[1]}" loading="lazy"></span>`;
 function renderPay(){
  const ps=$("#homePlans");if(ps){ps.innerHTML=plCard("essentiel")+plCard("elite",true);ps.querySelectorAll("[data-pl]").forEach(b=>b.onclick=()=>{pPlan=b.dataset.pl;openPay()})}
  $("#payPlans").innerHTML=plCard("essentiel",pPlan==="essentiel")+plCard("elite",pPlan==="elite");
@@ -912,9 +970,12 @@ function renderPay(){
  $("#payDur").querySelectorAll("button").forEach(b=>b.onclick=()=>{pDur=+b.dataset.d;renderPay()});
  const t=price(pPlan,pDur),full=PLANS[pPlan].m*pDur;$("#payTot").textContent=t+" $";$("#payPer").textContent=(PLANS[pPlan].n[0]+PLANS[pPlan].n.slice(1).toLowerCase())+" · "+pDur+" mois";$("#payFc").textContent=(full>t?"Tu économises "+(full-t)+" $ · ":"")+"≈ "+(t*600).toLocaleString("fr-FR")+" FCFA";
  $("#payTab").querySelectorAll("button").forEach(b=>{b.classList.toggle("on",b.dataset.t===pTab);b.onclick=()=>{pTab=b.dataset.t;pAll=false;renderPay()}});
- const L=PMX[pTab],N=pAll?L.length:8;
+ const hasV=Object.keys(VAULT).length,av=k=>hasV?PMX[k].filter(m=>VAULT[m[0]]):PMX[k];
+ $("#payTab").querySelectorAll("button").forEach(b=>b.style.display=av(b.dataset.t).length?"":"none");
+ if(!av(pTab).length){const f=["crypto","mobile","card"].find(k=>av(k).length);if(f&&f!==pTab){pTab=f;return renderPay()}}
+ const L=av(pTab),N=L.length;
  $("#payM").innerHTML=L.slice(0,N).map(m=>`<button data-m="${m[0]}">${lo(m)}<span>${m[1]}</span></button>`).join("");
- $("#payMore").style.display=L.length>8?"":"none";$("#payMore").textContent=pAll?"Voir moins":"Voir les "+L.length+" moyens "+(pTab==="crypto"?"crypto":pTab==="mobile"?"mobile money":"");
+ $("#payMore").style.display="none";$("#payMore").textContent=pAll?"Voir moins":"Voir les "+L.length+" moyens "+(pTab==="crypto"?"crypto":pTab==="mobile"?"mobile money":"");
  $("#payMore").onclick=()=>{pAll=!pAll;renderPay()};
  $("#payM").querySelectorAll("button").forEach(b=>b.onclick=()=>payStep2(b.dataset.m));
 }
@@ -926,7 +987,8 @@ async function payStep2(id){
  const S2=$("#payS2");$("#payS1").style.display="none";S2.style.display="";$("#m-pay .sheet").scrollTop=0;
  const head=`<div class="row"><button class="aux2" id="payBk" aria-label="Retour">‹</button><div class="pmh">${lo(m)}<div><b>${m[1]}</b><span class="mu">${m[7]||"Paiement par carte"}</span></div></div><button class="aux2" data-close aria-label="Fermer">×</button></div>
  <div class="pamt"><small>${PLANS[pPlan].n} · ${pDur} mois</small><b>${t} $</b>${!cr?`<span>soit ${fc}</span>`:`<span>≈ ${fc}</span>`}</div>`;
- if(!v){S2.innerHTML=head+`<div class="addr"><b>${cr?"Adresse "+m[1]+" bientôt disponible.":m[1]+" arrive très bientôt."}</b><span class="mu" style="font-size:12.5px">Écris au support : un conseiller t'aide à payer tout de suite.</span><button class="btn" id="paySup">Écrire au support</button></div>`}
+ if(!v){S2.innerHTML=head+`<div class="addr"><b>${cr?"Adresse "+m[1]+" bientôt disponible.":m[1]+" arrive très bientôt."}</b><span class="mu" style="font-size:12.5px">Choisis un autre moyen de paiement pour débloquer ton accès maintenant.</span></div>`}
+ else if(id==="card"){S2.innerHTML=head+`<ol class="psteps"><li>Touche « Payer par carte » : la page sécurisée s'ouvre</li><li>Paie <b>${t} $</b> avec ta carte Visa ou Mastercard</li><li>Reviens ici et touche « J'ai payé »</li></ol><a class="btn" href="${v.replace(/"/g,"")}" target="_blank" rel="noopener">Payer ${t} $ par carte</a><input id="payPr" placeholder="Référence du paiement ou ton e-mail"><button class="btn dk" id="payGo">J'ai payé · Activer mon accès</button>`}
  else{S2.innerHTML=head+`<ol class="psteps"><li>${cr?`Envoie exactement <b>${t} $</b> en ${m[1]}`:`Envoie <b>${fc}</b> par ${m[1]}`}</li><li>Colle l'ID de la transaction ci-dessous</li><li>Ton accès s'active dès la vérification</li></ol>
  <div class="qrw"><div id="payQR"></div></div>
  <div class="addr"><span class="mu" style="font-size:12px">${cr?"Adresse "+m[1]:"Numéro "+m[1]}</span><code id="payAd">${v.replace(/</g,"")}</code><button class="btn dk" id="payCp">Copier ${cr?"l'adresse":"le numéro"}</button></div>
@@ -956,6 +1018,47 @@ function renderD(){$("#dNet").textContent=(D.n>0?"+":"")+D.n.toLocaleString("fr-
  $("#dMsg").textContent=D.b&&D.lo>=D.b?"Budget atteint. Arrête pour aujourd'hui.":D.g&&D.n>=D.g?"Objectif atteint. Encaisse et arrête-toi.":D.b?`Budget utilisé : ${Math.round(u)} %`:"Fixe ton budget pour activer les alertes."}
 
 /* académie */
+
+const ACAD=[
+["01","Bien démarrer sur OVOFA","Comment utiliser les signaux pour en tirer le meilleur.",`<p>OVOFA analyse en continu les jeux de casino les plus joués (1win, 1xBet, Betclic et les grands studios mondiaux), les matchs des grands championnats, les loteries et les marchés financiers. Chaque position que tu reçois est le résultat de cette analyse : un objectif clair, un niveau de risque et une mise conseillée.</p>
+<p><b>La méthode tient en trois règles.</b> Une position, puis une pause. Une mise fixe, jamais doublée. Un objectif de gain et une limite de perte décidés avant de commencer.</p>
+<p>Le délai entre deux positions n'est pas une contrainte : c'est ce qui protège ton capital. Les joueurs qui perdent le plus sont ceux qui enchaînent les parties pour « se refaire ». Le délai casse ce réflexe.</p>
+<p>Commence par activer le <b>Mode Discipline</b> dans ton compte : fixe ton budget du jour et ton objectif. OVOFA te prévient quand tu les atteins.</p>`],
+["02","Gérer son capital : la règle d'or","Le budget décide si tu dures ou si tu disparais.",`<p>Ton capital de jeu (ta « bankroll ») est l'argent que tu acceptes de perdre sans que ta vie en soit affectée. Jamais l'argent du loyer, de la nourriture ou des études.</p>
+<p><b>La règle des 1 à 2 %.</b> Chaque mise représente 1 à 2 % de ton capital. Avec 50 000 FCFA, ta mise tourne autour de 500 à 1 000 FCFA. Ça paraît petit ? C'est justement ce qui te permet d'encaisser une série de pertes sans tout perdre, et d'être encore là quand la série gagnante arrive.</p>
+<p><b>Objectif et stop.</b> Fixe un objectif journalier (par exemple +10 % du capital) et une perte maximale (par exemple −15 %). Dès que l'un des deux est atteint, tu arrêtes pour la journée. Sans exception.</p>
+<p><b>Ne double jamais après une perte.</b> La « martingale » (doubler la mise pour se refaire) mène tôt ou tard à une grosse perte : une série de 7 ou 8 pertes arrive plus souvent qu'on ne le croit.</p>`],
+["03","Jeux Crash : Aviator, Lucky Jet, JetX…","Encaisser au bon moment, c'est tout le jeu.",`<p>Dans un jeu Crash, un multiplicateur monte depuis ×1.00 et s'arrête à un moment aléatoire. Tu dois encaisser avant l'arrêt. Le résultat de chaque tour est déterminé par un générateur certifié : aucun tour ne « doit » arriver.</p>
+<p><b>Comment lire une position OVOFA.</b> Elle te donne un objectif d'encaissement (par exemple ×1.85) et un niveau de risque. Plus l'objectif est bas, plus il est souvent atteint. Règle ton encaissement automatique sur cet objectif : tu n'as plus à réagir sous la pression.</p>
+<p><b>Les bons réflexes.</b> Utilise l'encaissement automatique. Garde la même mise. Ne relance pas juste après un gros multiplicateur ou une grosse perte. Une position, puis la pause.</p>
+<p><b>À éviter.</b> Viser ×10 ou ×50 « parce que ça vient de sortir ailleurs », jouer plusieurs onglets en même temps, augmenter la mise pour rattraper.</p>`],
+["04","Mines, Apple of Fortune, Chicken Road","Peu de cases, peu de pas : la régularité paie.",`<p>Ces jeux te font avancer case par case : chaque étape augmente le gain, mais aussi le risque de tout perdre. La position OVOFA t'indique combien de cases ouvrir ou de pas faire, puis d'encaisser.</p>
+<p><b>Mines.</b> Avec 3 mines sur 25 cases, ouvrir 2 cases reste raisonnable ; ouvrir 8 cases devient très risqué. Encaisse dès que les cases conseillées sont ouvertes.</p>
+<p><b>Apple of Fortune / Towers.</b> Les premiers étages sont les plus sûrs. Au-delà du 3e ou 4e étage, la difficulté grimpe vite. Mieux vaut dix petites montées qu'une grande chute.</p>
+<p><b>Chicken Road.</b> Choisis le niveau de difficulté le plus bas et fais le nombre de pas conseillé. La tentation d'aller « juste un pas de plus » est le piège du jeu.</p>`],
+["05","Roulette, Dés, Cartes et jeux en direct","Mises simples, montants fixes.",`<p><b>Roulette.</b> Les mises simples (rouge/noir, pair/impair) gagnent un peu moins d'une fois sur deux à cause du zéro. Préfère la roulette européenne (un seul zéro) à l'américaine (deux zéros).</p>
+<p><b>Dés (Dice, Under and Over 7, Sic Bo).</b> Les options « petit / grand » ou « au-dessus / en dessous » offrent les meilleures chances. Les paris sur un total exact paient beaucoup mais tombent rarement.</p>
+<p><b>Cartes (Blackjack, Baccarat, Hi-Lo, Dragon Tiger).</b> Au Baccarat, la Banque gagne légèrement plus souvent. Au Dragon Tiger, évite l'égalité. Au Hi-Lo, suis la position une seule fois puis encaisse.</p>
+<p><b>Jeux en direct (Crazy Time, Monopoly Live).</b> Spectaculaires, mais les bonus sont rares. Garde une mise fixe et ne poursuis pas les bonus.</p>`],
+["06","Machines à sous : comprendre la volatilité","Sweet Bonanza, Gates of Olympus, Book of Dead…",`<p>Chaque machine a un taux de retour (RTP, souvent autour de 96 %) et une volatilité. Une machine <b>très volatile</b> paie rarement mais fort ; une machine <b>peu volatile</b> paie souvent mais peu.</p>
+<p><b>Adapte ta mise.</b> Sur une machine très volatile, réduis la mise pour supporter les longues séries sans gain. Fixe un nombre de tours à l'avance (par exemple 50) et arrête-toi à la fin, quel que soit le résultat.</p>
+<p><b>Achat de bonus.</b> Il coûte souvent 100 fois la mise. C'est une option à réserver à un budget prévu pour ça, jamais pour se refaire.</p>`],
+["07","Paris sportifs : lire une cote","La cote te dit ce que pense le bookmaker.",`<p>Une cote de 1,50 signifie que le bookmaker estime l'événement probable à environ 66 % (1 ÷ 1,50). Une cote de 4,00 correspond à environ 25 %. Parier, c'est chercher les situations où la vraie probabilité est meilleure que celle de la cote.</p>
+<p><b>Le favori n'est pas toujours le bon pari.</b> Une équipe à 1,20 gagne souvent, mais quand elle perd, tu perds cinq paris de gain d'un coup. Regarde la forme récente, les absents, le calendrier.</p>
+<p><b>Les marchés utiles.</b> Double chance, plus/moins de buts, les deux équipes marquent : ces marchés sont souvent plus réguliers que le résultat exact.</p>
+<p><b>Le coupon du jour OVOFA.</b> Chaque jour, une sélection de matchs analysés sur les grands championnats. Chaque coupon est ensuite marqué gagné ou perdu dans l'historique : tu vois nos résultats en toute transparence.</p>`],
+["08","Combinés : le piège des grosses cotes","Plus de matchs, c'est surtout plus de risques.",`<p>Un combiné multiplie les cotes… et les risques. Trois matchs à 70 % de chances chacun ne donnent plus que 34 % de chances de tout gagner. À dix matchs, on tombe sous 3 %.</p>
+<p><b>Notre conseil.</b> Limite tes combinés à 2 ou 3 sélections solides. Mise moins sur un combiné que sur un pari simple. Ne remplis jamais un coupon pour « atteindre » une grosse cote.</p>`],
+["09","Loterie : jouer intelligemment","EuroMillions, Loto Bonheur, LONASE…",`<p>Chaque tirage est indépendant : les numéros sortis la semaine dernière n'ont ni plus ni moins de chances. Les combinaisons OVOFA sont équilibrées (pairs/impairs, petits/grands numéros, répartition sur la grille), ce qui évite les combinaisons très jouées et donc un gain partagé avec beaucoup de monde.</p>
+<p><b>Budget loterie.</b> Considère-le comme un loisir : un petit montant fixe par semaine, jamais plus. Évite les dates de naissance, trop jouées (numéros 1 à 31).</p>`],
+["10","Trading : les bases","Crypto, forex, or : acheter, vendre, se protéger.",`<p>Un signal de trading indique un sens (acheter ou vendre), un point d'entrée, un objectif (take profit) et une protection (stop loss). Le stop loss n'est pas optionnel : c'est lui qui limite ta perte si le marché part dans l'autre sens.</p>
+<p><b>Le ratio risque / gain.</b> Vise un objectif au moins deux fois plus éloigné que ton stop. Ainsi, même avec une position gagnante sur deux, ton compte progresse.</p>
+<p><b>L'effet de levier.</b> Il multiplie les gains comme les pertes. Débute avec un levier faible et ne risque jamais plus de 1 à 2 % de ton compte par position.</p>`],
+["11","Les erreurs qui coûtent le plus","Ce que font tous les joueurs qui perdent.",`<p>Jouer fatigué, énervé ou après avoir bu. Doubler la mise pour se refaire. Ne pas fixer d'objectif ni de limite. Croire qu'un résultat « doit » arriver. Jouer de l'argent emprunté. Cacher ses pertes à ses proches.</p>
+<p>Si tu te reconnais dans plusieurs de ces points, fais une pause de plusieurs jours. Le jeu doit rester un loisir.</p>`],
+["12","Jeu responsable","Réservé aux 18 ans et plus.",`<p>Les signaux OVOFA sont des analyses : <b>aucun gain n'est garanti</b>, et un résultat passé ne promet pas le suivant. Ne joue que l'argent que tu peux te permettre de perdre.</p>
+<p>Si le jeu prend trop de place dans ta vie, parles-en à un proche et utilise les outils d'auto-exclusion de ta plateforme. OVOFA t'aide à garder le contrôle : délais entre les positions, budget du jour et Mode Discipline.</p>`]];
+
 const AC=[["Une position, puis une pause","Le délai évite de rejouer sous le coup de l'émotion."],["Encaisse tôt","Un petit gain encaissé vaut mieux qu'un gros gain espéré."],["Paris simples","Les combinés multiplient les risques bien plus que les gains."],["Budget fixé d'avance","Décide combien tu peux perdre avant de commencer, jamais pendant."],["Ne cours pas après tes pertes","Doubler la mise pour se refaire est la cause n°1 des grosses pertes."]];
 
 function render(){
@@ -963,12 +1066,16 @@ function render(){
  renderSport();$("#homeAna").innerHTML=ANA.filter(a=>a.s!=="p").slice(0,3).map(anaRow).join("");
  const w=ANA.filter(a=>a.s==="w").length,l=ANA.filter(a=>a.s==="l").length;
  const since=st.g("since",Date.now());$("#subCard").style.display=member?"":"none";
- $("#subDate").textContent=new Date(st.g("until",since+30*864e5)).toLocaleDateString("fr-FR",{day:"2-digit",month:"short"});
+ const un=st.g("until",since+30*864e5),dl=Math.max(0,Math.ceil((un-Date.now())/864e5));
+ $("#subDate").textContent=isAdm?"illimité":new Date(un).toLocaleDateString("fr-FR",{day:"2-digit",month:"long",year:"numeric"});
+ $("#subLeft").textContent=isAdm?"∞":dl+(dl>1?" jours":" jour");$("#subBar").style.width=isAdm?"100%":Math.min(100,dl/30*100)+"%";
+ $("#subState").textContent=isAdm?"ADMIN":dl<=3?"EXPIRE BIENTÔT":"ACTIF";$("#subHint").textContent=isAdm?"Compte administrateur : tout est débloqué, sans abonnement.":dl<=3?"Ton accès se termine bientôt : renouvelle pour ne rien manquer.":"Chaque jour compte : renouvelle avant la fin pour garder tes signaux.";
+ const H1=$("#heroCta h1"),HP=$("#heroCta p");if(member){H1.innerHTML="Tes signaux sont<br><em>prêts.</em>";HP.textContent=isAdm?"Accès administrateur · tout est débloqué":(PLANK==="elite"?"Élite":"Essentiel")+" · "+dl+" jours restants"}else{H1.innerHTML="Les signaux des pros,<br><em>chaque jour.</em>";HP.textContent="Casino · Paris sportifs · Loterie · Trading"}
  const N=[["Bienvenue sur "+CFG.name,"Active le Mode Discipline avant ta première session."],["Nouvelle analyse (exemple)","Équipe A – Équipe B · Victoire Équipe A"],["Rappel","Une position, puis une pause. C'est la méthode."]];
  $("#notifList").innerHTML=N.map(n=>`<div class="li"><div><b>${n[0]}</b><div class="mu">${n[1]}</div></div></div>`).join("");
  $("#sportStats").innerHTML=`<div class="stat"><span class="lbl">Gagnés</span><span class="n up">${w}</span></div><div class="stat"><span class="lbl">Perdus</span><span class="n dn">${l}</span></div><div class="stat"><span class="lbl">En cours</span><span class="n">${ANA.length-w-l}</span></div>`;
  renderRes();
- $("#acad").innerHTML=AC.map(a=>`<div class="li"><div><b>${a[0]}</b><div class="mu">${a[1]}</div></div></div>`).join("");
+ $("#acad").innerHTML=ACAD.map((a,i)=>`<details class="ac"${i?"":" open"}><summary><i>${a[0]}</i><div><b>${a[1]}</b><span>${a[2]}</span></div></summary><div class="acb">${a[3]}</div></details>`).join("");
  $("#av").classList.toggle("on",member);document.body.classList.toggle("mem",member);$("#heroCta").querySelector(".btn").textContent=member?"Mes signaux":"Débloquer dès 10 $";$("#heroCta").querySelector(".btn").dataset.open=member?"":"pay";if(member)$("#heroCta").querySelector(".btn").dataset.go="casino";
  const U=st.g("user",null),PH=st.g("photo",null);
  $("#accAv").style.backgroundImage=PH?`url("${PH}")`:"";$("#accIni").style.opacity=PH?0:1;
