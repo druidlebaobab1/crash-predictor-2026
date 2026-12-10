@@ -1,5 +1,5 @@
 {
-  "name": "nedifi",
+  "name": "ovofa",
   "compatibility_date": "2025-11-01",
   "assets": { "directory": "./v2", "not_found_handling": "single-page-application" }
 }
