@@ -78,6 +78,12 @@ td{padding:11px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
  .mob{display:block}.tbl{overflow-x:auto}
 }
 .bd:empty{display:none}
+.onl{display:flex;align-items:center;justify-content:center;gap:14px;flex-direction:column;background:linear-gradient(180deg,rgba(47,208,138,.12),rgba(47,208,138,.04));border:1px solid rgba(47,208,138,.45);border-radius:18px;padding:18px;margin-bottom:14px;text-align:center}
+.onl b{font-size:40px;color:var(--ok);display:flex;align-items:center;gap:10px}.onl b:before{content:"";width:12px;height:12px;border-radius:50%;background:var(--ok);box-shadow:0 0 12px var(--ok)}.onl small{color:var(--ok);letter-spacing:2px;font-weight:700;font-size:12px}
+.per{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.per input{background:#0e0e10;border:1px solid var(--line);border-radius:10px;padding:7px 9px;color:var(--tx)}
+.tot{display:flex;justify-content:space-between;align-items:center;background:var(--gold);color:#000;border-radius:16px;padding:16px 18px;margin-bottom:14px;font-weight:800}.tot b{font-size:26px}
+.k em{font-style:normal;font-size:12px;font-weight:700}.up{color:var(--ok)}.dn{color:var(--ko)}
+.cty{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.cty span{flex:1}.cty i{font-style:normal;height:6px;border-radius:3px;background:var(--gold)}
 #login{position:fixed;inset:0;z-index:99;background:#070708;display:flex;align-items:center;justify-content:center;padding:20px}
 #login form{width:100%;max-width:360px;background:#141416;border:1px solid #2a2a2e;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:12px}
 #login img{width:64px;height:64px;margin:0 auto}#login h2{text-align:center;margin:0 0 6px;letter-spacing:3px}
@@ -108,15 +114,19 @@ body.locked .app,body.locked>main{visibility:hidden}
  <div class="foot">Données en direct · Supabase</div>
 </aside>
 <main>
- <div class="top"><h1 id="ttl">Vue d'ensemble</h1><span class="demo" id="demoTag" style="display:none">Démo</span><button class="btn s ghost" id="outBtn" style="margin-left:auto">Déconnexion</button></div>
+ <div class="top"><h1 id="ttl">Tableau de bord</h1><span class="demo" id="demoTag" style="display:none">Démo</span><button class="btn s ghost" id="outBtn" style="margin-left:auto">Déconnexion</button></div>
 
  <section class="view on" id="v-dash">
+  <div class="onl"><b id="onBig">0</b><small>PERSONNES CONNECTÉES EN DIRECT SUR LE SITE</small></div>
+  <div class="per" id="per"></div>
+  <div class="tot"><span>Total des paiements <small id="perL" style="font-weight:600;opacity:.7"></small></span><b id="perT">0 $</b></div>
   <div class="kpis" id="kpis"></div>
   <div class="grid2">
-   <div class="card"><h3>Inscriptions récentes <a data-go="members">Tout voir</a></h3><div id="recent"></div></div>
+   <div class="card"><h3>Inscriptions <a data-go="members">Tout voir</a></h3><div id="recent"></div></div>
    <div>
     <div class="card" style="margin-bottom:12px"><h3>En ligne maintenant <span class="live"><i class="dot"></i><span id="onN"></span></span></h3><div id="online"></div></div>
-    <div class="card"><h3>Revenus · 7 jours</h3><div class="bars" id="bars"></div><div style="height:18px"></div></div>
+    <div class="card" style="margin-bottom:12px"><h3>Pays des inscrits</h3><div id="ctys"></div></div>
+    <div class="card"><h3>Paiements · 7 jours</h3><div class="bars" id="bars"></div><div style="height:18px"></div></div>
    </div>
   </div>
  </section>
@@ -128,8 +138,13 @@ body.locked .app,body.locked>main{visibility:hidden}
  </section>
 
  <section class="view" id="v-pays">
-  <div class="kpis" id="payK"></div>
-  <div class="card tbl"><h3>Paiements en attente</h3><table><thead><tr><th></th><th>Membre</th><th>Moyen</th><th>Montant</th><th>Date</th><th></th></tr></thead><tbody id="payBody"></tbody></table></div>
+  <div class="per" id="per2"></div>
+  <div class="tot"><span>Total encaissé <small id="perL2" style="font-weight:600;opacity:.7"></small></span><b id="perT2">0 $</b></div>
+  <div class="card" style="margin-bottom:12px"><h3>Enregistrer un paiement</h3>
+   <form class="form" id="payF"><label>E-mail du membre<input name="e" type="email" required></label><label>Montant<input name="a" inputmode="decimal" value="15" required></label>
+   <label>Devise<select name="c"><option>USD</option><option>EUR</option><option>XOF</option></select></label><label>Moyen<select name="m"><option>Carte</option><option>Mobile Money</option><option>Crypto</option><option>Autre</option></select></label>
+   <label>Durée (jours)<input name="d" inputmode="numeric" value="30"></label><div class="full"><button class="btn">Valider et activer le premium</button></div></form></div>
+  <div class="card tbl"><h3>Historique des paiements</h3><table><thead><tr><th></th><th>Membre</th><th>Montant</th><th>Moyen</th><th>Date</th></tr></thead><tbody id="payBody"></tbody></table></div>
  </section>
 
  <section class="view" id="v-pub">
@@ -184,6 +199,8 @@ const CN=(()=>{try{const d=new Intl.DisplayNames(["fr"],{type:"region"});return 
 const load=async()=>{const {data,error}=await SB.from("profiles").select("id,email,pseudo,country,premium_until,created_at,last_seen").order("created_at",{ascending:false}).limit(5000);
  if(error){toast("Erreur de chargement");return}
  const t=Date.now();M=data.filter(r=>r.id!==ME).map(r=>{const x=r.premium_until?Date.parse(r.premium_until):0;return {id:r.id,n:r.pseudo||r.email,e:r.email,c:r.country||"",cn:CN(r.country),s:x>t?"paid":x?"exp":"free",j:Date.parse(r.created_at),x,on:t-Date.parse(r.last_seen)<5*6e4,pm:"—"}});
+ const r2=await SB.from("payments").select("id,user_id,email,amount,currency,method,created_at").order("created_at",{ascending:false}).limit(10000);
+ P=(r2.data||[]).map(p=>({u:p.user_id,e:p.email,a:+p.amount,cur:p.currency,m:p.method,t:Date.parse(p.created_at)}));
  dash();members();pays()};
 let PUB=st.g("pub2",[]);
 let MSG=st.g("msg2",[]);
@@ -191,14 +208,35 @@ const save=()=>{st.s("pub2",PUB);st.s("msg2",MSG)};
 const usd=n=>n.toLocaleString("fr-FR")+" $";
 const tag=s=>`<span class="tag ${STAT[s][1]}">${STAT[s][0]}</span>`;
 const mRow=m=>`<div class="row"><span class="fl" title="${m.cn}">${flag(m.c)}</span><div class="nm"><b>${m.on?'<i class="on-dot"></i>':""}${m.n}</b><small>${m.cn} · ${ago(m.j)}</small></div>${tag(m.s)}</div>`;
+let P=[],per="today",pf="",pt="";
+const PER=[["today","Aujourd'hui"],["yest","Hier"],["7","7 jours"],["30","30 jours"],["all","Tout"],["custom","Dates"]];
+const rng=()=>{const d0=new Date();d0.setHours(0,0,0,0);const t=d0.getTime();
+ if(per==="today")return [t,Infinity,"aujourd'hui",t-D,t];if(per==="yest")return [t-D,t,"hier",t-2*D,t-D];
+ if(per==="7")return [t-6*D,Infinity,"7 derniers jours",t-13*D,t-6*D];if(per==="30")return [t-29*D,Infinity,"30 derniers jours",t-59*D,t-29*D];
+ if(per==="custom"&&pf){const a=new Date(pf).setHours(0,0,0,0),b=pt?new Date(pt).setHours(24,0,0,0):Infinity;return [a,b,"du "+fd(a)+(pt?" au "+fd(b-1):""),a-(b===Infinity?0:b-a),a]}
+ return [0,Infinity,"depuis le début",0,0]};
+const perUI=id=>{$(id).innerHTML=PER.map(x=>`<button class="chip ${x[0]===per?"on":""}" data-p="${x[0]}">${x[1]}</button>`).join("")+(per==="custom"?`<input type="date" class="pf" value="${pf}"> → <input type="date" class="pt" value="${pt}">`:"");
+ $(id).querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{per=b.dataset.p;dash();pays()});
+ $(id).querySelectorAll(".pf,.pt").forEach(i=>i.onchange=()=>{if(i.classList.contains("pf"))pf=i.value;else pt=i.value;dash();pays()})};
+const sumP=a=>a.reduce((x,p)=>x+(p.cur==="USD"?p.a:p.cur==="EUR"?p.a*1.08:p.a/600),0);
+const usd2=n=>n.toLocaleString("fr-FR",{maximumFractionDigits:2})+" $";
+const delta=(a,b)=>{const d=a-b;return d===0?"<em>=</em>":`<em class="${d>0?"up":"dn"}">${d>0?"▲ +":"▼ "}${Math.round(d*100)/100}</em>`};
 function dash(){
- const today=M.filter(m=>now-m.j<D).length,yest=M.filter(m=>now-m.j>=D&&now-m.j<2*D).length,act=M.filter(m=>m.s==="paid"||m.s==="renew"),ren=M.filter(m=>m.s==="renew").length,wait=M.filter(m=>m.s==="wait").length,soon=act.filter(m=>m.x-now<3*D).length,on=M.filter(m=>m.on).length;
- $("#kpis").innerHTML=[["En ligne maintenant",on,"sur le site","gold"],["Inscrits aujourd'hui",today,`hier : ${yest}`],["Abonnés actifs",act.length,`dont ${ren} au 2e paiement`],["Paiements en attente",wait,"à valider"],["Expirent sous 3 jours",soon,"à relancer"],["Revenu mensuel",usd(act.length*15),"abonnés × 15 $"],["Gratuits",M.filter(m=>m.s==="free").length,"inscrits sans abonnement"],["Total membres",M.length,"tous statuts"]].map(k=>`<div class="k ${k[3]||""}"><small>${k[0]}</small><b>${k[1]}</b><i>${k[2]}</i></div>`).join("");
- $("#recent").innerHTML=M.slice(0,8).map(mRow).join("");
- const O=M.filter(m=>m.on);$("#onN").textContent=O.length;$("#online").innerHTML=O.slice(0,6).map(mRow).join("")||'<p style="color:var(--mu)">Personne pour l\'instant.</p>';
- const days=[...Array(7)].map((_,i)=>{const a=now-(6-i)*D;return {l:new Date(a).toLocaleDateString("fr-FR",{weekday:"short"}).slice(0,3),v:M.filter(m=>(m.s==="paid"||m.s==="renew")&&Math.abs(m.j-a)<D/2).length*15}});
- const mx=Math.max(1,...days.map(d=>d.v));$("#bars").innerHTML=days.map(d=>`<div style="height:${d.v/mx*100}%" title="${d.v} $"><span>${d.l}</span></div>`).join("");
- $("#bdPay").textContent=wait||"";$("#bdMsg").textContent=MSG.filter(m=>!m.r).length||"";
+ const [a,b,l,pa,pb]=rng(),inR=(t,x,y)=>t>=x&&t<y;
+ const S=M.filter(m=>inR(m.j,a,b)),Sp=M.filter(m=>inR(m.j,pa,pb)),PP=P.filter(p=>inR(p.t,a,b)),Pp=P.filter(p=>inR(p.t,pa,pb));
+ const act=M.filter(m=>m.s==="paid"),soon=act.filter(m=>m.x-now<3*D).length,on=M.filter(m=>m.on);
+ perUI("#per");$("#perL").textContent=l;$("#perT").textContent=usd2(sumP(PP));$("#onBig").textContent=on.length;
+ const cmp=per!=="all";
+ $("#kpis").innerHTML=[["Inscriptions",S.length,cmp?"période précédente : "+Sp.length+" "+delta(S.length,Sp.length):"au total"],["Paiements",PP.length,cmp?"précédente : "+Pp.length+" "+delta(PP.length,Pp.length):"au total"],["Montant encaissé",usd2(sumP(PP)),cmp?"précédente : "+usd2(sumP(Pp)):"au total","gold"],["Panier moyen",PP.length?usd2(sumP(PP)/PP.length):"—","par paiement"],
+  ["Abonnés actifs",act.length,"premium en cours"],["Expirent sous 3 jours",soon,"à relancer"],["Gratuits",M.filter(m=>m.s==="free").length,"sans abonnement"],["Total membres",M.length,"tous statuts"],
+  ["Revenu mensuel",usd2(act.length*15),"abonnés × 15 $"],["Total encaissé",usd2(sumP(P)),"depuis le début"],["Taux de conversion",M.length?Math.round(new Set(P.map(p=>p.u)).size/M.length*100)+" %":"—","inscrits qui ont payé"],["Expirés",M.filter(m=>m.s==="exp").length,"à faire revenir"]].map(k=>`<div class="k ${k[3]||""}"><small>${k[0]}</small><b>${k[1]}</b><i>${k[2]}</i></div>`).join("");
+ $("#recent").innerHTML=S.slice(0,12).map(mRow).join("")||'<p style="color:var(--mu)">Aucune inscription sur cette période.</p>';
+ $("#onN").textContent=on.length;$("#online").innerHTML=on.slice(0,10).map(mRow).join("")||'<p style="color:var(--mu)">Personne pour l\'instant.</p>';
+ const C={};M.forEach(m=>{const k=m.c||"";C[k]=(C[k]||0)+1});const CS=Object.entries(C).sort((x,y)=>y[1]-x[1]).slice(0,8),cm=CS.length?CS[0][1]:1;
+ $("#ctys").innerHTML=CS.map(([c,n])=>`<div class="cty"><span>${flag(c)} ${CN(c)}</span><i style="width:${Math.max(6,n/cm*90)}px"></i><b>${n}</b></div>`).join("")||'<p style="color:var(--mu)">—</p>';
+ const d0=new Date();d0.setHours(0,0,0,0);const days=[...Array(7)].map((_,i)=>{const s0=d0.getTime()-(6-i)*D;return {l:new Date(s0).toLocaleDateString("fr-FR",{weekday:"short"}).slice(0,3),v:sumP(P.filter(p=>p.t>=s0&&p.t<s0+D))}});
+ const mx=Math.max(1,...days.map(d=>d.v));$("#bars").innerHTML=days.map(d=>`<div style="height:${d.v/mx*100}%" title="${usd2(d.v)}"><span>${d.l}</span></div>`).join("");
+ $("#bdMsg").textContent=MSG.filter(m=>!m.r).length||"";
 }
 let mf="all";
 const MF=[["all","Tous",()=>1],["on","En ligne",m=>m.on],["paid","Payés",m=>m.s==="paid"],["renew","2e paiement",m=>m.s==="renew"],["wait","En attente",m=>m.s==="wait"],["free","Inscrits",m=>m.s==="free"],["exp","Expirés",m=>m.s==="exp"]];
@@ -212,12 +250,11 @@ function members(){
 }
 $("#q").oninput=members;
 function pays(){
- const W=M.filter(m=>m.s==="wait"),act=M.filter(m=>m.s==="paid"||m.s==="renew");
- $("#payK").innerHTML=[["En attente",W.length,"à valider","gold"],["Payés",M.filter(m=>m.s==="paid").length,"1er paiement"],["2e paiement",M.filter(m=>m.s==="renew").length,"renouvelés"],["Revenu mensuel",usd(act.length*15),"estimation"]].map(k=>`<div class="k ${k[3]||""}"><small>${k[0]}</small><b>${k[1]}</b><i>${k[2]}</i></div>`).join("");
- $("#payBody").innerHTML=W.map(m=>`<tr><td class="fl">${flag(m.c)}</td><td><b>${m.n}</b><br><small style="color:var(--mu)">${m.cn}</small></td><td>${m.pm}</td><td>15 $</td><td>${ago(m.j)}</td><td><button class="btn s" data-ok="${m.id}">Valider</button> <button class="btn s red" data-no="${m.id}">Refuser</button></td></tr>`).join("")||'<tr><td colspan="6" style="color:var(--mu)">Aucun paiement en attente.</td></tr>';
- document.querySelectorAll("[data-ok]").forEach(b=>b.onclick=()=>{const m=M.find(x=>x.id==b.dataset.ok);m.s="paid";m.x=now+30*D;save();pays();dash();toast("Paiement validé : "+m.n)});
- document.querySelectorAll("[data-no]").forEach(b=>b.onclick=()=>{const m=M.find(x=>x.id==b.dataset.no);m.s="free";save();pays();dash();toast("Paiement refusé")});
+ const [a,b,l]=rng(),PP=P.filter(p=>p.t>=a&&p.t<b);perUI("#per2");$("#perL2").textContent=l;$("#perT2").textContent=usd2(sumP(PP));
+ $("#payBody").innerHTML=PP.map(p=>{const m=M.find(x=>x.id===p.u)||{};return `<tr><td class="fl">${flag(m.c||"")}</td><td><b>${m.n||p.e}</b><br><small style="color:var(--mu)">${p.e}</small></td><td><b>${p.a} ${p.cur}</b></td><td>${p.m}</td><td>${new Date(p.t).toLocaleString("fr-FR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})}</td></tr>`}).join("")||'<tr><td colspan="5" style="color:var(--mu)">Aucun paiement sur cette période.</td></tr>';
 }
+$("#payF").onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));const {error}=await SB.rpc("admin_add_payment",{p_email:f.e.trim().toLowerCase(),p_amount:parseFloat(String(f.a).replace(",",".")),p_currency:f.c,p_method:f.m,p_days:parseInt(f.d)||30});
+ if(error)return toast(error.message.includes("no user")?"Aucun membre avec cet e-mail":"Échec : "+error.message);e.target.reset();toast("Paiement enregistré · premium activé");load()};
 function pub(){
  $("#pubList").innerHTML=PUB.slice(0,8).map(p=>`<div class="row"><div class="nm"><b>${p.ev}</b><small>${p.u} · ${p.lg||""} · ${p.p}${p.c?" @ "+p.c:""}</small></div><span class="tag ${p.res==="win"?"t-paid":p.res==="loss"?"t-ko":"t-wait"}">${p.res==="win"?"Gagné":p.res==="loss"?"Perdu":"En cours"}</span></div>`).join("");
 }
@@ -234,7 +271,7 @@ function msgs(){
   $("#reader").innerHTML=`<h3>${m.s}</h3><div class="row"><span class="fl">${flag(m.c)}</span><div class="nm"><b>${m.n}</b><small>${ago(m.t)}</small></div></div><p style="margin:12px 0 16px;line-height:1.6">${m.b}</p><form class="form" id="rep"><label class="full">Réponse<textarea rows="4" required></textarea></label><div class="full"><button class="btn">Envoyer</button></div></form>`;
   $("#rep").onsubmit=e=>{e.preventDefault();e.target.reset();toast("Réponse envoyée (démo)")}});
 }
-const TT={dash:"Vue d'ensemble",members:"Membres",pays:"Paiements",pub:"Publier",res:"Résultats",msgs:"Messages"};
+const TT={dash:"Tableau de bord",members:"Membres",pays:"Paiements",pub:"Publier",res:"Résultats",msgs:"Messages"};
 const go=v=>{document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("on",b.dataset.v===v));document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));$("#ttl").textContent=TT[v];scrollTo(0,0)};
 document.querySelectorAll(".nav").forEach(b=>b.onclick=()=>go(b.dataset.v));
 document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));

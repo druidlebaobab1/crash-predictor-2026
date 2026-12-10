@@ -61,3 +61,26 @@ begin
   update public.profiles set premium_until = until where id = uid;
 end $$;
 grant execute on function public.set_premium(uuid, timestamptz) to authenticated;
+
+-- paiements
+create table if not exists public.payments (
+  id bigserial primary key,
+  user_id uuid references auth.users(id) on delete set null,
+  email text, amount numeric(12,2) not null, currency text not null default 'USD',
+  method text, status text not null default 'paid',
+  created_at timestamptz not null default now()
+);
+alter table public.payments enable row level security;
+drop policy if exists "voir paiements" on public.payments;
+create policy "voir paiements" on public.payments for select using (user_id = auth.uid() or public.is_admin());
+create or replace function public.admin_add_payment(p_email text, p_amount numeric, p_currency text, p_method text, p_days int)
+returns void language plpgsql security definer set search_path = public as $$
+declare u uuid;
+begin
+  if not public.is_admin() then raise exception 'not admin'; end if;
+  select id into u from public.profiles where lower(email) = lower(p_email);
+  if u is null then raise exception 'no user'; end if;
+  insert into public.payments(user_id, email, amount, currency, method) values (u, lower(p_email), p_amount, p_currency, p_method);
+  update public.profiles set premium_until = greatest(now(), coalesce(premium_until, now())) + make_interval(days => p_days) where id = u;
+end $$;
+grant execute on function public.admin_add_payment(text, numeric, text, text, int) to authenticated;
