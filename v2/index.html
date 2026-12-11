@@ -1211,7 +1211,7 @@ function renderRes(){
 const PLANS={essentiel:{n:"ESSENTIEL",m:10,f:["Casino : 120 jeux","Paris sportifs","Loterie et trading","1 position toutes les 30 min"],x:[]},elite:{n:"ÉLITE",m:30,f:["Tout Essentiel inclus","1 position toutes les 10 min","Signaux en avant-première"],x:[]}};
 const DUR=[[1,1,""],[3,.9,"−10 %"],[12,.75,"−25 %"]];let pPlan="elite",pDur=1,pTab="crypto",pSel="",VAULT={};
 const price=(k,d)=>Math.round(PLANS[k].m*d*DUR.find(x=>x[0]===d)[1]);
-const plCard=(k,sel)=>{const P2=PLANS[k];return `<button class="pl ${sel?"on":""}" data-pl="${k}">${k==="elite"?'<span class="rib">RECOMMANDÉ</span>':""}<span class="nm2">${P2.n}</span><span class="pr">${P2.m} $<small> /mois</small></span><span class="fx">≈ ${(P2.m*600).toLocaleString("fr-FR")} FCFA · ${Math.round(P2.m*600/656)} €</span><ul>${P2.f.map(t=>`<li>${t}</li>`).join("")}${P2.x.map(t=>`<li class="no">${t}</li>`).join("")}</ul></button>`};
+const plCard=(k,sel)=>{const P2=PLANS[k];return `<button class="pl ${sel?"on":""}" data-pl="${k}">${k==="elite"?'<span class="rib">RECOMMANDÉ</span>':""}<span class="nm2">${P2.n}</span><span class="pr">${P2.m} $<small> /mois</small></span><span class="fx">≈ ${(Math.ceil(P2.m*(MKR||600)/5)*5).toLocaleString("fr-FR")} FCFA · ${Math.round(P2.m*600/656)} €</span><ul>${P2.f.map(t=>`<li>${t}</li>`).join("")}${P2.x.map(t=>`<li class="no">${t}</li>`).join("")}</ul></button>`};
 const SI="img/si/";
 const PMX={crypto:[["usdt","USDT","#26a17b","","","","","Tether",[["usdt_trc20","TRON (TRC20)","tron"],["usdt_bep20","BNB Chain (BEP20)","evm"],["usdt_erc20","Ethereum (ERC20)","evm"],["usdt_pol","Polygon","evm"]]],
 ["usdc","USDC","#2775ca","","","","","USD Coin",[["usdc_bep20","BNB Chain (BEP20)","evm"],["usdc_erc20","Ethereum (ERC20)","evm"],["usdc_pol","Polygon","evm"]]],
@@ -1230,7 +1230,7 @@ function renderPay(){
  $("#payPlans").querySelectorAll("[data-pl]").forEach(b=>b.onclick=()=>{pPlan=b.dataset.pl;renderPay()});
  $("#payDur").innerHTML=DUR.map(([d,k,l])=>`<button class="${d===pDur?"on":""}" data-d="${d}">${d} mois${l?`<small>${l}</small>`:"<span>sans engagement</span>"}${l?`<span>${Math.round(PLANS[pPlan].m*k*10)/10} $/mois</span>`:""}</button>`).join("");
  $("#payDur").querySelectorAll("button").forEach(b=>b.onclick=()=>{pDur=+b.dataset.d;renderPay()});
- const t=price(pPlan,pDur),full=PLANS[pPlan].m*pDur;$("#payTot").textContent=t+" $";$("#payPer").textContent=(PLANS[pPlan].n[0]+PLANS[pPlan].n.slice(1).toLowerCase())+" · "+pDur+" mois";$("#payFc").textContent=(full>t?"Tu économises "+(full-t)+" $ · ":"")+"≈ "+(t*600).toLocaleString("fr-FR")+" FCFA";
+ const t=price(pPlan,pDur),full=PLANS[pPlan].m*pDur;$("#payTot").textContent=t+" $";$("#payPer").textContent=(PLANS[pPlan].n[0]+PLANS[pPlan].n.slice(1).toLowerCase())+" · "+pDur+" mois";$("#payFc").textContent=(full>t?"Tu économises "+(full-t)+" $ · ":"")+"≈ "+(Math.ceil(t*(MKR||600)/5)*5).toLocaleString("fr-FR")+" FCFA";
  $("#payTab").querySelectorAll("button").forEach(b=>{b.classList.toggle("on",b.dataset.t===pTab);b.onclick=()=>{pTab=b.dataset.t;pAll=false;renderPay()}});
  const hasV=Object.keys(VAULT).length,av=k=>k==="crypto"?PMX.crypto:MKON&&k==="mobile"?MKM.map(i=>PMX.mobile.find(m=>m[0]===i)).filter(Boolean):MKON&&k==="card"?PMX.card:hasV?PMX[k].filter(m=>VAULT[m[0]]):PMX[k];
  $("#payTab").querySelectorAll("button").forEach(b=>b.style.display=av(b.dataset.t).length?"":"none");
@@ -1243,7 +1243,7 @@ function renderPay(){
  $("#payM").querySelectorAll("button").forEach(b=>b.onclick=()=>payStep2(b.dataset.m));
 }
 
-let MKON=false,MKR=600,MKC="XOF";const MKM=["wave","orange","mtn","moov","airtel","mpesa"];
+var MKON=false,MKR=600,MKC="XOF";const MKM=["wave","orange","mtn","moov","airtel","mpesa"];
 const mkInv=b=>SB.functions.invoke("mkt",{body:b}).then(r=>r.data||{error:(r.error&&r.error.context&&r.error.context.status)?"Le service de paiement ne répond pas. Réessaie dans un instant.":"Connexion impossible. Vérifie ta connexion internet."});
 setTimeout(()=>{if(SB)mkInv({a:"on"}).then(r=>{MKON=!!r.on;MKR=+r.rate||600;MKC=r.cur||"XOF";if(MKON){if(pTab==="crypto"&&!pSel)pTab="mobile";renderPay()}})},300);
 async function payMk(id){
