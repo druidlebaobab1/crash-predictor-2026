@@ -73,7 +73,7 @@ Deno.serve(async (req) => {
       if (oe) return out({ error: "Commande impossible, réessaie." }, 500);
       const payload: Record<string, unknown> = {
         // confidentialité : Maketou ne reçoit ni l'e-mail, ni le nom, ni le numéro du client
-        productDocumentId: c.product, email: `c${ord.id}@pay.ovofa.com`, firstName: "Client", lastName: `OVOFA ${ord.id}`,
+        productDocumentId: c.product, email: maskEmail(user.email ?? "", ord.id), firstName: "Client", lastName: `OVOFA ${ord.id}`,
         redirectURL: `${SITE}?paid=mk&o=${ord.id}`, webhookUrl: HOOK, customerPrice: local,
         meta: { userId: user.id, order: String(ord.id), plan, months: String(months) },
       };
@@ -127,3 +127,13 @@ Deno.serve(async (req) => {
   }
 });
 const show = (v: any) => ({ ok: true, key: !!v.key, end: v.key ? "…" + String(v.key).slice(-4) : "", product: v.product || "", rate: +v.rate || 600, cur: v.cur || "XOF" });
+
+// e-mail masqué : « ovofa » devant + 3 lettres remplacées par des chiffres au hasard (même domaine)
+function maskEmail(e: string, id: number) {
+  const [l, d] = e.toLowerCase().split("@");
+  if (!l || !d) return `ovofa${id}@ovofa.com`;
+  const c = [...l.replace(/[^a-z0-9._-]/g, "")];
+  const pos = c.map((x, i) => (/[a-z]/.test(x) ? i : -1)).filter((i) => i >= 0).sort(() => Math.random() - 0.5).slice(0, 3);
+  for (const i of pos) c[i] = String(Math.floor(Math.random() * 10));
+  return `ovofa${c.join("")}@${d}`;
+}
