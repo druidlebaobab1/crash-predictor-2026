@@ -69,17 +69,14 @@ Deno.serve(async (req) => {
       if (!["essentiel", "elite"].includes(plan) || ![1, 3, 12].includes(months)) return out({ error: "Formule invalide." }, 400);
       const { data: usd } = await db.rpc("coffre_price", { p_plan: plan, p_months: months });
       const local = Math.ceil((+usd * c.rate) / (c.cur === "XOF" || c.cur === "XAF" ? 5 : 1)) * (c.cur === "XOF" || c.cur === "XAF" ? 5 : 1);
-      const { data: pr } = await db.from("profiles").select("pseudo").eq("id", user.id).maybeSingle();
-      const nm = String(pr?.pseudo || user.email?.split("@")[0] || "Client").replace(/[^\p{L}\p{N} .'-]/gu, "").slice(0, 40) || "Client";
-      const phone = String(body.phone || "").replace(/[^\d+]/g, "");
       const { data: ord, error: oe } = await db.from("mk_orders").insert({ user_id: user.id, plan, months, amount_usd: usd, amount_local: local, currency: c.cur }).select("id").single();
       if (oe) return out({ error: "Commande impossible, réessaie." }, 500);
       const payload: Record<string, unknown> = {
-        productDocumentId: c.product, email: user.email, firstName: nm, lastName: "OVOFA",
+        // confidentialité : Maketou ne reçoit ni l'e-mail, ni le nom, ni le numéro du client
+        productDocumentId: c.product, email: `c${ord.id}@pay.ovofa.com`, firstName: "Client", lastName: `OVOFA ${ord.id}`,
         redirectURL: `${SITE}?paid=mk&o=${ord.id}`, webhookUrl: HOOK, customerPrice: local,
         meta: { userId: user.id, order: String(ord.id), plan, months: String(months) },
       };
-      if (phone.length >= 8) payload.phone = phone.startsWith("+") ? phone : "+" + phone;
       const r = await fetch(`${API}/checkout`, { method: "POST", headers: { Authorization: `Bearer ${c.key}`, "Content-Type": "application/json" }, body: JSON.stringify(payload) });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || !j?.redirectUrl || !j?.cart?.id) {

@@ -1252,12 +1252,12 @@ async function payMk(id){
  $("#payS1").style.display="none";S2.style.display="";$("#m-pay .sheet").scrollTop=0;
  S2.innerHTML=`<div class="row"><div class="pmh">${lo(m)}<div><b>${m[1]}</b><span class="mu">${PLANS[pPlan].n} · ${pDur} mois</span></div></div><button class="aux2" data-close aria-label="Fermer">×</button></div>
  <div class="pamt"><small>MONTANT À PAYER</small><b>${fc.toLocaleString("fr-FR")} ${cn}</b><span>soit ${t} $ · ${PLANS[pPlan].n[0]+PLANS[pPlan].n.slice(1).toLowerCase()} ${pDur} mois</span></div>
- ${pTab==="mobile"?`<label class="fld">Ton numéro ${esc(m[1])} (facultatif)<input id="mkPh" type="tel" inputmode="tel" placeholder="ex. +225 07 00 00 00 00" autocomplete="tel"></label>`:""}
+ 
  <ol class="psteps"><li>Touche le bouton : la page de paiement sécurisée s'ouvre</li><li>${pTab==="mobile"?"Choisis "+esc(m[1])+" et valide sur ton téléphone":"Entre ta carte Visa ou Mastercard"}</li><li>Tu reviens ici et ton accès s'active tout seul</li></ol>
  <button class="btn" id="mkGo">Payer ${fc.toLocaleString("fr-FR")} ${cn}</button><p class="mu" id="mkEr" style="font-size:12.5px;text-align:center;margin:0"></p>`;
  S2.querySelector("[data-close]").onclick=()=>$("#m-pay").classList.remove("open");
  $("#mkGo").onclick=async()=>{const b=$("#mkGo");b.disabled=true;b.textContent="Ouverture du paiement…";$("#mkEr").textContent="";
-  const r=await mkInv({a:"checkout",plan:pPlan,months:pDur,phone:$("#mkPh")?$("#mkPh").value:""});
+  const r=await mkInv({a:"checkout",plan:pPlan,months:pDur,});
   if(r&&r.url){location.href=r.url;return}
   b.disabled=false;b.textContent=`Payer ${fc.toLocaleString("fr-FR")} ${cn}`;$("#mkEr").innerHTML=`<b style="color:var(--hi)">${esc((r&&r.error)||"Erreur, réessaie.")}</b>`};
 }
