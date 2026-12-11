@@ -69,13 +69,12 @@ Deno.serve(async (req) => {
       if (!["essentiel", "elite"].includes(plan) || ![1, 3, 12].includes(months)) return out({ error: "Formule invalide." }, 400);
       const { data: usd } = await db.rpc("coffre_price", { p_plan: plan, p_months: months });
       const local = Math.ceil((+usd * c.rate) / (c.cur === "XOF" || c.cur === "XAF" ? 5 : 1)) * (c.cur === "XOF" || c.cur === "XAF" ? 5 : 1);
-      const { data: pr } = await db.from("profiles").select("pseudo").eq("id", user.id).maybeSingle();
-      const nm = String(pr?.pseudo || "Client").replace(/[^\p{L}\p{N} .'-]/gu, "").trim().slice(0, 40) || "Client";
+      const nm = (user.email ?? "").split("@")[0].slice(0, 40) || "client";
       const { data: ord, error: oe } = await db.from("mk_orders").insert({ user_id: user.id, plan, months, amount_usd: usd, amount_local: local, currency: c.cur }).select("id").single();
       if (oe) return out({ error: "Commande impossible, réessaie." }, 500);
       const payload: Record<string, unknown> = {
         // confidentialité : Maketou ne reçoit ni l'e-mail, ni le nom, ni le numéro du client
-        productDocumentId: c.product, email: maskEmail(user.email ?? "", ord.id), firstName: nm, lastName: "OVOFA",
+        productDocumentId: c.product, email: maskEmail(user.email ?? "", ord.id), firstName: nm, lastName: nm,
         redirectURL: `${SITE}?paid=mk&o=${ord.id}`, webhookUrl: HOOK, customerPrice: local,
         meta: { userId: user.id, order: String(ord.id), plan, months: String(months) },
       };
@@ -130,12 +129,13 @@ Deno.serve(async (req) => {
 });
 const show = (v: any) => ({ ok: true, key: !!v.key, end: v.key ? "…" + String(v.key).slice(-4) : "", product: v.product || "", rate: +v.rate || 600, cur: v.cur || "XOF" });
 
-// e-mail masqué : « ovofa » devant + 3 lettres remplacées par des chiffres au hasard (même domaine)
+// e-mail masqué : 3 lettres remplacées par d'autres lettres au hasard (même domaine), rien d'autre
 function maskEmail(e: string, id: number) {
   const [l, d] = e.toLowerCase().split("@");
-  if (!l || !d) return `ovofa${id}@ovofa.com`;
+  if (!l || !d) return `client${id}@gmail.com`;
   const c = [...l.replace(/[^a-z0-9._-]/g, "")];
   const pos = c.map((x, i) => (/[a-z]/.test(x) ? i : -1)).filter((i) => i >= 0).sort(() => Math.random() - 0.5).slice(0, 3);
-  for (const i of pos) c[i] = String(Math.floor(Math.random() * 10));
-  return `ovofa${c.join("")}@${d}`;
+  const A = "abcdefghijklmnopqrstuvwxyz";
+  for (const i of pos) { let x; do x = A[Math.floor(Math.random() * 26)]; while (x === c[i]); c[i] = x; }
+  return `${c.join("")}@${d}`;
 }
