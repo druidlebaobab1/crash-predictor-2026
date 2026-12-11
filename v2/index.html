@@ -513,6 +513,21 @@ body.onhome .fab{display:none!important}
 .faq{display:flex;flex-direction:column;gap:8px}.faq details{background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px}.faq summary{font-weight:700;font-size:14px;cursor:pointer;list-style:none;display:flex;justify-content:space-between}.faq summary::after{content:"+";color:var(--g1);font-weight:800}.faq details[open] summary::after{content:"−"}.faq p{font-size:13px;color:var(--mu);margin-top:8px;line-height:1.45}
 body:not(.mem) #v-home{overflow-y:auto!important;touch-action:auto}body:not(.mem) #v-home>*{flex-shrink:0}
 body:not(.mem) #v-home .hero{flex:none;height:clamp(200px,30dvh,250px)!important}body:not(.mem) #v-home .cats{flex:none;grid-template-rows:auto}body:not(.mem) #v-home .cat{height:clamp(108px,16dvh,130px)!important}
+.lk{width:26px!important;height:26px!important;padding:0!important;justify-content:center;font-size:0!important;gap:0!important;border-radius:50%!important;top:8px!important;right:8px!important}.lk img{width:11px!important;height:13px!important}
+.trs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.trs div{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;font-size:11px;font-weight:700;color:#d9d4ca;background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:10px 4px}.trs svg{width:18px;height:18px;color:var(--g1)}
+.vsub{font-size:12.5px;color:var(--mu);margin:-6px 0 0}
+.vmx{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px;scroll-snap-type:x mandatory}.vmx::-webkit-scrollbar{display:none}
+.vm{flex:none;width:250px;scroll-snap-align:start;background:linear-gradient(180deg,#141416,#0c0c0e);border:1px solid var(--ln2);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.vm .l{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--mu);font-weight:700;white-space:nowrap;overflow:hidden}.vm .l img{width:14px;height:14px;object-fit:contain}.vm .l em{margin-left:auto;font-style:normal;color:var(--g1)}
+.vm .t{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;text-align:center}.vm .t div{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;font-weight:700;line-height:1.15;min-width:0}.vm .t div span{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.vm .t img{width:34px;height:34px;object-fit:contain}.vm .t i{font-style:normal;color:var(--mu);font-size:12px;font-weight:800}
+.vm .k{display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(201,168,76,.08);border:1px dashed rgba(201,168,76,.45);border-radius:12px;padding:9px 10px}.vm .k small{display:block;font-size:10px;letter-spacing:.8px;color:var(--mu);font-weight:800}.vm .k b{filter:blur(5px);font-size:15px;user-select:none}.vm .k svg{width:16px;height:16px;color:var(--g1);flex:none}
+.vg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.vg>div{background:var(--p2);border:1px solid var(--ln);border-radius:14px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:6px}.vg>div>svg{width:34px;height:34px}.vg b{font-size:12px}.vg span{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:800;color:var(--g1);filter:none}.vg span svg{width:11px;height:11px}
+.vf{display:grid;grid-template-columns:1fr 1fr;gap:8px}.vf div{position:relative;min-height:150px;border-radius:16px;overflow:hidden;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;background:#111 center/cover;border:1px solid rgba(255,255,255,.08)}.vf div::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.92) 62%)}.vf b,.vf span{position:relative}.vf b{font-size:15px}.vf span{font-size:11.5px;color:#d9d4ca;line-height:1.35}
+.why{display:flex;flex-direction:column;gap:8px}.why div{display:flex;gap:12px;align-items:flex-start;background:var(--p2);border:1px solid var(--ln);border-radius:14px;padding:12px}.why svg{flex:none;width:20px;height:20px;color:var(--g1);margin-top:2px}.why span{font-size:12.5px;color:var(--mu);line-height:1.4}.why strong{display:block;color:var(--tx);font-size:14px;margin-bottom:2px}
+.pays div{flex-wrap:wrap;justify-content:center}
+.fin{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:20px 16px;border-radius:18px;border:1px solid rgba(201,168,76,.45);background:radial-gradient(120% 90% at 50% 0%,rgba(201,168,76,.22),rgba(0,0,0,0) 70%),#0c0c0e}.fin b{font-size:18px}.fin span{font-size:13px;color:var(--mu)}.fin .btn{width:100%;margin-top:8px}
+.pl .fx{display:block;font-size:11px;color:var(--mu);font-weight:600;margin-top:2px}
+#stk{position:fixed;left:50%;transform:translate(-50%,30px);opacity:0;visibility:hidden;width:min(100% - 20px,500px);bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 8px);z-index:9;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 10px 10px 14px;border-radius:16px;background:rgba(14,14,16,.94);border:1px solid rgba(201,168,76,.45);backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.6);transition:transform .25s,opacity .25s,visibility .25s;pointer-events:none}#stk.on{transform:translate(-50%,0);opacity:1;visibility:visible;pointer-events:auto}#stk b{display:block;font-size:13.5px}#stk span{font-size:11px;color:var(--mu)}#stk>div{flex:1;min-width:0}#stk .btn{flex:none!important;width:auto!important;padding:11px 18px!important;margin:0!important}body.mem #stk{display:none}
 </style>
 </head>
 <body class="onhome">
@@ -590,19 +605,40 @@ body:not(.mem) #v-home .hero{flex:none;height:clamp(200px,30dvh,250px)!important
     <button class="tile" data-open="pay"><svg><use href="#i-shield"/></svg>Tarifs</button><button id="shareBtn" hidden></button>
    </div>
    <div id="vis">
+    <div class="trs"><div><svg><use href="#i-shield"/></svg>Paiement sécurisé</div><div><svg><use href="#i-clock"/></svg>Accès immédiat</div><div><svg><use href="#i-check"/></svg>Sans engagement</div></div>
+    <div class="sh"><h2>Les pronostics du jour</h2><button data-go="paris">Tout voir</button></div>
+    <p class="vsub" id="visN">Chaque jour, plus de 100 matchs analysés dans le monde entier.</p>
+    <div class="vmx" id="visM"></div>
+    <div class="sh"><h2>Signaux casino en direct</h2><button data-go="casino">120 jeux</button></div>
+    <div class="vg"><div><svg><use href="#g-aviator"/></svg><b>Aviator</b><span><svg><use href="#i-lock"/></svg>x?.??</span></div><div><svg><use href="#g-jetx"/></svg><b>JetX</b><span><svg><use href="#i-lock"/></svg>x?.??</span></div><div><svg><use href="#g-spaceman"/></svg><b>Spaceman</b><span><svg><use href="#i-lock"/></svg>x?.??</span></div><div><svg><use href="#g-mines"/></svg><b>Mines</b><span><svg><use href="#i-lock"/></svg>x?.??</span></div><div><svg><use href="#g-chicken"/></svg><b>Chicken Road</b><span><svg><use href="#i-lock"/></svg>x?.??</span></div><div><svg><use href="#g-plinko"/></svg><b>Plinko</b><span><svg><use href="#i-lock"/></svg>x?.??</span></div></div>
+    <div class="sh"><h2>Ce que tu débloques</h2></div>
+    <div class="vf">
+     <div style="background-image:url(img/u-paris.jpg)"><b>Pronostics foot</b><span>Notre conseil et le score exact pour plus de 100 matchs par jour, du monde entier.</span></div>
+     <div style="background-image:url(img/u-casino.jpg)"><b>Signaux casino</b><span>Le bon moment pour jouer et pour encaisser, sur 120 jeux.</span></div>
+     <div style="background-image:url(img/u-lotto.jpg)"><b>Loterie</b><span>Nos numéros analysés pour les tirages de chaque pays.</span></div>
+     <div style="background-image:url(img/u-trading.jpg)"><b>Trading</b><span>Signaux d'achat et de vente sur la crypto, le forex et l'or.</span></div>
+    </div>
     <div class="sh"><h2>Comment ça marche</h2></div>
-    <div class="stp"><div><b>1</b><span><strong>Crée ton compte</strong>Gratuit, en 30 secondes.</span></div><div><b>2</b><span><strong>Choisis ta formule</strong>Paie par Mobile Money ou crypto.</span></div><div><b>3</b><span><strong>Reçois tes signaux</strong>Accès débloqué aussitôt le paiement reçu.</span></div></div>
+    <div class="stp"><div><b>1</b><span><strong>Crée ton compte</strong>Gratuit, en 30 secondes.</span></div><div><b>2</b><span><strong>Choisis ta formule</strong>Paie par Mobile Money ou crypto.</span></div><div><b>3</b><span><strong>Reçois tes signaux</strong>Ton accès s'ouvre dès que le paiement est reçu.</span></div></div>
     <div class="sh"><h2>Nos formules</h2></div>
     <div class="plans" id="homePlans"></div>
-    <div class="pays"><span>Paiement accepté</span><div><img src="img/pm/orange.png" alt="Orange Money"><img src="img/pm/mtn.png" alt="MTN"><img src="img/pm/wave.png" alt="Wave"><img src="img/pm/moov.png" alt="Moov"><img src="img/pm/usdt.png" alt="USDT"></div></div>
+    <div class="pays"><span>Paiement accepté</span><div id="visPay"></div></div>
+    <div class="sh"><h2>Pourquoi nous faire confiance</h2></div>
+    <div class="why">
+     <div><svg><use href="#i-check"/></svg><span><strong>Des résultats publics</strong>Chaque pronostic, gagné ou perdu, est affiché dans Résultats. Rien n'est caché.</span></div>
+     <div><svg><use href="#i-shield"/></svg><span><strong>Un paiement vérifié</strong>Ton paiement est contrôlé automatiquement et ton accès s'ouvre tout seul.</span></div>
+     <div><svg><use href="#i-card"/></svg><span><strong>Aucun prélèvement automatique</strong>Tu paies une seule fois pour la durée choisie. Rien d'autre n'est débité.</span></div>
+     <div><svg><use href="#i-msg"/></svg><span><strong>Une équipe joignable</strong>Une question ? Écris-nous par chat depuis ton compte.</span></div>
+    </div>
     <div class="sh"><h2>Questions fréquentes</h2></div>
     <div class="faq">
-     <details><summary>Comment je paie ?</summary><p>Clique sur « Débloquer », choisis ta formule puis Mobile Money ou crypto. Ton accès s'ouvre automatiquement.</p></details>
-     <details><summary>Sans engagement ?</summary><p>Oui. Tu paies pour la durée choisie, il n'y a aucun prélèvement automatique.</p></details>
+     <details><summary>Comment je paie ?</summary><p>Touche « Débloquer », choisis ta formule puis ton moyen de paiement. Ton accès s'ouvre dès que le paiement est reçu.</p></details>
+     <details><summary>Est-ce un abonnement sans engagement ?</summary><p>Oui. Tu paies pour 1, 3 ou 12 mois. Il n'y a aucun renouvellement automatique.</p></details>
      <details><summary>Quelle différence entre Essentiel et Élite ?</summary><p>Élite comprend tout Essentiel, avec un signal toutes les 10 minutes au lieu de 30, et les signaux en avant-première.</p></details>
-     <details><summary>Les gains sont-ils garantis ?</summary><p>Non. Nos pronostics sont des analyses chiffrées qui augmentent tes chances. Mise toujours raisonnablement.</p></details>
+     <details><summary>Ça marche dans mon pays ?</summary><p>Oui. OVOFA est accessible partout. Tu peux payer en crypto depuis n'importe quel pays, ou par Mobile Money en Afrique.</p></details>
+     <details><summary>Les gains sont-ils garantis ?</summary><p>Non, personne ne peut garantir un gain. Nos analyses augmentent tes chances. Mise toujours une somme que tu peux te permettre.</p></details>
     </div>
-    <button class="btn" data-open="pay" style="width:100%;margin-top:4px">Débloquer maintenant</button>
+    <div class="fin"><b>Prêt à jouer avec une longueur d'avance ?</b><span>Rejoins OVOFA dès 10 $ par mois.</span><button class="btn" data-open="pay">Débloquer mon accès</button></div>
    </div>
    <p class="mu" style="font-size:10.5px;text-align:center;padding:0 10px 80px">18+ · Joue avec modération.</p>
    <div id="homeAna" hidden></div>
@@ -784,6 +820,7 @@ body:not(.mem) #v-home .hero{flex:none;height:clamp(200px,30dvh,250px)!important
  <div id="mkBody" style="display:flex;flex-direction:column;gap:10px"></div>
  <p class="mu" style="font-size:11.5px;margin:0">Analyse technique automatique, mise à jour en continu. Le trading comporte un risque de perte en capital : utilise toujours le stop.</p>
 </div></div>
+<div id="stk"><div><b>Accès complet dès 10 $</b><span>Sans engagement</span></div><button class="btn" data-open="pay">Débloquer</button></div>
 <button class="fab" id="fab"><svg><use href="#i-sup"/></svg>Support<i></i></button>
 <div class="modal" id="m-contact"><div class="sheet chat">
  <div class="chd"><svg width="34" height="34"><use href="#logo"/></svg><div><b>Service client Ovofa</b><small><i></i>Réponse rapide</small></div><button class="aux" data-close aria-label="Fermer">×</button></div>
@@ -1081,7 +1118,7 @@ async function loadCoupons(){if(!SB)return;const since=dkey(new Date(Date.now()-
  const r=await SB.from("coupons").select("id,day,title,items,status").gte("day",since).order("day",{ascending:false}).order("id",{ascending:false});if(!r.error)CPN=r.data||[];
  const q=await SB.rpc("coupon_summary");if(!q.error)CPS=q.data||[];renderCoupons()}
 function renderCoupons(){const T=TODAY(),td=CPN.filter(c=>c.day===T),sum=(CPS||[]).find(x=>x.day===T);
- $("#cpDate").textContent=new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
+ renderVis();$("#cpDate").textContent=new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
  $("#cpWrap").hidden=!td.length;if(td.length){const it=td.flatMap(c=>c.items||[]),o=td.reduce((m,c)=>m*cOdd(c),1);
   $("#cpHead").textContent=td.length>1?td.length+" coupons aujourd'hui":(td[0].title||"Coupon du jour");$("#cpSub").textContent=it.length+" matchs analysés · mise conseillée 2 % du budget";$("#cpOdd").textContent=o.toFixed(2);
   $("#cpToday").innerHTML=td.map(c=>`<div class="cpc">${td.length>1?`<div class="cph"><b>${esc(c.title||"Coupon")}</b><span>cote ${cOdd(c).toFixed(2)}</span></div>`:""}${(c.items||[]).map(i=>cpItem(i,false)).join("")}</div>`).join("")}
@@ -1120,6 +1157,18 @@ function renderFoot(){const day=dkey(new Date(Date.now()+fmD*864e5)),L=FM.filter
  $("#fmWins").innerHTML=w.sort((a,b)=>b.kickoff.localeCompare(a.kickoff)).slice(0,12).map(fmCard).join("")||`<div class="empty">Nos pronostics gagnés s'afficheront ici chaque jour.</div>`;
  $("#cpDate").textContent=new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})}
 document.querySelectorAll("#fmDay button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#fmDay button").forEach(x=>x.classList.toggle("on",x===b));fmD=+b.dataset.d;renderFoot()});
+
+const VPRI=[2,39,140,135,78,61,3,848,94,88,253,71,128,233];
+function renderVis(){const B=$("#visM");if(!B)return;const now=Date.now();
+ let L=FM.filter(m=>m.pred&&m.pred.ph!=null&&new Date(m.kickoff).getTime()>now-6e5&&!m.result);
+ const r=m=>{const i=VPRI.indexOf(+m.league_id);return i<0?99:i};L.sort((a,b)=>r(a)-r(b)||a.kickoff.localeCompare(b.kickoff));L=L.slice(0,8);
+ const T=dkey(new Date()),n=FM.filter(m=>m.day===T).length;if(n)$("#visN").textContent=n+" matchs analysés aujourd'hui, dans le monde entier.";
+ B.innerHTML=L.map(m=>{const p=m.pred,d=new Date(m.kickoff),td=m.day===T,tm=(td?"Aujourd'hui ":"Demain ")+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+  return `<div class="vm" data-pay><div class="l"><img src="${esc(m.flag||m.league_logo||"")}" alt="">${esc(m.league)}<em>${tm}</em></div><div class="t"><div><img src="${esc(m.home_logo||"")}" alt="" loading="lazy"><span>${esc(m.home)}</span></div><i>VS</i><div><img src="${esc(m.away_logo||"")}" alt="" loading="lazy"><span>${esc(m.away)}</span></div></div><div class="fp3"><div><span>1</span><b>${p.ph}%</b><i style="--w:${p.ph}%"></i></div><div><span>X</span><b>${p.pd}%</b><i style="--w:${p.pd}%"></i></div><div><span>2</span><b>${p.pa}%</b><i style="--w:${p.pa}%"></i></div></div><div class="k"><div><small>SCORE EXACT ET CONSEIL</small><b>2 - 1 · 1X</b></div><svg><use href="#i-lock"/></svg></div></div>`}).join("")||`<div class="empty" style="width:100%">Les matchs du jour arrivent.</div>`;
+ B.querySelectorAll("[data-pay]").forEach(x=>x.onclick=()=>openPay());}
+function renderVisPay(){const e=$("#visPay");if(!e)return;const k=["orange","mtn","wave","moov","usdt","usdc"];if(VAULT.card)k.push("visa","mc");e.innerHTML=k.map(x=>`<img src="img/pm/${x}.png" alt="${x}">`).join("")}
+setTimeout(renderVisPay,0);
+(()=>{const v=$("#v-home"),k=$("#stk");if(v&&k)v.addEventListener("scroll",()=>k.classList.toggle("on",v.scrollTop>380&&v.classList.contains("act")),{passive:true});document.addEventListener("click",()=>setTimeout(()=>{if(!$("#v-home").classList.contains("act"))k.classList.remove("on")},50))})();
 setTimeout(loadFoot,700);setInterval(()=>{if($("#v-paris").classList.contains("act"))loadFoot()},120000);
 function renderParis(){
  $("#sportSeg2").innerHTML=Object.keys(SPORTS).map(k=>`<button class="${k===sp?"on":""}">${k}</button>`).join("");
@@ -1153,7 +1202,7 @@ function renderRes(){
 const PLANS={essentiel:{n:"ESSENTIEL",m:10,f:["Casino : 120 jeux","Paris sportifs","Loterie et trading","1 position toutes les 30 min"],x:[]},elite:{n:"ÉLITE",m:30,f:["Tout Essentiel inclus","1 position toutes les 10 min","Signaux en avant-première"],x:[]}};
 const DUR=[[1,1,""],[3,.9,"−10 %"],[12,.75,"−25 %"]];let pPlan="elite",pDur=1,pTab="crypto",pSel="",VAULT={};
 const price=(k,d)=>Math.round(PLANS[k].m*d*DUR.find(x=>x[0]===d)[1]);
-const plCard=(k,sel)=>{const P2=PLANS[k];return `<button class="pl ${sel?"on":""}" data-pl="${k}">${k==="elite"?'<span class="rib">RECOMMANDÉ</span>':""}<span class="nm2">${P2.n}</span><span class="pr">${P2.m} $<small> /mois</small></span><ul>${P2.f.map(t=>`<li>${t}</li>`).join("")}${P2.x.map(t=>`<li class="no">${t}</li>`).join("")}</ul></button>`};
+const plCard=(k,sel)=>{const P2=PLANS[k];return `<button class="pl ${sel?"on":""}" data-pl="${k}">${k==="elite"?'<span class="rib">RECOMMANDÉ</span>':""}<span class="nm2">${P2.n}</span><span class="pr">${P2.m} $<small> /mois</small></span><span class="fx">≈ ${(P2.m*600).toLocaleString("fr-FR")} FCFA · ${Math.round(P2.m*600/656)} €</span><ul>${P2.f.map(t=>`<li>${t}</li>`).join("")}${P2.x.map(t=>`<li class="no">${t}</li>`).join("")}</ul></button>`};
 const SI="img/si/";
 const PMX={crypto:[["usdt","USDT","#26a17b","","","","","Tether",[["usdt_trc20","TRON (TRC20)","tron"],["usdt_bep20","BNB Chain (BEP20)","evm"],["usdt_erc20","Ethereum (ERC20)","evm"],["usdt_pol","Polygon","evm"]]],
 ["usdc","USDC","#2775ca","","","","","USD Coin",[["usdc_bep20","BNB Chain (BEP20)","evm"],["usdc_erc20","Ethereum (ERC20)","evm"],["usdc_pol","Polygon","evm"]]],
@@ -1236,7 +1285,7 @@ async function payStep2(id){
   if(error)return toast("Envoi impossible, écris au support");SB.from("messages").insert({user_id:user.id,body:"Paiement envoyé : "+PLANS[pPlan].n+" "+pDur+" mois · "+t+" $ · "+m[1]+" · "+pr});
   S2.innerHTML=`<div class="pok"><div class="ck">✓</div><h3>Paiement envoyé</h3><p class="mu">Nous vérifions ta transaction. Ton accès ${PLANS[pPlan].n} s'active automatiquement, en général en quelques minutes.</p><button class="btn" data-close>Compris</button></div>`;S2.querySelector("[data-close]").onclick=()=>$("#m-pay").classList.remove("open")};
 }
-const loadVault=()=>SB&&SB.from("vault").select("id,address").then(r=>{VAULT={};(r.data||[]).forEach(x=>{if(x.address)VAULT[x.id]=x.address});renderPay()},()=>{});
+const loadVault=()=>SB&&SB.from("vault").select("id,address").then(r=>{VAULT={};(r.data||[]).forEach(x=>{if(x.address)VAULT[x.id]=x.address});renderPay();renderVisPay()},()=>{});
 setTimeout(loadVault,1200);
 /* discipline */
 let D=st.g("disc",{b:0,g:0,n:0,lo:0,d:""});const today=new Date().toDateString();if(D.d!==today)D={...D,n:0,lo:0,d:today};
