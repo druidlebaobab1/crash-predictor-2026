@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="fr"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#050608">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#000000">
 <title>Ovofa · Admin</title>
 <link rel="icon" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#050608;--card:#0b0c10;--card2:#111318;--line:#1c1f27;--tx:#f4f2ee;--mu:#8b8b93;--g:#3D6CC0;--gold:linear-gradient(135deg,#4775C4,#3462B0 50%,#264B8C);--ok:#2fd08a;--ko:#ff5d5d;--bl:#4da3ff;--vi:#a78bfa;--am:#f5b942}
+:root{--bg:#000;--card:#0c0c0e;--card2:#111114;--line:#1d1d21;--tx:#f4f2ee;--mu:#8b8b93;--g:#D4AF37;--gold:linear-gradient(135deg,#F0D27A,#D4AF37 55%,#A8851F);--ok:#2fd08a;--ko:#ff5d5d;--bl:#4da3ff;--vi:#a78bfa;--am:#f5b942}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--tx);font-family:Manrope,system-ui,sans-serif;font-size:14px;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit}a{color:inherit;text-decoration:none}
@@ -111,16 +111,16 @@ body.locked .app{visibility:hidden}
 
 .cprow{border:1px solid var(--ln,#222);border-radius:12px;padding:8px;margin-bottom:8px;display:flex;flex-direction:column;gap:6px}
 .g3x{display:flex;gap:6px}.g3x input{flex:1;min-width:0}
-.sugl{display:flex;flex-direction:column;gap:6px;max-height:260px;overflow:auto}.sugm{text-align:left;border:1px solid rgba(61,108,192,.3);border-radius:10px;padding:8px 10px;background:rgba(61,108,192,.05)}.sugm small{display:block;opacity:.65;font-size:11px}
-.cprev{display:flex;flex-direction:column;background:#0b0b0c;border:1px solid rgba(61,108,192,.35);border-radius:14px;padding:6px 12px}
-.cph2{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #222}.cph2 span{color:#8FB0E8;font-weight:800}
-.cpi2{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #1c1c1f}.cpi2:last-child{border:0}.cpi2 small{display:block;opacity:.6;font-size:11px}.cpi2 em{display:block;font-style:normal;color:#8FB0E8;font-size:12.5px}
+.sugl{display:flex;flex-direction:column;gap:6px;max-height:260px;overflow:auto}.sugm{text-align:left;border:1px solid rgba(212,175,55,.3);border-radius:10px;padding:8px 10px;background:rgba(212,175,55,.05)}.sugm small{display:block;opacity:.65;font-size:11px}
+.cprev{display:flex;flex-direction:column;background:#0b0b0c;border:1px solid rgba(212,175,55,.35);border-radius:14px;padding:6px 12px}
+.cph2{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #222}.cph2 span{color:#E9CB66;font-weight:800}
+.cpi2{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #1c1c1f}.cpi2:last-child{border:0}.cpi2 small{display:block;opacity:.6;font-size:11px}.cpi2 em{display:block;font-style:normal;color:#E9CB66;font-size:12.5px}
 .rcp{border:1px solid #222;border-radius:12px;padding:8px 10px;margin-bottom:10px}.rit{display:flex;align-items:center;gap:6px;padding:6px 0;border-top:1px solid #1c1c1f}.rit div{flex:1;min-width:0}.rit small{display:block;opacity:.65;font-size:11.5px}
 .rb{width:38px;height:34px;border-radius:9px;border:1px solid #333;font-weight:900;font-size:15px;background:#111;color:#999}.rb.on.w{background:#0f3d24;border-color:#22c55e;color:#4ade80}.rb.on.l{background:#3d0f12;border-color:#ef4444;color:#f87171}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 </head><body class="locked">
-<div id="login"><form id="lgF"><img src="logo.png" alt=""><h2>OVO<span style="color:#3D6CC0">FA</span></h2><input id="lgE" type="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="E-mail admin" autocomplete="username" required><input id="lgP" type="password" placeholder="Mot de passe" autocomplete="current-password" required><button class="btn" type="submit">Entrer</button><div class="err" id="lgErr"></div></form></div>
+<div id="login"><form id="lgF"><img src="logo.png" alt=""><h2>OVO<span style="color:#D4AF37">FA</span></h2><input id="lgE" type="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="E-mail admin" autocomplete="username" required><input id="lgP" type="password" placeholder="Mot de passe" autocomplete="current-password" required><button class="btn" type="submit">Entrer</button><div class="err" id="lgErr"></div></form></div>
 <svg width="0" height="0" style="position:absolute"><defs>
 <symbol id="i-traf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
 <symbol id="i-dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></symbol>
