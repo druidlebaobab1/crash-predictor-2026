@@ -829,7 +829,6 @@ body:not(.mem) #v-home .hero{flex:none;height:clamp(200px,30dvh,250px)!important
  <div id="mkBody" style="display:flex;flex-direction:column;gap:10px"></div>
  <p class="mu" style="font-size:11.5px;margin:0">Analyse technique automatique, mise à jour en continu. Le trading comporte un risque de perte en capital : utilise toujours le stop.</p>
 </div></div>
-<div id="stk"><div><b>Accès complet dès 10 $</b><span>Sans engagement</span></div><button class="btn" data-open="pay">Débloquer</button></div>
 <button class="fab" id="fab"><svg><use href="#i-sup"/></svg>Support<i></i></button>
 <div class="modal" id="m-contact"><div class="sheet chat">
  <div class="chd"><svg width="34" height="34"><use href="#logo"/></svg><div><b>Service client Ovofa</b><small><i></i>Réponse rapide</small></div><button class="aux" data-close aria-label="Fermer">×</button></div>
@@ -1177,7 +1176,7 @@ function renderVis(){const B=$("#visM");if(!B)return;const now=Date.now();
  B.querySelectorAll("[data-pay]").forEach(x=>x.onclick=()=>openPay());}
 function renderVisPay(){const e=$("#visPay");if(!e)return;const k=["orange","mtn","wave","moov","usdt","usdc"];if(VAULT.card)k.push("visa","mc");e.innerHTML=k.map(x=>`<img src="img/pm/${x}.png" alt="${x}">`).join("")}
 setTimeout(renderVisPay,0);
-(()=>{const v=$("#v-home"),k=$("#stk");if(v&&k)v.addEventListener("scroll",()=>k.classList.toggle("on",v.scrollTop>380&&v.classList.contains("act")),{passive:true});document.addEventListener("click",()=>setTimeout(()=>{if(!$("#v-home").classList.contains("act"))k.classList.remove("on")},50))})();
+
 setTimeout(()=>{try{$("#nG").textContent=GAMES.length;$("#nL").textContent=LOTS.reduce((a,g)=>a+g[1].length,0);$("#nK").textContent=MK.length}catch(e){}},0);setTimeout(loadFoot,700);setInterval(()=>{if($("#v-paris").classList.contains("act"))loadFoot()},120000);
 function renderParis(){
  $("#sportSeg2").innerHTML=Object.keys(SPORTS).map(k=>`<button class="${k===sp?"on":""}">${k}</button>`).join("");
