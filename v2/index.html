@@ -45,7 +45,7 @@ svg{display:block}
 .wm small{display:block;white-space:nowrap;font-size:9px;letter-spacing:2.2px;color:var(--mu);margin-top:4px;font-weight:700}
 .top .sp{flex:1}
 .age{font-size:10.5px;font-weight:800;border:1px solid var(--ln2);color:var(--mu);border-radius:6px;padding:3px 6px}
-.ico.fx{position:relative;background:#141414;overflow:hidden}.ico.fx i{position:absolute;font-style:normal;font-size:15px;line-height:1}.ico.fx i:first-child{top:4px;left:4px}.ico.fx i:last-child{bottom:4px;right:4px}
+.ico.fx{position:relative;background:#141414;overflow:hidden}.ico.fx i{position:absolute;font-style:normal;font-size:19px;line-height:1;width:22px;height:22px;border-radius:50%;overflow:hidden;display:grid;place-items:center;box-shadow:0 0 0 2px #141414}.fx i.ch{background:#d52b1e}.fx i.ch:before{content:"";width:12px;height:12px;background:linear-gradient(#fff,#fff) center/12px 4px no-repeat,linear-gradient(#fff,#fff) center/4px 12px no-repeat}.ico.fx i:first-child{top:3px;left:3px}.ico.fx i:last-child{bottom:3px;right:3px}
 .chat{height:min(640px,88dvh)}.chd{display:flex;align-items:center;gap:10px;position:relative}.chd b{display:block}.chd small{color:var(--mu);font-size:12px;display:flex;align-items:center;gap:6px}.chd small i{width:7px;height:7px;border-radius:50%;background:#2fd08a}.chd .aux{top:0;right:0}
 .cbx{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:6px 2px}.cbx .m{max-width:80%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.4;white-space:pre-wrap;word-break:break-word}.cbx .m small{display:block;font-size:10px;opacity:.6;margin-top:3px}
 .cbx .me{align-self:flex-end;background:linear-gradient(135deg,#E9CB66,#B08D2B);color:#111;border-bottom-right-radius:4px}.cbx .ad{align-self:flex-start;background:var(--p2);border:1px solid var(--ln2);border-bottom-left-radius:4px}
@@ -149,7 +149,7 @@ a{color:var(--g1)}
 .tile,.btn,.gm,nav button,.li.tap{transition:transform .12s}
 .tile:active,.btn:active,.gm:active,nav button:active,.li.tap:active{transform:scale(.96)}
 @media(prefers-reduced-motion:reduce){.view.act,#splash .ld div{animation:none}}
-.bell{position:relative;width:36px;height:36px;border-radius:50%;border:1px solid var(--ln2);display:grid;place-items:center;color:var(--tx)}
+.bell{position:relative;flex:none;aspect-ratio:1;padding:0;width:38px;height:38px;border-radius:50%;border:1px solid var(--ln2);display:grid;place-items:center;color:var(--tx)}
 .bell i{position:absolute;top:7px;right:8px;width:7px;height:7px;border-radius:50%;background:var(--g1);box-shadow:0 0 0 2px #000}
 .match{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;text-align:center;margin:12px 0 10px}
 .crest{width:42px;height:42px;border-radius:50%;margin:0 auto 6px;display:grid;place-items:center;font-weight:800;font-size:14px;border:1px solid var(--ln2);background:radial-gradient(circle at 50% 30%,#1c1c21,#08080a)}
@@ -543,7 +543,6 @@ body.onhome .fab{display:none!important}
   <svg width="38" height="38"><use href="#logo"/></svg>
   <div class="wm"><b id="wm"></b><small>SIGNALS · ANALYSES</small></div>
   <div class="sp"></div>
-  <span class="age">18+</span>
   <button class="bell" id="hSup" aria-label="Support"><svg width="18" height="18"><use href="#i-sup"/></svg></button>
   <button class="bell" data-open="notif" aria-label="Notifications"><svg width="18" height="18"><use href="#i-bell"/></svg><i id="bellDot"></i></button>
   <button class="cxb" id="cxb">Connexion</button>
@@ -567,7 +566,7 @@ body.onhome .fab{display:none!important}
    </div>
    <div class="g4">
     <button class="tile" data-go="results"><svg><use href="#i-check"/></svg>Résultats</button>
-    <button class="tile" data-go="tools"><svg><use href="#i-calc"/></svg>Outils</button>
+    <button class="tile" data-go="tools"><svg><use href="#i-calc"/></svg>Calculateurs</button>
     <button class="tile" data-go="academy"><svg><use href="#i-book"/></svg>Académie</button>
     <button class="tile" onclick="document.getElementById('tChat').click()"><svg><use href="#i-sup"/></svg>Support</button><button id="shareBtn" hidden></button>
    </div>
@@ -577,17 +576,15 @@ body.onhome .fab{display:none!important}
 
   <!-- OUTILS -->
   <section class="view" id="v-tools">
-   <div class="ttl"><h2>Outils</h2><span>Gratuits pour tous</span></div>
-   <div class="card"><span class="lbl">CALCULATEUR DE GAINS</span>
+   <div class="ttl"><h2>Calculateurs</h2><span>Gratuits pour tous</span></div>
+   <p class="mu" style="font-size:13px;margin:-4px 0 2px">Avant de miser, sache exactement ce que tu peux gagner.</p>
+   <div class="card"><span class="lbl">COMBIEN JE GAGNE ?</span><p class="mu" style="font-size:12px;margin-top:4px">Entre ta mise et la cote du match : tu vois tout de suite ton gain.</p>
     <div class="g2" style="margin-top:10px"><label class="fld">Mise<input id="tS" type="number" inputmode="decimal" value="10"></label><label class="fld">Cote<input id="tO" type="number" inputmode="decimal" value="1.85" step="0.01"></label></div>
     <div class="res"><div><span>Gain total</span><b id="tW">18.50</b></div><div><span>Bénéfice</span><b id="tP">8.50</b></div></div></div>
-   <div class="card"><span class="lbl">PARI COMBINÉ</span>
+   <div class="card"><span class="lbl">MON COMBINÉ</span><p class="mu" style="font-size:12px;margin-top:4px">Entre la cote de chaque match de ton ticket (jusqu'à 4).</p>
     <div class="g4" style="margin-top:10px" id="cbIn"><input type="number" step="0.01" value="1.50"><input type="number" step="0.01" value="1.70"><input type="number" step="0.01" placeholder="—"><input type="number" step="0.01" placeholder="—"></div>
     <label class="fld" style="margin-top:8px">Mise<input id="cbS" type="number" value="10"></label>
     <div class="res"><div><span>Cote totale</span><b id="cbO">2.55</b></div><div><span>Gain potentiel</span><b id="cbW">25.50</b></div></div></div>
-   <div class="card"><span class="lbl">CONVERTISSEUR DE COTES</span>
-    <label class="fld" style="margin-top:10px">Cote décimale<input id="cvD" type="number" step="0.01" value="2.50"></label>
-    <div class="res r3"><div><span>Américaine</span><b id="cvA">+150</b></div><div><span>Fractionnelle</span><b id="cvF">3/2</b></div><div><span>Probabilité</span><b id="cvP">40 %</b></div></div></div>
   </section>
 
   <!-- CASINO -->
@@ -624,20 +621,21 @@ body.onhome .fab{display:none!important}
    <div class="trban"><div><span class="bdg2"><i class="lv"></i>PRIX EN DIRECT</span><b>Signaux de trading calculés en continu</b><small>Tendance, RSI et volatilité · crypto, or et forex</small></div><div class="trbtc"><small>Bitcoin</small><b id="trBtc">—</b><span id="trBtcC"></span></div></div>
    <div class="seg" id="mkSeg"></div>
    <div class="list" id="mkts"></div>
-   <p class="mu" style="font-size:11.5px" id="mktNote">Prix mis à jour automatiquement. Les signaux sont des analyses techniques : le trading comporte un risque de perte en capital.</p>
+   <p class="mu" style="font-size:11.5px" id="mktNote"><b>ACHAT</b> : le prix devrait monter · <b>VENTE</b> : il devrait baisser · <b>NEUTRE</b> : pas de direction claire, on attend le prochain signal.<br>Prix mis à jour automatiquement. Les signaux sont des analyses techniques : le trading comporte un risque de perte en capital.</p>
   </section>
 
   <!-- LOTERIE -->
   <section class="view" id="v-lotto">
    <div class="ttl"><h2>Loterie</h2><span>Combinaisons par pays</span></div>
-   <div class="lban"><div><span class="bdg2">TIRAGES DU JOUR</span><b>Les numéros du jour, générés automatiquement</b><small>Monde · Afrique · Keno</small></div><div class="lb3"><i>7</i><i>19</i><i>23</i><i class="x">4</i></div></div>
+   <div class="lban"><div><span class="bdg2">TIRAGES DU JOUR</span></div></div>
    <div class="seg" id="lottoSeg"></div>
    <div class="list" id="lottoBody"></div>
   </section>
 
   <!-- DISCIPLINE -->
   <section class="view" id="v-discipline">
-   <div class="ttl"><h2>Discipline</h2><span>Tes limites du jour</span></div>
+   <div class="ttl"><h2>Mon budget</h2><span>Ne perds jamais plus que prévu</span></div>
+   <div class="card" style="font-size:13px;line-height:1.5"><b>Comment ça marche ?</b><ol style="margin:6px 0 0 18px;color:var(--mu)"><li><b style="color:var(--tx)">Budget</b> : la somme maximum que tu acceptes de perdre aujourd'hui.</li><li><b style="color:var(--tx)">Objectif</b> : quand tu l'atteins, tu t'arrêtes et tu gardes tes gains.</li><li>Après chaque pari, note ton <b style="color:var(--tx)">gain</b> ou ta <b style="color:var(--tx)">perte</b>. On te prévient quand il faut t'arrêter.</li></ol></div>
    <div class="goldc" style="padding:16px">
     <div class="k">Résultat du jour</div><div class="v" id="dNet" style="margin-bottom:8px">0 FCFA</div>
     <div class="bar" style="background:rgba(20,13,3,.25)"><div id="dBar" style="background:#140d03"></div></div>
@@ -647,7 +645,7 @@ body.onhome .fab{display:none!important}
     <div><span class="lbl">Budget du jour</span><input type="number" id="dBud" placeholder="5 000" style="margin-top:6px"></div>
     <div><span class="lbl">Objectif de gain</span><input type="number" id="dGoal" placeholder="3 000" style="margin-top:6px"></div>
    </div>
-   <div><span class="lbl">Montant</span><input type="number" id="dAmt" placeholder="1 000" style="margin-top:6px"></div>
+   <div><span class="lbl">Résultat de mon pari</span><input type="number" id="dAmt" placeholder="Ex. 1 000" style="margin-top:6px"></div>
    <div class="g2"><button class="btn dk" id="dL">− Perte</button><button class="btn" id="dW">+ Gain</button></div>
    <button class="mu" id="dR" style="align-self:center">Remettre à zéro</button>
   </section>
@@ -669,7 +667,7 @@ body.onhome .fab{display:none!important}
     <span class="mu" style="font-size:11.5px" id="subHint">Chaque jour compte : renouvelle avant la fin pour garder tes signaux.</span>
    </div>
    <div class="g3">
-    <button class="tile" data-go="discipline"><svg><use href="#i-shield"/></svg>Discipline</button>
+    <button class="tile" data-go="discipline"><svg><use href="#i-shield"/></svg>Mon budget</button>
     <button class="tile" data-open="pay" id="tSub"><svg><use href="#i-card"/></svg>Abonnement</button>
     <button class="tile" data-go="academy"><svg><use href="#i-book"/></svg>Académie</button>
     <button class="tile" data-open="terms"><svg><use href="#i-doc"/></svg>Conditions</button>
@@ -738,7 +736,7 @@ body.onhome .fab{display:none!important}
  <div id="payS2" style="display:none"></div>
 </div></div>
 <div class="modal gpage" id="m-game"><div class="gp" id="sigCard">
- <div class="gph"><button class="xb" data-close aria-label="Retour">‹</button><img id="gmImg" alt=""><div class="gpt"><b id="gmName"></b><span id="gmCat"></span></div><span id="gRisk"></span><button class="xb" data-close aria-label="Fermer">×</button></div>
+ <div class="gph"><img id="gmImg" alt=""><div class="gpt"><b id="gmName"></b><span id="gmCat"></span></div><span id="gRisk"></span><button class="xb" data-close aria-label="Fermer">×</button></div>
  <div class="stage" id="stage"><div class="stbg" id="stBg"></div><canvas id="stCv"></canvas><img class="stsp" id="stSp" alt=""><div class="stviz" id="stViz"></div><div class="stmul" id="stMul"></div><div class="stc" id="sigBody"></div><b id="gName" hidden></b></div>
  <div id="cd" style="display:none"><div class="row mu"><svg width="16" height="16"><use href="#i-clock"/></svg><span>Prochaine position dans</span><b style="margin-left:auto;color:var(--tx)" id="cdT"></b></div><div class="bar" style="margin-top:6px"><div id="cdB"></div></div></div>
  <button class="btn" id="getSig">Obtenir ma position</button>
@@ -747,7 +745,7 @@ body.onhome .fab{display:none!important}
 </div></div>
 <div class="modal" id="m-notif"><div class="sheet"><h3>Notifications</h3><div class="list" id="notifList"></div><button class="btn dk" data-close>Fermer</button></div></div>
 <div class="modal gpage" id="m-mkt"><div class="gp" style="overflow-y:auto">
- <div class="gph"><button class="xb" data-close aria-label="Retour">‹</button><span class="ico" id="mkIco"></span><div class="gpt"><b id="mkT"></b><span id="mkN"></span></div><button class="xb" data-close aria-label="Fermer">×</button></div>
+ <div class="gph"><span class="ico" id="mkIco"></span><div class="gpt"><b id="mkT"></b><span id="mkN"></span></div><button class="xb" data-close aria-label="Fermer">×</button></div>
  <div id="mkBody" style="display:flex;flex-direction:column;gap:10px"></div>
  <p class="mu" style="font-size:11.5px;margin:0">Analyse technique automatique, mise à jour en continu. Le trading comporte un risque de perte en capital : utilise toujours le stop.</p>
 </div></div>
@@ -771,7 +769,7 @@ let ACX;const chime=()=>{try{const AC=ACX=ACX||new (window.AudioContext||window.
 const f2=n=>isFinite(n)?n.toFixed(2):"—";
 const calc=()=>{const S=+$("#tS").value,O=+$("#tO").value;$("#tW").textContent=f2(S*O);$("#tP").textContent=f2(S*O-S);
  const os=[...document.querySelectorAll("#cbIn input")].map(i=>+i.value).filter(v=>v>1),T=os.reduce((a,b)=>a*b,1),CS=+$("#cbS").value;$("#cbO").textContent=os.length?f2(T):"—";$("#cbW").textContent=os.length?f2(T*CS):"—";
- const D=+$("#cvD").value;if(D>1){$("#cvA").textContent=D>=2?"+"+Math.round((D-1)*100):"-"+Math.round(100/(D-1));const g=(a,b)=>b?g(b,a%b):a,n=Math.round((D-1)*100),gc=g(n,100);$("#cvF").textContent=n/gc+"/"+100/gc;$("#cvP").textContent=Math.round(100/D)+" %"}};
+};
 setTimeout(()=>{document.querySelectorAll("#v-tools input").forEach(i=>i.oninput=calc);calc()},0);
 const CFG={name:"Ovofa",cool:30};let PLANK="",isAdm=false,PHOTO="";
 const $=s=>document.querySelector(s);
@@ -995,12 +993,12 @@ const MK=[["BTC/USD","Bitcoin","Crypto","₿","#f7931a","BTCUSDT"],["ETH/USD","E
 ["XAU/USD","Or","Or","Au","#D4AF37","PAXGUSDT"],
 ["EUR/USD","Euro / Dollar","Forex","🇪🇺🇺🇸","","EUR:USD"],["GBP/USD","Livre / Dollar","Forex","🇬🇧🇺🇸","","GBP:USD"],["USD/JPY","Dollar / Yen","Forex","🇺🇸🇯🇵","","USD:JPY"],["AUD/USD","Dollar australien / Dollar","Forex","🇦🇺🇺🇸","","AUD:USD"],["USD/CAD","Dollar / Dollar canadien","Forex","🇺🇸🇨🇦","","USD:CAD"],["USD/CHF","Dollar / Franc suisse","Forex","🇺🇸🇨🇭","","USD:CHF"],["NZD/USD","Dollar néo-zélandais / Dollar","Forex","🇳🇿🇺🇸","","NZD:USD"],["EUR/GBP","Euro / Livre","Forex","🇪🇺🇬🇧","","EUR:GBP"],["EUR/JPY","Euro / Yen","Forex","🇪🇺🇯🇵","","EUR:JPY"],["USD/ZAR","Dollar / Rand","Forex","🇺🇸🇿🇦","","USD:ZAR"]];
 let mkCat="Tous",MD={};
-const mkIco=m=>m[4]?`<span class="ico" style="background:${m[4]};color:${["#D4AF37","#f3ba2f","#ff9900"].includes(m[4])?"#140d03":"#fff"};font-weight:800;font-size:${m[3].length>2?"11px":"14px"}">${m[3]}</span>`:(()=>{const f=m[3].match(/\p{RI}\p{RI}/gu)||[m[3]];return `<span class="ico fx"><i>${f[0]}</i><i>${f[1]||""}</i></span>`})();
+const mkIco=m=>m[4]?`<span class="ico" style="background:${m[4]};color:${["#D4AF37","#f3ba2f","#ff9900"].includes(m[4])?"#140d03":"#fff"};font-weight:800;font-size:${m[3].length>2?"11px":"14px"}">${m[3]}</span>`:(()=>{const f=m[3].match(/\p{RI}\p{RI}/gu)||[m[3]];const fi=x=>x==="🇨🇭"?`<i class="ch"></i>`:`<i>${x||""}</i>`;return `<span class="ico fx">${fi(f[0])}${fi(f[1])}</span>`})();
 const ema=(a,n)=>{const k=2/(n+1);let e=a[0];return a.map(v=>e=v*k+e*(1-k))};
 function anal(c){const n=c.length,e9=ema(c,9),e21=ema(c,21);let g=0,l=0;for(let i=n-14;i<n;i++){const d=c[i]-c[i-1];d>0?g+=d:l-=d}const rsi=l?100-100/(1+g/l):100;
  let at=0;for(let i=n-14;i<n;i++)at+=Math.abs(c[i]-c[i-1]);at/=14;const p=c[n-1],up=e9[n-1]>e21[n-1],sp=Math.abs(e9[n-1]-e21[n-1])/(at||1);
- const rb=c[n-1]>c[n-3];let d=up?(rsi<70?"ACHAT":"ATTENDRE"):rsi<32&&rb?"ACHAT":rsi<38?"ATTENDRE":"VENTE";const conf=Math.round(Math.min(86,52+sp*14+(d==="ACHAT"?Math.max(0,60-rsi):d==="VENTE"?Math.max(0,rsi-40):0)/3));
- return{d,p,rsi:Math.round(rsi),tp:d==="VENTE"?p-3*at:p+3*at,sl:d==="VENTE"?p+1.5*at:p-1.5*at,conf:d==="ATTENDRE"?0:conf,c}}
+ const rb=c[n-1]>c[n-3];let d=up?(rsi<70?"ACHAT":"NEUTRE"):rsi<32&&rb?"ACHAT":rsi<38?"NEUTRE":"VENTE";const conf=Math.round(Math.min(86,52+sp*14+(d==="ACHAT"?Math.max(0,60-rsi):d==="VENTE"?Math.max(0,rsi-40):0)/3));
+ return{d,p,rsi:Math.round(rsi),tp:d==="VENTE"?p-3*at:p+3*at,sl:d==="VENTE"?p+1.5*at:p-1.5*at,conf:d==="NEUTRE"?0:conf,c}}
 const fp=(v,ref)=>{const r=Math.abs(ref||v);return v.toLocaleString("fr-FR",{maximumFractionDigits:r>=1000?2:r>=10?3:r>=1?4:r>=.01?5:8,minimumFractionDigits:r>=1000?2:r>=1?2:4})};
 async function loadMk(){try{const cr=MK.filter(m=>!m[5].includes(":"));
  const tk=await fetch("https://data-api.binance.vision/api/v3/ticker/24hr?symbols="+encodeURIComponent(JSON.stringify(cr.map(m=>m[5])))).then(r=>r.json());
@@ -1012,7 +1010,7 @@ async function loadMk(){try{const cr=MK.filter(m=>!m[5].includes(":"));
   fx.forEach(m=>{const [b,q]=m[5].split(":"),ser=days.map(d=>rate(d,q)/rate(d,b)),n=ser.length;MD[m[5]]={p:ser[n-1],ch:(ser[n-1]/ser[n-2]-1)*100,a:anal(ser),tf:"1 jour"}});MD.fx={at:Date.now()}}}catch(e){}
  renderMk()}
 const spark=(c,col)=>{const v=c.slice(-60),mn=Math.min(...v),mx=Math.max(...v),W=300,H=90;return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" class="spk"><path d="${v.map((x,i)=>(i?"L":"M")+(i/(v.length-1)*W).toFixed(1)+" "+(H-4-(x-mn)/((mx-mn)||1)*(H-8)).toFixed(1)).join("")}" fill="none" stroke="${col}" stroke-width="2.2"/></svg>`};
-const DC={ACHAT:"up",VENTE:"dn",ATTENDRE:"nt"};
+const DC={ACHAT:"up",VENTE:"dn",NEUTRE:"nt"};
 function renderMk(){const C=["Tous","Crypto","Or","Forex"];$("#mkSeg").innerHTML=C.map(c=>`<button class="${c===mkCat?"on":""}" data-c="${c}">${c}</button>`).join("");$("#mkSeg").querySelectorAll("button").forEach(b=>b.onclick=()=>{mkCat=b.dataset.c;renderMk()});
  const B=MD.BTCUSDT;if(B&&B.p){$("#trBtc").textContent=fp(B.p)+" $";$("#trBtcC").textContent=(B.ch>=0?"+":"")+B.ch.toFixed(2)+" %";$("#trBtcC").className=B.ch>=0?"up":"dn"}
  $("#mkts").innerHTML=MK.map((m,i)=>[m,i]).filter(([m])=>mkCat==="Tous"||m[2]===mkCat).map(([m,i])=>{const d=MD[m[5]]||{};return `<div class="li tap mkr" data-m="${i}">${mkIco(m)}<div><b>${m[0]}</b><div class="mu">${m[1]}</div></div><div class="mkp"><b>${d.p?fp(d.p):"…"}</b><span class="${(d.ch||0)>=0?"up":"dn"}">${d.ch!=null?(d.ch>=0?"+":"")+d.ch.toFixed(2)+" %":""}</span></div><span class="tag ${member&&d.a?"sg "+DC[d.a.d]:"t-p"}">${member?(d.a?d.a.d:"…"):'<img class="lki" src="img/lock.svg" alt="">SIGNAL'}</span></div>`}).join("");
@@ -1131,8 +1129,8 @@ async function payCrypto(id){
  const m=PMX.crypto.find(x=>x[0]===id),t=price(pPlan,pDur),S2=$("#payS2");
  const {data:{user}}=await SB.auth.getUser();if(!user){$("#m-pay").classList.remove("open");return openAuth("up",true)}
  $("#payS1").style.display="none";S2.style.display="";$("#m-pay .sheet").scrollTop=0;
- const top=`<div class="row"><button class="aux2" id="payBk" aria-label="Retour">‹</button><div class="pmh">${lo(m)}<div><b>${m[1]}</b><span class="mu">${PLANS[pPlan].n} · ${pDur} mois</span></div></div><button class="aux2" data-close aria-label="Fermer">×</button></div>`;
- const wire=()=>{$("#payBk").onclick=()=>{clearInterval(CPT);payBack()};S2.querySelector("[data-close]").onclick=()=>{clearInterval(CPT);$("#m-pay").classList.remove("open")}};
+ const top=`<div class="row"><div class="pmh">${lo(m)}<div><b>${m[1]}</b><span class="mu">${PLANS[pPlan].n} · ${pDur} mois</span></div></div><button class="aux2" data-close aria-label="Fermer">×</button></div>`;
+ const wire=()=>{S2.querySelector("[data-close]").onclick=()=>{clearInterval(CPT);$("#m-pay").classList.remove("open")}};
  S2.innerHTML=top+`<div class="cwait"><div class="gen"><i></i><i></i><i></i></div><span class="mu">Préparation de ton adresse…</span></div>`;wire();
  const {data:o,error}=await SB.functions.invoke("coffre",{body:{a:"open",plan:pPlan,months:pDur}});
  if(error||!o||!o.tron){S2.innerHTML=top+`<div class="addr"><b>Service momentanément indisponible.</b><span class="mu" style="font-size:12.5px">Réessaie dans un instant.</span></div>`;wire();return}
@@ -1159,7 +1157,7 @@ async function payStep2(id){
  if(pTab==="crypto")return payCrypto(id);
  const m=PMX[pTab].find(x=>x[0]===id),v=VAULT[id],t=price(pPlan,pDur),fc=(t*600).toLocaleString("fr-FR")+" FCFA",cr=pTab==="crypto";
  const S2=$("#payS2");$("#payS1").style.display="none";S2.style.display="";$("#m-pay .sheet").scrollTop=0;
- const head=`<div class="row"><button class="aux2" id="payBk" aria-label="Retour">‹</button><div class="pmh">${lo(m)}<div><b>${m[1]}</b><span class="mu">${m[7]||"Paiement par carte"}</span></div></div><button class="aux2" data-close aria-label="Fermer">×</button></div>
+ const head=`<div class="row"><div class="pmh">${lo(m)}<div><b>${m[1]}</b><span class="mu">${m[7]||"Paiement par carte"}</span></div></div><button class="aux2" data-close aria-label="Fermer">×</button></div>
  <div class="pamt"><small>${PLANS[pPlan].n} · ${pDur} mois</small><b>${t} $</b>${!cr?`<span>soit ${fc}</span>`:`<span>≈ ${fc}</span>`}</div>`+(()=>{const sib=(Object.keys(VAULT).length?PMX.crypto.filter(x=>VAULT[x[0]]):PMX.crypto).filter(x=>grp(x[0])===grp(id));return cr&&sib.length>1?`<label class="pnet"><span>Réseau</span><select id="payNet">${sib.map(x=>`<option value="${x[0]}"${x[0]===id?" selected":""}>${x[7].replace("Réseau ","")}</option>`).join("")}</select></label>`:""})();
  if(!v){S2.innerHTML=head+`<div class="addr"><b>${cr?"Adresse "+m[1]+" bientôt disponible.":m[1]+" arrive très bientôt."}</b><span class="mu" style="font-size:12.5px">Choisis un autre moyen de paiement pour débloquer ton accès maintenant.</span></div>`}
  else if(id==="card"){S2.innerHTML=head+`<ol class="psteps"><li>Touche « Payer par carte » : la page sécurisée s'ouvre</li><li>Paie <b>${t} $</b> avec ta carte Visa ou Mastercard</li><li>Reviens ici et touche « J'ai payé »</li></ol><a class="btn" href="${v.replace(/"/g,"")}" target="_blank" rel="noopener">Payer ${t} $ par carte</a><input id="payPr" placeholder="Référence du paiement ou ton e-mail"><button class="btn dk" id="payGo">J'ai payé · Activer mon accès</button>`}
@@ -1167,7 +1165,7 @@ async function payStep2(id){
  <div class="addr"><span class="mu" style="font-size:12px">${cr?"Adresse "+m[1]:"Numéro "+m[1]}</span><code id="payAd">${v.replace(/</g,"")}</code><button class="btn dk" id="payCp">Copier ${cr?"l'adresse":"le numéro"}</button></div>
   <input id="payPr" placeholder="${cr?"ID de la transaction (TxID)":"ID de la transaction ou ton numéro d'envoi"}"><button class="btn" id="payGo">J'ai payé · Activer mon accès</button>`;
   loadQR().then(()=>{try{const q=qrcode(0,"M");q.addData(v);q.make();$("#payQR").innerHTML=q.createSvgTag({cellSize:5,margin:2,scalable:true})}catch(e){}});}
- $("#payBk").onclick=payBack;if($("#payNet"))$("#payNet").onchange=e=>payStep2(e.target.value);S2.querySelector("[data-close]").onclick=()=>$("#m-pay").classList.remove("open");
+ if($("#payNet"))$("#payNet").onchange=e=>payStep2(e.target.value);S2.querySelector("[data-close]").onclick=()=>$("#m-pay").classList.remove("open");
  if($("#paySup"))$("#paySup").onclick=()=>{$("#m-pay").classList.remove("open");$("#tChat").click()};
  if($("#payCp"))$("#payCp").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(v);toast("Copié")};
  if($("#payGo"))$("#payGo").onclick=async()=>{const pr=$("#payPr").value.trim();if(pr.length<4)return toast("Colle l'ID de ta transaction");const {data:{user}}=await SB.auth.getUser();if(!user){$("#m-pay").classList.remove("open");return openAuth("up",true)}
@@ -1187,7 +1185,7 @@ $("#dR").onclick=()=>{D.n=0;D.lo=0;sv()};
 function sv(){st.s("disc",D);renderD()}
 function renderD(){$("#dNet").textContent=(D.n>0?"+":"")+D.n.toLocaleString("fr-FR")+" FCFA";
  const u=D.b?Math.min(100,D.lo/D.b*100):0;$("#dBar").style.width=u+"%";
- $("#dMsg").textContent=D.b&&D.lo>=D.b?"Budget atteint. Arrête pour aujourd'hui.":D.g&&D.n>=D.g?"Objectif atteint. Encaisse et arrête-toi.":D.b?`Budget utilisé : ${Math.round(u)} %`:"Fixe ton budget pour activer les alertes."}
+ $("#dMsg").textContent=D.b&&D.lo>=D.b?"🛑 Budget atteint : arrête-toi pour aujourd'hui.":D.g&&D.n>=D.g?"🎯 Objectif atteint : garde tes gains et arrête-toi.":D.b?`Budget utilisé : ${Math.round(u)} %`:"Fixe ton budget pour activer les alertes."}
 
 /* académie */
 
@@ -1242,7 +1240,7 @@ function render(){
  $("#subDate").textContent=isAdm?"illimité":new Date(un).toLocaleDateString("fr-FR",{day:"2-digit",month:"long",year:"numeric"});
  $("#subLeft").textContent=isAdm?"∞":dl+(dl>1?" jours":" jour");$("#subBar").style.width=isAdm?"100%":Math.min(100,dl/30*100)+"%";
  $("#subState").textContent=isAdm?"ADMIN":dl<=3?"EXPIRE BIENTÔT":"ACTIF";$("#subHint").textContent=isAdm?"Compte administrateur : tout est débloqué, sans abonnement.":dl<=3?"Ton accès se termine bientôt : renouvelle pour ne rien manquer.":"Chaque jour compte : renouvelle avant la fin pour garder tes signaux.";
- const H1=$("#heroCta h1"),HP=$("#heroCta p");if(member){H1.innerHTML="Tes signaux sont<br><em>prêts.</em>";HP.textContent=isAdm?"Accès administrateur · tout est débloqué":(PLANK==="elite"?"Élite":"Essentiel")+" · "+dl+" jours restants"}else{H1.innerHTML="Les signaux des pros,<br><em>chaque jour.</em>";HP.textContent="Casino · Paris sportifs · Loterie · Trading"}
+ const H1=$("#heroCta h1"),HP=$("#heroCta p");if(member){H1.innerHTML="Tes signaux sont<br><em>prêts.</em>";HP.textContent=isAdm?"Abonnement Élite actif":(PLANK==="elite"?"Élite":"Essentiel")+" · "+dl+" jours restants"}else{H1.innerHTML="Les signaux des pros,<br><em>chaque jour.</em>";HP.textContent="Casino · Paris sportifs · Loterie · Trading"}
  const N=[["Bienvenue sur "+CFG.name,"Active le Mode Discipline avant ta première session."],["Nouvelle analyse (exemple)","Équipe A – Équipe B · Victoire Équipe A"],["Rappel","Une position, puis une pause. C'est la méthode."]];
  $("#notifList").innerHTML=N.map(n=>`<div class="li"><div><b>${n[0]}</b><div class="mu">${n[1]}</div></div></div>`).join("");
  $("#sportStats").innerHTML=`<div class="stat"><span class="lbl">Gagnés</span><span class="n up">${w}</span></div><div class="stat"><span class="lbl">Perdus</span><span class="n dn">${l}</span></div><div class="stat"><span class="lbl">En cours</span><span class="n">${ANA.length-w-l}</span></div>`;

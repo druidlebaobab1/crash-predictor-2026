@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>OVOFA · Choix de couleur</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{background:#000;color:#fff;font:15px/1.45 Manrope,system-ui,sans-serif;padding:18px 14px 40px}
+h1{font-size:22px;margin-bottom:4px}p.i{color:#9a9aa2;font-size:13px;margin-bottom:18px}
+.o{border-radius:22px;overflow:hidden;margin-bottom:22px;border:1px solid rgba(255,255,255,.08)}
+.n{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;font-weight:800;font-size:17px;background:#111}.n span{font-size:12px;color:#9a9aa2;font-weight:700}
+.ph{background:var(--bg);padding:14px}
+.hd{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.07)}
+.hd img{width:40px;height:40px}.hd b{font-size:18px;letter-spacing:3px}.hd b i{font-style:normal;color:var(--a)}.hd small{display:block;font-size:9px;letter-spacing:3px;color:#8b8f99}
+.sp{flex:1}.rd{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;font-size:15px}
+.cd{margin-top:14px;border-radius:18px;padding:16px;background:linear-gradient(135deg,var(--c1),var(--bg));border:1px solid var(--bd)}
+.bd{display:inline-flex;gap:6px;align-items:center;font-size:11px;font-weight:800;letter-spacing:1.5px;color:var(--a);border:1px solid var(--bd);border-radius:99px;padding:4px 10px}
+.bd:before{content:"";width:7px;height:7px;border-radius:50%;background:#2fd08a}
+.cd h2{font-size:24px;line-height:1.15;margin:10px 0 4px}.cd h2 em{font-style:normal;color:var(--a)}
+.cd p{font-size:13px;color:#a6a9b3}
+.bt{display:block;width:100%;margin-top:14px;padding:14px;border:0;border-radius:14px;font:800 16px Manrope;color:#fff;background:var(--a);box-shadow:0 8px 24px var(--sh)}
+.rw{display:flex;gap:8px;margin-top:12px}.pl{flex:1;border-radius:14px;padding:12px;background:#111318;border:1px solid rgba(255,255,255,.07)}
+.pl small{font-size:11px;color:#8b8f99}.pl b{display:block;font-size:20px}.pl b.ok{color:#22c55e}
+.tg{font-size:11px;font-weight:800;padding:4px 9px;border-radius:8px;background:var(--c1);color:var(--a);border:1px solid var(--bd)}
+.nv{display:flex;justify-content:space-around;margin-top:14px;padding-top:10px;border-top:1px solid rgba(255,255,255,.07);font-size:11px;color:#8b8f99;font-weight:700}.nv .on{color:var(--a)}
+</style></head><body>
+<h1>Choisis la couleur d'OVOFA</h1><p class="i">Le même écran d'accueil dans 4 couleurs, avec l'aigle recoloré. Dis-moi le numéro qui te donne le plus envie d'acheter.</p>
+<div id="L"></div>
+<script>
+const O=[["1","Bleu confiance","Banques, PayPal, Stripe : rassure et fait payer","bleu","#070b16","#2f6bff","#0e1a3a","rgba(47,107,255,.4)","rgba(47,107,255,.35)"],
+["2","Vert émeraude","L'argent, le gain : très utilisé en paris et trading","vert","#05100c","#10b981","#0a2a20","rgba(16,185,129,.4)","rgba(16,185,129,.3)"],
+["3","Rouge rubis","Fort, urgent : pousse à l'action","rouge","#0d0809","#e5484d","#2e1013","rgba(229,72,77,.4)","rgba(229,72,77,.3)"],
+["4","Violet royal","Premium, moderne, rare dans les paris","violet","#0b0914","#7c5cff","#1d1638","rgba(124,92,255,.45)","rgba(124,92,255,.35)"]];
+L.innerHTML=O.map(o=>`<div class="o"><div class="n">${o[0]}. ${o[1]}<span>${o[2]}</span></div>
+<div class="ph" style="--bg:${o[4]};--a:${o[5]};--c1:${o[6]};--bd:${o[7]};--sh:${o[8]}">
+<div class="hd"><img src="img/c/aigle-${o[3]}.png" alt=""><div><b>OVO<i>FA</i></b><small>SIGNALS · ANALYSES</small></div><div class="sp"></div><div class="rd">🎧</div><div class="rd">🔔</div></div>
+<div class="cd"><span class="bd">SIGNAUX EN DIRECT</span><h2>Les signaux des pros,<br><em>chaque jour.</em></h2><p>Casino · Paris sportifs · Loterie · Trading</p><button class="bt">Débloquer dès 10 $</button></div>
+<div class="rw"><div class="pl"><small>Réussite 30 j</small><b class="ok">71 %</b></div><div class="pl"><small>Signal BTC</small><b><span class="tg">ACHAT</span></b></div></div>
+<div class="nv"><span class="on">Accueil</span><span>Paris</span><span>Casino</span><span>Loterie</span><span>Trading</span></div></div></div>`).join("");
+</script></body></html>
