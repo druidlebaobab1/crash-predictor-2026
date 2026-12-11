@@ -107,6 +107,15 @@ body.locked .app{visibility:hidden}
  .live4,.kpis{grid-template-columns:1fr 1fr}.grid2,.grid3,.form,.vt,.vbal{grid-template-columns:1fr}
  .tbl{overflow-x:auto}.tot b{font-size:24px}
 }
+
+.cprow{border:1px solid var(--ln,#222);border-radius:12px;padding:8px;margin-bottom:8px;display:flex;flex-direction:column;gap:6px}
+.g3x{display:flex;gap:6px}.g3x input{flex:1;min-width:0}
+.sugl{display:flex;flex-direction:column;gap:6px;max-height:260px;overflow:auto}.sugm{text-align:left;border:1px solid rgba(212,175,55,.3);border-radius:10px;padding:8px 10px;background:rgba(212,175,55,.05)}.sugm small{display:block;opacity:.65;font-size:11px}
+.cprev{display:flex;flex-direction:column;background:#0b0b0c;border:1px solid rgba(212,175,55,.35);border-radius:14px;padding:6px 12px}
+.cph2{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #222}.cph2 span{color:#E9CB66;font-weight:800}
+.cpi2{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #1c1c1f}.cpi2:last-child{border:0}.cpi2 small{display:block;opacity:.6;font-size:11px}.cpi2 em{display:block;font-style:normal;color:#E9CB66;font-size:12.5px}
+.rcp{border:1px solid #222;border-radius:12px;padding:8px 10px;margin-bottom:10px}.rit{display:flex;align-items:center;gap:6px;padding:6px 0;border-top:1px solid #1c1c1f}.rit div{flex:1;min-width:0}.rit small{display:block;opacity:.65;font-size:11.5px}
+.rb{width:38px;height:34px;border-radius:9px;border:1px solid #333;font-weight:900;font-size:15px;background:#111;color:#999}.rb.on.w{background:#0f3d24;border-color:#22c55e;color:#4ade80}.rb.on.l{background:#3d0f12;border-color:#ef4444;color:#f87171}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 </head><body class="locked">
@@ -132,8 +141,9 @@ body.locked .app{visibility:hidden}
  <button class="nav" data-v="pays"><svg><use href="#i-pay"/></svg>Paiements<i class="bd" id="bdPay"></i></button>
  <button class="nav" data-v="vault"><svg><use href="#i-vault"/></svg>Coffre</button>
  <button class="nav" data-v="msgs"><svg><use href="#i-msg"/></svg>Messages<i class="bd" id="bdMsg"></i></button>
- <button class="nav" data-v="pub"><svg><use href="#i-pub"/></svg>Publier</button>
+ <button class="nav" data-v="pub"><svg><use href="#i-pub"/></svg>Coupon du jour</button>
  <button class="nav" data-v="res"><svg><use href="#i-res"/></svg>Résultats</button>
+ <button class="nav" data-v="jeux"><svg><use href="#i-res"/></svg>Jeux suivis</button>
  <div class="foot">Données en direct</div>
 </aside>
 <main>
@@ -202,26 +212,28 @@ body.locked .app{visibility:hidden}
 
  <section class="view" id="v-pub">
   <div class="grid2">
-   <div class="card"><h3>Nouvelle prédiction</h3>
-    <form class="form" id="pubF">
-     <label>Univers<select name="u"><option>Paris sportifs</option><option>Casino</option><option>Loterie</option><option>Trading</option></select></label>
-     <label>Catégorie<input name="lg" placeholder="Premier League, Aviator, BTC…"></label>
-     <label class="full">Événement<input name="ev" placeholder="Arsenal – Chelsea" required></label>
-     <label>Prédiction<input name="p" placeholder="Plus de 2,5 buts" required></label>
-     <label>Cote<input name="c" placeholder="1,85" inputmode="decimal"></label>
-     <label>Niveau de risque<select name="r"><option>Faible</option><option>Moyen</option><option>Élevé</option></select></label>
-     <label>Date et heure<input name="d" type="datetime-local"></label>
-     <label class="full">Note pour les membres<textarea name="n" rows="3" placeholder="Courte analyse (facultatif)"></textarea></label>
-     <div class="full"><button class="btn" type="submit">Publier</button></div>
-    </form>
+   <div class="card"><h3>Coupon du jour</h3>
+    <div class="form">
+     <label>Titre<input id="cpT" value="Coupon du jour"></label>
+     <label>Date<input id="cpD" type="date"></label>
+     <div class="full" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn s ghost" id="cpLoadM" type="button">Charger les matchs des grands championnats</button><button class="btn s ghost" id="cpAdd" type="button">+ Ajouter un match</button></div>
+     <div class="full" id="cpSug"></div>
+     <div class="full" id="cpRows"></div>
+     <div class="full" style="display:flex;gap:8px"><button class="btn" id="cpPub" type="button">Publier le coupon</button><button class="btn ghost" id="cpNew" type="button" style="display:none">Annuler la modification</button></div>
+    </div>
    </div>
-   <div class="card"><h3>Dernières publications</h3><div id="pubList"></div></div>
+   <div class="card"><h3>Aperçu sur le site</h3><div id="cpPrev" class="cprev"></div><h3 style="margin-top:16px">Coupons publiés</h3><div id="cpList"></div></div>
   </div>
  </section>
 
  <section class="view" id="v-res">
   <div class="kpis" id="resK"></div>
-  <div class="card tbl"><h3>Valider les résultats</h3><table><thead><tr><th>Univers</th><th>Événement</th><th>Prédiction</th><th>Cote</th><th>Résultat</th></tr></thead><tbody id="resBody"></tbody></table></div>
+  <div class="card"><h3>Valider les résultats</h3><p class="mu" style="margin:-4px 0 10px">Touche ✓ ou ✗ pour chaque match. Le coupon passe automatiquement en Gagné ou Perdu. Tu peux corriger à tout moment.</p><div id="resBody"></div></div>
+ </section>
+
+ <section class="view" id="v-jeux">
+  <div class="chips" id="gsP"></div>
+  <div class="card tbl"><h3>Jeux les plus suivis</h3><table><thead><tr><th>#</th><th>Jeu</th><th>Ouvertures</th><th>Positions demandées</th><th>Joueurs</th></tr></thead><tbody id="gsBody"></tbody></table></div>
  </section>
 </main>
 </div>
@@ -378,16 +390,49 @@ function traf(){
  $("#trK").innerHTML=[K("Visiteurs",sm("visitors"),"inscrits ou non","var(--bl)"),K("Membres connectés",sm("members"),"comptes qui ont ouvert le site","var(--vi)"),K("Inscriptions",sig,pl(sm("first_payments"),"premier paiement","premiers paiements"),"var(--ok)"),K("Inscrits sans paiement",sig-ps,"sur "+pl(sig,"nouvel inscrit","nouveaux inscrits"),"var(--ko)")].join("");
  $("#trBody").innerHTML=TR.slice(0,30).map(r=>`<tr><td>${new Date(r.day+"T12:00:00").toLocaleDateString("fr-FR",{weekday:"short",day:"2-digit",month:"2-digit"})}</td><td style="color:var(--bl)"><b>${r.visitors}</b></td><td style="color:var(--vi)"><b>${r.members}</b></td><td style="color:var(--ok)"><b>${r.signups}</b></td><td style="color:var(--ko)">${r.signups-r.paid_signups}</td><td>${r.first_payments}</td></tr>`).join("")||'<tr><td colspan="6" class="mu">Pas encore de données.</td></tr>';
 }
-let PUB=st.g("pub2",[]);const save=()=>st.s("pub2",PUB);
-function pub(){$("#pubList").innerHTML=PUB.slice(0,8).map(p=>`<div class="row"><div class="nm"><b>${esc(p.ev)}</b><small>${esc(p.u)} · ${esc(p.lg||"")} · ${esc(p.p)}${p.c?" · cote "+esc(p.c):""}</small></div><span class="tag ${p.res==="win"?"t-paid":p.res==="loss"?"t-ko":"t-wait"}">${p.res==="win"?"Gagné":p.res==="loss"?"Perdu":"En cours"}</span></div>`).join("")||'<p class="mu">Aucune publication pour le moment.</p>'}
-$("#pubF").onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));PUB.unshift({id:Date.now(),...f,t:f.d?new Date(f.d).getTime():Date.now(),res:null});save();e.target.reset();pub();res();toast("Prédiction publiée")};
-function res(){
- const w=PUB.filter(p=>p.res==="win").length,l=PUB.filter(p=>p.res==="loss").length,o=PUB.filter(p=>!p.res).length;
- $("#resK").innerHTML=[K("Gagnés",w,"résultats validés","var(--ok)"),K("Perdus",l,"résultats validés","var(--ko)"),K("En cours",o,"à valider","var(--am)"),K("Taux de réussite",w+l?Math.round(w/(w+l)*100)+" %":"—","sur les résultats validés","var(--bl)")].join("");
- $("#resBody").innerHTML=PUB.map(p=>`<tr><td>${esc(p.u)}</td><td><b>${esc(p.ev)}</b></td><td>${esc(p.p)}</td><td>${esc(p.c||"—")}</td><td>${p.res?`<span class="tag ${p.res==="win"?"t-paid":"t-ko"}">${p.res==="win"?"Gagné":"Perdu"}</span> <button class="btn s ghost" data-rs="${p.id}" data-v="">Annuler</button>`:`<button class="btn s grn" data-rs="${p.id}" data-v="win">Gagné</button> <button class="btn s red" data-rs="${p.id}" data-v="loss">Perdu</button>`}</td></tr>`).join("")||'<tr><td colspan="5" class="mu">Rien à valider.</td></tr>';
- $$("[data-rs]").forEach(b=>b.onclick=()=>{const p=PUB.find(x=>x.id==b.dataset.rs);p.res=b.dataset.v||null;save();res();pub()});
-}
-const TT={traf:"Visites",dash:"Tableau de bord",members:"Membres",pays:"Paiements",vault:"Coffre",pub:"Publier",res:"Résultats",msgs:"Messages"};
+
+/* ===== coupons ===== */
+let CP=[],ROWS=[],EDIT=0;const today=()=>new Date().toISOString().slice(0,10);
+const LG=[[4328,"Premier League"],[4335,"LaLiga"],[4332,"Serie A"],[4331,"Bundesliga"],[4334,"Ligue 1"],[4480,"Ligue des champions"],[4481,"Ligue Europa"],[4337,"Eredivisie"],[4344,"Liga Portugal"],[4339,"Süper Lig"],[4668,"Saudi Pro League"],[4346,"MLS"],[4387,"NBA"]];
+const sug=(h,a,o1,ox,o2)=>{o1=+o1||0;o2=+o2||0;ox=+ox||0;if(!o1||!o2)return null;const f=o1<=o2,fo=Math.min(o1,o2),fn=f?h:a;
+ if(fo<1.35)return{p:"Victoire "+fn+" · score probable "+(f?"2-0 / 3-1":"0-2 / 1-3"),c:fo};
+ if(fo<1.7)return{p:"Victoire "+fn,c:fo};
+ if(fo<2.2)return{p:fn+" ou nul (double chance)",c:Math.max(1.15,+(1/(1/fo+1/(ox||3.4))).toFixed(2))};
+ return{p:"Les deux équipes marquent",c:1.75}};
+const rowH=(r,i)=>`<div class="cprow"><div class="g3x"><input data-k="lg" data-i="${i}" value="${esc(r.lg)}" placeholder="Championnat"><input data-k="h" data-i="${i}" value="${esc(r.h)}" placeholder="Domicile"><input data-k="a" data-i="${i}" value="${esc(r.a)}" placeholder="Extérieur"></div>
+ <div class="g3x"><input data-k="t" data-i="${i}" value="${esc(r.t||"")}" placeholder="Heure (20:45)"><input data-k="o1" data-i="${i}" value="${esc(r.o1||"")}" placeholder="Cote 1" inputmode="decimal"><input data-k="ox" data-i="${i}" value="${esc(r.ox||"")}" placeholder="Cote X" inputmode="decimal"><input data-k="o2" data-i="${i}" value="${esc(r.o2||"")}" placeholder="Cote 2" inputmode="decimal"></div>
+ <div class="g3x"><input data-k="p" data-i="${i}" value="${esc(r.p)}" placeholder="Prédiction (ex. Victoire Arsenal)" style="flex:2"><input data-k="c" data-i="${i}" value="${esc(r.c||"")}" placeholder="Cote" inputmode="decimal"><button class="btn s ghost" data-sg="${i}" type="button">Suggérer</button><button class="btn s ghost" data-rm="${i}" type="button">✕</button></div></div>`;
+const coupon=()=>({title:$("#cpT").value.trim()||"Coupon du jour",day:$("#cpD").value||today(),items:ROWS.filter(r=>r.h&&r.a).map(r=>({lg:r.lg,h:r.h,a:r.a,t:r.t,p:r.p,c:+String(r.c).replace(",",".")||0,s:r.s||"p"}))});
+const odd=it=>it.reduce((m,i)=>m*(+i.c||1),1);
+function cpPrev(){const c=coupon();$("#cpPrev").innerHTML=c.items.length?`<div class="cph2"><b>${esc(c.title)}</b><span>cote ${odd(c.items).toFixed(2)}</span></div>`+c.items.map(i=>`<div class="cpi2"><div><small>${esc(i.lg)}${i.t?" · "+esc(i.t):""}</small><b>${esc(i.h)} – ${esc(i.a)}</b><em>${esc(i.p||"Prédiction…")}</em></div><b>${(+i.c||0).toFixed(2)}</b></div>`).join(""):'<p class="mu">Ajoute des matchs : l\'aperçu s\'affiche ici en direct.</p>'}
+function cpRows(){$("#cpRows").innerHTML=ROWS.map(rowH).join("");
+ $$("#cpRows input").forEach(x=>x.oninput=()=>{ROWS[+x.dataset.i][x.dataset.k]=x.value;cpPrev()});
+ $$("[data-sg]").forEach(b=>b.onclick=()=>{const r=ROWS[+b.dataset.sg],g=sug(r.h,r.a,String(r.o1).replace(",","."),String(r.ox).replace(",","."),String(r.o2).replace(",","."));if(!g)return toast("Entre les cotes 1 et 2");r.p=g.p;r.c=g.c;cpRows()});
+ $$("[data-rm]").forEach(b=>b.onclick=()=>{ROWS.splice(+b.dataset.rm,1);cpRows()});cpPrev()}
+$("#cpAdd").onclick=()=>{ROWS.push({lg:"",h:"",a:"",p:"",c:""});cpRows()};
+$("#cpLoadM").onclick=async()=>{const B=$("#cpLoadM");B.disabled=true;B.textContent="Chargement…";const out=[];
+ await Promise.all(LG.map(async([id,n])=>{try{const r=await fetch("https://www.thesportsdb.com/api/v1/json/123/eventsnextleague.php?id="+id).then(r=>r.json());(r.events||[]).forEach(e=>out.push({lg:n,h:e.strHomeTeam,a:e.strAwayTeam,d:e.dateEvent,t:(e.strTimeLocal||e.strTime||"").slice(0,5)}))}catch(e){}}));
+ B.disabled=false;B.textContent="Charger les matchs des grands championnats";out.sort((a,b)=>(a.d+a.t).localeCompare(b.d+b.t));
+ $("#cpSug").innerHTML=out.length?`<div class="mu" style="margin-bottom:6px">Touche un match pour l'ajouter au coupon :</div><div class="sugl">${out.map((m,i)=>`<button class="sugm" data-mi="${i}" type="button"><small>${esc(m.lg)} · ${new Date(m.d+"T12:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short"})} ${esc(m.t)}</small><b>${esc(m.h)} – ${esc(m.a)}</b></button>`).join("")}</div>`:'<p class="mu">Aucun match trouvé, ajoute-les à la main.</p>';
+ $$("[data-mi]").forEach(b=>b.onclick=()=>{const m=out[+b.dataset.mi];ROWS.push({lg:m.lg,h:m.h,a:m.a,t:m.t,p:"",c:""});b.disabled=true;b.style.opacity=.4;cpRows()})};
+$("#cpPub").onclick=async()=>{const c=coupon();if(!c.items.length)return toast("Ajoute au moins un match");if(c.items.some(i=>!i.p||!i.c))return toast("Chaque match a besoin d'une prédiction et d'une cote");
+ const r=EDIT?await SB.from("coupons").update({title:c.title,day:c.day,items:c.items}).eq("id",EDIT):await SB.from("coupons").insert(c);
+ if(r.error)return toast(/coupons/.test(r.error.message)?"Lance d'abord la mise à jour SQL n°3":"Échec : "+r.error.message);toast(EDIT?"Coupon modifié":"Coupon publié sur le site");cpReset();cpLoad()};
+const cpReset=()=>{EDIT=0;ROWS=[];$("#cpT").value="Coupon du jour";$("#cpD").value=today();$("#cpNew").style.display="none";$("#cpPub").textContent="Publier le coupon";cpRows()};
+$("#cpNew").onclick=cpReset;
+const stOf=it=>it.some(i=>i.s==="l")?"l":it.length&&it.every(i=>i.s==="w")?"w":"p";
+const STX={p:["En cours","t-wait"],w:["Gagné","t-paid"],l:["Perdu","t-ko"]};
+async function cpLoad(){const r=await SB.from("coupons").select("*").order("day",{ascending:false}).order("id",{ascending:false}).limit(60);CP=r.data||[];
+ $("#cpList").innerHTML=CP.slice(0,12).map(c=>`<div class="row"><div class="nm"><b>${fd(c.day+"T12:00")} · ${esc(c.title)}</b><small>${c.items.length} matchs · cote ${odd(c.items).toFixed(2)}</small></div><span class="tag ${STX[c.status][1]}">${STX[c.status][0]}</span><button class="btn s ghost" data-ed="${c.id}">Modifier</button><button class="btn s ghost" data-dl="${c.id}">Suppr.</button></div>`).join("")||'<p class="mu">Aucun coupon publié.</p>';
+ $$("[data-ed]").forEach(b=>b.onclick=()=>{const c=CP.find(x=>x.id==b.dataset.ed);EDIT=c.id;ROWS=c.items.map(i=>({...i}));$("#cpT").value=c.title;$("#cpD").value=c.day;$("#cpNew").style.display="";$("#cpPub").textContent="Enregistrer les modifications";cpRows();scrollTo(0,0)});
+ $$("[data-dl]").forEach(b=>b.onclick=async()=>{if(!confirm("Supprimer ce coupon ?"))return;await SB.from("coupons").delete().eq("id",b.dataset.dl);toast("Coupon supprimé");cpLoad()});
+ const done=CP.filter(c=>c.status!=="p"),w=done.filter(c=>c.status==="w").length;
+ $("#resK").innerHTML=[K("Gagnés",w,"coupons validés","var(--ok)"),K("Perdus",done.length-w,"coupons validés","var(--ko)"),K("En cours",CP.length-done.length,"à valider","var(--am)"),K("Taux de réussite",done.length?Math.round(w/done.length*100)+" %":"—","affiché aux joueurs","var(--bl)")].join("");
+ $("#resBody").innerHTML=CP.slice(0,20).map(c=>`<div class="rcp"><div class="row"><div class="nm"><b>${fd(c.day+"T12:00")} · ${esc(c.title)}</b><small>cote ${odd(c.items).toFixed(2)}</small></div><span class="tag ${STX[c.status][1]}">${STX[c.status][0]}</span></div>${c.items.map((i,k)=>`<div class="rit"><div><b>${esc(i.h)} – ${esc(i.a)}</b><small>${esc(i.p)} · ${(+i.c).toFixed(2)}</small></div><button class="rb ${i.s==="w"?"on w":""}" data-c="${c.id}" data-k="${k}" data-s="w">✓</button><button class="rb ${i.s==="l"?"on l":""}" data-c="${c.id}" data-k="${k}" data-s="l">✗</button></div>`).join("")}</div>`).join("")||'<p class="mu">Aucun coupon à valider.</p>';
+ $$(".rb").forEach(b=>b.onclick=async()=>{const c=CP.find(x=>x.id==b.dataset.c),it=c.items[+b.dataset.k];it.s=it.s===b.dataset.s?"p":b.dataset.s;const s=stOf(c.items);const r=await SB.from("coupons").update({items:c.items,status:s}).eq("id",c.id);if(r.error)return toast("Échec");toast(s==="w"?"Coupon gagné ✓":s==="l"?"Coupon perdu":"Résultat enregistré");cpLoad()})}
+let GSD=7;async function gsLoad(){$("#gsP").innerHTML=[[1,"Aujourd'hui"],[7,"7 jours"],[30,"30 jours"]].map(([d,l])=>`<button class="chip ${d===GSD?"on":""}" data-gd="${d}">${l}</button>`).join("");$$("[data-gd]").forEach(b=>b.onclick=()=>{GSD=+b.dataset.gd;gsLoad()});
+ const r=await SB.rpc("admin_game_stats",{p_days:GSD});$("#gsBody").innerHTML=(r.data||[]).map((g,i)=>`<tr><td>${i+1}</td><td><b>${esc(g.game)}</b></td><td>${g.opens}</td><td>${g.signals}</td><td>${g.players}</td></tr>`).join("")||`<tr><td colspan="5" class="mu">${r.error?"Lance d'abord la mise à jour SQL n°3":"Pas encore de données."}</td></tr>`}
+const TT={traf:"Visites",dash:"Tableau de bord",members:"Membres",pays:"Paiements",vault:"Coffre",pub:"Coupon du jour",res:"Résultats",jeux:"Jeux suivis",msgs:"Messages"};
 const go=v=>{if(!TT[v])v="dash";$$(".nav").forEach(b=>b.classList.toggle("on",b.dataset.v===v));$$(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));$("#ttl").textContent=TT[v];st.s("v",v);scrollTo(0,0)};
 $$(".nav").forEach(b=>b.onclick=()=>go(b.dataset.v));
 $$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
@@ -396,7 +441,7 @@ $("#rf").onclick=()=>refresh($("#rf"));
 const start=async()=>{const {data:{session}}=await SB.auth.getSession();if(!session){$("#login").style.display="flex";return}
  const {data:ad}=await SB.from("admins").select("id").eq("id",session.user.id).maybeSingle();
  ME=session.user.id;if(!ad){$("#lgErr").textContent="Ce compte n'a pas accès à l'administration";$("#login").style.display="flex";return}
- document.body.classList.remove("locked");$("#login").style.display="none";go(st.g("v","dash"));pub();res();await refresh();setInterval(()=>refresh(),30000)};
+ document.body.classList.remove("locked");$("#login").style.display="none";go(st.g("v","dash"));cpReset();cpLoad();gsLoad();await refresh();setInterval(()=>refresh(),30000)};
 $("#lgF").onsubmit=async e=>{e.preventDefault();$("#lgErr").textContent="";const {error}=await SB.auth.signInWithPassword({email:$("#lgE").value.trim().toLowerCase(),password:$("#lgP").value});if(error){$("#lgErr").textContent="E-mail ou mot de passe incorrect";return}start()};
 start();
 }
