@@ -430,6 +430,15 @@ body.onhome .fab{display:none!important}
 #subBar{background:var(--gold);height:100%;border-radius:8px}#subCard .bar{background:rgba(255,255,255,.08);border-radius:8px;overflow:hidden}
 #m-pay{align-items:stretch}#m-pay .sheet{max-width:520px;height:100dvh;max-height:none!important;border-radius:0;border:0;padding-top:calc(16px + env(safe-area-inset-top))}
 
+.fchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0}.fchips button{flex:none;display:flex;align-items:center;gap:6px;padding:7px 11px;border-radius:99px;background:var(--p2);border:1px solid var(--ln2);font-size:12px;font-weight:700;color:var(--mu);white-space:nowrap}.fchips button.on{color:var(--tx);border-color:var(--g1)}.fchips img{width:16px;height:16px;object-fit:contain}
+.fml{display:flex;flex-direction:column;gap:10px}.fmg{font-size:12px;font-weight:800;color:var(--mu);display:flex;align-items:center;gap:8px;margin-top:6px}.fmg img{width:18px;height:18px;object-fit:contain}
+.fm{background:var(--p2);border:1px solid var(--ln);border-radius:16px;padding:12px}.fmt{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--mu);font-weight:700}
+.fmv{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;margin:10px 0}.fmv .tm{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;font-size:13px;font-weight:800;line-height:1.2}.fmv .tm img{width:34px;height:34px;object-fit:contain}
+.fmv .sc{font-size:22px;font-weight:900;min-width:56px;text-align:center}.fmv .sc small{display:block;font-size:10.5px;color:var(--mu);font-weight:700}
+.fp3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.fp3 div{background:#0b0b0d;border:1px solid var(--ln);border-radius:10px;padding:6px;text-align:center}.fp3 span{display:block;font-size:10.5px;color:var(--mu);font-weight:700}.fp3 b{font-size:15px}.fp3 i{display:block;height:3px;border-radius:2px;background:var(--ln2);margin-top:5px;overflow:hidden}.fp3 i:after{content:"";display:block;height:100%;width:var(--w);background:var(--g1)}
+.ftip{margin-top:8px;border-radius:12px;padding:10px;background:linear-gradient(135deg,rgba(47,208,138,.1),rgba(0,0,0,0));border:1px solid rgba(47,208,138,.35);font-size:13px}.ftip b{display:block;font-size:14px}.ftip .r{display:flex;justify-content:space-between;align-items:center;gap:8px}.ftip .od{font-size:18px;font-weight:900;color:var(--ok)}.ftip .scs{margin-top:6px;color:var(--mu);font-size:12px}.ftip .scs em{font-style:normal;color:var(--tx);font-weight:800;background:#0b0b0d;border:1px solid var(--ln2);border-radius:6px;padding:2px 6px;margin-left:4px}
+.ftip.flk{background:#0b0b0d;border-color:var(--ln2);text-align:center;cursor:pointer}.ftip.flk img{width:14px;vertical-align:-2px}
+.lvd{color:#ff5a5a}.lvd:before{content:"● "}
 .cpban{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;border-radius:18px;padding:16px;min-height:116px;background:linear-gradient(90deg,rgba(0,0,0,.92),rgba(0,0,0,.3)),url(img/u-paris.jpg) center/cover;border:1px solid rgba(212,175,55,.4)}
 .cpban b{display:block;font-size:18px;font-weight:800;margin-top:6px;line-height:1.2}.cpban small{font-size:11.5px;color:#cfcac2}
 .cpodd{text-align:center;background:rgba(0,0,0,.6);border:1px solid rgba(212,175,55,.5);border-radius:14px;padding:8px 12px;flex:none}.cpodd small{display:block;font-size:10px;color:var(--mu)}.cpodd b{font-size:22px;color:var(--g1);margin:0;display:grid;place-items:center}
@@ -599,15 +608,16 @@ body.onhome .fab{display:none!important}
   <!-- SPORT -->
   <section class="view" id="v-paris">
    <div class="ttl"><h2>Paris sportifs</h2><span id="cpDate"></span></div>
-   <div class="cpban"><div><span class="bdg2">COUPON DU JOUR</span><b id="cpHead">Le coupon du jour arrive</b><small id="cpSub">Sélection analysée sur les grands championnats</small></div><div class="cpodd"><small>Cote totale</small><b id="cpOdd">—</b></div></div>
-   <div id="cpToday" class="cpl"></div>
-   <div class="ttl"><h2 style="font-size:18px">Nos résultats</h2><span id="cpRate"></span></div>
-   <div class="cpst" id="cpStats"></div>
-   <div id="cpHist" class="cpl"></div>
-   <div class="ttl"><h2 style="font-size:18px">Championnats suivis</h2></div>
-   <div class="seg" id="sportSeg2"></div>
-   <div class="list" id="leagues"></div>
-   <div id="sportList" hidden></div><div class="seg" id="sportSeg" style="display:none"></div><div id="sportStats" style="display:none"></div>
+   <div class="cpban"><div><span class="bdg2"><i class="lv"></i>PRONOSTICS DU JOUR</span><b id="fmHead">Analyse des matchs…</b><small>Probabilités et scores calculés à partir des cotes, mis à jour en continu</small></div><div class="cpodd"><small>Réussite 7 j</small><b id="fmRate">—</b></div></div>
+   <div class="seg" id="fmDay"><button class="on" data-d="0">Aujourd'hui</button><button data-d="1">Demain</button><button data-d="-1">Hier</button></div>
+   <div class="fchips" id="fmLg"></div>
+   <div id="fmList" class="fml"></div>
+   <div id="cpWrap" hidden><div class="ttl"><h2 style="font-size:18px">Sélection de l'équipe</h2><span id="cpHead"></span></div><div id="cpToday" class="cpl"></div><span id="cpSub" hidden></span><b id="cpOdd" hidden></b></div>
+   <div class="ttl"><h2 style="font-size:18px">Nos derniers gains</h2><span id="fmWr"></span></div>
+   <div class="cpst" id="fmStats"></div>
+   <div id="fmWins" class="fml"></div>
+   <p class="mu" style="font-size:11.5px;padding-bottom:20px">Pronostics calculés automatiquement : aucun résultat n'est garanti. Joue avec modération.</p>
+   <div hidden><span id="cpRate"></span><div id="cpStats"></div><div id="cpHist"></div><div id="sportSeg2"></div><div id="leagues"></div><div id="sportList"></div><div id="sportSeg"></div><div id="sportStats"></div></div>
   </section>
   <section class="view" id="v-results">
    <div class="ttl"><h2>Résultats</h2><span>Historique public</span></div>
@@ -1047,7 +1057,7 @@ async function loadCoupons(){if(!SB)return;const since=dkey(new Date(Date.now()-
  const q=await SB.rpc("coupon_summary");if(!q.error)CPS=q.data||[];renderCoupons()}
 function renderCoupons(){const T=TODAY(),td=CPN.filter(c=>c.day===T),sum=(CPS||[]).find(x=>x.day===T);
  $("#cpDate").textContent=new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
- if(td.length){const it=td.flatMap(c=>c.items||[]),o=td.reduce((m,c)=>m*cOdd(c),1);
+ $("#cpWrap").hidden=!td.length;if(td.length){const it=td.flatMap(c=>c.items||[]),o=td.reduce((m,c)=>m*cOdd(c),1);
   $("#cpHead").textContent=td.length>1?td.length+" coupons aujourd'hui":(td[0].title||"Coupon du jour");$("#cpSub").textContent=it.length+" matchs analysés · mise conseillée 2 % du budget";$("#cpOdd").textContent=o.toFixed(2);
   $("#cpToday").innerHTML=td.map(c=>`<div class="cpc">${td.length>1?`<div class="cph"><b>${esc(c.title||"Coupon")}</b><span>cote ${cOdd(c).toFixed(2)}</span></div>`:""}${(c.items||[]).map(i=>cpItem(i,false)).join("")}</div>`).join("")}
  else if(sum&&+sum.total){$("#cpHead").textContent="Le coupon du jour est prêt";$("#cpSub").textContent=sum.matches+" matchs analysés aujourd'hui";$("#cpOdd").innerHTML='<img src="img/lock.svg" style="width:22px" alt="">';
@@ -1059,6 +1069,33 @@ function renderCoupons(){const T=TODAY(),td=CPN.filter(c=>c.day===T),sum=(CPS||[
  $("#cpHist").innerHTML=H.filter(c=>c.day!==T).slice(0,10).map(c=>`<details class="cpc hist"><summary><div><b>${new Date(c.day+"T12:00").toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"})} · ${esc(c.title||"Coupon")}</b><span>${(c.items||[]).length} matchs · cote ${cOdd(c).toFixed(2)}</span></div><span class="tag ${TAG[c.status][1]}">${TAG[c.status][0]}</span></summary>${(c.items||[]).map(i=>cpItem(i,false)).join("")}</details>`).join("")||`<div class="empty">L'historique des coupons apparaîtra ici, avec chaque résultat.</div>`}
 setTimeout(loadCoupons,900);
 let sp="Football";
+let FM=[],FT={},fmD=0,fmL="";
+async function loadFoot(){if(!SB)return;const d=k=>dkey(new Date(Date.now()+k*864e5)),f=d(-7),t=d(1);
+ const [m,tp]=await Promise.all([SB.from("foot_matches").select("id,day,kickoff,league_id,league,country,flag,league_logo,home,away,home_logo,away_logo,status,gh,ga,odds,pred,result,score_hit").gte("day",f).lte("day",t).order("kickoff").limit(2000),SB.rpc("foot_tips",{p_from:f,p_to:t})]);
+ if(m.error)return;FM=m.data||[];FT={};(tp.data||[]).forEach(x=>FT[x.id]=x.tip);renderFoot()}
+const FST={"1H":"1re mi-temps","HT":"Mi-temps","2H":"2e mi-temps","ET":"Prolongation","P":"Tirs au but","LIVE":"En direct","BT":"Pause"};
+function fmCard(m){const t=FT[m.id]||null,tm=new Date(m.kickoff).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}),live=FST[m.status],done=["FT","AET","PEN"].includes(m.status),o=m.odds||{},p=m.pred||{};
+ const st=m.result?`<span class="tag ${TAG[m.result][1]}">${TAG[m.result][0]}</span>`:live?`<span class="lvd">${FST[m.status]}</span>`:done?"Terminé":["PST","CANC","ABD"].includes(m.status)?"Reporté":"";
+ const sc=(live||done)?`${m.gh??0} - ${m.ga??0}<small>${done?"Final":"Score"}</small>`:`<small>${tm}</small>`;
+ const pr=p.ph!=null?`<div class="fp3"><div><span>1 · ${o.h||"—"}</span><b>${p.ph}%</b><i style="--w:${p.ph}%"></i></div><div><span>X · ${o.d||"—"}</span><b>${p.pd}%</b><i style="--w:${p.pd}%"></i></div><div><span>2 · ${o.a||"—"}</span><b>${p.pa}%</b><i style="--w:${p.pa}%"></i></div></div>`:`<div class="mu" style="font-size:12px;text-align:center">Cotes pas encore disponibles</div>`;
+ const tip=t&&t.code?`<div class="ftip"><div class="r"><div><span class="mu" style="font-size:11px;font-weight:800">NOTRE CONSEIL · ${t.p} %</span><b>${esc(t.label)}</b></div><span class="od">${(+t.odd).toFixed(2)}</span></div>${t.scores?`<div class="scs">Scores probables :${t.scores.map(x=>`<em>${x[0]}</em>`).join("")}</div>`:""}</div>`:(p.ph!=null&&!t?`<div class="ftip flk" data-pay><img src="img/lock.svg" alt=""> <b style="display:inline">Conseil et scores probables</b><div class="mu" style="font-size:12px">Réservé aux membres · Débloquer dès 10 $</div></div>`:"");
+ return `<div class="fm"><div class="fmt"><span>${esc(m.league)}</span><span>${st}</span></div><div class="fmv"><div class="tm"><img src="${esc(m.home_logo||"")}" alt="" loading="lazy">${esc(m.home)}</div><div class="sc">${sc}</div><div class="tm"><img src="${esc(m.away_logo||"")}" alt="" loading="lazy">${esc(m.away)}</div></div>${pr}${tip}</div>`}
+function renderFoot(){const day=dkey(new Date(Date.now()+fmD*864e5)),L=FM.filter(m=>m.day===day);
+ const lg=[...new Map(L.map(m=>[m.league_id,m])).values()];if(fmL&&!lg.some(m=>m.league_id==fmL))fmL="";
+ $("#fmLg").innerHTML=`<button class="${fmL?"":"on"}" data-l="">Tous · ${L.length}</button>`+lg.map(m=>`<button class="${fmL==m.league_id?"on":""}" data-l="${m.league_id}"><img src="${esc(m.flag||m.league_logo||"")}" alt="">${esc(m.league)}</button>`).join("");
+ $("#fmLg").querySelectorAll("button").forEach(b=>b.onclick=()=>{fmL=b.dataset.l;renderFoot()});
+ const V=fmL?L.filter(m=>m.league_id==fmL):L;let html="",cur="";
+ V.sort((a,b)=>(a.country+a.league).localeCompare(b.country+b.league)||a.kickoff.localeCompare(b.kickoff)).forEach(m=>{const k=m.country+" · "+m.league;if(k!==cur){cur=k;html+=`<div class="fmg"><img src="${esc(m.flag||m.league_logo||"")}" alt="">${esc(k)}</div>`}html+=fmCard(m)});
+ $("#fmList").innerHTML=html||`<div class="empty">Les matchs de ce jour arrivent bientôt.</div>`;
+ $("#fmList").querySelectorAll("[data-pay]").forEach(x=>x.onclick=()=>openPay());
+ const T=dkey(new Date());$("#fmHead").textContent=FM.filter(m=>m.day===T).length+" matchs analysés aujourd'hui";
+ const D=FM.filter(m=>m.result&&m.day>=dkey(new Date(Date.now()-7*864e5))),w=D.filter(m=>m.result==="w");
+ $("#fmRate").textContent=D.length?Math.round(w.length/D.length*100)+" %":"—";$("#fmWr").textContent=D.length?Math.round(w.length/D.length*100)+" % de réussite":"";
+ $("#fmStats").innerHTML=`<div><b class="up">${w.length}</b><span>Gagnés</span></div><div><b class="dn">${D.length-w.length}</b><span>Perdus</span></div><div><b>${D.filter(m=>m.score_hit).length}</b><span>Scores exacts</span></div>`;
+ $("#fmWins").innerHTML=w.sort((a,b)=>b.kickoff.localeCompare(a.kickoff)).slice(0,12).map(fmCard).join("")||`<div class="empty">Nos pronostics gagnés s'afficheront ici chaque jour.</div>`;
+ $("#cpDate").textContent=new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})}
+document.querySelectorAll("#fmDay button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#fmDay button").forEach(x=>x.classList.toggle("on",x===b));fmD=+b.dataset.d;renderFoot()});
+setTimeout(loadFoot,700);setInterval(()=>{if($("#v-paris").classList.contains("act"))loadFoot()},120000);
 function renderParis(){
  $("#sportSeg2").innerHTML=Object.keys(SPORTS).map(k=>`<button class="${k===sp?"on":""}">${k}</button>`).join("");
  $("#sportSeg2").querySelectorAll("button").forEach(b=>b.onclick=()=>{sp=b.textContent;renderParis()});
@@ -1232,7 +1269,7 @@ const ACAD=[
 const AC=[["Une position, puis une pause","Le délai évite de rejouer sous le coup de l'émotion."],["Encaisse tôt","Un petit gain encaissé vaut mieux qu'un gros gain espéré."],["Paris simples","Les combinés multiplient les risques bien plus que les gains."],["Budget fixé d'avance","Décide combien tu peux perdre avant de commencer, jamais pendant."],["Ne cours pas après tes pertes","Doubler la mise pour se refaire est la cause n°1 des grosses pertes."]];
 
 function render(){
- renderGames();renderSig();renderCnt();renderMk();renderLot();renderD();renderParis();renderPay();
+ renderGames();renderSig();renderCnt();renderMk();renderLot();renderD();renderParis();if(typeof loadFoot==="function")loadFoot();renderPay();
  renderSport();$("#homeAna").innerHTML=ANA.filter(a=>a.s!=="p").slice(0,3).map(anaRow).join("");
  const w=ANA.filter(a=>a.s==="w").length,l=ANA.filter(a=>a.s==="l").length;
  const since=st.g("since",Date.now());$("#subCard").style.display=member?"":"none";
