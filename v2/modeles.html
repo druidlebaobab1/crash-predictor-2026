@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OVOFA · 5 modèles d'accueil</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{background:#050505;color:#f4f2ee;font:14px/1.4 Manrope,system-ui,sans-serif;padding:18px}
+h1{font-size:20px;margin-bottom:4px}.sub{color:#9a8f78;font-size:13px;margin-bottom:12px}
+.tg{display:inline-flex;background:#111;border:1px solid #2a2a2e;border-radius:12px;padding:3px;margin-bottom:16px}.tg button{background:none;border:0;color:#9a8f78;font:700 13px Manrope;padding:8px 14px;border-radius:9px}.tg button.on{background:#222;color:#fff}
+.row{display:flex;gap:18px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x mandatory}
+.ph{flex:none;width:300px;height:640px;border-radius:34px;border:2px solid #2a2a2e;background:#000;overflow:hidden;position:relative;scroll-snap-align:center;display:flex;flex-direction:column}
+.lb{font-weight:800;font-size:13px;color:#E9CB66;margin:0 0 8px 6px}.col{flex:none}
+.hd{display:flex;align-items:center;gap:7px;padding:14px 14px 8px}.hd img{width:26px}.hd b{font-size:13px;letter-spacing:2px}.hd b span{color:#D4AF37}.hd .cx{margin-left:auto;background:linear-gradient(135deg,#f3d78a,#b8902f);color:#140d03;font-weight:800;font-size:11px;padding:6px 10px;border-radius:10px}
+.nv{margin-top:auto;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid #1a1a1d;padding:8px 0 12px;font-size:9px;color:#777;text-align:center}.nv i{display:block;width:16px;height:16px;margin:0 auto 3px;border-radius:5px;background:#333}.nv .o i{background:#D4AF37;width:30px;height:30px;border-radius:50%;margin-top:-14px}
+.bd{flex:1;padding:6px 12px;display:flex;flex-direction:column;gap:8px;min-height:0}
+.btn{display:block;text-align:center;background:linear-gradient(135deg,#f3d78a,#d4af37 50%,#b8902f);color:#140d03;font-weight:800;border-radius:12px;padding:11px;font-size:13px}
+.btn.dk{background:#141416;color:#fff;border:1px solid #2a2a2e}
+.bdg{display:inline-flex;align-items:center;gap:5px;font-size:9px;font-weight:800;letter-spacing:1px;color:#E9CB66;border:1px solid rgba(212,175,55,.5);background:rgba(0,0,0,.55);padding:3px 7px;border-radius:20px}.bdg i{width:6px;height:6px;border-radius:50%;background:#22c55e}
+.cv{border-radius:16px;background:#111 center/cover;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.08)}.cv:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.85))}.cv>*{position:relative}
+.t4{display:grid;grid-template-columns:1fr 1fr;gap:7px;flex:1}.t4 .cv{display:flex;flex-direction:column;justify-content:flex-end;padding:9px}.t4 b{font-size:13px}.t4 small{font-size:9.5px;color:#cfcac2}
+.lk{position:absolute!important;top:7px;right:7px;font-size:8px;font-weight:800;color:#E9CB66;background:rgba(0,0,0,.7);border:1px solid rgba(212,175,55,.5);border-radius:20px;padding:2px 6px}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.st div{background:#0e0e10;border:1px solid #1f1f22;border-radius:12px;padding:8px;text-align:center}.st b{display:block;font-size:16px;color:#E9CB66}.st span{font-size:9px;color:#9a8f78}
+.g{color:#22c55e}.r{color:#f05252}.mu{color:#9a8f78;font-size:11px}
+.cp{background:#0e0e10;border:1px solid rgba(212,175,55,.35);border-radius:14px;padding:4px 10px}.cp div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #1c1c1f;font-size:11.5px}.cp div:last-child{border:0}.cp em{font-style:normal;color:#9a8f78;filter:blur(3px)}
+.big{font-size:46px;font-weight:900;color:#22c55e;text-align:center;letter-spacing:-1px}
+.gm{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.gm div{aspect-ratio:4/5;border-radius:10px;background:center/cover;border:1px solid #222}
+</style></head><body>
+<h1>5 modèles d'accueil OVOFA</h1><p class="sub">Fais glisser pour comparer. Choisis le numéro qui te plaît : je l'installe sur ovofa.com.</p>
+<div class="tg"><button class="on" data-m="v">Version visiteur</button><button data-m="a">Version abonné</button></div>
+<div class="row" id="row"></div>
+<script>
+const H=`<div class="hd"><img src="logo.png" alt=""><b>OVO<span>FA</span></b><span class="cx" data-v="Connexion" data-a="Mon compte"></span></div>`,
+N=`<div class="nv"><span><i></i>Accueil</span><span><i></i>Paris</span><span class="o"><i></i>Casino</span><span><i></i>Loterie</span><span><i></i>Trading</span></div>`,
+C=(v,a,dk)=>`<span class="btn ${dk||""}" data-v="${v}" data-a="${a}"></span>`,
+T4=`<div class="t4"><div class="cv" style="background-image:url(img/u-casino.jpg)"><span class="lk vo">PREMIUM</span><b>Casino</b><small>120 jeux</small></div><div class="cv" style="background-image:url(img/u-paris.jpg)"><span class="lk vo">PREMIUM</span><b>Paris</b><small>Coupon du jour</small></div><div class="cv" style="background-image:url(img/u-lotto.jpg)"><span class="lk vo">PREMIUM</span><b>Loterie</b><small>Numéros du jour</small></div><div class="cv" style="background-image:url(img/u-trading.jpg)"><span class="lk vo">PREMIUM</span><b>Trading</b><small>Prix en direct</small></div></div>`;
+const M=[
+["1 · Signal en direct",`<div class="cv" style="flex:1.1;background-image:url(img/g/aviator.jpg);padding:14px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px"><span class="bdg"><i></i>DERNIER SIGNAL · AVIATOR</span><div class="big">×2.14</div><span class="mu" style="text-align:center;color:#ddd">Encaissé il y a 4 min · prochain dans 26 min</span></div>
+ ${C("Recevoir les signaux · dès 10 $","Obtenir ma position")}<div class="st"><div><b>87 %</b><span>réussite 7 j</span></div><div><b>120</b><span>jeux suivis</span></div><div><b class="g">+2,4 %</b><span>BTC 24 h</span></div></div>${C("Voir les 120 jeux","Mes 120 jeux","dk")}`],
+["2 · Quatre univers",`<div class="cv" style="flex:.8;background-image:url(img/hero.jpg);padding:14px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px"><span class="bdg"><i></i>SIGNAUX EN DIRECT</span><b style="font-size:20px;line-height:1.1" data-v="Les signaux des pros, chaque jour." data-a="Tes signaux sont prêts."></b>${C("Débloquer dès 10 $","Élite · 23 jours restants")}</div>${T4}`],
+["3 · Tableau de bord",`<b style="font-size:19px;padding:4px 2px 0" data-v="Bienvenue sur OVOFA" data-a="Bonjour, Moussa 👋"></b><span class="mu" data-v="Ce que nos membres reçoivent aujourd'hui :" data-a="Ton accès Élite · 23 jours restants"></span>
+ <div class="st"><div><b>6</b><span>coupons gagnés</span></div><div><b>14</b><span>positions / jour</span></div><div><b>22</b><span>loteries</span></div></div>
+ <div class="cv" style="height:86px;background-image:url(img/u-trading.jpg);padding:10px;display:flex;justify-content:space-between;align-items:flex-end"><div><span class="bdg"><i></i>EN DIRECT</span><b style="display:block;margin-top:4px">BTC 46 836 $</b></div><b class="g" style="font-size:18px">ACHAT</b></div>
+ <div class="cv" style="height:86px;background-image:url(img/u-paris.jpg);padding:10px;display:flex;justify-content:space-between;align-items:flex-end"><div><span class="bdg">COUPON DU JOUR</span><b style="display:block;margin-top:4px">5 matchs · cote 7,40</b></div><span class="lk vo" style="position:static!important">🔒</span></div>
+ <div class="gm"><div style="background-image:url(img/g/luckyjet.jpg)"></div><div style="background-image:url(img/g/aviator.jpg)"></div><div style="background-image:url(img/g/crash1x.jpg)"></div></div>${C("Débloquer tout · dès 10 $","Ouvrir le casino")}`],
+["4 · Coupon en vitrine",`<div class="cv" style="height:120px;background-image:url(img/u-paris.jpg);padding:12px;display:flex;flex-direction:column;justify-content:flex-end"><span class="bdg"><i></i>COUPON DU JOUR · VENDREDI</span><b style="font-size:18px;margin-top:5px">5 matchs analysés · cote 7,40</b></div>
+ <div class="cp"><div><span>Arsenal – Chelsea</span><em>Victoire · 1.62</em></div><div><span>Real – Séville</span><em>+1.5 buts · 1.35</em></div><div><span>Inter – Lazio</span><em>Inter ou nul · 1.28</em></div><div><span>PSG – Lens</span><em>Victoire · 1.45</em></div></div>
+ <div class="st"><div><b class="g">6</b><span>gagnés</span></div><div><b class="r">1</b><span>perdu</span></div><div><b>86 %</b><span>sur 7 jours</span></div></div>${C("Débloquer le coupon · 10 $","Voir mon coupon")}${C("Casino · Loterie · Trading","Casino · Loterie · Trading","dk")}`],
+["5 · Immersif",`<div class="cv" style="flex:1;background-image:url(img/hero.jpg);padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center"><img src="logo.png" style="width:110px;filter:drop-shadow(0 0 24px rgba(212,175,55,.6))" alt=""><b style="font-size:26px;letter-spacing:5px">OVO<span style="color:#D4AF37">FA</span></b><span class="mu" style="color:#e5dfcf">Casino · Paris · Loterie · Trading</span><span class="bdg"><i></i>14 SIGNAUX AUJOURD'HUI</span></div>
+ ${C("Commencer · dès 10 $","Entrer")}<div class="gm"><div style="background-image:url(img/u-casino.jpg)"></div><div style="background-image:url(img/u-paris.jpg)"></div><div style="background-image:url(img/u-trading.jpg)"></div></div>`]];
+document.getElementById("row").innerHTML=M.map(m=>`<div class="col"><p class="lb">${m[0]}</p><div class="ph">${H}<div class="bd">${m[1]}</div>${N}</div></div>`).join("");
+const set=k=>{document.querySelectorAll("[data-v]").forEach(e=>e.textContent=e.dataset[k]);document.querySelectorAll(".vo").forEach(e=>e.style.display=k==="v"?"":"none");document.querySelectorAll(".cp em").forEach(e=>e.style.filter=k==="v"?"blur(3px)":"none");document.querySelectorAll(".tg button").forEach(b=>b.classList.toggle("on",b.dataset.m===k))};
+document.querySelectorAll(".tg button").forEach(b=>b.onclick=()=>set(b.dataset.m));set("v");
+</script></body></html>
