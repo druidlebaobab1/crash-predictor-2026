@@ -461,7 +461,7 @@ async function cpLoad(){const r=await SB.from("coupons").select("*").order("day"
  $$(".rb").forEach(b=>b.onclick=async()=>{const c=CP.find(x=>x.id==b.dataset.c),it=c.items[+b.dataset.k];it.s=it.s===b.dataset.s?"p":b.dataset.s;const s=stOf(c.items);const r=await SB.from("coupons").update({items:c.items,status:s}).eq("id",c.id);if(r.error)return toast("Échec");toast(s==="w"?"Coupon gagné ✓":s==="l"?"Coupon perdu":"Résultat enregistré");cpLoad()})}
 let GSD=7;async function gsLoad(){$("#gsP").innerHTML=[[1,"Aujourd'hui"],[7,"7 jours"],[30,"30 jours"]].map(([d,l])=>`<button class="chip ${d===GSD?"on":""}" data-gd="${d}">${l}</button>`).join("");$$("[data-gd]").forEach(b=>b.onclick=()=>{GSD=+b.dataset.gd;gsLoad()});
  const r=await SB.rpc("admin_game_stats",{p_days:GSD});$("#gsBody").innerHTML=(r.data||[]).map((g,i)=>`<tr><td>${i+1}</td><td><b>${esc(g.game)}</b></td><td>${g.opens}</td><td>${g.signals}</td><td>${g.players}</td></tr>`).join("")||`<tr><td colspan="5" class="mu">${r.error?"Lance d'abord la mise à jour SQL n°3":"Pas encore de données."}</td></tr>`}
-const TT={traf:"Visites",dash:"Tableau de bord",members:"Membres",pays:"Paiements",vault:"Mobile & carte",cof:"Coffre crypto",pub:"Coupon du jour",res:"Résultats",jeux:"Jeux suivis",msgs:"Messages"};
+const TT={traf:"Visites",dash:"Tableau de bord",members:"Membres",pays:"Paiements",vault:"Mobile & carte",cof:"Coffre crypto",pub:"Réglages",res:"Résultats",jeux:"Jeux suivis",msgs:"Messages"};
 const CFN={usdt_trc20:"USDT TRC20",trx:"TRX",usdt_bep20:"USDT BEP20",usdc_bep20:"USDC BEP20",bnb:"BNB",usdt_erc20:"USDT ERC20",usdc_erc20:"USDC ERC20",eth:"ETH",usdt_pol:"USDT Polygon",usdc_pol:"USDC Polygon",pol:"POL"};
 const CFK={credit:"Paiement crédité",gas:"Essence envoyée",sweep:"Envoyé vers toi",sweep_err:"Erreur d'envoi",scan_err:"Vérification en erreur",reservoir_vide:"Réservoir vide : recharge-le"};
 const cfInv=b=>SB.functions.invoke("coffre",{body:b}).then(r=>r.data||{error:r.error&&r.error.message});
@@ -497,7 +497,7 @@ $("#rf").onclick=()=>refresh($("#rf"));
 const start=async()=>{const {data:{session}}=await SB.auth.getSession();if(!session){$("#login").style.display="flex";return}
  const {data:ad}=await SB.from("admins").select("id").eq("id",session.user.id).maybeSingle();
  ME=session.user.id;if(!ad){$("#lgErr").textContent="Ce compte n'a pas accès à l'administration";$("#login").style.display="flex";return}
- document.body.classList.remove("locked");$("#login").style.display="none";go(st.g("v","dash"));cpReset();cpLoad();gsLoad();cfLoad();await refresh();setInterval(()=>refresh(),30000)};
+ document.body.classList.remove("locked");$("#login").style.display="none";go("dash");cpReset();cpLoad();gsLoad();cfLoad();await refresh();setInterval(()=>refresh(),30000)};
 $("#lgF").onsubmit=async e=>{e.preventDefault();$("#lgErr").textContent="";const {error}=await SB.auth.signInWithPassword({email:$("#lgE").value.trim().toLowerCase(),password:$("#lgP").value});if(error){$("#lgErr").textContent="E-mail ou mot de passe incorrect";return}start()};
 start();
 }

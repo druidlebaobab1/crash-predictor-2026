@@ -531,6 +531,7 @@ body:not(.mem) #v-home .hero{flex:none;height:clamp(200px,30dvh,250px)!important
 .autag{text-align:center;font-size:13.5px;font-weight:700;margin:-6px 0 4px;line-height:1.45}.autag span{font-size:11.5px;color:var(--g1);font-weight:700;letter-spacing:.3px}
 .upb{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px;border-radius:16px;cursor:pointer;background:linear-gradient(100deg,rgba(201,168,76,.18),rgba(201,168,76,.04));border:1px solid rgba(201,168,76,.45)}.upb>svg{flex:none;width:20px;height:20px;color:var(--g1)}.upb div{flex:1;min-width:0}.upb b{display:block;font-size:14px}.upb span{display:block;font-size:11.5px;color:var(--mu);margin-top:2px}.upb em{flex:none;font-style:normal;font-weight:800;font-size:13px;color:#111;background:var(--gold);padding:9px 12px;border-radius:11px}body.mem .upb{display:none}
 .nums{display:grid;grid-template-columns:1fr 1fr;gap:8px}.nums div{background:linear-gradient(180deg,#141416,#0c0c0e);border:1px solid var(--ln);border-radius:14px;padding:14px 12px}.nums b{display:block;font-size:26px;font-weight:900;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.1}.nums span{font-size:11.5px;color:var(--mu);font-weight:600}
+.plh{text-align:center;font-size:12.5px;font-weight:700;color:var(--g1);margin:-4px 0 0}
 </style>
 </head>
 <body class="onhome">
@@ -626,6 +627,7 @@ body:not(.mem) #v-home .hero{flex:none;height:clamp(200px,30dvh,250px)!important
     <div class="stp"><div><b>1</b><span><strong>Crée ton compte</strong>Gratuit, en 30 secondes.</span></div><div><b>2</b><span><strong>Choisis ta formule</strong>Paie par Mobile Money ou crypto.</span></div><div><b>3</b><span><strong>Reçois tes signaux</strong>Ton accès s'ouvre dès que le paiement est reçu.</span></div></div>
     <div class="sh"><h2>Nos formules</h2></div>
     <div class="plans" id="homePlans"></div>
+    <p class="plh">Touche une formule pour débloquer ton accès</p>
     <div class="pays"><span>Paiement accepté</span><div id="visPay"></div></div>
     <div class="sh"><h2>Pourquoi nous faire confiance</h2></div>
     <div class="why">
@@ -642,7 +644,7 @@ body:not(.mem) #v-home .hero{flex:none;height:clamp(200px,30dvh,250px)!important
      <details><summary>Ça marche dans mon pays ?</summary><p>Oui. OVOFA est accessible partout. Tu peux payer en crypto depuis n'importe quel pays, ou par Mobile Money en Afrique.</p></details>
      <details><summary>Les gains sont-ils garantis ?</summary><p>Non, personne ne peut garantir un gain. Nos analyses augmentent tes chances. Mise toujours une somme que tu peux te permettre.</p></details>
     </div>
-    <div class="fin"><b>Prêt à jouer avec une longueur d'avance ?</b><span>Rejoins OVOFA dès 10 $ par mois.</span><button class="btn" data-open="pay">Débloquer mon accès</button></div>
+    
    </div>
    <p class="mu" style="font-size:10.5px;text-align:center;padding:0 10px 80px">18+ · Joue avec modération.</p>
    <div id="homeAna" hidden></div>
@@ -664,7 +666,6 @@ body:not(.mem) #v-home .hero{flex:none;height:clamp(200px,30dvh,250px)!important
   <!-- CASINO -->
   <section class="view" id="v-casino">
    <div class="gf"><div class="ttl"><h2>Casino</h2><span id="gCount">120 jeux</span></div><label class="gs"><svg><use href="#i-search"/></svg><input id="gq" placeholder="Rechercher un jeu : Aviator, Mines…" autocomplete="off"></label><div class="gch" id="gch"></div></div>
-   <div class="upb" data-open="pay"><svg><use href="#i-lock"/></svg><div><b>Débloque les signaux en direct</b><span>Le bon moment pour jouer et encaisser, sur 120 jeux</span></div><em>Débloquer</em></div>
    <div class="ggrid" id="games"></div>
    
    <div class="ttl"><h2 style="font-size:18px">Mon historique</h2><span>Sur cet appareil</span></div>
@@ -675,7 +676,6 @@ body:not(.mem) #v-home .hero{flex:none;height:clamp(200px,30dvh,250px)!important
   <section class="view" id="v-paris">
    <div class="ttl"><h2>Paris sportifs</h2><span id="cpDate"></span></div>
    <div class="cpban"><div><span class="bdg2"><i class="lv"></i>PRONOSTICS DU JOUR</span><b id="fmHead">Analyse des matchs…</b><small>Probabilités et scores calculés à partir des cotes, mis à jour en continu</small></div><div class="cpodd"><small>Réussite 7 j</small><b id="fmRate">—</b></div></div>
-   <div class="upb" data-open="pay"><svg><use href="#i-lock"/></svg><div><b>Débloque le conseil et le score exact</b><span>Pour tous les matchs du jour, dès 10 $</span></div><em>Débloquer</em></div>
    <div class="seg" id="fmDay"><button class="on" data-d="0">Aujourd'hui</button><button data-d="1">Demain</button><button data-d="-1">Hier</button></div>
    <div class="fchips" id="fmLg"></div>
    <div id="fmList" class="fml"></div>
@@ -696,7 +696,6 @@ body:not(.mem) #v-home .hero{flex:none;height:clamp(200px,30dvh,250px)!important
   <!-- TRADING -->
   <section class="view" id="v-trading">
    <div class="trban"><div><span class="bdg2"><i class="lv"></i>PRIX EN DIRECT</span><b>Signaux de trading calculés en continu</b><small>Tendance, RSI et volatilité · crypto, or et forex</small></div><div class="trbtc"><small>Bitcoin</small><b id="trBtc">—</b><span id="trBtcC"></span></div></div>
-   <div class="upb" data-open="pay"><svg><use href="#i-lock"/></svg><div><b>Débloque les signaux trading</b><span>Achat ou vente, avec objectif et stop</span></div><em>Débloquer</em></div>
    <div class="seg" id="mkSeg"></div>
    <div class="list" id="mkts"></div>
    <p class="mu" style="font-size:11.5px" id="mktNote"><b>ACHAT</b> : le prix devrait monter · <b>VENTE</b> : il devrait baisser · <b>NEUTRE</b> : pas de direction claire, on attend le prochain signal.<br>Prix mis à jour automatiquement. Les signaux sont des analyses techniques : le trading comporte un risque de perte en capital.</p>
@@ -706,7 +705,6 @@ body:not(.mem) #v-home .hero{flex:none;height:clamp(200px,30dvh,250px)!important
   <section class="view" id="v-lotto">
    <div class="ttl"><h2>Loterie</h2><span>Combinaisons par pays</span></div>
    <div class="lban"><div><span class="bdg2">TIRAGES DU JOUR</span></div></div>
-   <div class="upb" data-open="pay"><svg><use href="#i-lock"/></svg><div><b>Débloque nos numéros</b><span>Pour chaque tirage, dans chaque pays</span></div><em>Débloquer</em></div>
    <div class="seg" id="lottoSeg"></div>
    <div class="list" id="lottoBody"></div>
   </section>
