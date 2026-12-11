@@ -529,6 +529,8 @@ body:not(.mem) #v-home .hero{flex:none;height:clamp(200px,30dvh,250px)!important
 .pl .fx{display:block;font-size:11px;color:var(--mu);font-weight:600;margin-top:2px}
 #stk{position:fixed;left:50%;transform:translate(-50%,30px);opacity:0;visibility:hidden;width:min(100% - 20px,500px);bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 8px);z-index:9;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 10px 10px 14px;border-radius:16px;background:rgba(14,14,16,.94);border:1px solid rgba(201,168,76,.45);backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.6);transition:transform .25s,opacity .25s,visibility .25s;pointer-events:none}#stk.on{transform:translate(-50%,0);opacity:1;visibility:visible;pointer-events:auto}#stk b{display:block;font-size:13.5px}#stk span{font-size:11px;color:var(--mu)}#stk>div{flex:1;min-width:0}#stk .btn{flex:none!important;width:auto!important;padding:11px 18px!important;margin:0!important}body.mem #stk{display:none}
 .autag{text-align:center;font-size:13.5px;font-weight:700;margin:-6px 0 4px;line-height:1.45}.autag span{font-size:11.5px;color:var(--g1);font-weight:700;letter-spacing:.3px}
+.upb{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px;border-radius:16px;cursor:pointer;background:linear-gradient(100deg,rgba(201,168,76,.18),rgba(201,168,76,.04));border:1px solid rgba(201,168,76,.45)}.upb>svg{flex:none;width:20px;height:20px;color:var(--g1)}.upb div{flex:1;min-width:0}.upb b{display:block;font-size:14px}.upb span{display:block;font-size:11.5px;color:var(--mu);margin-top:2px}.upb em{flex:none;font-style:normal;font-weight:800;font-size:13px;color:#111;background:var(--gold);padding:9px 12px;border-radius:11px}body.mem .upb{display:none}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:8px}.nums div{background:linear-gradient(180deg,#141416,#0c0c0e);border:1px solid var(--ln);border-radius:14px;padding:14px 12px}.nums b{display:block;font-size:26px;font-weight:900;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.1}.nums span{font-size:11.5px;color:var(--mu);font-weight:600}
 </style>
 </head>
 <body class="onhome">
@@ -607,6 +609,7 @@ body:not(.mem) #v-home .hero{flex:none;height:clamp(200px,30dvh,250px)!important
    </div>
    <div id="vis">
     <div class="trs"><div><svg><use href="#i-shield"/></svg>Paiement sécurisé</div><div><svg><use href="#i-clock"/></svg>Accès immédiat</div><div><svg><use href="#i-check"/></svg>Sans engagement</div></div>
+    <div class="nums"><div><b id="nM">100+</b><span>matchs analysés aujourd'hui</span></div><div><b id="nG">120</b><span>jeux de casino</span></div><div><b id="nL">—</b><span>loteries dans le monde</span></div><div><b id="nK">—</b><span>marchés de trading</span></div></div>
     <div class="sh"><h2>Les pronostics du jour</h2><button data-go="paris">Tout voir</button></div>
     <p class="vsub" id="visN">Chaque jour, plus de 100 matchs analysés dans le monde entier.</p>
     <div class="vmx" id="visM"></div>
@@ -661,6 +664,7 @@ body:not(.mem) #v-home .hero{flex:none;height:clamp(200px,30dvh,250px)!important
   <!-- CASINO -->
   <section class="view" id="v-casino">
    <div class="gf"><div class="ttl"><h2>Casino</h2><span id="gCount">120 jeux</span></div><label class="gs"><svg><use href="#i-search"/></svg><input id="gq" placeholder="Rechercher un jeu : Aviator, Mines…" autocomplete="off"></label><div class="gch" id="gch"></div></div>
+   <div class="upb" data-open="pay"><svg><use href="#i-lock"/></svg><div><b>Débloque les signaux en direct</b><span>Le bon moment pour jouer et encaisser, sur 120 jeux</span></div><em>Débloquer</em></div>
    <div class="ggrid" id="games"></div>
    
    <div class="ttl"><h2 style="font-size:18px">Mon historique</h2><span>Sur cet appareil</span></div>
@@ -671,6 +675,7 @@ body:not(.mem) #v-home .hero{flex:none;height:clamp(200px,30dvh,250px)!important
   <section class="view" id="v-paris">
    <div class="ttl"><h2>Paris sportifs</h2><span id="cpDate"></span></div>
    <div class="cpban"><div><span class="bdg2"><i class="lv"></i>PRONOSTICS DU JOUR</span><b id="fmHead">Analyse des matchs…</b><small>Probabilités et scores calculés à partir des cotes, mis à jour en continu</small></div><div class="cpodd"><small>Réussite 7 j</small><b id="fmRate">—</b></div></div>
+   <div class="upb" data-open="pay"><svg><use href="#i-lock"/></svg><div><b>Débloque le conseil et le score exact</b><span>Pour tous les matchs du jour, dès 10 $</span></div><em>Débloquer</em></div>
    <div class="seg" id="fmDay"><button class="on" data-d="0">Aujourd'hui</button><button data-d="1">Demain</button><button data-d="-1">Hier</button></div>
    <div class="fchips" id="fmLg"></div>
    <div id="fmList" class="fml"></div>
@@ -691,6 +696,7 @@ body:not(.mem) #v-home .hero{flex:none;height:clamp(200px,30dvh,250px)!important
   <!-- TRADING -->
   <section class="view" id="v-trading">
    <div class="trban"><div><span class="bdg2"><i class="lv"></i>PRIX EN DIRECT</span><b>Signaux de trading calculés en continu</b><small>Tendance, RSI et volatilité · crypto, or et forex</small></div><div class="trbtc"><small>Bitcoin</small><b id="trBtc">—</b><span id="trBtcC"></span></div></div>
+   <div class="upb" data-open="pay"><svg><use href="#i-lock"/></svg><div><b>Débloque les signaux trading</b><span>Achat ou vente, avec objectif et stop</span></div><em>Débloquer</em></div>
    <div class="seg" id="mkSeg"></div>
    <div class="list" id="mkts"></div>
    <p class="mu" style="font-size:11.5px" id="mktNote"><b>ACHAT</b> : le prix devrait monter · <b>VENTE</b> : il devrait baisser · <b>NEUTRE</b> : pas de direction claire, on attend le prochain signal.<br>Prix mis à jour automatiquement. Les signaux sont des analyses techniques : le trading comporte un risque de perte en capital.</p>
@@ -700,6 +706,7 @@ body:not(.mem) #v-home .hero{flex:none;height:clamp(200px,30dvh,250px)!important
   <section class="view" id="v-lotto">
    <div class="ttl"><h2>Loterie</h2><span>Combinaisons par pays</span></div>
    <div class="lban"><div><span class="bdg2">TIRAGES DU JOUR</span></div></div>
+   <div class="upb" data-open="pay"><svg><use href="#i-lock"/></svg><div><b>Débloque nos numéros</b><span>Pour chaque tirage, dans chaque pays</span></div><em>Débloquer</em></div>
    <div class="seg" id="lottoSeg"></div>
    <div class="list" id="lottoBody"></div>
   </section>
@@ -1164,14 +1171,14 @@ const VPRI=[2,39,140,135,78,61,3,848,94,88,253,71,128,233];
 function renderVis(){const B=$("#visM");if(!B)return;const now=Date.now();
  let L=FM.filter(m=>m.pred&&m.pred.ph!=null&&new Date(m.kickoff).getTime()>now-6e5&&!m.result);
  const r=m=>{const i=VPRI.indexOf(+m.league_id);return i<0?99:i};L.sort((a,b)=>r(a)-r(b)||a.kickoff.localeCompare(b.kickoff));L=L.slice(0,8);
- const T=dkey(new Date()),n=FM.filter(m=>m.day===T).length;if(n)$("#visN").textContent=n+" matchs analysés aujourd'hui, dans le monde entier.";
+ const T=dkey(new Date()),n=FM.filter(m=>m.day===T).length;if(n)$("#nM").textContent=n;if(n)$("#visN").textContent=n+" matchs analysés aujourd'hui, dans le monde entier.";
  B.innerHTML=L.map(m=>{const p=m.pred,d=new Date(m.kickoff),td=m.day===T,tm=(td?"Aujourd'hui ":"Demain ")+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
   return `<div class="vm" data-pay><div class="l"><img src="${esc(m.flag||m.league_logo||"")}" alt="">${esc(m.league)}<em>${tm}</em></div><div class="t"><div><img src="${esc(m.home_logo||"")}" alt="" loading="lazy"><span>${esc(m.home)}</span></div><i>VS</i><div><img src="${esc(m.away_logo||"")}" alt="" loading="lazy"><span>${esc(m.away)}</span></div></div><div class="fp3"><div><span>1</span><b>${p.ph}%</b><i style="--w:${p.ph}%"></i></div><div><span>X</span><b>${p.pd}%</b><i style="--w:${p.pd}%"></i></div><div><span>2</span><b>${p.pa}%</b><i style="--w:${p.pa}%"></i></div></div><div class="k"><div><small>SCORE EXACT ET CONSEIL</small><b>2 - 1 · 1X</b></div><svg><use href="#i-lock"/></svg></div></div>`}).join("")||`<div class="empty" style="width:100%">Les matchs du jour arrivent.</div>`;
  B.querySelectorAll("[data-pay]").forEach(x=>x.onclick=()=>openPay());}
 function renderVisPay(){const e=$("#visPay");if(!e)return;const k=["orange","mtn","wave","moov","usdt","usdc"];if(VAULT.card)k.push("visa","mc");e.innerHTML=k.map(x=>`<img src="img/pm/${x}.png" alt="${x}">`).join("")}
 setTimeout(renderVisPay,0);
 (()=>{const v=$("#v-home"),k=$("#stk");if(v&&k)v.addEventListener("scroll",()=>k.classList.toggle("on",v.scrollTop>380&&v.classList.contains("act")),{passive:true});document.addEventListener("click",()=>setTimeout(()=>{if(!$("#v-home").classList.contains("act"))k.classList.remove("on")},50))})();
-setTimeout(loadFoot,700);setInterval(()=>{if($("#v-paris").classList.contains("act"))loadFoot()},120000);
+setTimeout(()=>{try{$("#nG").textContent=GAMES.length;$("#nL").textContent=LOTS.reduce((a,g)=>a+g[1].length,0);$("#nK").textContent=MK.length}catch(e){}},0);setTimeout(loadFoot,700);setInterval(()=>{if($("#v-paris").classList.contains("act"))loadFoot()},120000);
 function renderParis(){
  $("#sportSeg2").innerHTML=Object.keys(SPORTS).map(k=>`<button class="${k===sp?"on":""}">${k}</button>`).join("");
  $("#sportSeg2").querySelectorAll("button").forEach(b=>b.onclick=()=>{sp=b.textContent;renderParis()});
