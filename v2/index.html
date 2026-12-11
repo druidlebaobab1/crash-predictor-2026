@@ -513,7 +513,7 @@ body.onhome .fab{display:none!important}
 .faq{display:flex;flex-direction:column;gap:8px}.faq details{background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px}.faq summary{font-weight:700;font-size:14px;cursor:pointer;list-style:none;display:flex;justify-content:space-between}.faq summary::after{content:"+";color:var(--g1);font-weight:800}.faq details[open] summary::after{content:"−"}.faq p{font-size:13px;color:var(--mu);margin-top:8px;line-height:1.45}
 body:not(.mem) #v-home{overflow-y:auto!important;touch-action:auto}body:not(.mem) #v-home>*{flex-shrink:0}
 body:not(.mem) #v-home .hero{flex:none;height:clamp(200px,30dvh,250px)!important}body:not(.mem) #v-home .cats{flex:none;grid-template-rows:auto}body:not(.mem) #v-home .cat{height:clamp(108px,16dvh,130px)!important}
-.lk{width:26px!important;height:26px!important;padding:0!important;justify-content:center;font-size:0!important;gap:0!important;border-radius:50%!important;top:8px!important;right:8px!important}.lk img{width:11px!important;height:13px!important}
+.cat .lk{position:relative!important;top:auto!important;right:auto!important;align-self:flex-start;order:-1;margin-bottom:6px;font-size:8.5px!important;letter-spacing:1px!important;padding:3px 7px 3px 5px!important;gap:4px!important;background:rgba(0,0,0,.55)!important;border-color:rgba(201,168,76,.5)!important}.cat .lk img{width:8px!important;height:10px!important}
 .trs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.trs div{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;font-size:11px;font-weight:700;color:#d9d4ca;background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:10px 4px}.trs svg{width:18px;height:18px;color:var(--g1)}
 .vsub{font-size:12.5px;color:var(--mu);margin:-6px 0 0}
 .vmx{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px;scroll-snap-type:x mandatory}.vmx::-webkit-scrollbar{display:none}
@@ -528,6 +528,7 @@ body:not(.mem) #v-home .hero{flex:none;height:clamp(200px,30dvh,250px)!important
 .fin{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:20px 16px;border-radius:18px;border:1px solid rgba(201,168,76,.45);background:radial-gradient(120% 90% at 50% 0%,rgba(201,168,76,.22),rgba(0,0,0,0) 70%),#0c0c0e}.fin b{font-size:18px}.fin span{font-size:13px;color:var(--mu)}.fin .btn{width:100%;margin-top:8px}
 .pl .fx{display:block;font-size:11px;color:var(--mu);font-weight:600;margin-top:2px}
 #stk{position:fixed;left:50%;transform:translate(-50%,30px);opacity:0;visibility:hidden;width:min(100% - 20px,500px);bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 8px);z-index:9;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 10px 10px 14px;border-radius:16px;background:rgba(14,14,16,.94);border:1px solid rgba(201,168,76,.45);backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.6);transition:transform .25s,opacity .25s,visibility .25s;pointer-events:none}#stk.on{transform:translate(-50%,0);opacity:1;visibility:visible;pointer-events:auto}#stk b{display:block;font-size:13.5px}#stk span{font-size:11px;color:var(--mu)}#stk>div{flex:1;min-width:0}#stk .btn{flex:none!important;width:auto!important;padding:11px 18px!important;margin:0!important}body.mem #stk{display:none}
+.autag{text-align:center;font-size:13.5px;font-weight:700;margin:-6px 0 4px;line-height:1.45}.autag span{font-size:11.5px;color:var(--g1);font-weight:700;letter-spacing:.3px}
 </style>
 </head>
 <body class="onhome">
@@ -762,6 +763,7 @@ body:not(.mem) #v-home .hero{flex:none;height:clamp(200px,30dvh,250px)!important
 <div class="modal" id="m-signup"><div class="sheet au">
  <button class="aux" data-close aria-label="Fermer">×</button>
  <svg class="aulogo"><use href="#logo"/></svg>
+ <p class="autag">Pronostics, signaux et analyses chaque jour.<br><span>Compte gratuit · 30 secondes</span></p>
  <div class="seg" id="auTab"><button data-m="in" class="on">Connexion</button><button data-m="up">Créer un compte</button></div>
  <form id="auF" autocomplete="on">
   <h3 id="auH">Content de te revoir</h3>
@@ -1118,7 +1120,7 @@ async function loadCoupons(){if(!SB)return;const since=dkey(new Date(Date.now()-
  const r=await SB.from("coupons").select("id,day,title,items,status").gte("day",since).order("day",{ascending:false}).order("id",{ascending:false});if(!r.error)CPN=r.data||[];
  const q=await SB.rpc("coupon_summary");if(!q.error)CPS=q.data||[];renderCoupons()}
 function renderCoupons(){const T=TODAY(),td=CPN.filter(c=>c.day===T),sum=(CPS||[]).find(x=>x.day===T);
- renderVis();$("#cpDate").textContent=new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
+ renderVis();try{renderRes()}catch(e){}$("#cpDate").textContent=new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
  $("#cpWrap").hidden=!td.length;if(td.length){const it=td.flatMap(c=>c.items||[]),o=td.reduce((m,c)=>m*cOdd(c),1);
   $("#cpHead").textContent=td.length>1?td.length+" coupons aujourd'hui":(td[0].title||"Coupon du jour");$("#cpSub").textContent=it.length+" matchs analysés · mise conseillée 2 % du budget";$("#cpOdd").textContent=o.toFixed(2);
   $("#cpToday").innerHTML=td.map(c=>`<div class="cpc">${td.length>1?`<div class="cph"><b>${esc(c.title||"Coupon")}</b><span>cote ${cOdd(c).toFixed(2)}</span></div>`:""}${(c.items||[]).map(i=>cpItem(i,false)).join("")}</div>`).join("")}
@@ -1152,7 +1154,7 @@ function renderFoot(){const day=dkey(new Date(Date.now()+fmD*864e5)),L=FM.filter
  $("#fmList").querySelectorAll("[data-pay]").forEach(x=>x.onclick=()=>openPay());
  const T=dkey(new Date());$("#fmHead").textContent=FM.filter(m=>m.day===T).length+" matchs analysés aujourd'hui";
  const D=FM.filter(m=>m.result&&m.day>=dkey(new Date(Date.now()-7*864e5))),w=D.filter(m=>m.result==="w");
- $("#fmRate").textContent=D.length?Math.round(w.length/D.length*100)+" %":"—";$("#fmWr").textContent=D.length?Math.round(w.length/D.length*100)+" % de réussite":"";
+ const big=D.length>=20;$("#fmRate").previousElementSibling.textContent=big?"Réussite 7 j":"Matchs demain";$("#fmRate").textContent=big?Math.round(w.length/D.length*100)+" %":FM.filter(m=>m.day===dkey(new Date(Date.now()+864e5))).length;$("#fmWr").textContent=D.length?Math.round(w.length/D.length*100)+" % de réussite":"";
  $("#fmStats").innerHTML=`<div><b class="up">${w.length}</b><span>Gagnés</span></div><div><b class="dn">${D.length-w.length}</b><span>Perdus</span></div><div><b>${D.filter(m=>m.score_hit).length}</b><span>Scores exacts</span></div>`;
  $("#fmWins").innerHTML=w.sort((a,b)=>b.kickoff.localeCompare(a.kickoff)).slice(0,12).map(fmCard).join("")||`<div class="empty">Nos pronostics gagnés s'afficheront ici chaque jour.</div>`;
  $("#cpDate").textContent=new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})}
@@ -1195,9 +1197,9 @@ function renderLot(){
  $("#lottoBody").querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>openPay());
 }
 function renderRes(){
- const done=ANA.filter(a=>a.s!=="p"),w=done.filter(a=>a.s==="w").length;
- $("#resStats").innerHTML=`<div class="stat"><span class="lbl">Gagnés</span><span class="n up">${w}</span></div><div class="stat"><span class="lbl">Perdus</span><span class="n dn">${done.length-w}</span></div><div class="stat"><span class="lbl">Réussite</span><span class="n">${done.length?Math.round(w/done.length*100):0} %</span></div>`;
- $("#resList").innerHTML=done.map(anaRow).join("")||`<div class="empty">Chaque prédiction publiée apparaîtra ici avec son résultat.</div>`;
+ const done=ANA.filter(a=>a.s!=="p"),fd=(typeof FM!=="undefined"?FM:[]).filter(m=>m.result&&FT[m.id]).sort((a,b)=>b.kickoff.localeCompare(a.kickoff)),w=done.filter(a=>a.s==="w").length+fd.filter(m=>m.result==="w").length,n=done.length+fd.length;
+ $("#resStats").innerHTML=`<div class="stat"><span class="lbl">Gagnés</span><span class="n up">${w}</span></div><div class="stat"><span class="lbl">Perdus</span><span class="n dn">${n-w}</span></div><div class="stat"><span class="lbl">${n>=20?"Réussite":"Analysés"}</span><span class="n">${n>=20?Math.round(w/n*100)+" %":n}</span></div>`;
+ $("#resList").innerHTML=(done.map(anaRow).join("")+(fd.length?`<div class="fml">${fd.slice(0,30).map(fmCard).join("")}</div>`:""))||`<div class="empty">Chaque prédiction publiée apparaîtra ici avec son résultat, dès la fin du match.</div>`;
 }
 const PLANS={essentiel:{n:"ESSENTIEL",m:10,f:["Casino : 120 jeux","Paris sportifs","Loterie et trading","1 position toutes les 30 min"],x:[]},elite:{n:"ÉLITE",m:30,f:["Tout Essentiel inclus","1 position toutes les 10 min","Signaux en avant-première"],x:[]}};
 const DUR=[[1,1,""],[3,.9,"−10 %"],[12,.75,"−25 %"]];let pPlan="elite",pDur=1,pTab="crypto",pSel="",VAULT={};
