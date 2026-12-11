@@ -672,7 +672,7 @@ body.onhome .fab{display:none!important}
  <div id="auC" style="display:none">
   <h3 id="auCH">Vérifie ton e-mail</h3>
   <p class="mu" style="font-size:14px">Code envoyé à <b id="suTo" style="color:var(--tx)"></b></p>
-  <input id="suC" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Code" style="text-align:center;letter-spacing:8px;font-size:22px">
+  <input id="suC" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Colle ton code ici" style="text-align:center;letter-spacing:3px;font-size:22px"><p class="mu" style="font-size:12.5px;text-align:center;margin:0">Ouvre ta boîte e-mail : le code est écrit dans le titre du message. Regarde aussi dans les spams.</p>
   <input id="suNP" type="password" placeholder="Nouveau mot de passe (8 caractères min.)" autocomplete="new-password" style="display:none">
   <button class="btn" id="suV">Valider</button>
   <p class="au-l"><a href="#" id="suBk">Retour</a> · <a href="#" id="suRe">Renvoyer le code</a></p>
@@ -781,7 +781,7 @@ $("#auF").onsubmit=async ev=>{ev.preventDefault();const n=$("#suN").value.trim()
   if(error){if(((error.message)||"").toLowerCase().includes("not confirmed")){await SB.auth.resend({type:"signup",email:e});return showCode("signup",e)}return toast(msg(error))}return done(data.session,"Bon retour ")}
  busy(B,true,"Envoi…");const {error}=await SB.auth.signInWithOtp({email:e,options:{shouldCreateUser:false}});busy(B,false,goLbl());if(error)return toast(msg(error));showCode("reset",e)};
 $("#suRe").onclick=async e=>{e.preventDefault();if(!SB||!suMail)return;const {error}=auK==="signup"?await SB.auth.resend({type:"signup",email:suMail}):await SB.auth.signInWithOtp({email:suMail,options:{shouldCreateUser:false}});toast(error?msg(error):"Nouveau code envoyé")};
-$("#suC").oninput=e=>{e.target.value=e.target.value.replace(/\D/g,"")};
+$("#suC").oninput=e=>{e.target.value=e.target.value.replace(/\D/g,"");if(e.target.value.length===6&&auK==="signup")$("#suV").click()};
 $("#suV").onclick=async()=>{const c=$("#suC").value,B=$("#suV");if(c.length<6)return toast("Entre le code reçu");
  if(auK==="reset"&&$("#suNP").value.length<8)return toast("Nouveau mot de passe : 8 caractères minimum");
  busy(B,true,"Vérification…");const {data,error}=await SB.auth.verifyOtp({email:suMail,token:c,type:auK==="signup"?"signup":"email"});
