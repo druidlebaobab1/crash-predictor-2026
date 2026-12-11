@@ -1,0 +1,132 @@
+// PAIEMENT MAKETOU (Mobile Money + carte, via Moneroo) — la clé API reste ici, côté serveur.
+// Le statut est toujours relu chez Maketou avant d'activer un accès (webhook = simple réveil).
+import { createClient } from "npm:@supabase/supabase-js@2.49.4";
+
+const env = (k: string) => Deno.env.get(k) ?? "";
+const db = createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"), { auth: { persistSession: false } });
+const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info, x-supabase-api-version, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version, x-region, x-cron", "Access-Control-Allow-Methods": "POST, OPTIONS" };
+const out = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { ...CORS, "Content-Type": "application/json" } });
+const API = "https://api.maketou.net/api/v1/stores/cart";
+const SITE = "https://ovofa.com/";
+const HOOK = env("SUPABASE_URL") + "/functions/v1/mkt?hook=1";
+
+type Cfg = { key: string; product: string; rate: number; cur: string };
+async function cfg(): Promise<Cfg | null> {
+  const { data } = await db.from("coffre_cfg").select("v").eq("k", "maketou").maybeSingle();
+  const v = data?.v;
+  return v?.key && v?.product ? { key: v.key, product: v.product, rate: +v.rate || 600, cur: v.cur || "XOF" } : null;
+}
+async function cart(c: Cfg, id: string) {
+  const r = await fetch(`${API}/${encodeURIComponent(id)}`, { headers: { Authorization: `Bearer ${c.key}` } });
+  return { http: r.status, body: await r.json().catch(() => ({})) };
+}
+// relit le panier chez Maketou et active l'accès une seule fois s'il est payé
+async function sync(c: Cfg, id: string) {
+  const { http, body } = await cart(c, id);
+  if (http !== 200 || !body?.status) return { status: "unknown", http };
+  const st = String(body.status);
+  if (st === "completed") {
+    const { data } = await db.rpc("mk_settle", { p_cart: id });
+    return { status: st, settle: data };
+  }
+  await db.from("mk_orders").update({ status: st }).eq("cart_id", id).neq("status", "completed");
+  return { status: st };
+}
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
+  const url = new URL(req.url);
+  try {
+    const body = await req.json().catch(() => ({}));
+    // ----- webhook Maketou : on ne croit pas le contenu, on relit le panier -----
+    if (url.searchParams.get("hook")) {
+      const c = await cfg();
+      if (c && typeof body?.id === "string") {
+        const { data: o } = await db.from("mk_orders").select("id").eq("cart_id", body.id).maybeSingle();
+        if (o) await sync(c, body.id);
+      }
+      return out({ ok: true });
+    }
+    const a = body.a as string;
+    if (a === "on") { const c = await cfg(); return out({ on: !!c, rate: c?.rate, cur: c?.cur }); }
+    if (a === "tick") { // rattrapage : paniers en attente des dernières 48 h
+      if (!env("COFFRE_CRON") || req.headers.get("x-cron") !== env("COFFRE_CRON")) return out({ error: "forbidden" }, 403);
+      const c = await cfg(); if (!c) return out({ skip: true });
+      const { data: L } = await db.from("mk_orders").select("cart_id").in("status", ["waiting_payment", "payment_failed"])
+        .gte("created_at", new Date(Date.now() - 48 * 3600e3).toISOString()).not("cart_id", "is", null).order("id", { ascending: false }).limit(20);
+      const r = [];
+      for (const o of L ?? []) r.push(await sync(c, o.cart_id));
+      return out({ checked: r.length, paid: r.filter((x) => x.status === "completed").length });
+    }
+
+    const jwt = (req.headers.get("authorization") ?? "").replace(/^Bearer /, "");
+    const { data: { user } } = await db.auth.getUser(jwt);
+    if (!user) return out({ error: "auth" }, 401);
+
+    if (a === "checkout") {
+      const c = await cfg(); if (!c) return out({ error: "Paiement Mobile Money bientôt disponible." }, 503);
+      const plan = String(body.plan), months = +body.months;
+      if (!["essentiel", "elite"].includes(plan) || ![1, 3, 12].includes(months)) return out({ error: "Formule invalide." }, 400);
+      const { data: usd } = await db.rpc("coffre_price", { p_plan: plan, p_months: months });
+      const local = Math.ceil((+usd * c.rate) / (c.cur === "XOF" || c.cur === "XAF" ? 5 : 1)) * (c.cur === "XOF" || c.cur === "XAF" ? 5 : 1);
+      const { data: pr } = await db.from("profiles").select("pseudo").eq("id", user.id).maybeSingle();
+      const nm = String(pr?.pseudo || user.email?.split("@")[0] || "Client").replace(/[^\p{L}\p{N} .'-]/gu, "").slice(0, 40) || "Client";
+      const phone = String(body.phone || "").replace(/[^\d+]/g, "");
+      const { data: ord, error: oe } = await db.from("mk_orders").insert({ user_id: user.id, plan, months, amount_usd: usd, amount_local: local, currency: c.cur }).select("id").single();
+      if (oe) return out({ error: "Commande impossible, réessaie." }, 500);
+      const payload: Record<string, unknown> = {
+        productDocumentId: c.product, email: user.email, firstName: nm, lastName: "OVOFA",
+        redirectURL: `${SITE}?paid=mk&o=${ord.id}`, webhookUrl: HOOK, customerPrice: local,
+        meta: { userId: user.id, order: String(ord.id), plan, months: String(months) },
+      };
+      if (phone.length >= 8) payload.phone = phone.startsWith("+") ? phone : "+" + phone;
+      const r = await fetch(`${API}/checkout`, { method: "POST", headers: { Authorization: `Bearer ${c.key}`, "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j?.redirectUrl || !j?.cart?.id) {
+        await db.from("mk_orders").update({ status: "error" }).eq("id", ord.id);
+        return out({ error: "Le service de paiement ne répond pas. Réessaie dans un instant.", code: j?.code ?? r.status }, 502);
+      }
+      await db.from("mk_orders").update({ cart_id: j.cart.id, status: j.cart.status || "waiting_payment" }).eq("id", ord.id);
+      return out({ url: j.redirectUrl, amount: local, cur: c.cur });
+    }
+    if (a === "status") { // au retour du paiement : relit la dernière commande du joueur
+      const c = await cfg();
+      const { data: o } = await db.from("mk_orders").select("cart_id,status,plan,months").eq("user_id", user.id).not("cart_id", "is", null).order("id", { ascending: false }).limit(1).maybeSingle();
+      let st = o?.status ?? "none";
+      if (c && o && o.status !== "completed") st = (await sync(c, o.cart_id)).status;
+      const { data: pr } = await db.from("profiles").select("plan,premium_until").eq("id", user.id).single();
+      return out({ status: st, plan: o?.plan, months: o?.months, profile: pr });
+    }
+
+    // ----- admin -----
+    const { data: adm } = await db.from("admins").select("id").eq("id", user.id).maybeSingle();
+    if (!adm) return out({ error: "admin" }, 403);
+    if (a === "admin_mk") {
+      const { data: cur } = await db.from("coffre_cfg").select("v").eq("k", "maketou").maybeSingle();
+      const v = cur?.v ?? {};
+      if (body.key || body.product || body.rate || body.cur) {
+        const n = { ...v };
+        if (body.key) n.key = String(body.key).trim();
+        if (body.product) n.product = String(body.product).trim();
+        if (body.rate) n.rate = +body.rate;
+        if (body.cur) n.cur = String(body.cur).trim().toUpperCase().slice(0, 3);
+        if (n.key) { // clé valide ? un panier inexistant répond 404 avec une bonne clé, 401 sinon
+          const r = await fetch(`${API}/00000000-0000-0000-0000-000000000000`, { headers: { Authorization: `Bearer ${n.key}` } });
+          if (r.status === 401 || r.status === 403) return out({ error: "Clé API refusée par Maketou." });
+        }
+        n.at = new Date().toISOString();
+        await db.from("coffre_cfg").upsert({ k: "maketou", v: n });
+        return out(show(n));
+      }
+      return out(show(v));
+    }
+    if (a === "admin_mk_orders") {
+      const { data } = await db.from("mk_orders").select("id,user_id,plan,months,amount_usd,amount_local,currency,status,created_at,paid_at").order("id", { ascending: false }).limit(30);
+      return out({ orders: data });
+    }
+    return out({ error: "action" }, 400);
+  } catch (e) {
+    return out({ error: String((e as Error)?.message ?? e) }, 500);
+  }
+});
+const show = (v: any) => ({ ok: true, key: !!v.key, end: v.key ? "…" + String(v.key).slice(-4) : "", product: v.product || "", rate: +v.rate || 600, cur: v.cur || "XOF" });

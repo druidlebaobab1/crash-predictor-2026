@@ -1232,7 +1232,7 @@ function renderPay(){
  $("#payDur").querySelectorAll("button").forEach(b=>b.onclick=()=>{pDur=+b.dataset.d;renderPay()});
  const t=price(pPlan,pDur),full=PLANS[pPlan].m*pDur;$("#payTot").textContent=t+" $";$("#payPer").textContent=(PLANS[pPlan].n[0]+PLANS[pPlan].n.slice(1).toLowerCase())+" · "+pDur+" mois";$("#payFc").textContent=(full>t?"Tu économises "+(full-t)+" $ · ":"")+"≈ "+(t*600).toLocaleString("fr-FR")+" FCFA";
  $("#payTab").querySelectorAll("button").forEach(b=>{b.classList.toggle("on",b.dataset.t===pTab);b.onclick=()=>{pTab=b.dataset.t;pAll=false;renderPay()}});
- const hasV=Object.keys(VAULT).length,av=k=>k==="crypto"?PMX.crypto:hasV?PMX[k].filter(m=>VAULT[m[0]]):PMX[k];
+ const hasV=Object.keys(VAULT).length,av=k=>k==="crypto"?PMX.crypto:MKON&&k==="mobile"?MKM.map(i=>PMX.mobile.find(m=>m[0]===i)).filter(Boolean):MKON&&k==="card"?PMX.card:hasV?PMX[k].filter(m=>VAULT[m[0]]):PMX[k];
  $("#payTab").querySelectorAll("button").forEach(b=>b.style.display=av(b.dataset.t).length?"":"none");
  if(!av(pTab).length){const f=["crypto","mobile","card"].find(k=>av(k).length);if(f&&f!==pTab){pTab=f;return renderPay()}}
  const L=av(pTab),N=L.length;
@@ -1242,6 +1242,38 @@ function renderPay(){
  $("#payMore").onclick=()=>{pAll=!pAll;renderPay()};
  $("#payM").querySelectorAll("button").forEach(b=>b.onclick=()=>payStep2(b.dataset.m));
 }
+
+let MKON=false,MKR=600,MKC="XOF";const MKM=["wave","orange","mtn","moov","airtel","mpesa"];
+const mkInv=b=>SB.functions.invoke("mkt",{body:b}).then(r=>r.data||{error:(r.error&&r.error.context&&r.error.context.status)?"Le service de paiement ne répond pas. Réessaie dans un instant.":"Connexion impossible. Vérifie ta connexion internet."});
+setTimeout(()=>{if(SB)mkInv({a:"on"}).then(r=>{MKON=!!r.on;MKR=+r.rate||600;MKC=r.cur||"XOF";if(MKON){if(pTab==="crypto"&&!pSel)pTab="mobile";renderPay()}})},300);
+async function payMk(id){
+ const m=PMX[pTab].find(x=>x[0]===id)||PMX.card[0],t=price(pPlan,pDur),z=(MKC==="XOF"||MKC==="XAF")?5:1,fc=Math.ceil(t*MKR/z)*z,cn=MKC==="XOF"||MKC==="XAF"?"FCFA":MKC,S2=$("#payS2");
+ const {data:{user}}=await SB.auth.getUser();if(!user){$("#m-pay").classList.remove("open");return openAuth("up",true)}
+ $("#payS1").style.display="none";S2.style.display="";$("#m-pay .sheet").scrollTop=0;
+ S2.innerHTML=`<div class="row"><div class="pmh">${lo(m)}<div><b>${m[1]}</b><span class="mu">${PLANS[pPlan].n} · ${pDur} mois</span></div></div><button class="aux2" data-close aria-label="Fermer">×</button></div>
+ <div class="pamt"><small>MONTANT À PAYER</small><b>${fc.toLocaleString("fr-FR")} ${cn}</b><span>soit ${t} $ · ${PLANS[pPlan].n[0]+PLANS[pPlan].n.slice(1).toLowerCase()} ${pDur} mois</span></div>
+ ${pTab==="mobile"?`<label class="fld">Ton numéro ${esc(m[1])} (facultatif)<input id="mkPh" type="tel" inputmode="tel" placeholder="ex. +225 07 00 00 00 00" autocomplete="tel"></label>`:""}
+ <ol class="psteps"><li>Touche le bouton : la page de paiement sécurisée s'ouvre</li><li>${pTab==="mobile"?"Choisis "+esc(m[1])+" et valide sur ton téléphone":"Entre ta carte Visa ou Mastercard"}</li><li>Tu reviens ici et ton accès s'active tout seul</li></ol>
+ <button class="btn" id="mkGo">Payer ${fc.toLocaleString("fr-FR")} ${cn}</button><p class="mu" id="mkEr" style="font-size:12.5px;text-align:center;margin:0"></p>`;
+ S2.querySelector("[data-close]").onclick=()=>$("#m-pay").classList.remove("open");
+ $("#mkGo").onclick=async()=>{const b=$("#mkGo");b.disabled=true;b.textContent="Ouverture du paiement…";$("#mkEr").textContent="";
+  const r=await mkInv({a:"checkout",plan:pPlan,months:pDur,phone:$("#mkPh")?$("#mkPh").value:""});
+  if(r&&r.url){location.href=r.url;return}
+  b.disabled=false;b.textContent=`Payer ${fc.toLocaleString("fr-FR")} ${cn}`;$("#mkEr").innerHTML=`<b style="color:var(--hi)">${esc((r&&r.error)||"Erreur, réessaie.")}</b>`};
+}
+async function mkReturn(){
+ const q=new URLSearchParams(location.search);if(q.get("paid")!=="mk")return;history.replaceState(null,"",location.pathname);
+ openPay();const S2=$("#payS2");$("#payS1").style.display="none";S2.style.display="";
+ const view=(h)=>{S2.innerHTML=`<div class="row"><b style="font-size:18px">Paiement</b><button class="aux2" data-close aria-label="Fermer">×</button></div>`+h;S2.querySelector("[data-close]").onclick=()=>$("#m-pay").classList.remove("open")};
+ view(`<div class="cwait"><div class="gen"><i></i><i></i><i></i></div><b>Vérification de ton paiement…</b><span class="mu" style="font-size:12.5px">Ne ferme pas cette page, cela prend quelques secondes.</span></div>`);
+ for(let i=0;i<30;i++){const r=await mkInv({a:"status"});
+  if(r.status==="completed"){view(`<div class="addr" style="text-align:center"><b style="font-size:20px;color:var(--ok)">Paiement reçu ✓</b><span class="mu">Ton abonnement ${esc((r.plan||"").toUpperCase())} est actif. Bienvenue chez OVOFA !</span></div><button class="btn" id="mkOk">Voir mes signaux</button>`);$("#mkOk").onclick=()=>location.replace("/");return}
+  if(r.status==="payment_failed"||r.status==="abandoned"){view(`<div class="addr"><b>Le paiement n'a pas abouti.</b><span class="mu" style="font-size:12.5px">Aucun montant n'a été validé. Tu peux réessayer avec le même moyen ou un autre.</span></div><button class="btn" id="mkRe">Réessayer</button>`);$("#mkRe").onclick=()=>{payBack();renderPay()};return}
+  if(r.error==="auth"){await new Promise(z=>setTimeout(z,1500));continue}
+  await new Promise(z=>setTimeout(z,4000))}
+ view(`<div class="addr"><b>Paiement en cours de confirmation.</b><span class="mu" style="font-size:12.5px">Ton accès s'activera tout seul dès que l'opérateur aura confirmé, en général en quelques minutes. Tu peux fermer cette page.</span></div>`);
+}
+setTimeout(mkReturn,1200);
 let pAll=false,QRL=null;
 const loadQR=()=>QRL||(QRL=new Promise(r=>{const sc=document.createElement("script");sc.src="qr.js";sc.onload=r;document.head.appendChild(sc)}));
 function payBack(){$("#payS2").style.display="none";$("#payS1").style.display="";}
@@ -1276,6 +1308,7 @@ async function payCrypto(id){
  clearInterval(CPT);CPT=setInterval(chk,15000);setTimeout(chk,4000)}
 async function payStep2(id){
  if(pTab==="crypto")return payCrypto(id);
+ if(MKON&&(pTab==="mobile"||pTab==="card"))return payMk(id);
  const m=PMX[pTab].find(x=>x[0]===id),v=VAULT[id],t=price(pPlan,pDur),fc=(t*600).toLocaleString("fr-FR")+" FCFA",cr=pTab==="crypto";
  const S2=$("#payS2");$("#payS1").style.display="none";S2.style.display="";$("#m-pay .sheet").scrollTop=0;
  const head=`<div class="row"><div class="pmh">${lo(m)}<div><b>${m[1]}</b><span class="mu">${m[7]||"Paiement par carte"}</span></div></div><button class="aux2" data-close aria-label="Fermer">×</button></div>
