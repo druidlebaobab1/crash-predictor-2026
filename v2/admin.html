@@ -231,6 +231,10 @@ body.locked .app{visibility:hidden}
  </section>
 
  <section class="view" id="v-pub">
+  <div class="card"><h3>Clé API-Football</h3>
+   <p class="mu" style="font-size:13px;margin:4px 0 12px">Colle ta clé ici. Elle est vérifiée puis gardée en sécurité sur le serveur : elle n'apparaît jamais sur le site.</p>
+   <form class="form" id="afF"><label class="full">Ta clé API-Football<input name="k" type="password" placeholder="Colle ta clé ici" autocomplete="off" autocapitalize="none"></label><button class="btn full" type="submit">Enregistrer la clé</button></form>
+   <p id="afSt" class="mu" style="font-size:13px;margin-top:10px"></p></div>
   <div class="grid2">
    <div class="card"><h3>Coupon du jour</h3>
     <div class="form">
@@ -467,6 +471,9 @@ async function cfLoad(){const d=await cfInv({a:"admin_status"});if(d.error){$("#
  const dt=x=>new Date(x).toLocaleString("fr-FR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});
  $("#cfDep").innerHTML=d.deposits.map(x=>`<tr><td>${dt(x.created_at)}</td><td>${esc(x.email)}</td><td>${CFN[x.asset]||x.asset}</td><td>${(+x.amount).toLocaleString("fr-FR",{maximumFractionDigits:6})}</td><td><b>${x.usd} $</b></td></tr>`).join("")||`<tr><td colspan="5" class="mu">Aucun paiement pour l'instant.</td></tr>`;
  $("#cfLog").innerHTML=d.logs.map(x=>`<tr><td>${dt(x.created_at)}</td><td>${CFK[x.kind]||x.kind}</td><td class="mu" style="word-break:break-all;font-size:12px">${x.amount?(+x.amount).toLocaleString("fr-FR",{maximumFractionDigits:6})+" "+(CFN[x.asset]||x.asset||""):""} ${esc((x.info||"").slice(0,120))}</td></tr>`).join("")||`<tr><td colspan="3" class="mu">Rien pour l'instant.</td></tr>`}
+const afShow=r=>{$("#afSt").innerHTML=r.error?`<b style="color:#ff6b6b">${esc(r.error)}</b>`:r.set?`<b style="color:#2fd08a">✓ Clé active</b> · offre ${esc(r.plan||"")} · ${r.limit||"?"} requêtes/jour · clé ${esc(r.end)}`:"Aucune clé enregistrée."};
+cfInv({a:"admin_foot_key"}).then(afShow);
+$("#afF").onsubmit=async e=>{e.preventDefault();const k=e.target.k.value.trim();if(!k)return;$("#afSt").textContent="Vérification…";const r=await cfInv({a:"admin_foot_key",key:k});afShow(r);if(!r.error){e.target.k.value="";toast("Clé enregistrée")}};
 $("#cfF").onsubmit=async e=>{e.preventDefault();const F=e.target,th={};["tron","bsc","polygon","eth"].forEach(k=>th[k]=+F[k].value);const r=await cfInv({a:"admin_cfg",owner_tron:F.ot.value.trim(),owner_evm:F.oe.value.trim(),th});toast(r.ok?"Enregistré":r.error||"Erreur");if(r.ok)cfLoad()};
 $("#cfSw").onclick=async()=>{$("#cfSw").disabled=true;toast("Envoi en cours…");const r=await cfInv({a:"admin_sweep"});$("#cfSw").disabled=false;toast(r.busy?"Une ronde est déjà en cours":"Terminé");cfLoad()};
 $("#cfBk").onclick=async()=>{const pw=$("#cfPw").value;if(pw.length<10)return toast("10 caractères minimum");const r=await cfInv({a:"admin_backup",pass:pw});if(r.error)return toast(r.error);

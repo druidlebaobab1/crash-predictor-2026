@@ -394,6 +394,18 @@ Deno.serve(async (req) => {
       await db.from("coffre_cfg").upsert([{ k: "owner_tron", v: ot }, { k: "owner_evm", v: oe ? getAddress(oe) : "" }, { k: "th", v: th }]);
       return out({ ok: true });
     }
+    if (a === "admin_foot_key") { // clé API-Football : vérifiée puis gardée côté serveur, jamais renvoyée
+      const key = String(body.key ?? "").trim();
+      if (key) {
+        const r = await fetch("https://v3.football.api-sports.io/status", { headers: { "x-apisports-key": key } }).then((x) => x.json()).catch(() => null);
+        const rs = r?.response;
+        if (!rs || Array.isArray(rs) || !rs.subscription) return out({ error: "Clé refusée par API-Football" }, 400);
+        await db.from("coffre_cfg").upsert({ k: "apifootball", v: { key, plan: rs.subscription.plan, limit: rs.requests?.limit_day ?? null, at: new Date().toISOString() } });
+      }
+      const { data } = await db.from("coffre_cfg").select("v").eq("k", "apifootball").maybeSingle();
+      const v: any = data?.v;
+      return out(v ? { ok: true, set: true, plan: v.plan, limit: v.limit, end: "…" + String(v.key).slice(-4) } : { ok: true, set: false });
+    }
     if (a === "admin_sweep") return out(await tick(true));
     if (a === "admin_backup") {
       if (String(body.pass ?? "").length < 10) return out({ error: "Mot de passe de 10 caractères minimum" }, 400);
