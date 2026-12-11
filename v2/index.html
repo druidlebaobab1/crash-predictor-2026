@@ -938,7 +938,7 @@ function tick(){const p=st.g("p_"+game[0],null),ms=CFG.cool*6e4,left=p?p.at+ms-D
  if(left>0){$("#cdT").textContent=Math.floor(left/6e4)+":"+String(Math.floor(left%6e4/1e3)).padStart(2,"0");$("#cdB").style.width=(100-left/ms*100)+"%"}}
 setInterval(tick,1000);
 let FLY=0;function stopFly(){cancelAnimationFrame(FLY);FLY=0;const c=$("#stCv");c.getContext("2d").clearRect(0,0,c.width,c.height);$("#stSp").style.opacity=0}
-function drawVeh(x,rk,col,px,py,a,t){x.save();x.translate(px,py);x.rotate(a);const s=26;
+function drawVeh(x,rk,col,px,py,a,t){x.save();x.translate(px,py);x.rotate(a);const s=34;x.shadowColor="rgba(0,0,0,.55)";x.shadowBlur=12;
  if(rk){const f=10+Math.sin(t/40)*5;x.fillStyle="#ffb020";x.beginPath();x.moveTo(-s*.9,-s*.17);x.lineTo(-s*.9-f-8,0);x.lineTo(-s*.9,s*.17);x.fill();x.fillStyle="#fff2a8";x.beginPath();x.moveTo(-s*.9,-s*.09);x.lineTo(-s*.9-f*.6,0);x.lineTo(-s*.9,s*.09);x.fill();
   x.fillStyle=col;x.beginPath();x.moveTo(-s*.85,-s*.24);x.lineTo(-s*1.1,-s*.6);x.lineTo(-s*.35,-s*.24);x.fill();x.beginPath();x.moveTo(-s*.85,s*.24);x.lineTo(-s*1.1,s*.6);x.lineTo(-s*.35,s*.24);x.fill();
   x.fillStyle="#ececf2";x.beginPath();x.moveTo(-s*.9,-s*.25);x.lineTo(s*.45,-s*.25);x.quadraticCurveTo(s*1.15,0,s*.45,s*.25);x.lineTo(-s*.9,s*.25);x.closePath();x.fill();
@@ -956,7 +956,7 @@ function flyAnim(tg,anim,html){
  const id=game[0],rk=/rocket|space|kamikaze/.test(id),col=/aviator|aviatrix|redrocket|kamikaze/.test(id)?"#e3262f":rk?"#b44cff":"#e8b931";
  const M=$("#stMul"),T=anim?7500:1,t0=performance.now(),L=Math.log(tg),EX=anim?700:0,BO=anim?1000:0;
  const pt=k=>{const m=Math.exp(L*k);return[28+k*(W-110),H-34-(m-1)/(tg-1||1)*(H*.5)]};
- const SR=rng(id);const stars=Array.from({length:40},()=>[SR()*W,SR()*H*.8,SR()*1.4+.3]);
+ const TR=[];const SR=rng(id);const stars=Array.from({length:40},()=>[SR()*W,SR()*H*.8,SR()*1.4+.3]);
  const step=now=>{const e=now-t0;let k=Math.min(1,e/T);k=1-Math.pow(1-k,1.6);const ke=e>T?1+Math.min(1,(e-T)/(EX||1))*.07:k;
   x.clearRect(0,0,W,H);x.fillStyle="rgba(255,255,255,.55)";stars.forEach(s=>{x.fillRect(s[0]-((e/60)%W),s[1],s[2],s[2])});
   x.strokeStyle="rgba(255,255,255,.05)";x.lineWidth=1;for(let i=1;i<5;i++){x.beginPath();x.moveTo(0,H*i/5);x.lineTo(W,H*i/5);x.stroke()}
@@ -964,6 +964,8 @@ function flyAnim(tg,anim,html){
   const g=x.createLinearGradient(0,0,W,0);g.addColorStop(0,"#9a6b12");g.addColorStop(1,"#ffe08a");x.strokeStyle=g;x.lineWidth=4;x.shadowColor="rgba(255,200,80,.7)";x.shadowBlur=14;x.stroke();x.shadowBlur=0;
   x.lineTo(p[0],H);x.lineTo(28,H);x.closePath();x.fillStyle="rgba(212,175,55,.12)";x.fill();
   const q=pt(Math.max(0,ke-.02)),a=Math.max(-.6,Math.min(-.12,Math.atan2(p[1]-q[1],p[0]-q[0]||1)));
+  if(e<T+EX){TR.push([p[0]-Math.cos(a)*30,p[1]-Math.sin(a)*30,now]);if(TR.length>60)TR.shift()}
+  TR.forEach(q=>{const g=(now-q[2])/1400;if(g>=1)return;x.globalAlpha=(1-g)*.16;x.fillStyle=rk?"#ffb46b":"#d9d9e0";x.beginPath();x.arc(q[0]-g*18,q[1]+g*10,2+g*9,0,7);x.fill()});x.globalAlpha=1;
   if(e<T+EX||!anim)drawVeh(x,rk,col,p[0],p[1],a,now);else boom(x,p[0],p[1],Math.min(1,(e-T-EX)/BO));
   M.textContent="×"+(e>=T?tg:Math.exp(L*k)).toFixed(2);M.classList.toggle("ok",e>=T);
   if(anim&&e<T+EX+BO)FLY=requestAnimationFrame(step);else{$("#sigBody").innerHTML=html;$("#stage").classList.add("has")}};
