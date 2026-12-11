@@ -61,6 +61,7 @@ td{padding:10px;border-bottom:1px solid var(--line);white-space:nowrap;vertical-
 .btn{background:var(--gold);color:#000;border:0;border-radius:10px;padding:9px 14px;font-weight:800;cursor:pointer;display:inline-block}
 .btn.s{padding:6px 10px;font-size:12px}.btn.ghost{background:#151517;color:var(--tx);border:1px solid var(--line)}.btn.red{background:rgba(255,93,93,.14);color:var(--ko)}.btn.grn{background:var(--ok);color:#002a17}
 .form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#cfRes .li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}#cfRes .li b{text-align:right;font-size:13px;white-space:nowrap}
 .form label{display:flex;flex-direction:column;gap:6px;color:var(--mu);font-size:12px;font-weight:600}.form .full{grid-column:1/-1}
 .form input,.form select,.form textarea,.vin{background:#0e0e10;border:1px solid var(--line);border-radius:12px;padding:11px 12px;outline:none;color:var(--tx);width:100%}
 .form input:focus,.form select:focus,.form textarea:focus,.vin:focus{border-color:var(--g)}
@@ -139,7 +140,7 @@ body.locked .app{visibility:hidden}
  <button class="nav" data-v="traf"><svg><use href="#i-traf"/></svg>Visites</button>
  <button class="nav" data-v="members"><svg><use href="#i-users"/></svg>Membres</button>
  <button class="nav" data-v="pays"><svg><use href="#i-pay"/></svg>Paiements<i class="bd" id="bdPay"></i></button>
- <button class="nav" data-v="vault"><svg><use href="#i-vault"/></svg>Coffre</button>
+ <button class="nav" data-v="cof"><svg><use href="#i-vault"/></svg>Coffre crypto</button><button class="nav" data-v="vault"><svg><use href="#i-vault"/></svg>Mobile &amp; carte</button>
  <button class="nav" data-v="msgs"><svg><use href="#i-msg"/></svg>Messages<i class="bd" id="bdMsg"></i></button>
  <button class="nav" data-v="pub"><svg><use href="#i-pub"/></svg>Coupon du jour</button>
  <button class="nav" data-v="res"><svg><use href="#i-res"/></svg>Résultats</button>
@@ -201,6 +202,25 @@ body.locked .app{visibility:hidden}
   <div class="card"><h3>Mes adresses de réception</h3>
    <p class="mu" style="font-size:13px;margin-bottom:12px">Colle ici tes adresses. Elles s'affichent automatiquement aux membres sur la page de paiement. L'argent arrive directement dans ton portefeuille, et tu le retires quand tu veux.</p>
    <div class="vt" id="vList"></div></div>
+ </section>
+
+ <section class="view" id="v-cof">
+  <div class="tot"><span>Reçu en crypto<small>crédité automatiquement aux joueurs</small></span><b id="cfTot">0 $</b></div>
+  <div class="card"><h3>1 · Où le coffre t'envoie l'argent</h3>
+   <p class="mu" style="font-size:13px;margin:4px 0 12px">Chaque joueur a sa propre adresse. Dès qu'un paiement arrive, son accès s'active tout seul, puis l'argent est envoyé automatiquement ici.</p>
+   <form class="form" id="cfF"><label class="full">Ton adresse USDT TRON (commence par T)<input name="ot" placeholder="T…" autocomplete="off" autocapitalize="none"></label>
+   <label class="full">Ton adresse BNB / Ethereum / Polygon (commence par 0x)<input name="oe" placeholder="0x…" autocomplete="off" autocapitalize="none"></label>
+   <label>Envoyer dès (TRON) $<input name="tron" inputmode="decimal"></label><label>Envoyer dès (BNB Chain) $<input name="bsc" inputmode="decimal"></label>
+   <label>Envoyer dès (Polygon) $<input name="polygon" inputmode="decimal"></label><label>Envoyer dès (Ethereum) $<input name="eth" inputmode="decimal"></label>
+   <button class="btn full" type="submit">Enregistrer</button></form></div>
+  <div class="card"><h3>2 · Réservoir de frais (l'essence)</h3>
+   <p class="mu" style="font-size:13px;margin:4px 0 12px">Pour envoyer l'argent vers toi, le réseau demande des petits frais. Mets 50 à 100 TRX ici, et un peu de BNB si tu acceptes BNB Chain. Les paiements des joueurs sont crédités même si le réservoir est vide.</p>
+   <div id="cfRes"></div></div>
+  <div class="card tbl"><h3>3 · Paiements reçus</h3><table><thead><tr><th>Date</th><th>Membre</th><th>Crypto</th><th>Montant</th><th>$</th></tr></thead><tbody id="cfDep"></tbody></table></div>
+  <div class="card tbl"><h3>Activité du coffre</h3><table><thead><tr><th>Date</th><th>Action</th><th>Détail</th></tr></thead><tbody id="cfLog"></tbody></table>
+   <button class="btn" id="cfSw" style="margin-top:12px">Envoyer vers moi maintenant</button></div>
+  <div class="card"><h3>Copie de secours</h3><p class="mu" style="font-size:13px;margin:4px 0 12px">Un fichier protégé par mot de passe. Avec lui, tu récupères l'argent de toutes les adresses même si le site disparaît. Garde-le hors de ton téléphone (clé USB, e-mail à toi-même) et n'oublie pas le mot de passe.</p>
+   <div class="g3x"><input id="cfPw" type="password" placeholder="Mot de passe (10 caractères minimum)"><button class="btn" id="cfBk">Télécharger</button></div></div>
  </section>
 
  <section class="view" id="v-msgs">
@@ -432,7 +452,25 @@ async function cpLoad(){const r=await SB.from("coupons").select("*").order("day"
  $$(".rb").forEach(b=>b.onclick=async()=>{const c=CP.find(x=>x.id==b.dataset.c),it=c.items[+b.dataset.k];it.s=it.s===b.dataset.s?"p":b.dataset.s;const s=stOf(c.items);const r=await SB.from("coupons").update({items:c.items,status:s}).eq("id",c.id);if(r.error)return toast("Échec");toast(s==="w"?"Coupon gagné ✓":s==="l"?"Coupon perdu":"Résultat enregistré");cpLoad()})}
 let GSD=7;async function gsLoad(){$("#gsP").innerHTML=[[1,"Aujourd'hui"],[7,"7 jours"],[30,"30 jours"]].map(([d,l])=>`<button class="chip ${d===GSD?"on":""}" data-gd="${d}">${l}</button>`).join("");$$("[data-gd]").forEach(b=>b.onclick=()=>{GSD=+b.dataset.gd;gsLoad()});
  const r=await SB.rpc("admin_game_stats",{p_days:GSD});$("#gsBody").innerHTML=(r.data||[]).map((g,i)=>`<tr><td>${i+1}</td><td><b>${esc(g.game)}</b></td><td>${g.opens}</td><td>${g.signals}</td><td>${g.players}</td></tr>`).join("")||`<tr><td colspan="5" class="mu">${r.error?"Lance d'abord la mise à jour SQL n°3":"Pas encore de données."}</td></tr>`}
-const TT={traf:"Visites",dash:"Tableau de bord",members:"Membres",pays:"Paiements",vault:"Coffre",pub:"Coupon du jour",res:"Résultats",jeux:"Jeux suivis",msgs:"Messages"};
+const TT={traf:"Visites",dash:"Tableau de bord",members:"Membres",pays:"Paiements",vault:"Mobile & carte",cof:"Coffre crypto",pub:"Coupon du jour",res:"Résultats",jeux:"Jeux suivis",msgs:"Messages"};
+const CFN={usdt_trc20:"USDT TRC20",trx:"TRX",usdt_bep20:"USDT BEP20",usdc_bep20:"USDC BEP20",bnb:"BNB",usdt_erc20:"USDT ERC20",usdc_erc20:"USDC ERC20",eth:"ETH",usdt_pol:"USDT Polygon",usdc_pol:"USDC Polygon",pol:"POL"};
+const CFK={credit:"Paiement crédité",gas:"Essence envoyée",sweep:"Envoyé vers toi",sweep_err:"Erreur d'envoi",scan_err:"Vérification en erreur",reservoir_vide:"Réservoir vide : recharge-le"};
+const cfInv=b=>SB.functions.invoke("coffre",{body:b}).then(r=>r.data||{error:r.error&&r.error.message});
+async function cfLoad(){const d=await cfInv({a:"admin_status"});if(d.error){$("#cfRes").innerHTML=`<p class="mu">${esc(d.error)}</p>`;return}
+ const F=$("#cfF");F.ot.value=d.cfg.owner_tron||"";F.oe.value=d.cfg.owner_evm||"";["tron","bsc","polygon","eth"].forEach(k=>F[k].value=d.cfg.th[k]);
+ const b=d.reservoir.bal,f=(v,n)=>v==null?"—":(+v).toLocaleString("fr-FR",{maximumFractionDigits:4})+" "+n;
+ $("#cfRes").innerHTML=`<div class="li"><div><b>TRON (TRX)</b><div class="mu" style="word-break:break-all">${d.reservoir.tron}</div></div><b style="color:${b.trx<30?"#ff6b6b":"#2fd08a"}">${f(b.trx,"TRX")}</b></div>
+ <div class="li"><div><b>BNB Chain · Ethereum · Polygon</b><div class="mu" style="word-break:break-all">${d.reservoir.evm}</div></div><b>${f(b.bnb,"BNB")}<br>${f(b.eth,"ETH")}<br>${f(b.pol,"POL")}</b></div>
+ <div class="g3x" style="margin-top:10px"><button class="btn dk" data-cp="${d.reservoir.tron}">Copier l'adresse TRX</button><button class="btn dk" data-cp="${d.reservoir.evm}">Copier l'adresse 0x</button></div>`;
+ document.querySelectorAll("[data-cp]").forEach(x=>x.onclick=()=>{navigator.clipboard.writeText(x.dataset.cp);toast("Copié")});
+ $("#cfTot").textContent=Math.round(d.deposits.reduce((s,x)=>s+ +x.usd,0))+" $";
+ const dt=x=>new Date(x).toLocaleString("fr-FR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});
+ $("#cfDep").innerHTML=d.deposits.map(x=>`<tr><td>${dt(x.created_at)}</td><td>${esc(x.email)}</td><td>${CFN[x.asset]||x.asset}</td><td>${(+x.amount).toLocaleString("fr-FR",{maximumFractionDigits:6})}</td><td><b>${x.usd} $</b></td></tr>`).join("")||`<tr><td colspan="5" class="mu">Aucun paiement pour l'instant.</td></tr>`;
+ $("#cfLog").innerHTML=d.logs.map(x=>`<tr><td>${dt(x.created_at)}</td><td>${CFK[x.kind]||x.kind}</td><td class="mu" style="word-break:break-all;font-size:12px">${x.amount?(+x.amount).toLocaleString("fr-FR",{maximumFractionDigits:6})+" "+(CFN[x.asset]||x.asset||""):""} ${esc((x.info||"").slice(0,120))}</td></tr>`).join("")||`<tr><td colspan="3" class="mu">Rien pour l'instant.</td></tr>`}
+$("#cfF").onsubmit=async e=>{e.preventDefault();const F=e.target,th={};["tron","bsc","polygon","eth"].forEach(k=>th[k]=+F[k].value);const r=await cfInv({a:"admin_cfg",owner_tron:F.ot.value.trim(),owner_evm:F.oe.value.trim(),th});toast(r.ok?"Enregistré":r.error||"Erreur");if(r.ok)cfLoad()};
+$("#cfSw").onclick=async()=>{$("#cfSw").disabled=true;toast("Envoi en cours…");const r=await cfInv({a:"admin_sweep"});$("#cfSw").disabled=false;toast(r.busy?"Une ronde est déjà en cours":"Terminé");cfLoad()};
+$("#cfBk").onclick=async()=>{const pw=$("#cfPw").value;if(pw.length<10)return toast("10 caractères minimum");const r=await cfInv({a:"admin_backup",pass:pw});if(r.error)return toast(r.error);
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(r)],{type:"application/json"}));a.download="ovofa-coffre-secours-"+new Date().toISOString().slice(0,10)+".json";a.click();toast("Copie téléchargée ("+r.count+" adresses)")};
 const go=v=>{if(!TT[v])v="dash";$$(".nav").forEach(b=>b.classList.toggle("on",b.dataset.v===v));$$(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));$("#ttl").textContent=TT[v];st.s("v",v);scrollTo(0,0)};
 $$(".nav").forEach(b=>b.onclick=()=>go(b.dataset.v));
 $$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
@@ -441,7 +479,7 @@ $("#rf").onclick=()=>refresh($("#rf"));
 const start=async()=>{const {data:{session}}=await SB.auth.getSession();if(!session){$("#login").style.display="flex";return}
  const {data:ad}=await SB.from("admins").select("id").eq("id",session.user.id).maybeSingle();
  ME=session.user.id;if(!ad){$("#lgErr").textContent="Ce compte n'a pas accès à l'administration";$("#login").style.display="flex";return}
- document.body.classList.remove("locked");$("#login").style.display="none";go(st.g("v","dash"));cpReset();cpLoad();gsLoad();await refresh();setInterval(()=>refresh(),30000)};
+ document.body.classList.remove("locked");$("#login").style.display="none";go(st.g("v","dash"));cpReset();cpLoad();gsLoad();cfLoad();await refresh();setInterval(()=>refresh(),30000)};
 $("#lgF").onsubmit=async e=>{e.preventDefault();$("#lgErr").textContent="";const {error}=await SB.auth.signInWithPassword({email:$("#lgE").value.trim().toLowerCase(),password:$("#lgP").value});if(error){$("#lgErr").textContent="E-mail ou mot de passe incorrect";return}start()};
 start();
 }

@@ -462,6 +462,8 @@ body.onhome .fab{display:none!important}
 .balls i.x{background:radial-gradient(circle at 35% 30%,#ffd0d0,#e84d4d 55%,#8a1010);color:#fff}.balls.bl i{filter:blur(.5px);opacity:.7}
 
 /* v31 */
+.cwait{display:flex;align-items:center;gap:10px;justify-content:center;text-align:center;font-size:13px;padding:12px;border-radius:14px;background:#141416;border:1px solid var(--ln2)}.cwait .gen{transform:scale(.6)}
+.pnet b{flex:1;font-size:15px}
 .chd .aux{position:absolute!important;top:2px!important;right:0!important;width:38px;height:38px;border-radius:50%;border:1px solid var(--ln2);font-size:22px;display:grid;place-items:center;color:var(--tx)}
 .lo.pi{background:transparent!important;box-shadow:none!important}.pmx .lo.pi.rd,.lo.pi.rd{border-radius:50%}
 .pnet{display:flex;align-items:center;gap:10px;background:#141416;border:1px solid rgba(212,175,55,.35);border-radius:14px;padding:10px 12px}.pnet span{font-size:12px;color:var(--mu)}.pnet select{flex:1;background:transparent;color:var(--tx);border:0;font:inherit;font-weight:700;font-size:15px;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#D4AF37 50%),linear-gradient(135deg,#D4AF37 50%,transparent 50%);background-position:calc(100% - 12px) 55%,calc(100% - 7px) 55%;background-size:5px 5px;background-repeat:no-repeat;padding-right:22px}.pnet option{background:#141416}
@@ -1091,7 +1093,12 @@ const DUR=[[1,1,""],[3,.9,"−10 %"],[12,.75,"−25 %"]];let pPlan="elite",pDur=
 const price=(k,d)=>Math.round(PLANS[k].m*d*DUR.find(x=>x[0]===d)[1]);
 const plCard=(k,sel)=>{const P2=PLANS[k];return `<button class="pl ${sel?"on":""}" data-pl="${k}">${k==="elite"?'<span class="rib">RECOMMANDÉ</span>':""}<span class="nm2">${P2.n}</span><span class="pr">${P2.m} $<small> /mois</small></span><ul>${P2.f.map(t=>`<li>${t}</li>`).join("")}${P2.x.map(t=>`<li class="no">${t}</li>`).join("")}</ul></button>`};
 const SI="img/si/";
-const PMX={crypto:[["usdt_trc20", "USDT · TRC20", "#26a17b", "tether", "rd", "", "", "Réseau TRON (TRC20)"], ["usdt_bep20", "USDT · BEP20", "#26a17b", "tether", "rd", "", "", "Réseau BNB Chain (BEP20)"], ["usdt_erc20", "USDT · ERC20", "#26a17b", "tether", "rd", "", "", "Réseau Ethereum (ERC20)"], ["usdt_ton", "USDT · TON", "#26a17b", "tether", "rd", "", "", "Réseau TON"], ["usdt_sol", "USDT · Solana", "#26a17b", "tether", "rd", "", "", "Réseau Solana"], ["usdc_erc20", "USDC · ERC20", "#2775ca", "", "rd", "USDC", "", "Réseau Ethereum"], ["usdc_bep20", "USDC · BEP20", "#2775ca", "", "rd", "USDC", "", "Réseau BNB Chain"], ["btc", "Bitcoin", "#f7931a", "bitcoin", "rd", "", "", "Réseau Bitcoin"], ["eth", "Ethereum", "#627eea", "ethereum", "rd", "", "", "Réseau Ethereum"], ["bnb", "BNB", "#f3ba2f", "binance", "rd", "", "", "Réseau BNB Chain"], ["sol", "Solana", "#111", "solana", "rd", "", "", "Réseau Solana"], ["xrp", "XRP", "#23292f", "xrp", "rd", "", "", "Réseau XRP Ledger"], ["doge", "Dogecoin", "#c2a633", "dogecoin", "rd", "", "", "Réseau Dogecoin"], ["trx", "TRON", "#ef0027", "", "rd", "TRX", "", "Réseau TRON"], ["ton", "Toncoin", "#0098ea", "ton", "rd", "", "", "Réseau TON"], ["ada", "Cardano", "#0033ad", "cardano", "rd", "", "", "Réseau Cardano"], ["avax", "Avalanche", "#e84142", "", "rd", "AVAX", "", "Réseau Avalanche C-Chain"], ["shib", "Shiba Inu", "#e0681c", "", "rd", "SHIB", "", "Réseau Ethereum"], ["dot", "Polkadot", "#e6007a", "polkadot", "rd", "", "", "Réseau Polkadot"], ["link", "Chainlink", "#2a5ada", "chainlink", "rd", "", "", "Réseau Ethereum"], ["ltc", "Litecoin", "#345d9d", "litecoin", "rd", "", "", "Réseau Litecoin"], ["bch", "Bitcoin Cash", "#0ac18e", "bitcoincash", "rd", "", "", "Réseau Bitcoin Cash"], ["pol", "Polygon", "#7b3fe4", "polygon", "rd", "", "", "Réseau Polygon"], ["xlm", "Stellar", "#111", "stellar", "rd", "", "", "Réseau Stellar"], ["near", "NEAR", "#111", "near", "rd", "", "", "Réseau NEAR"], ["xmr", "Monero", "#f26822", "monero", "rd", "", "", "Réseau Monero"], ["sui", "Sui", "#4da2ff", "sui", "rd", "", "", "Réseau Sui"], ["hbar", "Hedera", "#222", "hedera", "rd", "", "", "Réseau Hedera"], ["icp", "Internet Computer", "#29abe2", "internetcomputer", "rd", "", "", "Réseau ICP"], ["atom", "Cosmos", "#2e3148", "", "rd", "ATOM", "", "Réseau Cosmos"], ["apt", "Aptos", "#111", "", "rd", "APT", "", "Réseau Aptos"], ["arb", "Arbitrum", "#28a0f0", "", "rd", "ARB", "", "Réseau Arbitrum"], ["op", "Optimism", "#ff0420", "optimism", "rd", "", "", "Réseau Optimism"], ["etc", "Ethereum Classic", "#328332", "", "rd", "ETC", "", "Réseau ETC"], ["dai", "DAI", "#f5ac37", "", "rd", "DAI", "", "Réseau Ethereum"], ["pepe", "Pepe", "#3d8f2b", "", "rd", "PEPE", "", "Réseau Ethereum"], ["fil", "Filecoin", "#0090ff", "", "rd", "FIL", "", "Réseau Filecoin"], ["kas", "Kaspa", "#49eacb", "", "rd", "KAS", "#000", "Réseau Kaspa"], ["uni", "Uniswap", "#ff007a", "", "rd", "UNI", "", "Réseau Ethereum"], ["busd", "FDUSD", "#111", "", "rd", "FDUSD", "", "Réseau BNB Chain"]],
+const PMX={crypto:[["usdt","USDT","#26a17b","","","","","Tether",[["usdt_trc20","TRON (TRC20)","tron"],["usdt_bep20","BNB Chain (BEP20)","evm"],["usdt_erc20","Ethereum (ERC20)","evm"],["usdt_pol","Polygon","evm"]]],
+["usdc","USDC","#2775ca","","","","","USD Coin",[["usdc_bep20","BNB Chain (BEP20)","evm"],["usdc_erc20","Ethereum (ERC20)","evm"],["usdc_pol","Polygon","evm"]]],
+["bnb","BNB","#f3ba2f","","","","","BNB",[["bnb","BNB Chain (BEP20)","evm","bnb"]]],
+["eth","Ethereum","#627eea","","","","","ETH",[["eth","Ethereum (ERC20)","evm","eth"]]],
+["trx","TRON","#ef0027","","","","","TRX",[["trx","TRON (TRC20)","tron","trx"]]],
+["pol","Polygon","#7b3fe4","","","","","POL",[["pol","Polygon","evm","pol"]]]],
 mobile:[["orange", "Orange Money", "#ff7900", "orange", "", "", "", "Côte d'Ivoire, Sénégal, Mali, Cameroun…"], ["mtn", "MTN MoMo", "#ffcc00", "", "", "MTN", "#004f71", "Côte d'Ivoire, Cameroun, Bénin, Ghana…"], ["wave", "Wave", "#1dc8f2", "", "", "wave", "", "Sénégal, Côte d'Ivoire, Mali, Burkina…"], ["moov", "Moov Money", "#0a5bd3", "", "", "moov", "", "Côte d'Ivoire, Bénin, Togo, Niger…"], ["flooz", "Flooz", "#00a651", "", "", "Flooz", "", "Togo, Bénin"], ["tmoney", "T-Money", "#ffd200", "", "", "T-Money", "#111", "Togo"], ["free", "Free Money", "#cd0000", "", "", "free", "", "Sénégal"], ["emoney", "E-Money", "#0072bc", "", "", "E-Money", "", "Sénégal (Expresso)"], ["wizall", "Wizall Money", "#e4003a", "", "", "Wizall", "", "Sénégal, Côte d'Ivoire"], ["celtiis", "Celtiis Cash", "#00a3e0", "", "", "Celtiis", "", "Bénin"], ["mobicash", "Mobicash", "#f39200", "", "", "Mobicash", "", "Mali, Burkina Faso"], ["coris", "Coris Money", "#00539b", "", "", "Coris", "", "Burkina Faso"], ["sank", "Sank Money", "#e30613", "", "", "Sank", "", "Burkina Faso"], ["telecelbf", "Telecel Money", "#e60000", "", "", "Telecel", "", "Burkina Faso"], ["airtel", "Airtel Money", "#e40000", "", "", "airtel", "", "Niger, Tchad, Congo, Gabon…"], ["eu", "Express Union", "#00843d", "", "", "EU", "", "Cameroun"], ["djamo", "Djamo", "#111", "", "", "Djamo", "", "Côte d'Ivoire, Sénégal"], ["push", "Push CI", "#5b2dce", "", "", "Push", "", "Côte d'Ivoire"], ["mvola", "MVola", "#ffd100", "", "", "MVola", "#111", "Madagascar"], ["lumicash", "Lumicash", "#ff6600", "", "", "Lumicash", "", "Burundi"], ["mpesa", "M-Pesa", "#46b04a", "", "", "M-PESA", "", "RD Congo, Kenya, Tanzanie…"], ["afrimoney", "Afrimoney", "#e31e24", "", "", "Afri", "", "RD Congo, Gambie"], ["telecelgh", "Telecel Cash", "#e60000", "", "", "Telecel", "", "Ghana"], ["atmoney", "AT Money", "#003da5", "", "", "AT", "", "Ghana"], ["opay", "OPay", "#1dcf9f", "", "", "OPay", "#04342a", "Nigeria"], ["palmpay", "PalmPay", "#6c2bd9", "", "", "PalmPay", "", "Nigeria"]],
 card:[["card","Carte bancaire","#0f1736","","","","","Visa · Mastercard"]]};
 const PMI=new Set(["afrimoney", "airtel", "amex", "apt", "arb", "atmoney", "atom", "avax", "busd", "celtiis", "coris", "dai", "djamo", "emoney", "etc", "eu", "fil", "flooz", "free", "kas", "lumicash", "mobicash", "moov", "mpesa", "mtn", "mvola", "opay", "orange", "palmpay", "pepe", "push", "sank", "shib", "telecelbf", "telecelgh", "tmoney", "trx", "uni", "usdc_bep20", "usdc_erc20", "wave", "wizall"]);
@@ -1105,11 +1112,11 @@ function renderPay(){
  $("#payDur").querySelectorAll("button").forEach(b=>b.onclick=()=>{pDur=+b.dataset.d;renderPay()});
  const t=price(pPlan,pDur),full=PLANS[pPlan].m*pDur;$("#payTot").textContent=t+" $";$("#payPer").textContent=(PLANS[pPlan].n[0]+PLANS[pPlan].n.slice(1).toLowerCase())+" · "+pDur+" mois";$("#payFc").textContent=(full>t?"Tu économises "+(full-t)+" $ · ":"")+"≈ "+(t*600).toLocaleString("fr-FR")+" FCFA";
  $("#payTab").querySelectorAll("button").forEach(b=>{b.classList.toggle("on",b.dataset.t===pTab);b.onclick=()=>{pTab=b.dataset.t;pAll=false;renderPay()}});
- const hasV=Object.keys(VAULT).length,av=k=>hasV?PMX[k].filter(m=>VAULT[m[0]]):PMX[k];
+ const hasV=Object.keys(VAULT).length,av=k=>k==="crypto"?PMX.crypto:hasV?PMX[k].filter(m=>VAULT[m[0]]):PMX[k];
  $("#payTab").querySelectorAll("button").forEach(b=>b.style.display=av(b.dataset.t).length?"":"none");
  if(!av(pTab).length){const f=["crypto","mobile","card"].find(k=>av(k).length);if(f&&f!==pTab){pTab=f;return renderPay()}}
  const L=av(pTab),N=L.length;
- const seen=new Set();$("#payM").innerHTML=L.filter(m=>{const g=grp(m[0]);if(seen.has(g))return false;seen.add(g);return true}).map(m=>`<button data-m="${m[0]}">${lo(m)}<span>${grp(m[0])!==m[0]?m[1].split(" ·")[0]:m[1]}</span></button>`).join("");
+ $("#payM").innerHTML=L.map(m=>`<button data-m="${m[0]}">${lo(m)}<span>${m[1]}</span></button>`).join("");
  $("#payMore").style.display="none";$("#payMore").textContent=pAll?"Voir moins":"Voir les "+L.length+" moyens "+(pTab==="crypto"?"crypto":pTab==="mobile"?"mobile money":"");
  $("#payMore").onclick=()=>{pAll=!pAll;renderPay()};
  $("#payM").querySelectorAll("button").forEach(b=>b.onclick=()=>payStep2(b.dataset.m));
@@ -1117,7 +1124,37 @@ function renderPay(){
 let pAll=false,QRL=null;
 const loadQR=()=>QRL||(QRL=new Promise(r=>{const sc=document.createElement("script");sc.src="qr.js";sc.onload=r;document.head.appendChild(sc)}));
 function payBack(){$("#payS2").style.display="none";$("#payS1").style.display="";}
+let CPT=0;
+async function payCrypto(id){
+ const m=PMX.crypto.find(x=>x[0]===id),t=price(pPlan,pDur),S2=$("#payS2");
+ const {data:{user}}=await SB.auth.getUser();if(!user){$("#m-pay").classList.remove("open");return openAuth("up",true)}
+ $("#payS1").style.display="none";S2.style.display="";$("#m-pay .sheet").scrollTop=0;
+ const top=`<div class="row"><button class="aux2" id="payBk" aria-label="Retour">‹</button><div class="pmh">${lo(m)}<div><b>${m[1]}</b><span class="mu">${PLANS[pPlan].n} · ${pDur} mois</span></div></div><button class="aux2" data-close aria-label="Fermer">×</button></div>`;
+ const wire=()=>{$("#payBk").onclick=()=>{clearInterval(CPT);payBack()};S2.querySelector("[data-close]").onclick=()=>{clearInterval(CPT);$("#m-pay").classList.remove("open")}};
+ S2.innerHTML=top+`<div class="cwait"><div class="gen"><i></i><i></i><i></i></div><span class="mu">Préparation de ton adresse…</span></div>`;wire();
+ const {data:o,error}=await SB.functions.invoke("coffre",{body:{a:"open",plan:pPlan,months:pDur}});
+ if(error||!o||!o.tron){S2.innerHTML=top+`<div class="addr"><b>Service momentanément indisponible.</b><span class="mu" style="font-size:12.5px">Réessaie dans un instant.</span></div>`;wire();return}
+ const amt=o.amount||t;let net=m[8][0];
+ const draw=()=>{const ad=net[2]==="tron"?o.tron:o.evm,nat=net[3],px=nat?o.px[nat]:1,q=nat&&px?(amt/px*1.01):amt;
+  const qs=nat?q.toLocaleString("fr-FR",{maximumFractionDigits:q<1?5:q<100?3:1}):amt.toLocaleString("fr-FR");
+  S2.innerHTML=top+`<div class="pamt"><small>Montant à envoyer</small><b>${qs} ${nat?m[7]:m[1]}</b><span>${nat?"≈ "+amt+" $":"≈ "+(amt*600).toLocaleString("fr-FR")+" FCFA"}</span></div>
+  ${m[8].length>1?`<label class="pnet"><span>Réseau</span><select id="payNet">${m[8].map(x=>`<option value="${x[0]}"${x[0]===net[0]?" selected":""}>${x[1]}</option>`).join("")}</select></label>`:`<div class="pnet"><span>Réseau</span><b>${net[1]}</b></div>`}
+  <div class="qrw"><div id="payQR"></div></div>
+  <div class="addr"><span class="mu" style="font-size:12px">Ton adresse ${m[1]} · ${net[1]}</span><code id="payAd">${ad}</code><button class="btn dk" id="payCp">Copier l'adresse</button></div>
+  <div class="cwait" id="cSt"><div class="gen"><i></i><i></i><i></i></div><span>En attente de ton paiement. Ton accès s'active tout seul.</span></div>`;
+  wire();$("#payCp").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(ad);toast("Adresse copiée")};
+  if($("#payNet"))$("#payNet").onchange=e=>{net=m[8].find(x=>x[0]===e.target.value);draw()};
+  loadQR().then(()=>{try{const qq=qrcode(0,"M");qq.addData(ad);qq.make();$("#payQR").innerHTML=qq.createSvgTag({cellSize:5,margin:2,scalable:true})}catch(e){}})};
+ draw();
+ const chk=async()=>{if(!$("#m-pay").classList.contains("open")||!$("#cSt")){clearInterval(CPT);return}
+  const {data:c}=await SB.functions.invoke("coffre",{body:{a:"check"}});if(!c)return;
+  if(c.invoice&&c.invoice.status==="paid"&&Date.now()-new Date(c.invoice.paid_at).getTime()<36e5){clearInterval(CPT);
+   S2.innerHTML=`<div class="pok"><div class="ck">✓</div><h3>Paiement reçu</h3><p class="mu">Ton accès ${PLANS[c.invoice.plan]?PLANS[c.invoice.plan].n:""} est activé. Bonne chance !</p><button class="btn" data-close>Commencer</button></div>`;
+   S2.querySelector("[data-close]").onclick=()=>$("#m-pay").classList.remove("open");loadMe();return}
+  if(c.balance>0&&$("#cSt"))$("#cSt").innerHTML=`<span><b>Reçu ${c.balance} $</b> · il manque ${Math.max(0,Math.round((amt-c.balance)*100)/100)} $. Envoie le reste à la même adresse.</span>`};
+ clearInterval(CPT);CPT=setInterval(chk,15000);setTimeout(chk,4000)}
 async function payStep2(id){
+ if(pTab==="crypto")return payCrypto(id);
  const m=PMX[pTab].find(x=>x[0]===id),v=VAULT[id],t=price(pPlan,pDur),fc=(t*600).toLocaleString("fr-FR")+" FCFA",cr=pTab==="crypto";
  const S2=$("#payS2");$("#payS1").style.display="none";S2.style.display="";$("#m-pay .sheet").scrollTop=0;
  const head=`<div class="row"><button class="aux2" id="payBk" aria-label="Retour">‹</button><div class="pmh">${lo(m)}<div><b>${m[1]}</b><span class="mu">${m[7]||"Paiement par carte"}</span></div></div><button class="aux2" data-close aria-label="Fermer">×</button></div>

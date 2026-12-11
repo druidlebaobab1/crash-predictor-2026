@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>OVOFA · Ouvrir une copie de secours</title>
+<style>body{margin:0;background:#0b0b0c;color:#eee;font:15px/1.5 system-ui,sans-serif;padding:24px}main{max-width:720px;margin:auto}h1{color:#D4AF37;font-size:22px}
+input,button{font:inherit;padding:12px;border-radius:12px;border:1px solid #333;background:#141416;color:#fff;width:100%;box-sizing:border-box;margin:6px 0}button{background:#D4AF37;color:#140d03;font-weight:800;border:0}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:14px}td,th{border-bottom:1px solid #222;padding:6px;text-align:left;word-break:break-all}.mu{color:#999;font-size:13px}</style></head>
+<body><main><h1>Ouvrir une copie de secours du coffre</h1>
+<p class="mu">Tout se passe dans ton navigateur : rien n'est envoyé sur internet. Les clés privées affichées donnent accès à l'argent de chaque adresse. Importe-les dans Trust Wallet (« Importer un portefeuille » › « Clé privée ») pour récupérer les fonds. Ne les montre à personne.</p>
+<input type="file" id="f" accept=".json"><input type="password" id="p" placeholder="Mot de passe de la copie"><button id="go">Ouvrir</button>
+<div id="o"></div></main>
+<script>
+const u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+document.getElementById("go").onclick=async()=>{const o=document.getElementById("o");try{
+ const j=JSON.parse(await document.getElementById("f").files[0].text());
+ const b=await crypto.subtle.importKey("raw",new TextEncoder().encode(document.getElementById("p").value),"PBKDF2",false,["deriveKey"]);
+ const k=await crypto.subtle.deriveKey({name:"PBKDF2",salt:u(j.salt),iterations:200000,hash:"SHA-256"},b,{name:"AES-GCM",length:256},false,["decrypt"]);
+ const d=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:u(j.iv)},k,u(j.data))));
+ o.innerHTML=`<p>${d.items.length} adresses · copie du ${new Date(d.at).toLocaleString("fr-FR")}</p><table><tr><th>Rôle</th><th>TRON</th><th>0x</th><th>Clé privée</th></tr>${d.items.map(i=>`<tr><td>${i.role}</td><td>${i.tron}</td><td>${i.evm}</td><td>${i.priv}</td></tr>`).join("")}</table>`;
+}catch(e){o.innerHTML='<p style="color:#ff6b6b">Fichier ou mot de passe incorrect.</p>'}};
+</script></body></html>
