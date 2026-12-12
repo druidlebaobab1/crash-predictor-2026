@@ -1272,6 +1272,7 @@ const pad=n=>String(n).padStart(2,"0");let last=-1;
 function line(){let f;do{f=I(0,F.length-1)}while(f===last);last=f;const p=F[f](),d=new Date(),el=document.createElement("div");el.innerHTML="<u>"+pad(d.getMinutes())+":"+pad(d.getSeconds())+"</u>"+p.map(x=>x[0]?'<span class="'+x[0]+'">'+x[1]+"</span>":x[1]).join("");return el}
 function cap(){const h=B.clientHeight-9,l=8.2*1.62;return Math.max(3,Math.floor(h/l))}
 function add(){const el=line();B.appendChild(el);if(el.scrollWidth>el.clientWidth+1){el.remove();return add()}while(B.children.length>cap())B.firstChild.remove()}
+const H=document.querySelector(".hx h1");let hk="";function hfit(){if(!H||!H.offsetParent)return;const k=H.textContent+"|"+H.clientWidth;if(k===hk)return;hk=k;H.querySelectorAll("em").forEach(e=>{e.style.fontSize="inherit";e.style.whiteSpace=""});H.style.whiteSpace="";let f=19;H.style.setProperty("font-size",f+"px","important");while(H.scrollWidth>H.clientWidth+1&&f>12){f-=.5;H.style.setProperty("font-size",f+"px","important")}}setInterval(hfit,400);addEventListener("resize",hfit);
 for(let i=0;i<12;i++)add();setInterval(()=>{if(!document.hidden&&B.offsetParent)add()},850);
 const C=document.getElementById("hxC"),Fo=document.getElementById("hxF"),Tr=document.getElementById("hxT");
 setInterval(()=>{if(document.hidden||!B.offsetParent)return;C.textContent="x"+N(1.3,4.6);if(Math.random()<.3)Fo.textContent=I(0,3)+"-"+I(0,2);if(Math.random()<.25){const up=Math.random()<.6;Tr.textContent=up?"BUY":"SELL";Tr.className=up?"up":"dn"}},1700)})();
@@ -1863,7 +1864,7 @@ function render(){try{renderHist()}catch(e){}
  $("#subDate").textContent=new Date(un).toLocaleDateString("fr-FR",{day:"2-digit",month:"long",year:"numeric"});
  const tot=dl>90?365:dl>30?90:30,used=Math.min(tot,tot-dl);$("#subLeft").textContent=dl+(dl>1?" jours":" jour");$("#subBar").style.width=Math.max(3,used/tot*100)+"%";$("#subBar").classList.toggle("end",dl<=3);
  $("#subState").textContent=dl<=3?"expire bientôt":"actif";
- const H1=$("#heroCta h1"),HP=$("#heroCta p");if(member){H1.innerHTML="Tes signaux sont<br><em>prêts.</em>";HP.textContent=(PLANK==="elite"?"Élite":"Essentiel")+" · "+dl+" jours restants"}else{H1.innerHTML="Les signaux des pros,<br><em>chaque jour.</em>";HP.textContent="Casino · Paris sportifs · Loterie · Trading"}
+ const H1=$("#heroCta h1"),HP=$("#heroCta p");if(member){H1.innerHTML="Tes signaux sont <em>prêts</em>";if(HP)HP.textContent=(PLANK==="elite"?"Élite":"Essentiel")+" · "+dl+" jours restants"}else{H1.innerHTML="Les signaux des pros, <em>chaque jour</em>";if(HP)HP.textContent="Casino · Paris sportifs · Loterie · Trading"}
  const nm=(typeof FM!=="undefined"?FM:[]).filter(m=>m.day===dkey(new Date())).length,nt=nm?nm+" matchs prédits aujourd'hui":"Les matchs du jour arrivent";
  const N=member?[["Ton accès est actif","Règle ton budget du jour dans Mon budget avant de jouer."],["Pronostics du jour",nt+", avec notre conseil et le score exact."],["Rappel","Une position, puis une pause. C'est la méthode."]]:[["Bienvenue sur "+CFG.name,"Crée ton compte gratuit, puis débloque tes signaux dès 10 $."],["Pronostics du jour",nt+". Le score exact est réservé aux membres."],["Offre longue durée","3 mois : −10 % · 12 mois : −25 %. Sans renouvellement automatique."]];
  const sn=st.g("nseen",0);$("#notifList").innerHTML=SNOTES.map(n=>`<div class="li nmsg${n.id>sn?" new":""}"><div><b>${esc(n.title)}</b><div class="mu">${esc(n.body)}</div></div></div>`).join("")+N.map(n=>`<div class="li"><div><b>${n[0]}</b><div class="mu">${n[1]}</div></div></div>`).join("");bellN();
@@ -1882,6 +1883,6 @@ render();
 if("serviceWorker" in navigator){const hadC=!!navigator.serviceWorker.controller;navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener("controllerchange",()=>{if(hadC)location.reload()})}
 }
 </script>
-<script src="snd.js?v=4"></script><script src="i18n.js?v=19"></script>
+<script src="snd.js?v=4"></script><script src="i18n.js?v=20"></script>
 </body>
 </html>
