@@ -516,6 +516,11 @@ body:not(.mem) #v-home .hero{flex:none;height:clamp(200px,30dvh,250px)!important
 .cat .lk{position:absolute!important;top:8px!important;left:8px!important;right:auto!important;margin:0!important;display:inline-flex!important;align-items:center;font-style:normal;font-size:7.5px!important;font-weight:800;letter-spacing:1.3px!important;line-height:1!important;padding:4px 7px 4px 5px!important;gap:4px!important;border-radius:999px!important;color:#F1DC9C!important;background:linear-gradient(135deg,rgba(20,16,8,.82),rgba(0,0,0,.7))!important;border:1px solid rgba(226,199,127,.65)!important;box-shadow:0 2px 10px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.04);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}.cat .lk img{display:none!important}.cat .lk:before{content:"";width:9px;height:10px;flex:none;background:linear-gradient(180deg,#F5E2A8,#B8923F);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 18 20%27%3E%3Cpath d=%27M4 8V6a5 5 0 0 1 10 0v2h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zm2.5 0h5V6a2.5 2.5 0 0 0-5 0z%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 18 20%27%3E%3Cpath d=%27M4 8V6a5 5 0 0 1 10 0v2h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zm2.5 0h5V6a2.5 2.5 0 0 0-5 0z%27/%3E%3C/svg%3E") center/contain no-repeat}
 .trs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.trs div{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;font-size:11px;font-weight:700;color:#d9d4ca;background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:10px 4px}.trs svg{width:18px;height:18px;color:var(--g1)}
 .vsub{font-size:12.5px;color:var(--mu);margin:-6px 0 0}
+.wst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.wst div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:11px 4px;border-radius:14px;background:linear-gradient(180deg,#121a14,#0c0e0c);border:1px solid rgba(47,208,138,.22);text-align:center}.wst b{font-size:22px;color:#2fd08a}.wst span{font-size:11px;color:var(--mu);line-height:1.2}
+.wsg button{font-size:12.5px}
+.wc{flex:none;width:236px;scroll-snap-align:start;display:flex;flex-direction:column;gap:9px;padding:12px;border-radius:16px;background:linear-gradient(180deg,#131614,#0c0d0c);border:1px solid rgba(47,208,138,.25)}.wc .l{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--mu);white-space:nowrap;overflow:hidden}.wc .l img{width:16px;height:12px;object-fit:cover;border-radius:2px}.wc .l em{margin-left:auto;font-style:normal}
+.wc .t{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px}.wc .t div{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}.wc .t img{width:30px;height:30px;object-fit:contain}.wc .t span{font-size:11.5px;font-weight:700;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wc .t b{font-size:20px}
+.wc .k{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding-top:8px;border-top:1px dashed #22302a;font-size:11.5px}.wc .k span{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wc .k i{font-style:normal;font-size:10px;font-weight:800;color:#2fd08a;background:rgba(47,208,138,.12);padding:3px 7px;border-radius:7px;white-space:nowrap}
 .vmx{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px;scroll-snap-type:x mandatory}.vmx::-webkit-scrollbar{display:none}
 .vm{flex:none;width:250px;scroll-snap-align:start;background:linear-gradient(180deg,#141416,#0c0c0e);border:1px solid var(--ln2);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px}
 .vm .l{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--mu);font-weight:700;white-space:nowrap;overflow:hidden}.vm .l img{width:14px;height:14px;object-fit:contain}.vm .l em{margin-left:auto;font-style:normal;color:var(--g1)}
@@ -674,9 +679,12 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulati
     <div class="plans" id="homePlans"></div>
     <p class="plh">Touche une formule pour débloquer ton accès</p>
     <div class="pays"><span>Paiement accepté</span><div id="visPay"></div></div>
+    <div class="sh"><h2>Nos derniers gains</h2><button data-go="results">Tout voir</button></div>
+    <div class="wst" id="hwSt"></div>
+    <div class="vmx" id="hwL"></div>
     <div class="sh"><h2>Pourquoi nous faire confiance</h2></div>
     <div class="why">
-     <div><svg><use href="#i-check"/></svg><span><strong>Des résultats publics</strong>Chaque pronostic, gagné ou perdu, est affiché dans Résultats. Rien n'est caché.</span></div>
+     <div><svg><use href="#i-check"/></svg><span><strong>Des gains vérifiables</strong>Chaque pronostic gagné est affiché avec le score final du match.</span></div>
      <div><svg><use href="#i-shield"/></svg><span><strong>Un paiement vérifié</strong>Ton paiement est contrôlé automatiquement et ton accès s'ouvre tout seul.</span></div>
      <div><svg><use href="#i-card"/></svg><span><strong>Aucun prélèvement automatique</strong>Tu paies une seule fois pour la durée choisie. Rien d'autre n'est débité.</span></div>
      <div><svg><use href="#i-msg"/></svg><span><strong>Une équipe joignable</strong>Une question ? Écris-nous par chat depuis ton compte.</span></div>
@@ -721,21 +729,23 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulati
   <section class="view" id="v-paris">
    <div class="ttl"><h2>Paris sportifs</h2><span id="cpDate"></span></div>
    <div class="cpban"><div><span class="bdg2"><i class="lv"></i>PRONOSTICS DU JOUR</span><b id="fmHead">Analyse des matchs…</b><small>Probabilités et scores calculés à partir des cotes, mis à jour en continu</small></div><div class="cpodd"><small>Réussite 7 j</small><b id="fmRate">—</b></div></div>
-   <div class="seg" id="fmDay"><button class="on" data-d="0">Aujourd'hui</button><button data-d="1">Demain</button><button data-d="-1">Hier</button></div>
+   <div class="seg" id="fmDay"><button class="on" data-d="0">Aujourd'hui</button><button data-d="1">Demain</button></div>
    <div class="fchips" id="fmLg"></div>
    <div id="fmList" class="fml"></div>
    <div id="cpWrap" hidden><div class="ttl"><h2 style="font-size:18px">Sélection de l'équipe</h2><span id="cpHead"></span></div><div id="cpToday" class="cpl"></div><span id="cpSub" hidden></span><b id="cpOdd" hidden></b></div>
-   <div class="ttl"><h2 style="font-size:18px">Nos derniers gains</h2><span id="fmWr"></span></div>
-   <div class="cpst" id="fmStats"></div>
+   <div class="ttl"><h2 style="font-size:18px">Nos derniers gains</h2><span id="fmWr">7 derniers jours</span></div>
+   <div class="wst" id="fmStats"></div>
+   <div class="seg wsg" id="fmWs"></div>
    <div id="fmWins" class="fml"></div>
    <p class="mu" style="font-size:11.5px;padding-bottom:20px">Pronostics calculés automatiquement : aucun résultat n'est garanti. Joue avec modération.</p>
    <div hidden><span id="cpRate"></span><div id="cpStats"></div><div id="cpHist"></div><div id="sportSeg2"></div><div id="leagues"></div><div id="sportList"></div><div id="sportSeg"></div><div id="sportStats"></div></div>
   </section>
   <section class="view" id="v-results">
-   <div class="ttl"><h2>Résultats</h2><span>Historique public</span></div>
-   <div class="g3" id="resStats"></div>
-   <div class="list" id="resList"></div>
-   <p class="mu" style="font-size:12px">Chaque prédiction publiée est conservée ici avec son résultat, gagné ou perdu.</p>
+   <div class="ttl"><h2>Nos gains</h2><span>7 derniers jours</span></div>
+   <div class="wst" id="resStats"></div>
+   <div class="seg wsg" id="resWs"></div>
+   <div class="fml" id="resList"></div>
+   <p class="mu" style="font-size:12px">Nos pronostics gagnés et nos scores exacts validés, avec le score final de chaque match.</p>
   </section>
 
   <!-- TRADING -->
@@ -1206,17 +1216,16 @@ function fmCard(m){const t=FT[m.id]||null,tm=new Date(m.kickoff).toLocaleTimeStr
  return `<div class="fm"><div class="fmt"><span>${esc(m.league)}</span><span>${st}</span></div><div class="fmv"><div class="tm"><img src="${esc(m.home_logo||"")}" alt="" loading="lazy">${esc(m.home)}</div><div class="sc">${sc}</div><div class="tm"><img src="${esc(m.away_logo||"")}" alt="" loading="lazy">${esc(m.away)}</div></div>${pr}${tip}</div>`}
 function renderFoot(){const day=dkey(new Date(Date.now()+fmD*864e5)),L=FM.filter(m=>m.day===day);
  const lg=[...new Map(L.map(m=>[m.league_id,m])).values()];if(fmL&&!lg.some(m=>m.league_id==fmL))fmL="";
- $("#fmLg").innerHTML=`<button class="${fmL?"":"on"}" data-l="">Tous · ${L.length}</button>`+lg.map(m=>`<button class="${fmL==m.league_id?"on":""}" data-l="${m.league_id}"><img src="${esc(m.flag||m.league_logo||"")}" alt="">${esc(m.league)}</button>`).join("");
+ $("#fmLg").innerHTML=`<button class="${fmL?"":"on"}" data-l="">Tous · ${L.filter(m=>m.result!=="l").length}</button>`+lg.map(m=>`<button class="${fmL==m.league_id?"on":""}" data-l="${m.league_id}"><img src="${esc(m.flag||m.league_logo||"")}" alt="">${esc(m.league)}</button>`).join("");
  $("#fmLg").querySelectorAll("button").forEach(b=>b.onclick=()=>{fmL=b.dataset.l;renderFoot()});
- const V=fmL?L.filter(m=>m.league_id==fmL):L;let html="",cur="";
+ const V=(fmL?L.filter(m=>m.league_id==fmL):L).filter(m=>m.result!=="l");let html="",cur="";
  V.sort((a,b)=>(a.country+a.league).localeCompare(b.country+b.league)||a.kickoff.localeCompare(b.kickoff)).forEach(m=>{const k=m.country+" · "+m.league;if(k!==cur){cur=k;html+=`<div class="fmg"><img src="${esc(m.flag||m.league_logo||"")}" alt="">${esc(k)}</div>`}html+=fmCard(m)});
  $("#fmList").innerHTML=html||`<div class="empty">Les matchs de ce jour arrivent bientôt.</div>`;
  $("#fmList").querySelectorAll("[data-pay]").forEach(x=>x.onclick=()=>openPay());
  const T=dkey(new Date());$("#fmHead").textContent=FM.filter(m=>m.day===T).length+" matchs analysés aujourd'hui";
  const D=FM.filter(m=>m.result&&m.day>=dkey(new Date(Date.now()-7*864e5))),w=D.filter(m=>m.result==="w");
- const big=D.length>=20;$("#fmRate").previousElementSibling.textContent=big?"Réussite 7 j":"Matchs demain";$("#fmRate").textContent=big?Math.round(w.length/D.length*100)+" %":FM.filter(m=>m.day===dkey(new Date(Date.now()+864e5))).length;$("#fmWr").textContent=D.length?Math.round(w.length/D.length*100)+" % de réussite":"";
- $("#fmStats").innerHTML=`<div><b class="up">${w.length}</b><span>Gagnés</span></div><div><b class="dn">${D.length-w.length}</b><span>Perdus</span></div><div><b>${D.filter(m=>m.score_hit).length}</b><span>Scores exacts</span></div>`;
- $("#fmWins").innerHTML=w.sort((a,b)=>b.kickoff.localeCompare(a.kickoff)).slice(0,12).map(fmCard).join("")||`<div class="empty">Nos pronostics gagnés s'afficheront ici chaque jour.</div>`;
+ $("#fmRate").previousElementSibling.textContent="Gagnés 7 j";$("#fmRate").textContent=w.length||FM.filter(m=>m.day===dkey(new Date(Date.now()+864e5))).length;if(!w.length)$("#fmRate").previousElementSibling.textContent="Matchs demain";
+ winsDraw();
  $("#cpDate").textContent=new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})}
 document.querySelectorAll("#fmDay button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#fmDay button").forEach(x=>x.classList.toggle("on",x===b));fmD=+b.dataset.d;renderFoot()});
 
@@ -1256,11 +1265,19 @@ function renderLot(){
   ${member?"":`<button class="tag t-p" data-l="${i}"><img class="lki" src="img/lock.svg" alt="">DÉBLOQUER</button>`}<div class="balls b1 ${member?"":"bl"}" style="--n:${l[2]+(l[4]||0)}">${(member?c.n:c.n.map(()=>"?")).map(x=>`<i>${x}</i>`).join("")}${(member?c.e:c.e.map(()=>"?")).map(x=>`<i class="x">${x}</i>`).join("")}</div></div>`}).join("");
  $("#lottoBody").querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>openPay());
 }
-function renderRes(){
- const done=ANA.filter(a=>a.s!=="p"),fd=(typeof FM!=="undefined"?FM:[]).filter(m=>m.result&&FT[m.id]).sort((a,b)=>b.kickoff.localeCompare(a.kickoff)),w=done.filter(a=>a.s==="w").length+fd.filter(m=>m.result==="w").length,n=done.length+fd.length;
- $("#resStats").innerHTML=`<div class="stat"><span class="lbl">Gagnés</span><span class="n up">${w}</span></div><div class="stat"><span class="lbl">Perdus</span><span class="n dn">${n-w}</span></div><div class="stat"><span class="lbl">${n>=20?"Réussite":"Analysés"}</span><span class="n">${n>=20?Math.round(w/n*100)+" %":n}</span></div>`;
- $("#resList").innerHTML=(done.map(anaRow).join("")+(fd.length?`<div class="fml">${fd.slice(0,30).map(fmCard).join("")}</div>`:""))||`<div class="empty">Chaque prédiction publiée apparaîtra ici avec son résultat, dès la fin du match.</div>`;
-}
+let wTab="w";
+function winsData(){const f=dkey(new Date(Date.now()-7*864e5)),W=(typeof FM!=="undefined"?FM:[]).filter(m=>m.result==="w"&&m.day>=f&&FT[m.id]).sort((a,b)=>b.kickoff.localeCompare(a.kickoff));
+ return {W,S:W.filter(m=>m.score_hit),C:(typeof CPN!=="undefined"?CPN:[]).filter(c=>c.status==="w")}}
+function wStats(d){return `<div><b>${d.W.length}</b><span>Pronostics gagnés</span></div><div><b>${d.S.length}</b><span>Scores exacts</span></div>`+(d.C.length?`<div><b>${d.C.length}</b><span>Coupons gagnés</span></div>`:`<div><b>${FM.filter(m=>m.day===dkey(new Date())).length}</b><span>Analysés aujourd'hui</span></div>`)}
+function wCoupon(c){return `<div class="cpc"><div class="cph"><b>${new Date(c.day+"T12:00").toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"})} · ${esc(c.title||"Coupon")}</b><span class="tag t-w">GAGNÉ · ${cOdd(c).toFixed(2)}</span></div>${(c.items||[]).map(i=>cpItem(i,false)).join("")}</div>`}
+function wList(d,k){const L=k==="s"?d.S.map(fmCard):k==="c"?d.C.map(wCoupon):d.W.slice(0,40).map(fmCard);return L.join("")||`<div class="empty">${k==="c"?"Nos coupons gagnés s'afficheront ici.":k==="s"?"Nos scores exacts validés s'afficheront ici.":"Nos pronostics gagnés s'afficheront ici chaque jour."}</div>`}
+function wSeg(id,d){const e=$(id);e.innerHTML=[["w","Gagnés · "+d.W.length],["s","Scores · "+d.S.length]].concat(d.C.length?[["c","Coupons · "+d.C.length]]:[]).map(x=>`<button data-k="${x[0]}" class="${x[0]===wTab?"on":""}">${x[1]}</button>`).join("");e.querySelectorAll("button").forEach(b=>b.onclick=()=>{wTab=b.dataset.k;winsDraw()})}
+function wMini(m){const t=FT[m.id]||{},d=new Date(m.kickoff).toLocaleDateString("fr-FR",{day:"numeric",month:"short"});
+ return `<div class="wc" data-go="results"><div class="l"><img src="${esc(m.flag||m.league_logo||"")}" alt="">${esc(m.league)}<em>${d}</em></div><div class="t"><div><img src="${esc(m.home_logo||"")}" alt="" loading="lazy"><span>${esc(m.home)}</span></div><b>${m.gh??0} - ${m.ga??0}</b><div><img src="${esc(m.away_logo||"")}" alt="" loading="lazy"><span>${esc(m.away)}</span></div></div><div class="k"><span>${esc(t.label||"")}${t.odd?" · "+(+t.odd).toFixed(2):""}</span><i>${m.score_hit?"SCORE EXACT ✓":"GAGNÉ ✓"}</i></div></div>`}
+function winsDraw(){const d=winsData();
+ [["#fmStats","#fmWs","#fmWins"],["#resStats","#resWs","#resList"]].forEach(([a,b,c])=>{if(!$(a))return;$(a).innerHTML=wStats(d);wSeg(b,d);$(c).innerHTML=wList(d,wTab)});
+ if($("#hwL")){const H=[...d.S,...d.W.filter(m=>!m.score_hit)].slice(0,10);$("#hwSt").innerHTML=wStats(d);$("#hwL").innerHTML=H.map(wMini).join("")||`<div class="empty" style="width:100%">Nos pronostics gagnés s'afficheront ici chaque jour.</div>`}}
+function renderRes(){winsDraw()}
 const PLANS={essentiel:{n:"ESSENTIEL",m:10,f:["Casino : 120 jeux","Paris sportifs","Loterie et trading","1 signal / 30 min"],x:[]},elite:{n:"ÉLITE",m:30,f:["Tout Essentiel inclus","1 signal / 10 min","Signaux en avance","Badge Élite"],x:[]}};
 const DUR=[[1,1,""],[3,.9,"−10 %"],[12,.75,"−25 %"]];let pPlan="elite",pDur=1,pTab="crypto",pSel="",VAULT={};
 const price=(k,d)=>Math.round(PLANS[k].m*d*DUR.find(x=>x[0]===d)[1]);
@@ -1499,6 +1516,6 @@ render();
 if("serviceWorker" in navigator){const hadC=!!navigator.serviceWorker.controller;navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener("controllerchange",()=>{if(hadC)location.reload()})}
 }
 </script>
-<script src="snd.js?v=1"></script><script src="i18n.js?v=3"></script>
+<script src="snd.js?v=1"></script><script src="i18n.js?v=4"></script>
 </body>
 </html>
