@@ -240,7 +240,7 @@ async function bkResults() {
 async function basket() {
   const { data: B } = await db.from("coffre_cfg").select("v").eq("k", "bk_last").maybeSingle();
   const v: any = B?.v ?? {}, now = Date.now(), r: any = {};
-  if (now - (+v.f || 0) > 12 * 3600e3) { r.bk = 0; for (const d of [new Date(), new Date(now + 864e5)]) r.bk += await bkDay(ymd(d)); v.f = now; }
+  if (now - (+v.f || 0) > 3 * 3600e3) { r.bk = 0; for (const d of [new Date(), new Date(now + 864e5)]) r.bk += await bkDay(ymd(d)); v.f = now; }
   if (now - (+v.r || 0) > 30 * 60e3) { r.bkdone = await bkResults(); v.r = now; }
   await db.from("coffre_cfg").upsert({ k: "bk_last", v });
   return r;
