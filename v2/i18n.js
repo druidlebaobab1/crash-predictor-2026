@@ -2,7 +2,7 @@
 (function(){
 var LANGS=[["fr","🇫🇷","Français"],["en","🇬🇧","English"],["es","🇪🇸","Español"],["pt","🇧🇷","Português"],["de","🇩🇪","Deutsch"],["it","🇮🇹","Italiano"],["ru","🇷🇺","Русский"],["tr","🇹🇷","Türkçe"],["zh","🇨🇳","中文"],["hi","🇮🇳","हिन्दी"]];
 var CODES=LANGS.map(function(l){return l[0]});
-var V="6",D=null,cur="fr",busy=false;
+var V="7",D=null,cur="fr",busy=false;
 var TO=new WeakMap(),AO=new WeakMap(),ATTR=["placeholder","aria-label","title"];
 var SKIP="script,style,noscript,textarea,svg,code,[data-noi18n]";
 var PUN="\\s\\d.,:;+\\-−–%$€×·()\\/!?…→›»«✓★⚡🎯🛑↺";

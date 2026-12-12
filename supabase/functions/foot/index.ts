@@ -136,7 +136,7 @@ async function fetchDay(day: string) {
 
 async function results() {
   const since = ymd(new Date(Date.now() - 2 * 864e5));
-  const { data } = await db.from("foot_matches").select("id,status,tip").gte("day", since).lt("kickoff", new Date(Date.now() - 5 * 60e3).toISOString()).not("status", "in", "(FT,AET,PEN,PST,CANC,ABD,AWD,WO)");
+  const { data } = await db.from("foot_matches").select("id,status,tip").eq("sport", "foot").gte("day", since).lt("kickoff", new Date(Date.now() - 5 * 60e3).toISOString()).not("status", "in", "(FT,AET,PEN,PST,CANC,ABD,AWD,WO)");
   const ids = (data ?? []).map((m: any) => m.id);
   const tips = new Map((data ?? []).map((m: any) => [m.id, m.tip]));
   let n = 0;
@@ -161,6 +161,72 @@ async function results() {
   return n;
 }
 
+
+// ---------- basket (quelques matchs seulement, pour économiser les requêtes) ----------
+const BKP = [12, 120, 117, 2, 52, 104, 45, 198];
+const BKOFF = 900000000000;
+const BKDONE = new Set(["FT", "AOT"]);
+const BKVOID = new Set(["POST", "CANC", "ABD", "AWD"]);
+async function bapi(path: string) {
+  CALLS++;
+  const r = await fetch("https://v1.basketball.api-sports.io/" + path, { headers: { "x-apisports-key": KEY } });
+  if (!r.ok) throw new Error("BK " + r.status);
+  return await r.json();
+}
+async function bkDay(day: string) {
+  const all = (await bapi(`games?date=${day}&timezone=UTC`)).response ?? [];
+  const mine = all.filter((g: any) => BKP.includes(g.league.id) && g.status.short === "NS")
+    .sort((a: any, b: any) => BKP.indexOf(a.league.id) - BKP.indexOf(b.league.id) || a.date.localeCompare(b.date)).slice(0, 10);
+  if (!mine.length) return 0;
+  const ids = mine.map((g: any) => BKOFF + g.id);
+  const { data: have } = await db.from("foot_matches").select("id,odds").in("id", ids);
+  const hasOdds = new Set((have ?? []).filter((x: any) => x.odds).map((x: any) => x.id));
+  await db.from("foot_matches").upsert(mine.map((g: any) => ({
+    id: BKOFF + g.id, sport: "basket", day, kickoff: g.date, league_id: 100000 + g.league.id, league: g.league.name, country: g.country.name,
+    flag: g.country.flag || g.league.logo, league_logo: g.league.logo, home: g.teams.home.name, away: g.teams.away.name,
+    home_logo: g.teams.home.logo, away_logo: g.teams.away.logo, status: g.status.short, gh: null, ga: null, updated_at: new Date().toISOString(),
+  })));
+  for (const g of mine) {
+    if (hasOdds.has(BKOFF + g.id)) continue;
+    const r = (await bapi(`odds?game=${g.id}`)).response?.[0];
+    const bk = r?.bookmakers?.find((b: any) => b.id === 4) ?? r?.bookmakers?.[0];
+    const bet = bk?.bets?.find((b: any) => b.id === 2);
+    const h = +bet?.values?.find((v: any) => v.value === "Home")?.odd, a = +bet?.values?.find((v: any) => v.value === "Away")?.odd;
+    if (!h || !a) continue;
+    const [ph, pa] = norm([h, a]);
+    const fav = ph >= pa ? "H" : "A", odd = fav === "H" ? h : a;
+    const tip = { code: fav, label: "Victoire " + (fav === "H" ? g.teams.home.name : g.teams.away.name), p: Math.round(Math.max(ph, pa) * 100), odd };
+    await db.from("foot_matches").update({ odds: { h, a }, pred: { ph: Math.round(ph * 100), pa: Math.round(pa * 100) }, tip }).eq("id", BKOFF + g.id);
+  }
+  return mine.length;
+}
+async function bkResults() {
+  const { data } = await db.from("foot_matches").select("id,day,tip").eq("sport", "basket").gte("day", ymd(new Date(Date.now() - 2 * 864e5)))
+    .lt("kickoff", new Date(Date.now() - 150 * 60e3).toISOString()).not("status", "in", "(FT,AOT,POST,CANC,ABD,AWD)");
+  if (!data?.length) return 0;
+  const byId = new Map(data.map((m: any) => [m.id, m]));
+  let n = 0;
+  for (const day of [...new Set(data.map((m: any) => m.day))]) {
+    for (const g of (await bapi(`games?date=${day}&timezone=UTC`)).response ?? []) {
+      const m: any = byId.get(BKOFF + g.id); if (!m) continue;
+      const st = g.status.short, gh = g.scores.home.total, ga = g.scores.away.total;
+      const up: any = { status: st, gh, ga, updated_at: new Date().toISOString() };
+      if (BKDONE.has(st) && gh != null && ga != null && m.tip?.code) { up.result = (m.tip.code === "H" ? gh > ga : ga > gh) ? "w" : "l"; n++; }
+      if (BKVOID.has(st)) up.result = null;
+      await db.from("foot_matches").update(up).eq("id", m.id);
+    }
+  }
+  return n;
+}
+async function basket() {
+  const { data: B } = await db.from("coffre_cfg").select("v").eq("k", "bk_last").maybeSingle();
+  const v: any = B?.v ?? {}, now = Date.now(), r: any = {};
+  if (now - (+v.f || 0) > 12 * 3600e3) { r.bk = 0; for (const d of [new Date(), new Date(now + 864e5)]) r.bk += await bkDay(ymd(d)); v.f = now; }
+  if (now - (+v.r || 0) > 30 * 60e3) { r.bkdone = await bkResults(); v.r = now; }
+  await db.from("coffre_cfg").upsert({ k: "bk_last", v });
+  return r;
+}
+
 async function tick(force = false) {
   const { data: k } = await db.from("coffre_cfg").select("v").eq("k", "apifootball").maybeSingle();
   KEY = (k?.v as any)?.key ?? "";
@@ -173,7 +239,9 @@ async function tick(force = false) {
     await db.from("coffre_cfg").upsert({ k: "foot_last", v: { t: Date.now() } });
   }
   const finished = await results();
-  return { fetched, finished, calls: CALLS };
+  let bk: any = {};
+  try { bk = await basket(); } catch (e) { bk = { bkerr: (e as Error).message }; }
+  return { fetched, finished, ...bk, calls: CALLS };
 }
 
 Deno.serve(async (req) => {
