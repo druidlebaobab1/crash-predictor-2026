@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script>/* Android : sans viewport-fit=cover, Chrome ne trace plus la ligne claire au-dessus des boutons du téléphone */if(/Android/i.test(navigator.userAgent))document.querySelector('meta[name="viewport"]').setAttribute("content","width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no");</script>
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -695,7 +694,7 @@ body.mem .cat .lk{display:none!important}
 .aux,.aux2,.xb,.ix{border:1.5px solid rgba(226,199,127,.9)!important;color:#F5E3A6!important;background:#15120b!important;box-shadow:0 0 0 3px rgba(226,199,127,.12),0 0 12px rgba(226,199,127,.4)!important;font-size:21px!important;font-weight:700!important;line-height:1!important;display:grid!important;place-items:center!important;padding:0!important}#m-signup .aux,.modal .aux,.modal .aux2,.modal .xb{font-size:25px!important}.aux svg,.aux2 svg,.xb svg,.ix svg{width:16px!important;height:16px!important;stroke-width:2.6!important}
 .aff:has(.alg.w){background:linear-gradient(90deg,#050b18,#0a1630)!important;border-color:rgba(110,140,200,.45)!important;box-shadow:none!important}.aff:has(.alg.w) .ach{color:#4f7fd0}.alg.w{background:linear-gradient(135deg,#123683,#0a1d4d)!important;border:1px solid rgba(255,255,255,.12)}
 .lgb span{font-size:16px!important}@media(max-width:389px){.lgb span{font-size:15px!important}}
-html{background:#000}
+html,body{background:#000!important;height:100%;height:100dvh;margin:0}
 .g4 .tile{font-size:10.5px!important;font-weight:600!important;letter-spacing:0!important;padding:6px 4px!important;white-space:nowrap}
 .iosapp .app{grid-template-rows:calc(var(--top) + var(--sat)) 1fr calc(var(--nav) + max(8px,calc(var(--sab) - 14px)))}.iosapp nav{padding-bottom:max(8px,calc(var(--sab) - 14px))!important}.iosapp .app{bottom:auto!important;height:var(--fh,100%)!important}.iosapp .modal{bottom:auto;height:var(--fh,100%)}.iosapp body{background:#000}
 .cat .lk{top:6px!important;left:7px!important}
@@ -837,12 +836,45 @@ body.mem #v-home .hero.hx{height:auto!important}
 .oux{text-align:center;display:flex;flex-direction:column;gap:10px}.oui{width:56px;height:56px;margin:4px auto 2px;border-radius:50%;background:rgba(216,50,60,.12);border:1px solid rgba(255,107,114,.5);display:grid;place-items:center;color:#ff6b72}.oui svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.oux h3{margin:0}.oux p{margin:0 0 6px;color:var(--mu);font-size:14px;line-height:1.5}
 .btn.ored{background:linear-gradient(180deg,#d8323c,#a8171f);color:#fff;border:1px solid #ff6b72}
 @media (max-height:740px){#v-account .pav{width:66px!important;height:66px!important}}
+/* profil v104 */
+#freeCard,#frPl{display:none!important}
+#v-account #setA{flex:1 1 auto!important;min-height:0;gap:9px!important}
+#v-account #setA>button{flex:1 1 0!important;height:auto!important;min-height:40px!important;max-height:62px!important;padding:0 14px!important;border-radius:6px!important}
+#v-account #setA .si{width:38px!important;height:38px!important;border-radius:6px!important}
+#v-account #setA .si svg{width:19px;height:19px}
+#v-account #setA b{font-size:15px!important}#v-account #setA small{font-size:12px!important}
+#v-account .qk button{height:44px!important;border-radius:6px!important}
+#v-account .prof,#subCard{border-radius:6px!important}
+#setOut{margin-top:auto!important;padding-top:6px;flex:0 0 auto!important}
+#setOut .lgo{padding:6px 16px!important;font-size:12px!important;height:32px;border-radius:6px!important;box-shadow:none!important;background:rgba(229,72,77,.12)!important;border:1px solid rgba(229,72,77,.55)!important;color:#ff7b80!important}
+#setOut .lgo svg{width:14px!important;height:14px!important;stroke:currentColor}
+@media (max-height:700px){#v-account #setA{gap:6px!important}#v-account .qk button{height:38px!important}}@media (max-width:380px){#v-account #setA b{font-size:14px!important}}
+#v-account{padding-bottom:40px!important}#setOut{margin-top:8px!important}#setOut #logout{height:32px!important;min-height:0!important;max-height:32px!important;box-sizing:border-box}
+@media (max-height:600px){#v-account{padding-bottom:34px!important;gap:5px!important}#v-account #setA{gap:5px!important}#v-account #setA>button{min-height:36px!important}#v-account #setA .si{width:30px!important;height:30px!important}#v-account .qk button{height:34px!important}#v-account .pav{width:54px!important;height:54px!important}#setOut{margin-top:4px!important}#setOut .lgo{height:30px}}
+#m-pay .row{align-items:flex-start}#m-pay #payPlans{margin-top:10px!important}#payPlans .pl .rib{right:auto!important;left:50%!important;transform:translateX(-50%);white-space:nowrap}
+/* choix 1 + bande */
+.cat:after{height:40px!important;background:linear-gradient(180deg,rgba(0,0,0,.88),rgba(0,0,0,.55) 70%,rgba(0,0,0,0))!important}
+#v-home .hero{border-radius:16px!important}#v-home .hxm,#v-home .hero .btn{border-radius:11px!important}#v-home .hxs button{border-radius:10px!important}
+/* carte abonnement v104 */
+#subCard{flex-direction:row!important;align-items:center;gap:10px!important;height:56px;min-height:56px;flex:0 0 56px!important;padding:0 12px!important;border-radius:6px!important;position:relative;overflow:hidden}
+#subCard:after,#subCard::after{display:none!important}
+#subCard .sbd{flex:none;width:32px;height:32px;display:grid;place-items:center;filter:drop-shadow(0 0 6px rgba(226,199,127,.45))}
+#subCard .sbd svg{width:32px;height:32px}#subCard .sbs{fill:url(#sbg);fill:#d9b65a}#subCard .sbc{fill:none;stroke:#140d03;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#subCard.ess .sbd{filter:drop-shadow(0 0 6px rgba(120,175,240,.5))}#subCard.ess .sbs{fill:#4f8fe0}#subCard.ess .sbc{stroke:#fff}
+#subCard .sbt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+#subCard .sbt .k{font-size:13px;font-weight:800;letter-spacing:.3px;white-space:nowrap;overflow:hidden}
+#subCard .sbt .mu{font-size:11px;white-space:nowrap;overflow:hidden}
+#subCard .dl{flex:none;font-size:15px!important;font-weight:900;white-space:nowrap}
+#subCard .sxp{flex:none;height:28px!important;padding:0 10px!important;font-size:11.5px!important;border-radius:6px!important;white-space:nowrap}
+#subCard .bar{position:absolute!important;left:0;right:0;bottom:0;height:3px!important;border-radius:0!important;margin:0!important}#subCard #subBar{border-radius:0!important}
+#v-account .qk{margin-bottom:2px}
+#v-account{overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch}#v-account>*{flex-shrink:0}#v-account #setA{flex:1 0 auto!important;min-height:auto}#v-account #setA>button{min-height:42px!important;flex:1 1 54px!important}#v-account #setA{gap:7px!important}#v-account{padding-bottom:40px!important;gap:8px!important}#setOut{margin-top:0!important}#v-account .qk button{height:40px!important}#setOut{align-items:flex-end!important;align-self:stretch}#setOut .lgo{align-self:flex-end!important;margin:0!important}#v-account .prof{padding:8px 12px!important}@media (max-height:600px){#v-account #setA>button{min-height:40px!important}}
 </style>
 <script>addEventListener("error",function(e){var i=e.target;if(!i||i.tagName!=="IMG")return;var n=+(i.dataset.rt||0);if(n<2){i.dataset.rt=n+1;var u=i.getAttribute("src").split("?")[0];setTimeout(function(){i.src=u+"?r="+Date.now()},700+n*1500)}else if(!i.dataset.fb){i.dataset.fb=1;i.src="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 50"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2414"/><stop offset="1" stop-color="#0c0b08"/></linearGradient></defs><rect width="40" height="50" fill="url(#g)"/><path d="M20 18l2.4 5 5.4.6-4 3.7 1.1 5.3-4.9-2.7-4.9 2.7 1.1-5.3-4-3.7 5.4-.6z" fill="#C9A84C" opacity=".55"/></svg>')}},true);</script>
 <style>html,body,*{touch-action:pan-x pan-y!important}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style><script>(function(){var o={passive:false},p=function(e){e.preventDefault()};["gesturestart","gesturechange","gestureend"].forEach(function(t){document.addEventListener(t,p,o)});document.addEventListener("touchmove",function(e){if(e.touches.length>1||(e.scale&&e.scale!==1))e.preventDefault()},o);document.addEventListener("dblclick",p,o);var l=0;document.addEventListener("touchend",function(e){var n=Date.now();if(n-l<300&&!(e.target.closest&&e.target.closest("input,textarea,select,button,a,label,[data-go],[data-open],[data-pay],[onclick]")))e.preventDefault();l=n},o)})();</script>
 </head>
 <body class="onhome">
-<script>(function(){try{var ios=/iphone|ipod/i.test(navigator.userAgent),sa=navigator.standalone===true||matchMedia("(display-mode: standalone)").matches;if(!ios||!sa)return;var d=document.createElement("div");d.style.cssText="position:fixed;top:0;height:env(safe-area-inset-top);width:1px;visibility:hidden";document.body.appendChild(d);var h=d.getBoundingClientRect().height;d.remove();var tall=Math.max(screen.height,screen.width)>=812;var R=document.documentElement.style;R.setProperty("--sat",(tall?Math.max(h,47)+30:Math.max(h,20)+8)+"px");R.setProperty("--fh",Math.max(screen.height,innerHeight)+"px");var b=document.createElement("div");b.style.cssText="position:fixed;bottom:0;height:env(safe-area-inset-bottom);width:1px;visibility:hidden";document.body.appendChild(b);var hb=b.getBoundingClientRect().height;b.remove();if(hb<5&&tall)document.documentElement.style.setProperty("--sab","24px");document.documentElement.classList.add("iosapp")}catch(e){}})();</script>
+<script>(function(){try{var ios=/iphone|ipod/i.test(navigator.userAgent),sa=navigator.standalone===true||matchMedia("(display-mode: standalone)").matches;if(!ios||!sa)return;var d=document.createElement("div");d.style.cssText="position:fixed;top:0;height:env(safe-area-inset-top);width:1px;visibility:hidden";document.body.appendChild(d);var h=d.getBoundingClientRect().height;d.remove();var tall=Math.max(screen.height,screen.width)>=812;var R=document.documentElement.style;R.setProperty("--sat",(tall?Math.max(h,47)+12:Math.max(h,20)+6)+"px");var fh=function(){R.setProperty("--fh",innerHeight+"px")};fh();addEventListener("resize",fh);addEventListener("orientationchange",function(){setTimeout(fh,300)});var b=document.createElement("div");b.style.cssText="position:fixed;bottom:0;height:env(safe-area-inset-bottom);width:1px;visibility:hidden";document.body.appendChild(b);var hb=b.getBoundingClientRect().height;b.remove();if(hb<5&&tall)document.documentElement.style.setProperty("--sab","24px");document.documentElement.classList.add("iosapp")}catch(e){}})();</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <defs>
   <linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E2C77F"/><stop offset=".5" stop-color="#C9A84C"/><stop offset="1" stop-color="#A3863A"/></linearGradient>
@@ -1060,12 +1092,8 @@ body.mem #v-home .hero.hx{height:auto!important}
    <div class="card prof"><label class="pav" id="accAv"><span id="accIni"><svg><use href="#i-person"/></svg></span><i><svg><use href="#i-cam"/></svg></i><input type="file" accept="image/*" id="accFile" hidden></label>
     <div style="min-width:0;flex:1"><b id="accName">Visiteur</b><div class="mu" id="accMail"></div><div class="pid" id="accPid"><span>ID</span><b id="accPidV"></b><button id="pidCp" aria-label="Copier"><svg viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.2a1.7 1.7 0 0 0-1.7-1.7H6.2a1.7 1.7 0 0 0-1.7 1.7v7.6a1.7 1.7 0 0 0 1.7 1.7h2.3"/></svg></button></div><span class="tag" id="accSub">Aucun compte</span></div><button id="accEdit" hidden></button></div>
    <a class="admln" id="admBtn" href="/admin" style="display:none">Dashboard Admin</a>
-   <div class="goldc subx" id="subCard" style="padding:14px 16px">
-    <div class="rw"><div class="k"><span id="subPlan">Essentiel</span> · <span id="subState">ACTIF</span></div><button class="sxp" data-open="pay">Prolonger</button></div>
-    <div class="rw"><span class="dl" id="subLeft">30 j</span><span class="mu" style="font-size:12px">jusqu'au <b id="subDate" style="color:#fff">—</b></span></div>
-    <div class="bar"><div id="subBar" style="width:100%"></div></div>
-   </div>
-   <div class="frc" id="freeCard"><div class="frh"><span class="frb"><svg viewBox="0 0 24 24"><path d="M3.5 8l4.5 4 4-7 4 7 4.5-4-1.5 11h-14z"/><path d="M5 19h14"/></svg></span><div><b>Débloque tous tes signaux</b><small>Casino, paris, loterie et trading dès 10 $</small></div></div><div class="frp" id="frPl"></div><button class="frgo" data-open="pay">Débloquer mon accès</button></div>
+   <div class="goldc subx" id="subCard"><span class="sbd"><svg viewBox="0 0 24 24"><path class="sbs" d="M12 1.8l2.4 1.7 2.9-.2 1 2.8 2.4 1.7-.9 2.8.9 2.8-2.4 1.7-1 2.8-2.9-.2L12 19.4l-2.4-1.7-2.9.2-1-2.8L3.3 13.4l.9-2.8-.9-2.8 2.4-1.7 1-2.8 2.9.2z"/><path class="sbc" d="M8.3 10.7l2.6 2.6 4.9-5"/></svg></span><div class="sbt"><div class="k"><span id="subPlan">Essentiel</span> · <span id="subState">ACTIF</span></div><span class="mu">jusqu'au <b id="subDate">—</b></span></div><span class="dl" id="subLeft">30 j</span><button class="sxp" data-open="pay">Prolonger</button><div class="bar"><div id="subBar" style="width:100%"></div></div></div>
+   <div id="freeCard" hidden></div><div id="frPl" hidden></div>
    <div class="qk"><button data-go="discipline"><svg viewBox="0 0 24 24"><path d="M12 2.5l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10v-6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Mon budget</button><button data-go="tools"><svg viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8 7h8M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 15h.01M8.5 18.5h.01M12 18.5h3.5"/></svg>Calculateurs</button><button data-open="install"><svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Installer l'app</button></div>
    <div class="setl" id="setA">
     <button data-open="hist"><span class="si"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></svg></span><span><b>Mes positions casino</b><small>Historique avec le logo de chaque jeu</small></span><svg class="chv" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
@@ -1285,7 +1313,7 @@ const M=["PSG-OM","Real-Betis","Arsenal-Spurs","Inter-Milan","Bayern-BVB","Lyon-
 const K=["Lakers-Celtics","Bulls-Knicks","Real-Barça","Efes-Fener","Heat-Nets","Suns-Mavs"];
 const T=["BTC/USD","ETH/USD","XAU/USD","EUR/USD","GBP/JPY","SOL/USD","USD/CHF","EUR/JPY","XRP/USD","BNB/USD"];
 const L=["EuroMillions","Powerball","Loto","Lotto 6/49","SuperEnalotto","Mega Millions"];
-const F=[()=>[["c","SCAN "],["",R(G)+" #"+I(10000,99999)]],()=>[["y","SIGNAL "],["",R(G)+" x"+N(1.3,4.8)]],()=>[["g","WIN "],["",R(G)+" x"+N(1.2,3.4)]],()=>{const b=Math.random()<.55;return[[b?"g":"r",b?"BUY ":"SELL "],["",R(T)+" "+N(50,99,1)+"%"]]},()=>[["c","FOOT "],["",R(M)+" "+I(0,3)+"-"+I(0,2)+" "+I(61,88)+"%"]],()=>[["c","BASKET "],["",R(K)+" "+I(201,236)+"+"]],()=>[["y","LOTO "],["",(()=>{const z=new Set();while(z.size<4)z.add(I(1,49));return [...z].sort((x,y)=>x-y).join("·")})()]],()=>[["d","MODEL "],["d","v4."+I(1,9)+" sync OK"]],()=>[["d","RSI "],["",R(T)+" "+N(28,72,1)]],()=>[["g","OK "],["",R(M)+" over "+N(1.5,3.5,1)]],()=>[["d","SEED "],["d","0x"+Math.random().toString(16).slice(2,8)]],()=>[["y","DRAW "],["",R(L)+" "+I(60,93)+"%"]]];
+const F=[()=>[["c","SCAN "],["",R(G)+" #"+I(10000,99999)]],()=>[["y","SIGNAL "],["",R(G)+" x"+N(10,95)]],()=>[["g","WIN "],["",R(G)+" x"+N(12,80)]],()=>{const b=Math.random()<.55;return[[b?"g":"r",b?"BUY ":"SELL "],["",R(T)+" "+I(90,99)+"%"]]},()=>[["c","FOOT "],["",R(M)+" "+I(0,3)+"-"+I(0,2)+" "+I(90,99)+"%"]],()=>[["c","BASKET "],["",R(K)+" "+I(201,236)+"+"]],()=>[["y","LOTO "],["",(()=>{const z=new Set();while(z.size<4)z.add(I(1,49));return [...z].sort((x,y)=>x-y).join("·")})()]],()=>[["d","MODEL "],["d","v4."+I(1,9)+" sync OK"]],()=>[["y","SCORE "],["",R(M)+" "+I(90,99)+"%"]],()=>[["g","OK "],["",R(M)+" over "+N(1.5,3.5,1)]],()=>[["d","SEED "],["d","0x"+Math.random().toString(16).slice(2,8)]],()=>[["y","DRAW "],["",R(L)+" "+I(90,99)+"%"]]];
 const pad=n=>String(n).padStart(2,"0");let last=-1;
 function line(){let f;do{f=I(0,F.length-1)}while(f===last);last=f;const p=F[f](),d=new Date(),el=document.createElement("div");el.innerHTML="<u>"+pad(d.getMinutes())+":"+pad(d.getSeconds())+"</u>"+p.map(x=>x[0]?'<span class="'+x[0]+'">'+x[1]+"</span>":x[1]).join("");return el}
 function cap(){const h=B.clientHeight-9,l=8.2*1.62;return Math.max(3,Math.floor(h/l))}
@@ -1293,7 +1321,7 @@ function add(){const el=line();B.appendChild(el);if(el.scrollWidth>el.clientWidt
 const H=document.querySelector(".hx h1");let hk="";function hfit(){if(!H||!H.offsetParent)return;const k=H.textContent+"|"+H.clientWidth;if(k===hk)return;hk=k;H.querySelectorAll("em").forEach(e=>{e.style.fontSize="inherit";e.style.whiteSpace=""});H.style.whiteSpace="";let f=19;H.style.setProperty("font-size",f+"px","important");while(H.scrollWidth>H.clientWidth+1&&f>12){f-=.5;H.style.setProperty("font-size",f+"px","important")}}setInterval(hfit,400);addEventListener("resize",hfit);
 for(let i=0;i<12;i++)add();setInterval(()=>{if(!document.hidden&&B.offsetParent)add()},850);
 const C=document.getElementById("hxC"),Fo=document.getElementById("hxF"),Tr=document.getElementById("hxT");
-setInterval(()=>{if(document.hidden||!B.offsetParent)return;C.textContent="x"+N(1.3,4.6);if(Math.random()<.3)Fo.textContent=I(0,3)+"-"+I(0,2);if(Math.random()<.25){const up=Math.random()<.6;Tr.textContent=up?"▲ BUY":"▼ SELL";Tr.className=up?"up":"dn"}},1700)})();
+setInterval(()=>{if(document.hidden||!B.offsetParent)return;C.textContent="x"+N(10,95);if(Math.random()<.3)Fo.textContent=I(0,3)+"-"+I(0,2);if(Math.random()<.25){const up=Math.random()<.6;Tr.textContent=up?"▲ BUY":"▼ SELL";Tr.className=up?"up":"dn"}},1700)})();
 
 /* inscription verrouillée : on revient toujours au même écran (code) tant que la personne ne ferme pas */
 $("#m-signup .aux").addEventListener("click",()=>{try{localStorage.removeItem("aupend");localStorage.removeItem("audraft")}catch(x){}});
@@ -1350,8 +1378,8 @@ $("#pwGo").onclick=async()=>{const a=$("#pw1").value,b=$("#pw2").value;if(a.leng
 $("#mlGo").onclick=async()=>{const e=$("#ml1").value.trim();if(!/^\S+@\S+\.\S+$/.test(e))return toast("Adresse e-mail invalide.");const B=$("#mlGo");B.disabled=true;const r=await SB.auth.updateUser({email:e});B.disabled=false;if(r.error)return toast(msg(r.error));$("#m-mail").classList.remove("open");toast("Lien envoyé à "+e+". Ouvre-le pour confirmer.")};
 $("#accEdit").onclick=()=>{const u=st.g("user",null);if(!u)return openAuth("in");$("#psI").value=u.n;$("#m-pseudo").classList.add("open");setTimeout(()=>$("#psI").focus(),250)};
 $("#psGo").onclick=()=>{const u=st.g("user",null),n=$("#psI").value.trim();if(!u)return;if(n.length<2)return toast("Ton pseudo doit faire au moins 2 caractères");u.n=n.slice(0,24);st.s("user",u);render();$("#m-pseudo").classList.remove("open");toast("Pseudo mis à jour ✓");SB&&SB.auth.getUser().then(r=>r.data.user&&SB.from("profiles").update({pseudo:u.n}).eq("id",r.data.user.id))};
-$("#logout").onclick=()=>{const S1=["Se déconnecter ?","Tu devras entrer ton e-mail et ton mot de passe pour revenir sur ton compte.","Continuer"],S2=["Confirmer la déconnexion","Ton abonnement reste actif. Veux-tu vraiment te déconnecter maintenant ?","Oui, me déconnecter"];
- const set=a=>{$("#ouT").textContent=a[0];$("#ouP").textContent=a[1];$("#ouGo").textContent=a[2]};set(S1);let n=0;$("#ouGo").onclick=()=>{if(!n++){set(S2);return}$("#m-out").classList.remove("open");doLogout()};$("#m-out").classList.add("open")};
+$("#logout").onclick=()=>{const S1=["Se déconnecter ?","Tu devras te reconnecter avec ton e-mail.","Oui, me déconnecter"],S2=S1;
+ const set=a=>{$("#ouT").textContent=a[0];$("#ouP").textContent=a[1];$("#ouGo").textContent=a[2]};set(S1);$("#ouGo").onclick=()=>{$("#m-out").classList.remove("open");doLogout()};$("#m-out").classList.add("open")};
 const doLogout=()=>{$("#admBtn").style.display="none";SB&&SB.auth.signOut();member=false;st.s("member",false);localStorage.removeItem("tz_user");localStorage.removeItem("tz_photo");render()};
 
 /* casino */
@@ -1902,6 +1930,6 @@ render();
 if("serviceWorker" in navigator){const hadC=!!navigator.serviceWorker.controller;navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener("controllerchange",()=>{if(hadC)location.reload()})}
 }
 </script>
-<script src="snd.js?v=4"></script><script src="i18n.js?v=21"></script>
+<script src="snd.js?v=4"></script><script src="i18n.js?v=22"></script>
 </body>
 </html>
