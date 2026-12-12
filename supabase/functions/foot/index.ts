@@ -173,6 +173,24 @@ async function bapi(path: string) {
   if (!r.ok) throw new Error("BK " + r.status);
   return await r.json();
 }
+// score estimé : total = ligne Plus/Moins la plus équilibrée, écart = handicap le plus équilibré
+function mainLine(bet: any, re: RegExp) {
+  const m = new Map<number, { o?: number; u?: number }>();
+  for (const v of bet?.values ?? []) { const x = String(v.value).match(re); if (!x) continue; const k = +x[2], e = m.get(k) ?? {}; (x[1] === "Over" || x[1] === "Home") ? e.o = +v.odd : e.u = +v.odd; m.set(k, e); }
+  let best: number | null = null, d = 1e9;
+  for (const [k, e] of m) if (e.o && e.u && Math.abs(e.o - e.u) < d) { d = Math.abs(e.o - e.u); best = k; }
+  return best;
+}
+function bkScores(bk: any, ph: number, lg: number) {
+  const ou = bk?.bets?.find((b: any) => b.id === 4), ah = bk?.bets?.find((b: any) => b.id === 3);
+  let T = mainLine(ou, /^(Over|Under) ([\d.]+)$/);
+  if (!T) T = lg === 12 ? 226 : 162;
+  let S = ah ? mainLine({ values: (ah.values ?? []).map((v: any) => { const x = String(v.value).match(/^(Home|Away) ([-+]?[\d.]+)$/); return x ? { value: (x[1] === "Home" ? "Home " : "Away ") + Math.abs(+x[2]), odd: v.odd, sg: +x[2] } : null; }).filter(Boolean) }, /^(Home|Away) ([\d.]+)$/) : null;
+  if (S == null) S = Math.round((ph - 0.5) * 30);
+  else S = ph >= 0.5 ? Math.abs(S) : -Math.abs(S);
+  const mk = (t: number, sp: number) => { const hh = Math.round((t + sp) / 2), aa = Math.round(t - hh); return `${hh}-${aa}`; };
+  return [[mk(T, S), 0], [mk(T + 6, S + 3), 0], [mk(T - 6, S - 2), 0]];
+}
 async function bkDay(day: string) {
   const all = (await bapi(`games?date=${day}&timezone=UTC`)).response ?? [];
   const mine = all.filter((g: any) => BKP.includes(g.league.id) && g.status.short === "NS")
@@ -195,7 +213,8 @@ async function bkDay(day: string) {
     if (!h || !a) continue;
     const [ph, pa] = norm([h, a]);
     const fav = ph >= pa ? "H" : "A", odd = fav === "H" ? h : a;
-    const tip = { code: fav, label: "Victoire " + (fav === "H" ? g.teams.home.name : g.teams.away.name), p: Math.round(Math.max(ph, pa) * 100), odd };
+    const scores = bkScores(bk, ph, g.league.id);
+    const tip = { code: fav, label: "Victoire " + (fav === "H" ? g.teams.home.name : g.teams.away.name), p: Math.round(Math.max(ph, pa) * 100), odd, ...(scores ? { scores } : {}) };
     await db.from("foot_matches").update({ odds: { h, a }, pred: { ph: Math.round(ph * 100), pa: Math.round(pa * 100) }, tip }).eq("id", BKOFF + g.id);
   }
   return mine.length;
