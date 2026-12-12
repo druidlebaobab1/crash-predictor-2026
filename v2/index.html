@@ -525,8 +525,9 @@ body:not(.mem) #v-home .hero{flex:none;height:clamp(200px,30dvh,250px)!important
 .seg4 button{padding:0 4px;font-size:13.5px;white-space:nowrap}.seg4 .sw i{font-style:normal;color:#2fd08a;font-weight:900}
 .fsx .hit{position:relative;border-color:rgba(47,208,138,.6)!important;background:rgba(47,208,138,.08)!important}.fsx .hit i{position:absolute;top:-7px;right:-7px;width:18px;height:18px;border-radius:50%;background:#2fd08a;color:#06150e;font-style:normal;font-size:11px;font-weight:900;display:grid;place-items:center}
 #fmRate.up{color:#2fd08a}
-.setl{display:flex;flex-direction:column;border-radius:16px;background:var(--p2);border:1px solid var(--ln);overflow:hidden}.setl button{display:flex;align-items:center;gap:12px;padding:12px 14px;background:none;border:0;border-bottom:1px solid var(--ln);color:var(--tx);text-align:left;min-height:56px}.setl button:last-child{border-bottom:0}.setl .si{width:32px;height:32px;flex:none;border-radius:10px;display:grid;place-items:center;background:rgba(201,168,76,.1);color:var(--g1);font-size:15px}.setl span:nth-child(2){display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}.setl b{font-size:14px}.setl small{font-size:11.5px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.setl .chv{width:16px;height:16px;fill:none;stroke:var(--mu);stroke-width:2.2;flex:none}.tg{width:40px;height:24px;flex:none;border-radius:99px;background:#2a2a2e;position:relative;transition:.2s}.tg:after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}.tg.on{background:var(--g1)}.tg.on:after{left:19px}
+#v-account .acct .tile{min-height:0;height:66px;padding:8px 4px;gap:4px;font-size:12px}#v-account .acct .tile svg{width:20px;height:20px}
+.setl{display:flex;flex-direction:column;border-radius:16px;background:var(--p2);border:1px solid var(--ln);overflow:hidden}.setl button{display:flex;align-items:center;gap:10px;padding:8px 12px;background:none;border:0;border-bottom:1px solid var(--ln);color:var(--tx);text-align:left;min-height:46px}.setl button:last-child{border-bottom:0}.setl .si{width:26px;height:26px;flex:none;border-radius:8px;display:grid;place-items:center;background:rgba(201,168,76,.1);color:var(--g1);font-size:12.5px}.setl span:nth-child(2){display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}.setl b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.setl small{font-size:10.5px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.setl .chv{width:16px;height:16px;fill:none;stroke:var(--mu);stroke-width:2.2;flex:none}.tg{width:34px;height:20px;flex:none;border-radius:99px;background:#2a2a2e;position:relative;transition:.2s}.tg:after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:.2s}.tg.on{background:var(--g1)}.tg.on:after{left:17px}
 .sday{font-size:11.5px;color:var(--mu)}#subBar.end{background:linear-gradient(90deg,#e5484d,#f0b35a)!important}
 .hil{display:flex;flex-direction:column;gap:6px;max-height:58vh;overflow-y:auto}.hil .li{display:flex;align-items:center;gap:10px}.hil .hlg{width:36px;height:36px;border-radius:9px;object-fit:cover;flex:none}.hil .li>div{flex:1;min-width:0}
 .vmx{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px;scroll-snap-type:x mandatory}.vmx::-webkit-scrollbar{display:none}
@@ -805,7 +806,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulati
   <!-- COMPTE -->
   <section class="view" id="v-account">
    <div class="card prof"><label class="pav" id="accAv"><span id="accIni"><svg><use href="#i-person"/></svg></span><i><svg><use href="#i-cam"/></svg></i><input type="file" accept="image/*" id="accFile" hidden></label>
-    <div style="min-width:0;flex:1"><b id="accName" style="font-size:18px">Visiteur</b><div class="mu" id="accMail"></div><span class="tag" id="accSub">Aucun compte</span></div><button class="btn dk sm" id="accEdit" style="width:auto;padding:8px 12px">Modifier</button></div>
+    <div style="min-width:0;flex:1"><b id="accName" style="font-size:18px">Visiteur</b><div class="mu" id="accMail"></div><span class="tag" id="accSub">Aucun compte</span></div><button class="btn dk sm" id="accEdit" style="width:auto;padding:7px 10px;font-size:13px;flex:none">Modifier</button></div>
    <div class="goldc subx" id="subCard" style="padding:14px 16px">
     <div class="rw"><div class="k">Mon abonnement · <span id="subPlan">Essentiel</span></div><span class="tag t-w" id="subState">ACTIF</span></div>
     <div class="rw"><span class="dl" id="subLeft">30 j</span><span class="mu" style="font-size:12px">jusqu'au <b id="subDate" style="color:#fff">—</b></span></div>
@@ -813,7 +814,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulati
     <div class="bar"><div id="subBar" style="width:100%"></div></div>
     <span class="mu" style="font-size:11.5px" id="subHint">Chaque jour compte : renouvelle avant la fin pour garder tes signaux.</span>
    </div>
-   <div class="g3">
+   <div class="g3 acct">
     <button class="tile" data-go="discipline"><svg><use href="#i-shield"/></svg>Mon budget</button>
     <button class="tile" data-open="pay" id="tSub"><svg><use href="#i-card"/></svg>Abonnement</button>
     <button class="tile" data-go="academy"><svg><use href="#i-book"/></svg>Académie</button>
@@ -1557,12 +1558,12 @@ function render(){try{renderHist()}catch(e){}
  $("#accName").textContent=U?U.n:"Visiteur";$("#accMail").textContent=U?U.e:"Crée ton compte pour commencer";
  $("#accSub").textContent=isAdm?"ADMINISTRATEUR · TOUT DÉBLOQUÉ":member?(PLANK==="elite"?"ÉLITE ACTIF":"ESSENTIEL ACTIF"):U?"COMPTE GRATUIT":"AUCUN COMPTE";$("#subPlan").textContent=isAdm?"Admin":PLANK==="elite"?"Élite":"Essentiel";$("#accSub").className="tag "+(member?"t-w":"t-p");$("#accEdit").textContent=U?"Modifier":"Se connecter";
  $("#av").innerHTML=PH?`<img src="${PH}" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover">`:`<svg><use href="#i-person"/></svg>`;
- $("#logout").style.display=st.g("user",null)?"block":"none";document.querySelectorAll(".setl .lg").forEach(x=>x.style.display=U?"":"none");$("#stPsN").textContent=U?U.n:"";$("#stMl").textContent=U?U.e:"";$("#stLg").textContent=(document.getElementById("lgF")||{}).textContent||"";const so=localStorage.getItem("ovs")!=="0";$("#stSn").textContent=so?"Activée · Nuit Luxe":"Coupée";$("#stTg").classList.toggle("on",so);document.body.classList.toggle("in",!!U);
+ $("#logout").style.display=st.g("user",null)?"block":"none";document.querySelectorAll(".setl .lg").forEach(x=>x.style.display=U?"":"none");$("#stPsN").textContent=U?U.n:"";$("#stMl").textContent=U?U.e:"";const so=localStorage.getItem("ovs")!=="0";$("#stSn").textContent=so?"Activée · Nuit Luxe":"Coupée";$("#stTg").classList.toggle("on",so);document.body.classList.toggle("in",!!U);
 }
 render();
 if("serviceWorker" in navigator){const hadC=!!navigator.serviceWorker.controller;navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener("controllerchange",()=>{if(hadC)location.reload()})}
 }
 </script>
-<script src="snd.js?v=3"></script><script src="i18n.js?v=9"></script>
+<script src="snd.js?v=3"></script><script src="i18n.js?v=10"></script>
 </body>
 </html>

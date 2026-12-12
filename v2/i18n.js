@@ -2,7 +2,7 @@
 (function(){
 var LANGS=[["fr","🇫🇷","Français"],["en","🇬🇧","English"],["es","🇪🇸","Español"],["pt","🇧🇷","Português"],["de","🇩🇪","Deutsch"],["it","🇮🇹","Italiano"],["ru","🇷🇺","Русский"],["tr","🇹🇷","Türkçe"],["zh","🇨🇳","中文"],["hi","🇮🇳","हिन्दी"]];
 var CODES=LANGS.map(function(l){return l[0]});
-var V="11",D=null,cur="fr",busy=false;
+var V="12",D=null,cur="fr",busy=false;
 var TO=new WeakMap(),AO=new WeakMap(),ATTR=["placeholder","aria-label","title"];
 var SKIP="script,style,noscript,textarea,svg,code,[data-noi18n]";
 var PUN="\\s\\d.,:;+\\-−–%$€×·()\\/!?…→›»«✓★⚡🎯🛑↺";
@@ -62,7 +62,7 @@ function apply(){
  document.documentElement.lang=cur==="zh"?"zh-CN":cur;
  document.title=D?(tr(TITLE)||TITLE):TITLE;
  if(!apply.r){apply.r=1}else{try{typeof render==="function"&&render()}catch(e){}}
- var f=LANGS[CODES.indexOf(cur)];var e=document.getElementById("lgF");if(e)e.textContent=f[1];
+ var f=LANGS[CODES.indexOf(cur)];var e=document.getElementById("lgF");if(e)e.textContent=f[1];var e2=document.getElementById("stLg");if(e2)e2.textContent=f[1]+" "+f[2];
  list();fitAll();
 }
 function set(c,save){
