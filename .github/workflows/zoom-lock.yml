@@ -1,0 +1,16 @@
+name: Verrou anti-zoom
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Le verrou anti-zoom doit être présent
+        run: |
+          fail=0
+          for f in v2/index.html v2/admin.html; do
+            for p in 'user-scalable=no' 'maximum-scale=1' 'touch-action:pan-x pan-y' 'gesturestart' 'dblclick'; do
+              grep -q "$p" "$f" || { echo "::error file=$f::verrou anti-zoom manquant : $p"; fail=1; }
+            done
+          done
+          exit $fail
