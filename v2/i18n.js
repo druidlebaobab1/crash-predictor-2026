@@ -83,7 +83,7 @@ var LOC={fr:"fr-FR",en:"en-GB",es:"es-ES",pt:"pt-BR",de:"de-DE",it:"it-IT",ru:"r
 function lw(o,f){var g=o[f];o[f]=function(l){var a=[].slice.call(arguments);if(typeof l==="string"&&/^fr/i.test(l)&&cur!=="fr")a[0]=LOC[cur];return g.apply(this,a)}}
 lw(Date.prototype,"toLocaleDateString");lw(Date.prototype,"toLocaleString");lw(Date.prototype,"toLocaleTimeString");
 /* Règle : un texte trop long pour son bouton se réduit tout seul */
-var FIT=".pl li>span,.frq li>span,.aff .at,.secure,.admln,.tile,button,.btn,.cxb,.pill,.tag,.chip,.seg>*,.tab,.tabs>*,nav a,nav button,.lk,.badge";
+var FIT=".hx h1,.pl li>span,.frq li>span,.aff .at,.secure,.admln,.tile,button,.btn,.cxb,.pill,.tag,.chip,.seg>*,.tab,.tabs>*,nav a,nav button,.lk,.badge";
 function fit(el){
  var cw=el.clientWidth;if(!cw)return;
  var key=cw+"|"+el.textContent.length+"|"+cur;if(el._fk===key)return;
