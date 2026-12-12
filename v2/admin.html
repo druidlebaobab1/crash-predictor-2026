@@ -576,7 +576,7 @@ function chk(){if(!$("#ckMk"))return;
  $$("[data-sy]").forEach(b=>b.onclick=async()=>{b.disabled=true;b.textContent="…";const r=await mkInv({a:"admin_mk_sync",id:+b.dataset.sy});toast("Maketou : "+((r&&r.status)||"sans réponse")+(r&&r.settle==="paid"?" · accès activé ✓":""));await load();chkLoad()});
  $$("[data-ao]").forEach(b=>b.onclick=()=>{const [u,p,mo]=b.dataset.ao.split("|");actOpen(u,p,+mo)});
  $$("#ckRq [data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));mBind()}
-const mlInv=b=>SB.functions.invoke("mail",{body:b}).then(r=>r.data||{error:(r.error&&r.error.message)||"Erreur"});
+const mlInv=b=>SB.functions.invoke("mail",{body:b}).then(async r=>{if(r.data)return r.data;let m=(r.error&&r.error.message)||"Erreur";try{const j=await r.error.context.json();if(j&&j.error)m=j.error}catch(e){}return{error:m}});
 async function mlLoad(){const c=await mlInv({a:"cfg_get"});$("#mkK").textContent=c.key?"(enregistrée "+c.end+")":"(pas encore enregistrée)";if(c.from)$("#mlF").value=c.from;if(c.name)$("#mlN").value=c.name;
  const n=await mlInv({a:"count"});$("#mlCnt").textContent=n.error?n.error:`Pays francophones : ${n.fr} joueur(s) · Autres pays : ${n.other} joueur(s)`}
 const mlBody=()=>({subject:$("#mlS").value.trim(),body:$("#mlB").value,btn:$("#mlBt").value.trim(),link:$("#mlL").value.trim()});
