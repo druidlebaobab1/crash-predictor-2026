@@ -539,6 +539,8 @@ body:not(.mem) #v-home .hero{flex:none;height:clamp(200px,30dvh,250px)!important
 .isteps li>div{flex:1;min-width:0}.isteps b{display:block;font-size:14.5px;color:#fff;margin-bottom:1px}.isteps span{display:block;font-size:12.5px;color:#9fb0cc;line-height:1.4}
 .isteps i{flex:0 0 40px;height:40px;border-radius:11px;background:#fff;display:grid;place-items:center;color:#2f6fec;font-style:normal}.isteps i svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.isteps i.tx{flex-basis:auto;padding:0 8px;font-size:12px;font-weight:800}
 @media(max-height:620px){.isx .iic{width:44px;height:44px}.isx .ifin{display:none}#m-install .sheet.isx{gap:8px;padding-top:16px}}.isx .iapp{width:100%;text-align:left}.isx .ifin{margin:2px 0 0;font-size:12.5px;color:#9fb0cc;line-height:1.4}.isx .ibt{width:100%;background:#2f6fec!important;color:#fff!important;border:0!important;box-shadow:none!important;font-weight:800}
+#m-install .sheet.isx{max-width:318px;padding:18px 14px 14px;gap:8px;border-radius:20px}.isx .iic{width:48px;height:48px;border-radius:12px}.isx h3{font-size:18px}.isx .isub,.isx .ifin{font-size:12px}.isteps{gap:6px}.isteps li{padding:9px 9px 9px 10px;gap:9px;border-radius:12px}.isteps em{flex-basis:22px;height:22px;font-size:12px}.isteps b{font-size:13.5px}.isteps span{font-size:11.5px}.isteps i{flex-basis:34px;height:34px;border-radius:9px}.isteps i svg{width:20px;height:20px}.isteps i.tx{font-size:11px;padding:0 7px}.isx .ibt{padding:11px!important;font-size:14.5px}.isx .ix{width:28px;height:28px;font-size:12px;top:8px;right:8px}
+
 .iapp{display:none;padding:12px;border-radius:14px;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.4);font-size:13px;line-height:1.5}.iapp.on{display:block}.iapp b{display:block;color:var(--g1);margin-bottom:2px}.iapp span{color:#d9d4ca}.iapp i{display:inline-grid;vertical-align:middle;width:18px;height:14px}.iapp i svg{width:16px;height:16px;fill:currentColor}
 .ins{display:flex;flex-direction:column;gap:8px}.ins div{padding:12px;border-radius:14px;background:#121214;border:1px solid var(--ln2);font-size:13px;line-height:1.55}.ins b{display:block;margin-bottom:3px}.ins span{color:var(--mu)}.ins em{font-style:normal;color:var(--g1);font-weight:800}
 .setl{display:flex;flex-direction:column;border-radius:16px;background:var(--p2);border:1px solid var(--ln);overflow:hidden}.setl button{display:flex;align-items:center;gap:10px;padding:8px 12px;background:none;border:0;border-bottom:1px solid var(--ln);color:var(--tx);text-align:left;min-height:46px}.setl button:last-child{border-bottom:0}.setl .si{width:26px;height:26px;flex:none;border-radius:8px;display:grid;place-items:center;background:rgba(201,168,76,.1);color:var(--g1);font-size:12.5px}.setl span:nth-child(2){display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}.setl b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.setl small{font-size:10.5px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1114,7 +1116,7 @@ body.mem .cat .lk{display:none!important}
  <p class="isub">3 gestes dans Safari, c'est fait en 30 secondes.</p>
  <div class="iapp" id="insApp"><b>Ouvre d'abord OVOFA dans Safari</b><span>Tu es dans une autre application. Touche <i><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/></svg></i> en haut à droite, puis « Ouvrir dans le navigateur » ou « Ouvrir dans Safari ».</span></div>
  <ol class="isteps">
-  <li><em>1</em><div><b>Touche Partager</b><span id="insS1">Le carré avec une flèche, en bas de l'écran.</span></div><i><svg viewBox="0 0 24 24"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M8 10H6.5A1.5 1.5 0 0 0 5 11.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8a1.5 1.5 0 0 0-1.5-1.5H16"/></svg></i></li>
+  <li><em>1</em><div><b>Touche Partager</b><span id="insS1">En bas de l'écran, ou dans le menu ••• en bas à droite.</span></div><i><svg viewBox="0 0 24 24"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M8 10H6.5A1.5 1.5 0 0 0 5 11.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8a1.5 1.5 0 0 0-1.5-1.5H16"/></svg></i></li>
   <li><em>2</em><div><b>« Sur l'écran d'accueil »</b><span>Descends un peu la liste pour le trouver.</span></div><i><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg></i></li>
   <li><em>3</em><div><b>Touche « Ajouter »</b><span>En haut à droite. C'est installé !</span></div><i class="tx">Ajouter</i></li>
  </ol>
@@ -1815,6 +1817,6 @@ render();
 if("serviceWorker" in navigator){const hadC=!!navigator.serviceWorker.controller;navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener("controllerchange",()=>{if(hadC)location.reload()})}
 }
 </script>
-<script src="snd.js?v=4"></script><script src="i18n.js?v=16"></script>
+<script src="snd.js?v=4"></script><script src="i18n.js?v=17"></script>
 </body>
 </html>
