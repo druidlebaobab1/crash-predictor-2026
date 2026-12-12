@@ -1,5 +1,6 @@
 // E-MAIL À TOUS (admin) via l'API Brevo — la clé reste ici, côté serveur (coffre_cfg k='brevo').
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
+import nodemailer from "npm:nodemailer@6.9.16";
 
 const env = (k: string) => Deno.env.get(k) ?? "";
 const db = createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"), { auth: { persistSession: false } });
@@ -8,7 +9,7 @@ const out = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s
 const FR = new Set("CI SN ML BF NE TG BJ GN CM GA CG CD TD CF FR BE CH LU MC MG KM DJ RW BI HT MA DZ TN MR SC VU NC PF RE GP MQ GF YT CA".split(" "));
 const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]!));
 
-type Cfg = { key?: string; from?: string; name?: string };
+type Cfg = { key?: string; from?: string; name?: string; user?: string };
 const cfg = async (): Promise<Cfg> => (await db.from("coffre_cfg").select("v").eq("k", "brevo").maybeSingle()).data?.v ?? {};
 
 function html(subject: string, body: string, btn: string, link: string) {
@@ -17,7 +18,16 @@ function html(subject: string, body: string, btn: string, link: string) {
   return `<!doctype html><html><body style="margin:0;background:#0b0b0c;font-family:Arial,Helvetica,sans-serif"><table width="100%" cellpadding="0" cellspacing="0" style="background:#0b0b0c;padding:24px 12px"><tr><td align="center"><table width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#141416;border:1px solid #3a3222;border-radius:18px;padding:28px 24px"><tr><td style="text-align:center;color:#c9a84c;font-size:13px;letter-spacing:4px;font-weight:bold">OVOFA</td></tr><tr><td style="padding:18px 0 8px;color:#f1dc9c;font-size:22px;font-weight:bold;text-align:center">${title}</td></tr><tr><td style="color:#d9d4ca;font-size:15px;line-height:1.6">${lines.join("<br>")}</td></tr><tr><td align="center" style="padding:24px 0 6px"><a href="${esc(link)}" style="display:inline-block;background:#c9a84c;color:#16130a;text-decoration:none;font-weight:bold;font-size:16px;padding:14px 30px;border-radius:12px">${esc(btn)}</a></td></tr><tr><td style="padding-top:18px;color:#6d675c;font-size:11px;text-align:center">ovofa.com · ${esc(subject)}</td></tr></table></td></tr></table></body></html>`;
 }
 
+// Clé SMTP (xsmtpsib-) : envoi par le relais SMTP Brevo, port 465 (pas de blocage d'IP comme les clés API).
+async function smtp(c: Cfg, subject: string, htm: string, to: { email: string; prenom: string }[]) {
+  const t = nodemailer.createTransport({ host: "smtp-relay.brevo.com", port: 465, secure: true, pool: true, maxConnections: 3, auth: { user: c.user || "b853be001@smtp-brevo.com", pass: c.key! } });
+  try {
+    for (const x of to) await t.sendMail({ from: { name: c.name || "OVOFA", address: c.from! }, to: x.email, subject, html: htm.replace(/\{\{ params\.prenom \}\}/g, esc(x.prenom)) });
+  } finally { t.close(); }
+}
+
 async function brevo(c: Cfg, subject: string, htm: string, to: { email: string; prenom: string }[]) {
+  if (c.key!.startsWith("xsmtpsib")) return smtp(c, subject, htm, to);
   const r = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST", headers: { "api-key": c.key!, "content-type": "application/json", accept: "application/json" },
     body: JSON.stringify({ sender: { email: c.from, name: c.name || "OVOFA" }, subject, htmlContent: htm, messageVersions: to.map((x) => ({ to: [{ email: x.email, name: x.prenom }], params: { prenom: x.prenom } })) }),
@@ -62,7 +72,7 @@ Deno.serve(async (req) => {
         const fr = p.lang ? p.lang === "fr" : FR.has(String(p.country || "").toUpperCase()), act = p.premium_until && Date.parse(p.premium_until) > now;
         return T === "fr" ? fr : T === "other" ? !fr : T === "members" ? act : T === "free" ? !act : true;
       });
-      const part = L.slice(off, off + 100).map((p) => ({ email: p.email!, prenom: String(p.pseudo || p.email!.split("@")[0]).slice(0, 40) }));
+      const part = L.slice(off, off + 50).map((p) => ({ email: p.email!, prenom: String(p.pseudo || p.email!.split("@")[0]).slice(0, 40) }));
       if (part.length) await brevo(c, subject, htm, part);
       const next = off + part.length;
       return out({ sent: part.length, done: next, total: L.length, next: next < L.length ? next : null });
