@@ -120,8 +120,14 @@ Deno.serve(async (req) => {
       }
       return out(show(v));
     }
+    if (a === "admin_mk_sync") { // l'admin relit une commande chez Maketou (paiement fait mais accès pas activé)
+      const c = await cfg(); if (!c) return out({ error: "Maketou non configuré." });
+      const { data: o } = await db.from("mk_orders").select("cart_id").eq("id", +body.id).maybeSingle();
+      if (!o?.cart_id) return out({ status: "sans panier" });
+      return out(await sync(c, o.cart_id));
+    }
     if (a === "admin_mk_orders") {
-      const { data } = await db.from("mk_orders").select("id,user_id,plan,months,amount_usd,amount_local,currency,status,created_at,paid_at").order("id", { ascending: false }).limit(30);
+      const { data } = await db.from("mk_orders").select("id,user_id,plan,months,amount_usd,amount_local,currency,status,created_at,paid_at").order("id", { ascending: false }).limit(300);
       return out({ orders: data });
     }
     return out({ error: "action" }, 400);

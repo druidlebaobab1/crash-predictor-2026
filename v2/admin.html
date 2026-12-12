@@ -132,6 +132,54 @@ body.locked .app{visibility:hidden}
 .cpi2{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #1c1c1f}.cpi2:last-child{border:0}.cpi2 small{display:block;opacity:.6;font-size:11px}.cpi2 em{display:block;font-style:normal;color:#E9CB66;font-size:12.5px}
 .rcp{border:1px solid #222;border-radius:12px;padding:8px 10px;margin-bottom:10px}.rit{display:flex;align-items:center;gap:6px;padding:6px 0;border-top:1px solid #1c1c1f}.rit div{flex:1;min-width:0}.rit small{display:block;opacity:.65;font-size:11.5px}
 .rb{width:38px;height:34px;border-radius:9px;border:1px solid #333;font-weight:900;font-size:15px;background:#111;color:#999}.rb.on.w{background:#0f3d24;border-color:#22c55e;color:#4ade80}.rb.on.l{background:#3d0f12;border-color:#ef4444;color:#f87171}
+
+
+/* ===== v2 : menu en haut, style tableau ===== */
+aside{display:none!important}.app{grid-template-columns:1fr!important}
+main{padding:14px 12px 40px!important;max-width:980px;margin:0 auto;width:100%}
+.top{position:sticky;top:0;z-index:6;background:rgba(0,0,0,.92);backdrop-filter:blur(10px);margin:-14px -12px 12px!important;padding:12px 12px!important;border-bottom:1px solid var(--line)}
+.top h1{font-size:18px!important;color:var(--g)}
+#bk{display:none}body.sub #bk{display:inline-flex}body.sub #home{display:none}body:not(.sub) #rf{display:none}
+.tcnt{font-size:12px;color:var(--mu);font-weight:700;white-space:nowrap}
+.mrf{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:52px;border:0;border-radius:14px;background:#22a35a;color:#fff;font-weight:800;font-size:17px;cursor:pointer}
+.mrf svg{width:18px;height:18px}.mrf.spin svg{animation:sp .8s linear infinite}
+.mbk{display:inline-flex;align-items:center;gap:6px;margin:10px 0 12px;padding:10px 16px;border-radius:12px;background:#121215;border:1px solid var(--line);font-weight:800}
+.wc{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border-radius:16px;border:1.5px solid;margin-bottom:10px;text-align:left;cursor:pointer;color:var(--tx)}
+.wc b{font-size:17px;white-space:nowrap}.wc .pn{min-width:44px;text-align:center;padding:3px 10px;border-radius:20px;font-weight:900;color:#08130c;font-size:15px}
+.wc span{flex:1;font-size:12.5px;font-weight:700;opacity:.85}
+.wc.gr{border-color:#2a7a50;background:linear-gradient(135deg,#0f2a1c,#0b1712)}.wc.gr b,.wc.gr span{color:#7be2a8}.wc.gr .pn{background:#4ade80}
+.wc.bl{border-color:#2b5f8a;background:linear-gradient(135deg,#0f2234,#0b141e)}.wc.bl b,.wc.bl span{color:#8cc8ff}.wc.bl .pn{background:#4da3ff}
+.wc.go{border-color:#8a6a1f;background:linear-gradient(135deg,#2a2010,#15110a)}.wc.go b,.wc.go span{color:#f1d27a}.wc.go .pn{background:#f5b942}
+.grp{border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:12px;background:#08080a}
+.grp h4{font-size:12px;letter-spacing:2px;color:var(--mu);margin:0 0 10px;font-weight:800}
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mb{display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:8px;border-radius:12px;border:1.5px solid;font-weight:800;font-size:14.5px;cursor:pointer;text-align:center;line-height:1.2}
+.mb i{font-style:normal;background:#ff3b5c;color:#fff;border-radius:12px;padding:1px 8px;font-size:12.5px}.mb i:empty{display:none}
+.c1{border-color:#8a2a4a;background:#24101a;color:#ff8fb0}.c2{border-color:#8a6a1f;background:#221a0c;color:#f5c95a}.c3{border-color:#2b4f8a;background:#0e1a2e;color:#8cb8ff}
+.c4{border-color:#1f7a5a;background:#0c2219;color:#5fe3a8}.c5{border-color:#1f6f8a;background:#0b1e26;color:#6fd3f5}.c6{border-color:#6a3a9a;background:#1a1028;color:#c9a2ff}
+.st2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.s2{padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:#0c0c0e}.s2 small{display:block;font-size:12.5px;font-weight:800;color:var(--mu)}
+.s2 b{display:block;font-size:24px;font-weight:900;margin:2px 0}.s2 em{font-style:normal;font-size:12.5px;color:var(--mu)}.s2 em .up{color:var(--ok)}.s2 em .dn{color:var(--ko)}
+.vbx{border:2px solid #22a35a;border-radius:16px;background:linear-gradient(135deg,#0f2a1c,#0b1712);padding:14px;margin-bottom:14px;text-align:center;cursor:pointer}
+.vbx h3{font-size:18px;letter-spacing:1px;margin-bottom:8px}.vbx .r{display:flex}.vbx .r>div{flex:1}.vbx .r>div+div{border-left:1px solid #2a5a40}.vbx b{display:block;font-size:30px;color:#4ade80;font-weight:900}.vbx span{font-size:13px;font-weight:700}
+.sh2{display:flex;align-items:center;gap:10px;margin:16px 0 10px;font-size:15px;font-weight:900;letter-spacing:1px}.sh2 i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:16px}
+.cnts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cn{display:flex;align-items:center;gap:8px;padding:12px;border-radius:14px;border:1px solid var(--line);background:#0c0c0e;text-align:left;cursor:pointer;min-height:58px}
+.cn span{flex:1;font-size:12px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#c7c2b8;line-height:1.25}
+.cn b{background:#f5b942;color:#1a1204;border-radius:20px;padding:3px 10px;font-size:14px;font-weight:900;white-space:nowrap}.cn b.z{background:#1f1f24;color:#8b8b93}.cn b.r{background:#ff3b5c;color:#fff}
+.totb{margin:10px 0 4px;padding:14px;border-radius:14px;text-align:center;font-weight:900;font-size:16px;color:#06140c;background:linear-gradient(90deg,#22c55e,#34d399)}
+.oldd{display:none}
+.pid{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--g);font-weight:700}
+.dl2{font-weight:800}.dl2.lo{color:var(--am)}.dl2.ko{color:var(--ko)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:50;display:none;align-items:flex-end;justify-content:center}.ov.on{display:flex}
+.ovs{background:#111114;border:1px solid var(--line);border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));width:100%;max-width:520px;display:flex;flex-direction:column;gap:10px}
+.ovs h3{font-size:17px}.ovs label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--mu);font-weight:700}
+.ovs input,.ovs select,.ovs textarea,.mlf input,.mlf select,.mlf textarea{background:#0a0a0c;border:1px solid #26262c;border-radius:12px;padding:11px 12px;color:var(--tx);width:100%}
+.mlf{display:flex;flex-direction:column;gap:10px}.mlf label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--mu);font-weight:700}
+.prg{font-size:13px;font-weight:700;padding:10px;border-radius:12px;background:#0c1a12;border:1px solid #1f5a3a;color:#7be2a8;display:none}
+.mact{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.mlst{display:flex;flex-direction:column;gap:8px}.mc{display:flex;gap:12px;padding:12px;border-radius:16px;border:1px solid var(--line);background:#0c0c0e}.mc .mi{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.mc .l1{display:flex;align-items:center;gap:8px;justify-content:space-between}.mc .l1 b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mc small{font-size:12px;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(min-width:700px){.mg{grid-template-columns:repeat(3,1fr)}.cnts,.st2{grid-template-columns:repeat(4,1fr)}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <style>html,body,*{touch-action:pan-x pan-y!important}input,select,textarea{font-size:16px!important}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style><script>(function(){var o={passive:false},p=function(e){e.preventDefault()};["gesturestart","gesturechange","gestureend"].forEach(function(t){document.addEventListener(t,p,o)});document.addEventListener("touchmove",function(e){if(e.touches.length>1||(e.scale&&e.scale!==1))e.preventDefault()},o);document.addEventListener("dblclick",p,o);var l=0;document.addEventListener("touchend",function(e){var n=Date.now();if(n-l<300&&!(e.target.closest&&e.target.closest("input,textarea,select,button,a,label,[data-go],[data-open],[data-pay],[onclick]")))e.preventDefault();l=n},o)})();</script>
@@ -166,19 +214,51 @@ body.locked .app{visibility:hidden}
  <div class="foot">Données en direct</div>
 </aside>
 <main>
- <div class="top"><a class="ib" href="/"><svg><use href="#i-back"/></svg><span class="tx">Retour au site</span></a><h1 id="ttl">Tableau de bord</h1><span class="upd" id="upd"></span><button class="ib" id="rf"><svg><use href="#i-ref"/></svg><span class="tx">Actualiser</span></button></div>
+ <div class="top"><button class="ib" id="bk"><svg><use href="#i-back"/></svg>Retour</button><h1 id="ttl">OVOFA · Tableau admin</h1><span class="tcnt" id="tcnt"></span><span class="upd" id="upd"></span><button class="ib" id="rf"><svg><use href="#i-ref"/></svg></button></div>
 
+<div id="home">
+  <button class="mrf" id="rf2"><svg><use href="#i-ref"/></svg>Actualiser</button>
+  <a class="mbk" href="/"><svg width="16" height="16"><use href="#i-back"/></svg>Retour au site</a>
+  <button class="wc gr" data-go="traf"><b>📊 Fréquentation</b><em class="pn" id="wTr">…</em><span>visiteurs, inscrits, connectés : aujourd'hui, hier, 7 et 30 jours</span></button>
+  <button class="wc bl" data-go="ctry"><b>🌍 Pays</b><em class="pn" id="wCt">…</em><span>d'où viennent les inscrits et l'argent</span></button>
+  <button class="wc go" data-mf2="prem"><b>👑 Abonnés</b><em class="pn" id="wAb">…</em><span>qui a payé, quelle formule, jours restants</span></button>
+  <div class="grp"><h4>💬 JOUEURS & MESSAGES</h4><div class="mg">
+   <button class="mb c3" data-mf2="all">👥 Membres <i id="mbM"></i></button>
+   <button class="mb c1" data-go="msgs">💬 Messages <i id="mbMsg"></i></button>
+   <button class="mb c2" data-go="ntf">🔔 Notifications</button>
+   <button class="mb c3" data-go="mail">✉️ E-mail à tous</button>
+   <button class="mb c4" data-go="chk">🔎 À vérifier <i id="mbChk"></i></button>
+   <button class="mb c5" data-go="pays">💳 Paiements</button>
+  </div></div>
+  <div class="grp"><h4>💰 ARGENT</h4><div class="mg">
+   <button class="mb c4" data-go="cof">🏦 Coffre crypto</button>
+   <button class="mb c2" data-go="vault">📱 Mobile & carte</button>
+   <button class="mb c5" data-go="pays">🧾 Historique</button>
+  </div></div>
+  <div class="grp"><h4>🎮 JEUX & PRONOSTICS</h4><div class="mg">
+   <button class="mb c6" data-go="prog">🎬 Mode vidéo</button>
+   <button class="mb c2" data-go="pub">🎟️ Coupons & réglages</button>
+   <button class="mb c4" data-go="res">✅ Résultats</button>
+   <button class="mb c3" data-go="jeux">🏆 Jeux les plus suivis</button>
+  </div></div>
+  <div class="st2" id="st2"></div>
+  <div class="vbx" data-go="chk"><h3>🔎 ABONNEMENTS À VÉRIFIER</h3><div class="r"><div><b id="vbN">0</b><span>paiements à vérifier</span></div><div><b id="vbR">0</b><span>demandes en attente</span></div></div></div>
+  <div class="sh2"><i style="background:#2563eb">👤</i>A · INSCRIPTIONS</div><div class="cnts" id="cA"></div>
+  <div class="sh2"><i style="background:#16a34a">👑</i>B · ABONNEMENTS</div><div class="cnts" id="cB"></div><div class="totb" id="totA"></div>
+  <div class="sh2"><i style="background:#ea580c">💳</i>C · PAIEMENTS & ARGENT</div><div class="cnts" id="cC"></div><div class="totb" id="totC" style="background:linear-gradient(90deg,#ea580c,#f97316);color:#fff"></div>
+  <div class="sh2"><i style="background:#7c3aed">📈</i>D · ACTIVITÉ</div><div class="cnts" id="cD"></div>
+ </div>
  <section class="view on" id="v-dash">
-  <div class="live4" id="live4"></div>
+  <div class="live4 oldd" id="live4"></div>
   <div class="per" id="per"></div>
   <div class="tot"><span>Paiements encaissés<small id="perL"></small></span><b id="perT">0 $</b></div>
-  <div class="kpis" id="kpis"></div>
+  <div class="kpis oldd" id="kpis"></div>
   <div class="grid2">
    <div class="card"><h3>Dernières inscriptions <a data-go="members">Tout voir</a></h3><div id="recent"></div></div>
    <div class="card"><h3>Derniers paiements <a data-go="pays">Tout voir</a></h3><div id="lastPay"></div></div>
   </div>
   <div class="grid3">
-   <div class="card"><h3>Paiements sur 7 jours</h3><div class="bars" id="bars"></div><div style="height:18px"></div></div>
+   <div class="card oldd"><h3>Paiements sur 7 jours</h3><div class="bars" id="bars"></div></div>
    <div class="card"><h3>Formules</h3><div id="plans"></div><h3 style="margin-top:14px">Moyens de paiement</h3><div id="meths"></div></div>
    <div class="card"><h3>Pays des membres</h3><div id="ctys"></div></div>
   </div>
@@ -195,10 +275,41 @@ body.locked .app{visibility:hidden}
   <p class="mu" style="font-size:12px;margin-top:10px">Un visiteur correspond à un appareil qui a ouvert le site dans la journée. Un membre connecté est un compte qui a ouvert le site.</p>
  </section>
 
+
+ <section class="view" id="v-ctry">
+  <div class="card tbl"><table><thead><tr><th>#</th><th>Pays</th><th>Inscrits</th><th>Abonnés</th><th>Payeurs</th><th>Total payé</th></tr></thead><tbody id="ctBody"></tbody></table></div>
+ </section>
+ <section class="view" id="v-chk">
+  <div class="card"><h3>Paiements Mobile Money / carte</h3><p class="mu" style="font-size:12.5px;margin:4px 0 10px">Un joueur dit avoir payé mais son accès n'est pas actif ? Touche « Revérifier » : on relit le paiement chez Maketou et l'accès s'active tout seul s'il est payé. Sinon « Activer » le fait à la main.</p><div id="ckMk"></div></div>
+  <div class="card"><h3>Demandes en attente</h3><div id="ckRq"></div></div>
+  <div class="card"><h3>Abonnés qui expirent sous 3 jours</h3><div id="ckSoon"></div></div>
+ </section>
+ <section class="view" id="v-mail">
+  <div class="card"><p class="mu" id="mlCnt" style="font-size:13px;margin-bottom:10px">Chargement…</p><div class="mlf">
+   <label>Envoyer à<select id="mlT"><option value="fr">Pays francophones (message en français)</option><option value="other">Autres pays</option><option value="all">Tout le monde</option><option value="members">Abonnés actifs</option><option value="free">Sans abonnement</option></select></label>
+   <label>Objet<input id="mlS" maxlength="120" placeholder="Ex. : 12 scores exacts validés hier ✅"></label>
+   <label>Message (la 1re ligne devient le grand titre doré)<textarea id="mlB" rows="7">Bonjour {prenom},
+
+Nos pronostics du jour sont en ligne : scores exacts, grosses cotes et signaux casino.
+
+À tout de suite sur OVOFA</textarea></label>
+   <p class="mu" style="font-size:12px">Écris <b>{prenom}</b> : il est remplacé par le pseudo du joueur.</p>
+   <label>Texte du bouton doré<input id="mlBt" maxlength="40" value="Voir les pronostics"></label>
+   <label>Lien du bouton<input id="mlL" value="https://ovofa.com/"></label>
+   <label>Envoyer le test à (ta vraie adresse)<input id="mlTo" type="email" placeholder="ton@email.com"></label>
+   <button class="btn" id="mlTest" style="background:#0c2219;border:1.5px solid #22a35a;color:#5fe3a8">1. M'envoyer un test</button>
+   <button class="btn" id="mlGo" style="background:#24101a;border:1.5px solid #c0264a;color:#ff8fb0">2. 🚀 Envoyer à tous</button>
+   <div class="prg" id="mlP"></div></div></div>
+  <div class="card"><h3>Réglages Brevo (une seule fois)</h3><p class="mu" style="font-size:12.5px;margin:4px 0 10px">La clé API Brevo reste enregistrée côté serveur, jamais dans le site. Brevo gratuit : 300 e-mails par jour.</p><div class="mlf">
+   <label>Clé API Brevo <span id="mkK" class="mu"></span><input id="mlK" type="password" autocomplete="off" placeholder="xkeysib-…"></label>
+   <label>Adresse d'envoi (validée dans Brevo)<input id="mlF" type="email" placeholder="contact@ovofa.com"></label>
+   <label>Nom affiché<input id="mlN" value="OVOFA"></label>
+   <button class="btn" id="mlSave">Enregistrer</button></div></div>
+ </section>
  <section class="view" id="v-members">
   <div class="chips" id="mChips"></div>
-  <div style="display:flex;gap:10px;margin-bottom:12px"><input class="search" id="q" placeholder="Rechercher un nom, un e-mail ou un pays"></div>
-  <div class="card tbl"><table><thead><tr><th></th><th>Membre</th><th>Pays</th><th>Statut</th><th>Inscription</th><th>Fin d'abonnement</th><th></th></tr></thead><tbody id="mBody"></tbody></table></div>
+  <div style="display:flex;gap:10px;margin-bottom:12px"><input class="search" id="q" placeholder="Rechercher ID, nom, e-mail ou pays"></div>
+  <div class="mlst" id="mBody"></div>
  </section>
 
  <section class="view" id="v-pays">
@@ -248,7 +359,7 @@ body.locked .app{visibility:hidden}
 
  <section class="view" id="v-msgs">
   <div class="grid2">
-   <div class="card"><div class="chips" id="msF" style="margin-bottom:8px"></div><input class="search" id="mq" placeholder="Rechercher un membre ou un message" style="max-width:none;margin-bottom:10px"><div class="inb" id="inbox"></div></div>
+   <div class="card"><div class="chips" id="msF" style="margin-bottom:8px"></div><input class="search" id="mq" placeholder="Rechercher ID, membre ou message" style="max-width:none;margin-bottom:10px"><div class="inb" id="inbox"></div></div>
    <div class="card" id="reader"><h3>Conversation</h3><p class="mu">Choisis une conversation.</p></div>
   </div>
  </section>
@@ -283,7 +394,7 @@ body.locked .app{visibility:hidden}
   <div class="card"><h3>Envoyer une notification</h3><p class="mu" style="font-size:12.5px;margin:4px 0 10px">Les alertes automatiques partent seules : scores exacts validés et grosses cotes à l'instant, pronostics du jour, loterie, casino, trading. Abonnés : 3 par jour au plus. Sans abonnement : 10 par jour au plus.</p>
    <label class="pgf"><span>Titre</span><input id="ntT" maxlength="80" placeholder="ex. Cote 3.50 validée ✓"></label>
    <label class="pgf" style="margin-top:8px"><span>Message</span><textarea id="ntB" maxlength="220" rows="3" placeholder="ex. Encore un pronostic gagné aujourd'hui. Viens voir les signaux du soir."></textarea></label>
-   <label class="pgf" style="margin-top:8px"><span>Destinataires</span><select id="ntG"><option value="all">Tout le monde</option><option value="free">Sans abonnement</option><option value="members">Abonnés</option></select></label>
+   <label class="pgf" style="margin-top:8px"><span>Destinataires</span><select id="ntG"><option value="all">Tout le monde</option><option value="fr">Joueurs en français</option><option value="other">Autres langues</option><option value="free">Sans abonnement</option><option value="members">Abonnés</option></select></label>
    <button class="btn" id="ntS" style="margin-top:10px;width:100%">Envoyer</button></div>
   <div class="card"><h3>Messages de la cloche 🔔</h3><p class="mu" style="font-size:12.5px;margin:4px 0 10px">Ces messages restent dans la cloche du site. Les membres et visiteurs voient un chiffre tant qu'ils ne les ont pas lus.</p>
    <label class="pgf"><span>Titre</span><input id="snT" maxlength="80" placeholder="ex. Nouveau : le basket est arrivé 🏀"></label>
@@ -308,6 +419,7 @@ body.locked .app{visibility:hidden}
  </section>
 </main>
 </div>
+<div class="ov" id="ov"><div class="ovs" id="ovs"></div></div>
 <div class="toast" id="toast"></div>
 <script>
 {
@@ -333,9 +445,9 @@ const tag=m=>`<span class="tag ${STAT[m.s][1]}">${STAT[m.s][0]}</span>`;
 const mRow=m=>`<div class="row">${avatar(m,"sm")}<div class="nm"><b>${m.on?'<i class="on-dot"></i>':""}${esc(m.n)}</b><small>${esc(m.cn)} · ${ago(m.j)}</small></div>${tag(m)}</div>`;
 const sel=async(t,full,lite)=>{let r=await SB.from(t).select(full).order("created_at",{ascending:false}).limit(10000);if(r.error&&lite){r=await SB.from(t).select(lite).order("created_at",{ascending:false}).limit(10000);hasNew=false}return r};
 async function load(){
- const r=await sel("profiles","id,email,pseudo,country,premium_until,created_at,last_seen,avatar_url,plan","id,email,pseudo,country,premium_until,created_at,last_seen");
+ const r=await sel("profiles","id,email,pseudo,country,premium_until,created_at,last_seen,avatar_url,plan,pub_id,lang","id,email,pseudo,country,premium_until,created_at,last_seen");
  if(r.error){toast("Erreur de chargement des membres");return}
- const t=Date.now();M=r.data.filter(x=>x.id!==ME).map(x=>{const e=x.premium_until?Date.parse(x.premium_until):0;return {id:x.id,n:x.pseudo||(x.email||"").split("@")[0],e:x.email||"",c:x.country||"",cn:CN(x.country),s:e>t?(x.plan==="elite"?"elite":"paid"):e?"exp":"free",j:Date.parse(x.created_at),x:e,on:t-Date.parse(x.last_seen)<3e4,ph:x.avatar_url||""}});
+ const t=Date.now();M=r.data.map(x=>{const e=x.premium_until?Date.parse(x.premium_until):0;return {id:x.id,n:x.pseudo||(x.email||"").split("@")[0],e:x.email||"",c:x.country||"",cn:CN(x.country),s:e>t?(x.plan==="elite"?"elite":"paid"):e?"exp":"free",j:Date.parse(x.created_at),x:e,on:t-Date.parse(x.last_seen)<3e4,ph:x.avatar_url||"",pid:x.pub_id||"",lg:x.lang||"",pl:x.plan||""}});
  const r2=await sel("payments","user_id,email,amount,currency,method,plan,created_at","user_id,email,amount,currency,method,created_at");
  P=(r2.data||[]).map(p=>({u:p.user_id,e:p.email,a:+p.amount,cur:p.currency,m:p.method||"Autre",pl:p.plan||"essentiel",t:Date.parse(p.created_at)}));
  const r3=await SB.from("pay_requests").select("*").eq("status","pending").order("created_at",{ascending:false}).limit(500);RQ=r3.data||[];
@@ -343,7 +455,7 @@ async function load(){
  renderAll()}
 async function loadTraf(){const r=await SB.rpc("admin_traffic",{p_days:60});TR=r.data||[];const l=await SB.rpc("admin_live");LV.v=(l.data&&l.data[0]&&+l.data[0].visitors)||0}
 async function loadMsgs(){const {data}=await SB.from("messages").select("id,user_id,from_admin,body,read,created_at").order("created_at").limit(10000);MS=(data||[]).map(x=>({id:x.id,u:x.user_id,ad:x.from_admin,b:x.body,r:x.read,t:Date.parse(x.created_at)}))}
-const renderAll=()=>{dash();members();pays();vault();msgs();traf();$("#upd").textContent="Mis à jour à "+new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})};
+const renderAll=()=>{dash();members();pays();vault();msgs();traf();homeDraw();ctry();chk();$("#upd").textContent="Mis à jour à "+new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})};
 let per="today",pf="",pt="";
 const PER=[["today","Aujourd'hui"],["yest","Hier"],["7","7 jours"],["30","30 jours"],["all","Depuis le lancement"],["custom","Choisir les dates"]];
 const rng=()=>{const d0=new Date();d0.setHours(0,0,0,0);const t=d0.getTime();
@@ -397,15 +509,81 @@ function dash(){
  const mx=Math.max(1,...days.map(d=>d.v));$("#bars").innerHTML=days.map(d=>`<div style="height:${d.v/mx*100}%" title="${usd2(d.v)}"><span>${d.l}</span></div>`).join("");
 }
 let mf="all";
-const MF=[["all","Tous",()=>1],["on","En ligne",m=>m.on],["onp","Abonnés en ligne",m=>m.on&&isPrem(m)],["onf","Gratuits en ligne",m=>m.on&&!isPrem(m)],["prem","Abonnés",isPrem],["elite","Élite",m=>m.s==="elite"],["free","Gratuits",m=>m.s==="free"],["exp","Expirés",m=>m.s==="exp"]];
+const FRC=new Set("CI SN ML BF NE TG BJ GN CM GA CG CD TD CF FR BE CH LU MC MG KM DJ RW BI HT MA DZ TN MR CA".split(" "));
+const isFr=m=>m.lg?m.lg==="fr":FRC.has(String(m.c||"").toUpperCase());
+const d0f=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()};
+const MF=[["all","Tous",()=>1],["today","Inscrits aujourd'hui",m=>m.j>=d0f()],["yest","Inscrits hier",m=>m.j>=d0f()-D&&m.j<d0f()],["on","En ligne",m=>m.on],["prem","Abonnés",isPrem],["elite","Élite",m=>m.s==="elite"],["ess","Essentiel",m=>m.s==="paid"],["soon","Expirent sous 3 j",m=>isPrem(m)&&m.x-now<3*D],["exp","Expirés",m=>m.s==="exp"],["free","Gratuits",m=>m.s==="free"],["fr","Français",isFr],["other","Autres langues",m=>!isFr(m)]];
+const dleft=m=>isPrem(m)?Math.max(0,Math.ceil((m.x-now)/D)):0;
+const plTag=m=>m.s==="elite"?'<span class="tag t-elite">Élite</span>':m.s==="paid"?'<span class="tag t-paid">Essentiel</span>':m.s==="exp"?'<span class="tag t-ko">Expiré</span>':'<span class="tag t-free">Gratuit</span>';
 function members(){
  $("#mChips").innerHTML=MF.map(f=>`<button class="chip ${f[0]===mf?"on":""}" data-f="${f[0]}">${f[1]}<em>${M.filter(f[2]).length}</em></button>`).join("");
  $$("#mChips .chip").forEach(b=>b.onclick=()=>{mf=b.dataset.f;members()});
- const q=$("#q").value.trim().toLowerCase(),fn=MF.find(f=>f[0]===mf)[2];
- $("#mBody").innerHTML=M.filter(fn).filter(m=>!q||(m.n+m.e+m.cn).toLowerCase().includes(q)).map(m=>`<tr><td>${avatar(m,"sm")}</td><td><b>${m.on?'<i class="on-dot"></i>':""}${esc(m.n)}</b><br><small class="mu">${esc(m.e)}</small></td><td>${esc(m.cn)}</td><td>${tag(m)}</td><td>${fd(m.j)}</td><td>${m.x?fd(m.x):"—"}</td><td>${isPrem(m)?`<button class="btn s red" data-off="${m.id}">Suspendre</button>`:`<button class="btn s" data-act="${m.id}">Activer 30 jours</button>`}</td></tr>`).join("")||'<tr><td colspan="7" class="mu">Aucun membre dans cette catégorie.</td></tr>';
- bindAct();
- $$("[data-off]").forEach(b=>b.onclick=async()=>{const m=M.find(x=>x.id==b.dataset.off);if(!confirm("Suspendre l'abonnement de "+m.n+" ?"))return;const {error}=await SB.rpc("set_premium",{uid:m.id,until:null});if(error)return toast("Échec : "+error.message);toast("Abonnement suspendu");load()});
+ const q=$("#q").value.trim().toLowerCase(),fn=(MF.find(f=>f[0]===mf)||MF[0])[2];
+ $("#mBody").innerHTML=M.filter(fn).filter(m=>!q||(m.pid+" "+m.n+" "+m.e+" "+m.cn).toLowerCase().includes(q)).map(m=>{const d=dleft(m);return `<div class="mc">${avatar(m)}<div class="mi"><div class="l1"><b>${m.on?'<i class="on-dot"></i>':""}${esc(m.n)}</b>${plTag(m)}</div><small><span class="pid">${esc(m.pid||"—")}</span> · ${esc(m.e)}</small><small>${flag(m.c)} ${esc(m.cn)} · ${isFr(m)?"Français":"Autre langue"} · inscrit le ${fd(m.j)}</small>${isPrem(m)?`<small class="dl2 ${d<=3?"lo":""}">⏳ ${d} jour${d>1?"s":""} restant${d>1?"s":""} · fin le ${fd(m.x)}</small>`:m.x?`<small class="dl2 ko">Abonnement fini le ${fd(m.x)}</small>`:""}<div class="mact"><button class="btn s" data-ac2="${m.id}">${isPrem(m)?"Prolonger":"Activer"}</button>${isPrem(m)?`<button class="btn s red" data-off="${m.id}">Suspendre</button>`:""}<button class="btn s ghost" data-nt="${m.id}">Notif</button><button class="btn s ghost" data-ms="${m.id}">Message</button></div></div></div>`}).join("")||'<p class="mu">Aucun membre dans cette catégorie.</p>';
+ mBind();
 }
+function mBind(){
+ $$("[data-ac2]").forEach(b=>b.onclick=()=>actOpen(b.dataset.ac2));
+ $$("[data-off]").forEach(b=>b.onclick=async()=>{const m=M.find(x=>x.id==b.dataset.off);if(!confirm("Suspendre l'abonnement de "+m.n+" ?"))return;const {error}=await SB.rpc("set_premium",{uid:m.id,until:null});if(error)return toast("Échec : "+error.message);toast("Abonnement suspendu");load()});
+ $$("[data-nt]").forEach(b=>b.onclick=()=>ntOpen(b.dataset.nt));
+ $$("[data-ms]").forEach(b=>b.onclick=()=>{cur=b.dataset.ms;go("msgs");msgs()});
+}
+const ovC=()=>$("#ov").classList.remove("on");
+$("#ov").onclick=e=>{if(e.target.id==="ov")ovC()};
+function actOpen(id,plan,months){const m=M.find(x=>x.id===id);if(!m)return;
+ $("#ovs").innerHTML=`<h3>${isPrem(m)?"Prolonger":"Activer"} · ${esc(m.n)}</h3><p class="mu" style="font-size:12.5px">${esc(m.pid)} · ${esc(m.e)}<br>${isPrem(m)?"Actif jusqu'au "+fd(m.x)+" : la durée s'ajoute.":"Aucun abonnement actif."}</p>
+ <label>Formule<select id="oP"><option value="essentiel">Essentiel</option><option value="elite">Élite</option></select></label>
+ <label>Durée<select id="oD"><option value="1">1 mois</option><option value="2">2 mois</option><option value="3">3 mois</option><option value="6">6 mois</option><option value="12">12 mois</option><option value="0.25">7 jours (essai)</option></select></label>
+ <button class="btn" id="oGo">Valider</button><button class="btn ghost" id="oX">Annuler</button>`;
+ $("#oP").value=plan||(m.s==="elite"?"elite":"essentiel");if(months)$("#oD").value=String(months);
+ $("#oX").onclick=ovC;$("#ov").classList.add("on");
+ $("#oGo").onclick=async()=>{const mo=+$("#oD").value,base=Math.max(Date.now(),isPrem(m)?m.x:0),until=new Date(base+Math.round(mo*30)*D).toISOString();
+  const {error}=await SB.rpc("admin_set_sub",{uid:m.id,p_plan:$("#oP").value,until});if(error)return toast("Échec : "+error.message);ovC();toast("Abonnement activé : "+m.n);load()}}
+function ntOpen(id){const m=M.find(x=>x.id===id);if(!m)return;
+ $("#ovs").innerHTML=`<h3>Notification à ${esc(m.n)}</h3><p class="mu" style="font-size:12.5px">Elle arrive sur ses téléphones où les alertes sont activées.</p><label>Titre<input id="oT" maxlength="80"></label><label>Message<textarea id="oB" rows="3" maxlength="220"></textarea></label><button class="btn" id="oGo">Envoyer</button><button class="btn ghost" id="oX">Annuler</button>`;
+ $("#oX").onclick=ovC;$("#ov").classList.add("on");
+ $("#oGo").onclick=async()=>{const t=$("#oT").value.trim(),b=$("#oB").value.trim();if(!t||!b)return toast("Titre et message obligatoires");const r=await ntCall({a:"admin_send",title:t,body:b,target:"u:"+m.id}).catch(()=>({}));ovC();toast(r&&r.sent?"Notification envoyée ✓":"Ce joueur n'a pas activé les alertes")}}
+const CN2=(l,n,f,cls)=>`<button class="cn" data-mf2="${f}"><span>${l}</span><b class="${cls||(n?"":"z")}">${n}</b></button>`;
+function homeDraw(){
+ const t0=d0f(),c=f=>M.filter((MF.find(x=>x[0]===f)||MF[0])[2]).length,act=M.filter(isPrem),un=MS.filter(x=>!x.ad&&!x.r).length;
+ $("#tcnt").textContent=M.length+" inscrits (total)";
+ const vT=trSum(t0,Infinity,"visitors"),vY=trSum(t0-D,t0,"visitors");
+ $("#wTr").textContent=vT;$("#wCt").textContent=new Set(M.map(m=>m.c).filter(Boolean)).size;$("#wAb").textContent=act.length;
+ $("#mbM").textContent=M.length;$("#mbMsg").textContent=un||"";
+ const PT=P.filter(p=>p.t>=t0),PY=P.filter(p=>p.t>=t0-D&&p.t<t0),dd=(a,b)=>a===b?"=":a>b?`<span class="up">▲ +${Math.round((a-b)*100)/100}</span>`:`<span class="dn">▼ ${Math.round((a-b)*100)/100}</span>`;
+ const S2=(l,a,b,f)=>`<div class="s2"><small>${l}</small><b>${f?f(a):a}</b><em>Hier : ${f?f(b):b} · ${dd(a,b)}</em></div>`;
+ $("#st2").innerHTML=S2("🆕 Inscriptions aujourd'hui",c("today"),c("yest"))+S2("💳 Paiements aujourd'hui",PT.length,PY.length)+S2("💰 Argent encaissé",sumP(PT),sumP(PY),usd2)+S2("👀 Visiteurs aujourd'hui",vT,vY);
+ $("#cA").innerHTML=CN2("Inscriptions du jour",c("today"),"today")+CN2("Inscriptions d'hier",c("yest"),"yest")+CN2("Total des inscrits",M.length,"all")+CN2("En ligne maintenant",c("on"),"on")+CN2("Joueurs en français",c("fr"),"fr")+CN2("Autres langues",c("other"),"other")+CN2("Jamais abonnés",c("free"),"free")+CN2("Abonnés en ligne",M.filter(m=>m.on&&isPrem(m)).length,"prem");
+ $("#cB").innerHTML=CN2("Abonnés actifs",act.length,"prem")+CN2("Élite",c("elite"),"elite")+CN2("Essentiel",c("ess"),"ess")+CN2("Expirent sous 3 jours",c("soon"),"soon",c("soon")?"r":"z")+CN2("Abonnements expirés",c("exp"),"exp")+CN2("Abonnés français",act.filter(isFr).length,"prem");
+ $("#totA").textContent="Revenu mensuel des abonnés : "+usd2(act.reduce((n,m)=>n+(m.s==="elite"?30:10),0));
+ const P7=P.filter(p=>p.t>=t0-6*D),CC=(l,n,cls)=>`<button class="cn" data-go="pays"><span>${l}</span><b class="${cls||(n?"":"z")}">${n}</b></button>`;
+ $("#cC").innerHTML=CC("Paiements du jour",PT.length)+CC("Paiements d'hier",PY.length)+CC("Paiements 7 jours",P7.length)+CC("Tous les paiements",P.length)+CC("Mobile Money / carte",P.filter(p=>/Maketou|Mobile|Carte/i.test(p.m)).length)+CC("Crypto",P.filter(p=>/rypto/i.test(p.m)).length)+CC("Payeurs différents",new Set(P.map(p=>p.u)).size)+CC("Demandes en attente",RQ.length,RQ.length?"r":"z");
+ $("#totC").textContent="Total encaissé : "+usd2(sumP(P));
+ const nC=new Set(MS.map(x=>x.u)).size,DD=(l,n,v,cls)=>`<button class="cn" data-go="${v}"><span>${l}</span><b class="${cls||(n?"":"z")}">${n}</b></button>`;
+ $("#cD").innerHTML=DD("Visiteurs aujourd'hui",vT,"traf")+DD("Visiteurs hier",vY,"traf")+DD("Visiteurs 7 jours",trSum(t0-6*D,Infinity,"visitors"),"traf")+DD("Visiteurs 30 jours",trSum(t0-29*D,Infinity,"visitors"),"traf")+DD("Messages non lus",un,"msgs",un?"r":"z")+DD("Conversations",nC,"msgs");
+ $("#vbN").textContent=CHK.n;$("#vbR").textContent=RQ.length;$("#mbChk").textContent=(CHK.n+RQ.length)||"";
+ bindHome()}
+function bindHome(){$$("[data-mf2]").forEach(b=>b.onclick=()=>{mf=b.dataset.mf2;$("#q").value="";go("members");members()});$$("#home [data-go],#cC [data-go],#cD [data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go))}
+function ctry(){const C={};M.forEach(m=>{const k=m.c||"";const o=C[k]=C[k]||{n:0,a:0,u:new Set(),t:0};o.n++;if(isPrem(m))o.a++});P.forEach(p=>{const m=M.find(x=>x.id===p.u);const k=m?m.c||"":"";const o=C[k]=C[k]||{n:0,a:0,u:new Set(),t:0};o.u.add(p.u);o.t+=toUsd(p)});
+ $("#ctBody").innerHTML=Object.entries(C).sort((x,y)=>y[1].t-x[1].t||y[1].n-x[1].n).map(([c,o],i)=>`<tr><td>${i+1}</td><td>${flag(c)} <b>${esc(CN(c))}</b></td><td>${o.n}</td><td>${o.a}</td><td>${o.u.size}</td><td><b>${usd2(o.t)}</b></td></tr>`).join("")||'<tr><td colspan="6" class="mu">Pas encore de données.</td></tr>'}
+let CHK={n:0,o:[]};
+async function chkLoad(){const r=await mkInv({a:"admin_mk_orders"});const O=(r&&r.orders)||[];CHK.o=O.filter(o=>o.status!=="completed"&&Date.now()-Date.parse(o.created_at)<7*D);CHK.n=CHK.o.length;chk();homeDraw()}
+function chk(){if(!$("#ckMk"))return;
+ $("#ckMk").innerHTML=CHK.o.map(o=>{const m=M.find(x=>x.id===o.user_id)||{n:"?",e:"",pid:""};return `<div class="row"><div class="nm"><b>${esc(m.n)} <span class="pid">${esc(m.pid)}</span></b><small>${esc(m.e)} · ${o.plan==="elite"?"Élite":"Essentiel"} ${o.months} mois · ${(+o.amount_local).toLocaleString("fr-FR")} ${o.currency==="XOF"?"FCFA":o.currency} · ${fdt(Date.parse(o.created_at))} · ${o.status==="abandoned"?"abandonné":"en attente"}</small></div><div class="mact"><button class="btn s ghost" data-sy="${o.id}">Revérifier</button><button class="btn s" data-ao="${o.user_id}|${o.plan}|${o.months}">Activer</button></div></div>`}).join("")||'<p class="mu">Aucun paiement en attente sur 7 jours. Tout est en ordre ✓</p>';
+ $("#ckRq").innerHTML=RQ.length?RQ.map(q=>`<div class="row"><div class="nm"><b>${esc(q.email||"")}</b><small>${esc(q.method||"")} · ${fdt(Date.parse(q.created_at))}</small></div><button class="btn s" data-go="pays">Ouvrir</button></div>`).join(""):'<p class="mu">Aucune demande en attente.</p>';
+ const so=M.filter(m=>isPrem(m)&&m.x-now<3*D).sort((a,b)=>a.x-b.x);
+ $("#ckSoon").innerHTML=so.map(m=>`<div class="row"><div class="nm"><b>${esc(m.n)} <span class="pid">${esc(m.pid)}</span></b><small>${esc(m.e)} · fin le ${fd(m.x)}</small></div><div class="mact"><button class="btn s ghost" data-nt="${m.id}">Notif</button><button class="btn s" data-ac2="${m.id}">Prolonger</button></div></div>`).join("")||'<p class="mu">Aucun abonnement ne se termine bientôt.</p>';
+ $$("[data-sy]").forEach(b=>b.onclick=async()=>{b.disabled=true;b.textContent="…";const r=await mkInv({a:"admin_mk_sync",id:+b.dataset.sy});toast("Maketou : "+((r&&r.status)||"sans réponse")+(r&&r.settle==="paid"?" · accès activé ✓":""));await load();chkLoad()});
+ $$("[data-ao]").forEach(b=>b.onclick=()=>{const [u,p,mo]=b.dataset.ao.split("|");actOpen(u,p,+mo)});
+ $$("#ckRq [data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));mBind()}
+const mlInv=b=>SB.functions.invoke("mail",{body:b}).then(r=>r.data||{error:(r.error&&r.error.message)||"Erreur"});
+async function mlLoad(){const c=await mlInv({a:"cfg_get"});$("#mkK").textContent=c.key?"(enregistrée "+c.end+")":"(pas encore enregistrée)";if(c.from)$("#mlF").value=c.from;if(c.name)$("#mlN").value=c.name;
+ const n=await mlInv({a:"count"});$("#mlCnt").textContent=n.error?n.error:`Pays francophones : ${n.fr} joueur(s) · Autres pays : ${n.other} joueur(s)`}
+const mlBody=()=>({subject:$("#mlS").value.trim(),body:$("#mlB").value,btn:$("#mlBt").value.trim(),link:$("#mlL").value.trim()});
+$("#mlSave").onclick=async()=>{const r=await mlInv({a:"cfg_set",key:$("#mlK").value.trim(),from:$("#mlF").value.trim(),name:$("#mlN").value.trim()});$("#mlK").value="";toast(r.ok?"Réglages enregistrés ✓":"Erreur : "+r.error);mlLoad()};
+$("#mlTest").onclick=async()=>{const to=$("#mlTo").value.trim();if(!to)return toast("Écris ton adresse pour le test");const r=await mlInv({a:"test",to,...mlBody()});toast(r.sent?"Test envoyé à "+to+" ✓":"Erreur : "+r.error)};
+$("#mlGo").onclick=async()=>{const T=$("#mlT");if(!confirm("Envoyer cet e-mail à : "+T.options[T.selectedIndex].text+" ?"))return;const P2=$("#mlP");P2.style.display="block";let off=0,sent=0;
+ while(off!==null){P2.textContent="Envoi en cours… "+sent+" envoyé(s)";const r=await mlInv({a:"send",target:T.value,offset:off,...mlBody()});if(r.error){P2.textContent="Arrêté : "+r.error+" ("+sent+" envoyé(s))";return}sent+=r.sent;off=r.next;P2.textContent=(off===null?"✅ Terminé — ":"Envoi en cours… ")+sent+" / "+r.total+" envoyé(s)"}};
 function bindAct(){$$("[data-act]").forEach(b=>b.onclick=async()=>{const m=M.find(x=>x.id==b.dataset.act);const base=Math.max(Date.now(),m.x||0);const {error}=await SB.rpc("set_premium",{uid:m.id,until:new Date(base+30*D).toISOString()});if(error)return toast("Échec : "+error.message);toast("Abonnement activé pour 30 jours : "+m.n);load()})}
 $("#q").oninput=members;
 const addPay=(e,a,c,m,months,plan)=>SB.rpc("admin_add_payment",{p_email:e,p_amount:a,p_currency:c,p_method:m,p_days:months*30+(months===12?5:0),p_plan:plan});
@@ -441,8 +619,8 @@ function msgs(){
  const nU=L.filter(c=>c.un).length;$("#bdMsg").textContent=L.reduce((n,c)=>n+c.un,0)||"";
  $("#msF").innerHTML=[["all","Toutes",L.length],["un","Non lues",nU],["rd","Lues",L.length-nU]].map(x=>`<button class="chip ${x[0]===msf?"on":""}" data-mf="${x[0]}">${x[1]}<em>${x[2]}</em></button>`).join("");
  $$("[data-mf]").forEach(b=>b.onclick=()=>{msf=b.dataset.mf;msgs()});
- const q=$("#mq").value.trim().toLowerCase(),F=L.filter(c=>!q||(c.m.n+c.m.e+c.a.map(x=>x.b).join(" ")).toLowerCase().includes(q));
- const card=c=>`<div class="cv ${c.un?"new":"rd"} ${c.u===cur?"sel":""}" data-m="${c.u}">${avatar(c.m)}<div class="nm"><b>${esc(c.m.n)}</b><p>${c.last.ad?"Vous : ":""}${esc(c.last.b)}</p></div><div class="rt"><small>${ago(c.last.t)}</small>${c.un?`<span class="cnt">${c.un}</span>`:'<small>✓ lu</small>'}</div></div>`;
+ const q=$("#mq").value.trim().toLowerCase(),F=L.filter(c=>!q||((c.m.pid||"")+" "+c.m.n+c.m.e+c.a.map(x=>x.b).join(" ")).toLowerCase().includes(q));
+ const card=c=>`<div class="cv ${c.un?"new":"rd"} ${c.u===cur?"sel":""}" data-m="${c.u}">${avatar(c.m)}<div class="nm"><b>${esc(c.m.n)}</b><p>${c.last.ad?"Vous : ":""}${esc(c.last.b)}</p><small class="mu" style="font-size:11.5px"><span class="pid">${esc(c.m.pid||"")}</span> · ${esc(c.m.e)}</small></div><div class="rt"><small>${ago(c.last.t)}</small>${c.un?`<span class="cnt">${c.un}</span>`:'<small>✓ lu</small>'}</div></div>`;
  const A=F.filter(c=>c.un),B=F.filter(c=>!c.un);
  $("#inbox").innerHTML=((msf!=="rd"&&A.length?`<div class="sec n">● NON LUES · ${A.length}</div>`+A.map(card).join(""):"")+(msf!=="un"&&B.length?`<div class="sec r">DÉJÀ LUES · ${B.length}</div>`+B.map(card).join(""):""))||'<p class="mu">Aucune conversation pour le moment.</p>';
  $$("[data-m]").forEach(d=>d.onclick=()=>{cur=d.dataset.m;openThr();if(innerWidth<900)$("#reader").scrollIntoView({behavior:"smooth"})});
@@ -504,7 +682,7 @@ async function cpLoad(){const r=await SB.from("coupons").select("*").order("day"
  $$(".rb").forEach(b=>b.onclick=async()=>{const c=CP.find(x=>x.id==b.dataset.c),it=c.items[+b.dataset.k];it.s=it.s===b.dataset.s?"p":b.dataset.s;const s=stOf(c.items);const r=await SB.from("coupons").update({items:c.items,status:s}).eq("id",c.id);if(r.error)return toast("Échec");toast(s==="w"?"Coupon gagné ✓":s==="l"?"Coupon perdu":"Résultat enregistré");cpLoad()})}
 let GSD=7;async function gsLoad(){$("#gsP").innerHTML=[[1,"Aujourd'hui"],[7,"7 jours"],[30,"30 jours"]].map(([d,l])=>`<button class="chip ${d===GSD?"on":""}" data-gd="${d}">${l}</button>`).join("");$$("[data-gd]").forEach(b=>b.onclick=()=>{GSD=+b.dataset.gd;gsLoad()});
  const r=await SB.rpc("admin_game_stats",{p_days:GSD});$("#gsBody").innerHTML=(r.data||[]).map((g,i)=>`<tr><td>${i+1}</td><td><b>${esc(g.game)}</b></td><td>${g.opens}</td><td>${g.signals}</td><td>${g.players}</td></tr>`).join("")||`<tr><td colspan="5" class="mu">${r.error?"Lance d'abord la mise à jour SQL n°3":"Pas encore de données."}</td></tr>`}
-const TT={traf:"Visites",dash:"Tableau de bord",members:"Membres",pays:"Paiements",vault:"Mobile & carte",cof:"Coffre crypto",pub:"Réglages",res:"Résultats",jeux:"Jeux suivis",prog:"Programmer les jeux",ntf:"Notifications",msgs:"Messages"};
+const TT={ctry:"Pays",chk:"À vérifier",mail:"E-mail à tous",traf:"Fréquentation",dash:"OVOFA · Tableau admin",members:"Membres",pays:"Paiements",vault:"Mobile & carte",cof:"Coffre crypto",pub:"Réglages",res:"Résultats",jeux:"Jeux suivis",prog:"Mode vidéo",ntf:"Notifications",msgs:"Messages"};
 const CFN={usdt_trc20:"USDT TRC20",trx:"TRX",usdt_bep20:"USDT BEP20",usdc_bep20:"USDC BEP20",bnb:"BNB",usdt_erc20:"USDT ERC20",usdc_erc20:"USDC ERC20",eth:"ETH",usdt_pol:"USDT Polygon",usdc_pol:"USDC Polygon",pol:"POL"};
 const CFK={credit:"Paiement crédité",gas:"Essence envoyée",sweep:"Envoyé vers toi",sweep_err:"Erreur d'envoi",scan_err:"Vérification en erreur",reservoir_vide:"Réservoir vide : recharge-le"};
 const cfInv=b=>SB.functions.invoke("coffre",{body:b}).then(r=>r.data||{error:r.error&&r.error.message});
@@ -572,15 +750,15 @@ async function loadSn(){const {data}=await SB.from("site_notes").select("id,titl
  $("#snL").querySelectorAll("[data-sndel]").forEach(b=>b.onclick=async()=>{if(!confirm("Supprimer ce message de la cloche ?"))return;const r=await SB.from("site_notes").delete().eq("id",b.dataset.sndel);if(r.error)return toast("Erreur : "+r.error.message);toast("Message supprimé");loadSn()})}
 $("#snS").onclick=async()=>{const t=$("#snT").value.trim(),b=$("#snB").value.trim();if(!t)return toast("Le titre est obligatoire");const r=await SB.from("site_notes").insert({title:t,body:b});if(r.error)return toast("Erreur : "+r.error.message);$("#snT").value="";$("#snB").value="";toast("Publié dans la cloche ✓");loadSn()};
 document.querySelector('.nav[data-v="ntf"]').addEventListener("click",loadSn);
-const go=v=>{if(!TT[v])v="dash";$$(".nav").forEach(b=>b.classList.toggle("on",b.dataset.v===v));$$(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));$("#ttl").textContent=TT[v];st.s("v",v);scrollTo(0,0)};
+const go=v=>{if(!TT[v])v="dash";document.body.classList.toggle("sub",v!=="dash");if(v==="mail")mlLoad();if(v==="chk")chkLoad();if(v==="prog"&&typeof loadProg==="function")loadProg();if(v==="ntf"&&typeof loadNtf==="function")loadNtf();$$(".nav").forEach(b=>b.classList.toggle("on",b.dataset.v===v));$$(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));$("#ttl").textContent=TT[v];st.s("v",v);scrollTo(0,0)};
 $$(".nav").forEach(b=>b.onclick=()=>go(b.dataset.v));
-$$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+$$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));$("#bk").onclick=()=>go("dash");$("#rf2").onclick=()=>refresh($("#rf2"));
 const refresh=async btn=>{now=Date.now();btn&&btn.classList.add("spin");await Promise.all([loadTraf(),loadMsgs()]);await load();if(btn){btn.classList.remove("spin");toast("Chiffres actualisés")}};
 $("#rf").onclick=()=>refresh($("#rf"));
 const start=async()=>{const {data:{session}}=await SB.auth.getSession();if(!session){$("#login").style.display="flex";return}
  const {data:ad}=await SB.from("admins").select("id").eq("id",session.user.id).maybeSingle();
  ME=session.user.id;if(!ad){$("#lgErr").textContent="Ce compte n'a pas accès à l'administration";$("#login").style.display="flex";return}
- document.body.classList.remove("locked");$("#login").style.display="none";go("dash");cpReset();cpLoad();gsLoad();cfLoad();mkInv({a:"admin_mk"}).then(mkShow);mkOrd();await refresh();setInterval(()=>refresh(),8000)};
+ document.body.classList.remove("locked");$("#login").style.display="none";go("dash");cpReset();cpLoad();gsLoad();cfLoad();mkInv({a:"admin_mk"}).then(mkShow);mkOrd();await refresh();chkLoad();setInterval(()=>refresh(),8000)};
 $("#lgF").onsubmit=async e=>{e.preventDefault();$("#lgErr").textContent="";const {error}=await SB.auth.signInWithPassword({email:$("#lgE").value.trim().toLowerCase(),password:$("#lgP").value});if(error){$("#lgErr").textContent="E-mail ou mot de passe incorrect";return}start()};
 start();
 }

@@ -224,7 +224,7 @@ Deno.serve(async (req) => {
       const t = String(b.title ?? "").slice(0, 80), x = String(b.body ?? "").slice(0, 220);
       if (!t || !x) return out({ error: "texte" }, 400);
       const msg: Msg = {}; LANGS.forEach((l) => msg[l] = [t, x]);
-      const tg = b.target === "free" ? (s: Sub) => !s.member : b.target === "members" ? (s: Sub) => !!s.member : () => true;
+      const T = String(b.target ?? "all"), tg = T === "free" ? (s: Sub) => !s.member : T === "members" ? (s: Sub) => !!s.member : T === "fr" ? (s: Sub) => (s.lang || "fr") === "fr" : T === "other" ? (s: Sub) => (s.lang || "fr") !== "fr" : T.startsWith("u:") ? (s: Sub) => s.user_id === T.slice(2) : () => true;
       return out({ sent: await send("admin", msg, String(b.url ?? "/"), tg) });
     }
     if (b.a === "test") {

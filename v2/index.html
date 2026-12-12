@@ -1129,10 +1129,10 @@ $("#suV").onclick=async()=>{if(suBusy)return;const c=$("#suC").value,B=$("#suV")
  busy(B,false,"Valider");done(data.session)};
 const loadMe=async s=>{if(!SB)return;if(!s){const r=await SB.auth.getSession();s=r.data.session}if(!s)s=await KEEP.restore();
  if(!s){localStorage.removeItem("tz_user");member=false;st.s("member",false);render();return}
- let {data:p,error:pe}=await SB.from("profiles").select("pseudo,email,premium_until,created_at,plan,avatar_url,pub_id").eq("id",s.user.id).maybeSingle();
+ let {data:p,error:pe}=await SB.from("profiles").select("pseudo,email,premium_until,created_at,plan,avatar_url,pub_id,lang").eq("id",s.user.id).maybeSingle();
  if(pe){const r2=await SB.from("profiles").select("pseudo,email,premium_until,created_at").eq("id",s.user.id).maybeSingle();p=r2.data}
  const ad=await SB.from("admins").select("id").eq("id",s.user.id).maybeSingle();isAdm=!!ad.data;if(isAdm)loadProgA();$("#admBtn").style.display=isAdm?"":"none";
- PHOTO=(p&&p.avatar_url)||"";if(PHOTO)st.s("photo",PHOTO);
+ PHOTO=(p&&p.avatar_url)||"";try{const lg=(document.documentElement.lang||"fr").slice(0,2);if(p&&p.lang!==lg)SB.from("profiles").update({lang:lg}).eq("id",s.user.id).then(()=>{})}catch(e){}if(PHOTO)st.s("photo",PHOTO);
  const u={n:(p&&p.pseudo)||(s.user.user_metadata||{}).pseudo||s.user.email.split("@")[0],e:s.user.email,at:p?Date.parse(p.created_at):Date.now()};
  st.s("user",u);member=isAdm||!!(p&&p.premium_until&&Date.parse(p.premium_until)>Date.now());PLANK=(p&&p.plan)==="elite"||(isAdm&&!(p&&p.plan))?"elite":"essentiel";CFG.cool=PLANK==="elite"?5:30;PUNTIL=p&&p.premium_until?Date.parse(p.premium_until):0;st.s("pid",(p&&p.pub_id)||"");
  if(p&&p.premium_until)st.s("until",Date.parse(p.premium_until));st.s("member",member);render();loadCoupons();if(member&&!isAdm&&p&&p.premium_until){const k=st.g("seenU",null);if(k!==p.premium_until){if((k!==null||st.g("mkpend",0))&&Date.now()-WINAT>15000)winShow(p.plan,mkUntil(p));st.s("seenU",p.premium_until)}}
