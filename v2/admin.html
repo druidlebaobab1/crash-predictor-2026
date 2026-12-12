@@ -288,17 +288,12 @@ main{padding:14px 12px 40px!important;max-width:980px;margin:0 auto;width:100%}
   <div class="card"><p class="mu" id="mlCnt" style="font-size:13px;margin-bottom:10px">Chargement…</p><div class="mlf">
    <label>Envoyer à<select id="mlT"><option value="fr">Pays francophones (message en français)</option><option value="other">Autres pays</option><option value="all">Tout le monde</option><option value="members">Abonnés actifs</option><option value="free">Sans abonnement</option></select></label>
    <label>Objet<input id="mlS" maxlength="120" placeholder="Ex. : 12 scores exacts validés hier ✅"></label>
-   <label>Message (la 1re ligne devient le grand titre doré)<textarea id="mlB" rows="7">Bonjour {prenom},
-
-Nos pronostics du jour sont en ligne : scores exacts, grosses cotes et signaux casino.
-
-À tout de suite sur OVOFA</textarea></label>
-   <p class="mu" style="font-size:12px">Écris <b>{prenom}</b> : il est remplacé par le pseudo du joueur.</p>
+   <label>Grand titre doré<input id="mlH" maxlength="90" placeholder="Ex. : Les pronostics du jour sont en ligne"></label>
+   <label>Message<textarea id="mlB" rows="6" placeholder="Écris ton message ici."></textarea></label>
+   <p class="mu" style="font-size:12px">Chaque e-mail commence tout seul par « Bonjour » et le pseudo du joueur : tu n'as pas à l'écrire.</p>
    <label>Texte du bouton doré<input id="mlBt" maxlength="40" value="Voir les pronostics"></label>
    <label>Lien du bouton<input id="mlL" value="https://ovofa.com/"></label>
-   <label>Envoyer le test à (ta vraie adresse)<input id="mlTo" type="email" placeholder="ton@email.com"></label>
-   <button class="btn" id="mlTest" style="background:#0c2219;border:1.5px solid #22a35a;color:#5fe3a8">1. M'envoyer un test</button>
-   <button class="btn" id="mlGo" style="background:#24101a;border:1.5px solid #c0264a;color:#ff8fb0">2. 🚀 Envoyer à tous</button>
+   <button class="btn" id="mlGo" style="background:#c9a84c;border:0;color:#16130a;font-weight:800">🚀 Envoyer l'e-mail</button>
    <div class="prg" id="mlP"></div></div></div>
   <div class="card"><h3>Réglages Brevo (une seule fois)</h3><p class="mu" style="font-size:12.5px;margin:4px 0 10px">La clé Brevo reste enregistrée côté serveur, jamais dans le site. Brevo gratuit : 300 e-mails par jour.</p><div class="mlf">
    <label>Clé SMTP Brevo <span id="mkK" class="mu"></span><input id="mlK" type="password" autocomplete="off" placeholder="xsmtpsib-…"></label>
@@ -578,12 +573,13 @@ function chk(){if(!$("#ckMk"))return;
  $$("#ckRq [data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));mBind()}
 const mlInv=b=>SB.functions.invoke("mail",{body:b}).then(async r=>{if(r.data)return r.data;let m=(r.error&&r.error.message)||"Erreur";try{const j=await r.error.context.json();if(j&&j.error)m=j.error}catch(e){}return{error:m}});
 async function mlLoad(){const c=await mlInv({a:"cfg_get"});$("#mkK").textContent=c.key?"(enregistrée "+c.end+")":"(pas encore enregistrée)";if(c.from)$("#mlF").value=c.from;if(c.name)$("#mlN").value=c.name;
- const n=await mlInv({a:"count"});$("#mlCnt").textContent=n.error?n.error:`Pays francophones : ${n.fr} joueur(s) · Autres pays : ${n.other} joueur(s)`}
-const mlBody=()=>({subject:$("#mlS").value.trim(),body:$("#mlB").value,btn:$("#mlBt").value.trim(),link:$("#mlL").value.trim()});
+ const n=await mlInv({a:"count"});MLN=n;$("#mlCnt").textContent=n.error?n.error:`Pays francophones : ${n.fr} joueur(s) · Autres pays : ${n.other} joueur(s)`}
+let MLN={};
+const mlBody=()=>({subject:$("#mlS").value.trim(),title:$("#mlH").value.trim(),body:$("#mlB").value,btn:$("#mlBt").value.trim(),link:$("#mlL").value.trim()});
 $("#mlSave").onclick=async()=>{const r=await mlInv({a:"cfg_set",key:$("#mlK").value.trim(),from:$("#mlF").value.trim(),name:$("#mlN").value.trim()});$("#mlK").value="";toast(r.ok?"Réglages enregistrés ✓":"Erreur : "+r.error);mlLoad()};
-$("#mlTest").onclick=async()=>{const to=$("#mlTo").value.trim();if(!to)return toast("Écris ton adresse pour le test");const r=await mlInv({a:"test",to,...mlBody()});toast(r.sent?"Test envoyé à "+to+" ✓":"Erreur : "+r.error)};
-$("#mlGo").onclick=async()=>{const T=$("#mlT");if(!confirm("Envoyer cet e-mail à : "+T.options[T.selectedIndex].text+" ?"))return;const P2=$("#mlP");P2.style.display="block";let off=0,sent=0;
- while(off!==null){P2.textContent="Envoi en cours… "+sent+" envoyé(s)";const r=await mlInv({a:"send",target:T.value,offset:off,...mlBody()});if(r.error){P2.textContent="Arrêté : "+r.error+" ("+sent+" envoyé(s))";return}sent+=r.sent;off=r.next;P2.textContent=(off===null?"✅ Terminé — ":"Envoi en cours… ")+sent+" / "+r.total+" envoyé(s)"}};
+$("#mlGo").onclick=async()=>{const T=$("#mlT"),B=mlBody();if(!B.subject)return toast("Écris l'objet de l'e-mail");if(!B.body.trim())return toast("Écris ton message");const nb=MLN[T.value==="all"?"total":T.value];
+ if(!confirm("Envoyer « "+B.subject+" » à "+(nb!=null?nb+" joueur(s) — ":"")+T.options[T.selectedIndex].text+" ?"))return;const P2=$("#mlP"),G=$("#mlGo");G.disabled=true;P2.style.display="block";let off=0,sent=0,fail=0;
+ while(off!==null){P2.textContent="Envoi en cours… "+sent+" envoyé(s)";const r=await mlInv({a:"send",target:T.value,offset:off,...B});if(r.error){P2.textContent="Arrêté : "+r.error+" ("+sent+" envoyé(s))";G.disabled=false;return}sent+=r.sent;fail+=r.failed||0;off=r.next;P2.textContent=(off===null?"✅ Terminé — ":"Envoi en cours… ")+sent+" / "+r.total+" envoyé(s)"+(fail?" · "+fail+" adresse(s) refusée(s)":"")}G.disabled=false};
 function bindAct(){$$("[data-act]").forEach(b=>b.onclick=async()=>{const m=M.find(x=>x.id==b.dataset.act);const base=Math.max(Date.now(),m.x||0);const {error}=await SB.rpc("set_premium",{uid:m.id,until:new Date(base+30*D).toISOString()});if(error)return toast("Échec : "+error.message);toast("Abonnement activé pour 30 jours : "+m.n);load()})}
 $("#q").oninput=members;
 const addPay=(e,a,c,m,months,plan)=>SB.rpc("admin_add_payment",{p_email:e,p_amount:a,p_currency:c,p_method:m,p_days:months*30+(months===12?5:0),p_plan:plan});
