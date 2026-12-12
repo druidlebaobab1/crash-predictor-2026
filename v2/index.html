@@ -979,7 +979,7 @@ const loadMe=async s=>{if(!SB)return;if(!s){const r=await SB.auth.getSession();s
  if(!s){localStorage.removeItem("tz_user");member=false;st.s("member",false);render();return}
  let {data:p,error:pe}=await SB.from("profiles").select("pseudo,email,premium_until,created_at,plan,avatar_url").eq("id",s.user.id).maybeSingle();
  if(pe){const r2=await SB.from("profiles").select("pseudo,email,premium_until,created_at").eq("id",s.user.id).maybeSingle();p=r2.data}
- const ad=await SB.from("admins").select("id").eq("id",s.user.id).maybeSingle();isAdm=!!ad.data;$("#admBtn").style.display=isAdm?"block":"none";
+ const ad=await SB.from("admins").select("id").eq("id",s.user.id).maybeSingle();isAdm=!!ad.data;if(isAdm)loadProgA();$("#admBtn").style.display=isAdm?"block":"none";
  PHOTO=(p&&p.avatar_url)||"";if(PHOTO)st.s("photo",PHOTO);
  const u={n:(p&&p.pseudo)||(s.user.user_metadata||{}).pseudo||s.user.email.split("@")[0],e:s.user.email,at:p?Date.parse(p.created_at):Date.now()};
  st.s("user",u);member=isAdm||!!(p&&p.premium_until&&Date.parse(p.premium_until)>Date.now());PLANK=isAdm?"admin":(p&&p.plan)==="elite"?"elite":"essentiel";CFG.cool=isAdm?0:PLANK==="elite"?10:30;
@@ -1031,7 +1031,13 @@ function viz(p,an){
 function vizGo(p,an){const v=$("#stViz");v.innerHTML=viz(p,an);$("#stage").classList.toggle("vz",!!v.innerHTML);
  if(p.k==="road"){const ck=$("#ck"),L=[...v.querySelectorAll(".ln")],put=i=>{const r=i<0?v.querySelector(".sw"):L[i];ck.style.left=(r.offsetLeft+r.offsetWidth/2)+"px";if(i>=0){r.classList.add("pass");if(i===p.n-1)r.classList.add("stop")}};
   if(!an){for(let i=-1;i<p.n;i++)put(i)}else{put(-1);let i=0;const T=setInterval(()=>{if(!document.body.contains(ck)){clearInterval(T);return}put(i++);if(i>=p.n)clearInterval(T)},650)}}}
-function pos(t){const R=Math.random;
+let PGA={};async function loadProgA(){const r=await SB.from("admin_prog").select("game,val,until");PGA={};(r.data||[]).forEach(x=>{if(!x.until||Date.parse(x.until)>Date.now())PGA[x.game]=x})}
+function progPos(t){const x=isAdm&&PGA[game[0]];if(!x||(x.until&&Date.parse(x.until)<Date.now()))return null;const v=x.val;
+ if(t==="crash"){const n=parseFloat(v);return{l:n<1.7?0:n<2.4?1:2,h:`<span class="mu">Encaisser à</span><span class="x">×${n.toFixed(2)}</span>`}}
+ if(t==="steps"&&/^\d+$/.test(v)){const n=Math.max(1,Math.min(+v,CM.length));const road=/chicken|luckyroad/.test(game[0]);return{l:n<4?0:1,k:road?"road":"",n,h:road?`<span class="mu">Traverse ${n} voies puis encaisse</span><span class="x">×${CM[n-1]}</span>`:`<span class="mu">Avancer de</span><span class="x">${n} pas</span><span class="mu">Puis encaisser</span>`}}
+ if(t==="apple"&&/^\d+$/.test(v)){const n=Math.max(1,Math.min(+v,AM.length)),c=Array.from({length:n},()=>Math.floor(Math.random()*5));return{l:Math.max(0,n-2),k:"apple",c,h:`<span class="mu">Clique les pommes, puis encaisse à l'étage ${n}</span><span class="x">×${AM[n-1]}</span>`}}
+ return{l:0,h:`<span class="mu">Miser sur</span><span class="x${v.length>4?" sm":""}">${esc(v)}</span>`}}
+function pos(t){const R=Math.random;const pp=progPos(t);if(pp)return pp;
  if(t==="duel"){return{l:0,h:`<span class="mu">Miser sur</span><span class="x sm">${R()<.5?"Domicile":"Extérieur"}</span><span class="mu">Jamais sur l’égalité</span>`}}
  if(t==="andar"){return{l:0,h:`<span class="mu">Miser sur</span><span class="x sm">${R()<.52?"Andar":"Bahar"}</span>`}}
  if(t==="steps"){const r=R(),n=r<.3?2:r<.7?3:r<.9?4:5;return{l:n<4?0:1,k:/chicken|luckyroad/.test(game[0])?"road":"",n,h:/chicken|luckyroad/.test(game[0])?`<span class="mu">Traverse ${n} voies puis encaisse</span><span class="x">×${CM[n-1]}</span>`:`<span class="mu">Avancer de</span><span class="x">${n} pas</span><span class="mu">Puis encaisser</span>`}}
@@ -1080,7 +1086,7 @@ function renderSig(){
  renderHist();
 }
 const TIPS={duel:"Mise fixe sur le côté indiqué, jamais sur l’égalité.",andar:"Une mise, puis la pause.",steps:"Avance du nombre de pas indiqué puis encaisse, sans chercher plus loin.",hilo:"Suis la position une seule fois, puis encaisse.",keno:"Garde les mêmes numéros sur une courte série.",wheel:"Une mise fixe sur le segment indiqué.",coin:"Une seule mise par position.",thimbles:"Une seule mise, montant fixe.",dragon:"Mise fixe, jamais sur l’égalité.",poker:"Joue peu de mains, mais joue-les fort.",sicbo:"Petit ou Grand uniquement, mise fixe.",crash:"Encaisse à l'objectif, même si la courbe continue. Ne relance pas avant la fin de la pause.",mines:"Peu de cases = moins de risque. Encaisse dès que les cases suggérées sont ouvertes.",penalty:"Une seule frappe par position. Ne double pas la mise après un arrêt.",apple:"Arrête-toi au 3e étage : la difficulté augmente à chaque niveau.",dice:"Reste près de 50 % de chances : les gros multiplicateurs vident le budget.",roulette:"Les chances simples (rouge, noir, pair) sont les moins risquées.",blackjack:"Suis la stratégie de base, ne prends jamais l'assurance.",baccarat:"Le Banquier a le meilleur taux ; évite l'égalité.",slots:"Fixe un nombre de tours et une mise, et ne les change pas.",plinko:"Garde un niveau de risque faible et un nombre de billes limité."};
-$("#getSig").onclick=()=>{if(!member){openPay();return}
+$("#getSig").onclick=()=>{if(!member){openPay();return}if(isAdm)loadProgA();
  if($("#getSig").disabled)return;$("#getSig").disabled=true;stopFly();$("#stMul").textContent="";$("#stViz").innerHTML="";$("#stage").className="stage";$("#sigBody").innerHTML=`<div class="gen"><i></i><i></i><i></i></div><span class="mu">Analyse ${gTitle(game[1])} en cours…</span>`;
  gEv(game[0],"signal");setTimeout(()=>{$("#getSig").disabled=false;doSig();chime()},1300)};
 const gTitle=n=>n.toLowerCase().replace(/(^|[\s-])\S/g,c=>c.toUpperCase());

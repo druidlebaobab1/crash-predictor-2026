@@ -26,6 +26,20 @@ main{padding:22px 28px 60px;min-width:0}
 .ib svg{width:16px;height:16px}.ib.spin svg{animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 .upd{color:var(--mu);font-size:11px;white-space:nowrap}
 .live4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.live4{display:flex!important;flex-direction:column;gap:8px}
+.lbar{position:relative;display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;overflow:hidden;border:1px solid}.lbar .tx{flex:1;min-width:0}.lbar small{display:block;font-size:12.5px;font-weight:800}.lbar em{display:block;font-style:normal;font-size:11.5px;color:var(--mu);margin-top:2px}.lbar b{font-size:30px;font-weight:900;line-height:1}
+.lbar .dot{width:12px;height:12px;border-radius:50%;flex:none;animation:lbp 1.4s infinite}
+.lbar.g{background:linear-gradient(90deg,rgba(47,208,138,.16),rgba(47,208,138,.03));border-color:rgba(47,208,138,.45)}.lbar.g .dot{background:#2fd08a;box-shadow:0 0 0 0 rgba(47,208,138,.7)}.lbar.g b,.lbar.g small{color:#2fd08a}
+.lbar.o{background:linear-gradient(90deg,rgba(226,199,127,.15),rgba(226,199,127,.03));border-color:rgba(226,199,127,.45)}.lbar.o .dot{background:#E2C77F;--c:rgba(226,199,127,.7)}.lbar.o b,.lbar.o small{color:#E2C77F}
+.lbar:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.06) 50%,transparent 70%);transform:translateX(-100%);animation:lbs 3.2s infinite}
+@keyframes lbp{0%{box-shadow:0 0 0 0 rgba(255,255,255,.45);opacity:1}50%{opacity:.55}70%{box-shadow:0 0 0 9px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0);opacity:1}}@keyframes lbs{to{transform:translateX(100%)}}
+.pgq{width:100%;background:#0e0e10;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--tx);font-size:16px;margin:4px 0 12px}
+.pgg{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}.pgg button{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 6px 10px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--tx);min-width:0}.pgg img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px}.pgg b{font-size:11px;text-align:center;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}.pgg button.on{border-color:#E2C77F;box-shadow:0 0 0 2px rgba(226,199,127,.25)}.pgg i{position:absolute;top:12px;right:10px;font-style:normal;font-size:11px;font-weight:900;background:#E2C77F;color:#111;padding:2px 7px;border-radius:8px}
+.pgl{display:flex;flex-direction:column;gap:8px;margin-top:8px}.pgr{display:flex;align-items:center;gap:10px;padding:8px;border-radius:12px;background:#0e0e10;border:1px solid var(--line)}.pgr img{width:38px;height:38px;border-radius:9px;object-fit:cover}.pgr div{flex:1;min-width:0}.pgr b{display:block;font-size:13px}.pgr small{color:var(--mu);font-size:11px}.pgr em{font-style:normal;font-weight:900;color:#E2C77F;font-size:16px}.pgr button{background:none;border:1px solid #5a2a2c;color:#f08a8d;border-radius:9px;padding:6px 9px;font-size:12px}
+.pgm{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.7);display:none;align-items:flex-end;justify-content:center}.pgm.on{display:flex}.pgs{width:100%;max-width:520px;background:#111113;border:1px solid var(--line);border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+.pgh{display:flex;align-items:center;gap:12px}.pgh img{width:52px;height:52px;border-radius:12px;object-fit:cover}.pgh b{display:block;font-size:16px}.pgh small{color:var(--mu);font-size:12px}
+.pgf{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--mu);font-weight:700}.pgf input,.pgf select{background:#0b0b0c;border:1px solid #2a2a2e;border-radius:12px;padding:12px 14px;color:#fff;font-weight:700;font-size:16px}
+.pgx{display:flex;flex-wrap:wrap;gap:6px}.pgx button{background:#18181b;border:1px solid #2a2a2e;color:var(--tx);border-radius:9px;padding:7px 11px;font-weight:700;font-size:13px}.pgb{display:flex;gap:8px}.pgb .btn{flex:1}
 .lv{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 13px;display:flex;align-items:center;gap:10px}
 .lv i{width:9px;height:9px;border-radius:50%;flex:none}.lv b{font-size:20px;font-weight:800;line-height:1}.lv small{display:block;color:var(--mu);font-size:11px;font-weight:600;margin-top:3px}
 .lv.on{border-color:rgba(47,208,138,.4);background:linear-gradient(135deg,rgba(47,208,138,.10),transparent)}.lv.on i{background:var(--ok);box-shadow:0 0 0 0 rgba(47,208,138,.6);animation:p 2s infinite}.lv.on b{color:var(--ok)}
@@ -146,6 +160,7 @@ body.locked .app{visibility:hidden}
  <button class="nav" data-v="pub"><svg><use href="#i-pub"/></svg>Réglages</button>
  <button class="nav" data-v="res"><svg><use href="#i-res"/></svg>Résultats</button>
  <button class="nav" data-v="jeux"><svg><use href="#i-res"/></svg>Jeux suivis</button>
+ <button class="nav" data-v="prog"><svg><use href="#i-res"/></svg>Programmer les jeux</button>
  <div class="foot">Données en direct</div>
 </aside>
 <main>
@@ -261,6 +276,16 @@ body.locked .app{visibility:hidden}
   <div class="card"><h3>Valider les résultats</h3><p class="mu" style="margin:-4px 0 10px">Touche ✓ ou ✗ pour chaque match. Le coupon passe automatiquement en Gagné ou Perdu. Tu peux corriger à tout moment.</p><div id="resBody"></div></div>
  </section>
 
+ <section class="view" id="v-prog">
+  <div class="card"><h3>Programmer un résultat</h3><p class="mu" style="font-size:12.5px;margin:4px 0 0">Choisis un jeu et le résultat voulu. Il s'affiche <b>uniquement sur ton compte admin</b> quand tu demandes une position, pendant la durée choisie. Les joueurs ne sont pas concernés.</p></div>
+  <div class="card" id="pgAct" style="display:none"><h3>Programmations actives</h3><div id="pgList" class="pgl"></div></div>
+  <input id="pgQ" class="pgq" placeholder="Rechercher un jeu : Aviator, Lucky Jet, Roulette…" autocomplete="off">
+  <div class="pgg" id="pgG"></div>
+ </section>
+ <div class="pgm" id="pgM"><div class="pgs"><div class="pgh"><img id="pgI" alt=""><div><b id="pgN"></b><small id="pgT"></small></div></div>
+  <label class="pgf"><span id="pgL">Résultat</span><input id="pgV" autocomplete="off"></label><div class="pgx" id="pgX"></div>
+  <label class="pgf"><span>Durée</span><select id="pgD"><option value="15">15 minutes</option><option value="60" selected>1 heure</option><option value="360">6 heures</option><option value="1440">24 heures</option><option value="0">Jusqu'à ce que je l'enlève</option></select></label>
+  <div class="pgb"><button class="btn" id="pgS">Programmer</button><button class="btn ghost" id="pgC">Annuler</button></div></div></div>
  <section class="view" id="v-jeux">
   <div class="chips" id="gsP"></div>
   <div class="card tbl"><h3>Jeux les plus suivis</h3><table><thead><tr><th>#</th><th>Jeu</th><th>Ouvertures</th><th>Positions demandées</th><th>Joueurs</th></tr></thead><tbody id="gsBody"></tbody></table></div>
@@ -321,7 +346,8 @@ function dash(){
  const S=M.filter(m=>inR(m.j,a,b)),Sp=M.filter(m=>inR(m.j,pa,pb)),PP=P.filter(p=>inR(p.t,a,b)),Pp=P.filter(p=>inR(p.t,pa,pb));
  const act=M.filter(isPrem),el=act.filter(m=>m.s==="elite"),soon=act.filter(m=>m.x-now<3*D),on=M.filter(m=>m.on),onP=on.filter(isPrem).length;
  const vis=trSum(a,b,"visitors"),visP=trSum(pa,pb,"visitors"),unread=MS.filter(x=>!x.ad&&!x.r).length;
- $("#live4").innerHTML=`<div class="lv on"><i></i><div><b>${Math.max(LV.v,on.length)}</b><small>En ligne maintenant</small></div></div><div class="lv"><i style="background:var(--bl)"></i><div><b>${LV.v}</b><small>${LV.v>1?"Visiteurs actifs":"Visiteur actif"}</small></div></div><div class="lv"><i style="background:var(--vi)"></i><div><b>${on.length}</b><small>${on.length>1?"Membres connectés":"Membre connecté"}</small></div></div><div class="lv"><i style="background:var(--am)"></i><div><b>${onP}</b><small>${onP>1?"Abonnés en ligne":"Abonné en ligne"}</small></div></div>`;
+ const tot=Math.max(LV.v,on.length),fr=on.length-onP;
+ $("#live4").innerHTML=`<div class="lbar g"><span class="dot"></span><div class="tx"><small>En ligne sur le site maintenant</small><em>${LV.v} ${LV.v>1?"visiteurs":"visiteur"} · ${on.length} ${on.length>1?"membres connectés":"membre connecté"}${fr>0?" · "+fr+" gratuit"+(fr>1?"s":""):""}</em></div><b>${tot}</b></div><div class="lbar o"><span class="dot"></span><div class="tx"><small>Abonnés actifs en ligne</small><em>${onP?"Ils utilisent leur abonnement en ce moment":"Aucun abonné connecté pour l'instant"}</em></div><b>${onP}</b></div>`;
  perUI("#per");$("#perL").textContent=pl(PP.length,"paiement")+" "+l;$("#perT").textContent=usd2(sumP(PP));
  const mrr=act.reduce((n,m)=>n+(m.s==="elite"?30:10),0),payers=new Set(P.map(p=>p.u)).size;
  $("#kpis").innerHTML=[
@@ -462,7 +488,7 @@ async function cpLoad(){const r=await SB.from("coupons").select("*").order("day"
  $$(".rb").forEach(b=>b.onclick=async()=>{const c=CP.find(x=>x.id==b.dataset.c),it=c.items[+b.dataset.k];it.s=it.s===b.dataset.s?"p":b.dataset.s;const s=stOf(c.items);const r=await SB.from("coupons").update({items:c.items,status:s}).eq("id",c.id);if(r.error)return toast("Échec");toast(s==="w"?"Coupon gagné ✓":s==="l"?"Coupon perdu":"Résultat enregistré");cpLoad()})}
 let GSD=7;async function gsLoad(){$("#gsP").innerHTML=[[1,"Aujourd'hui"],[7,"7 jours"],[30,"30 jours"]].map(([d,l])=>`<button class="chip ${d===GSD?"on":""}" data-gd="${d}">${l}</button>`).join("");$$("[data-gd]").forEach(b=>b.onclick=()=>{GSD=+b.dataset.gd;gsLoad()});
  const r=await SB.rpc("admin_game_stats",{p_days:GSD});$("#gsBody").innerHTML=(r.data||[]).map((g,i)=>`<tr><td>${i+1}</td><td><b>${esc(g.game)}</b></td><td>${g.opens}</td><td>${g.signals}</td><td>${g.players}</td></tr>`).join("")||`<tr><td colspan="5" class="mu">${r.error?"Lance d'abord la mise à jour SQL n°3":"Pas encore de données."}</td></tr>`}
-const TT={traf:"Visites",dash:"Tableau de bord",members:"Membres",pays:"Paiements",vault:"Mobile & carte",cof:"Coffre crypto",pub:"Réglages",res:"Résultats",jeux:"Jeux suivis",msgs:"Messages"};
+const TT={traf:"Visites",dash:"Tableau de bord",members:"Membres",pays:"Paiements",vault:"Mobile & carte",cof:"Coffre crypto",pub:"Réglages",res:"Résultats",jeux:"Jeux suivis",prog:"Programmer les jeux",msgs:"Messages"};
 const CFN={usdt_trc20:"USDT TRC20",trx:"TRX",usdt_bep20:"USDT BEP20",usdc_bep20:"USDC BEP20",bnb:"BNB",usdt_erc20:"USDT ERC20",usdc_erc20:"USDC ERC20",eth:"ETH",usdt_pol:"USDT Polygon",usdc_pol:"USDC Polygon",pol:"POL"};
 const CFK={credit:"Paiement crédité",gas:"Essence envoyée",sweep:"Envoyé vers toi",sweep_err:"Erreur d'envoi",scan_err:"Vérification en erreur",reservoir_vide:"Réservoir vide : recharge-le"};
 const cfInv=b=>SB.functions.invoke("coffre",{body:b}).then(r=>r.data||{error:r.error&&r.error.message});
@@ -490,6 +516,31 @@ $("#cfF").onsubmit=async e=>{e.preventDefault();const F=e.target,th={};["tron","
 $("#cfSw").onclick=async()=>{$("#cfSw").disabled=true;toast("Envoi en cours…");const r=await cfInv({a:"admin_sweep"});$("#cfSw").disabled=false;toast(r.busy?"Une ronde est déjà en cours":"Terminé");cfLoad()};
 $("#cfBk").onclick=async()=>{const pw=$("#cfPw").value;if(pw.length<10)return toast("10 caractères minimum");const r=await cfInv({a:"admin_backup",pass:pw});if(r.error)return toast(r.error);
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(r)],{type:"application/json"}));a.download="ovofa-coffre-secours-"+new Date().toISOString().slice(0,10)+".json";a.click();toast("Copie téléchargée ("+r.count+" adresses)")};
+
+/* ---- Programmation des jeux (compte admin seulement) ---- */
+let GMS=[],PG={},pgCur=null;
+const PGT={crash:["Multiplicateur où l'avion explose","ex. 1.80",["1.50","1.80","2.00","3.00","5.00","10.00"]],steps:["Nombre de pas / voies","ex. 3",["2","3","4","5"]],apple:["Étage","ex. 3",["2","3","4"]],roulette:["Résultat à afficher","ex. 3, Rouge, Pair",["3","17","Rouge","Noir","Pair","Impair"]],wheel:["Case de la roue","ex. ×5",["×2","×3","×5","×10"]],coin:["Pile ou face","Pile",["Pile","Face"]],dice:["Résultat à afficher","ex. Plus de 50",["Moins de 7","Plus de 7"]]};
+const pgInfo=g=>PGT[g[2]]||["Résultat à afficher","ex. 3",[]];
+async function loadGames(){if(GMS.length)return;try{const t=await (await fetch("/index.html",{cache:"no-store"})).text();const m=t.match(/const GAMES=(\[[\s\S]*?\]\]);/);GMS=m?JSON.parse(m[1]):[]}catch(e){GMS=[]}}
+async function loadProg(){await loadGames();const r=await SB.from("admin_prog").select("game,val,until");PG={};(r.data||[]).forEach(x=>{if(!x.until||Date.parse(x.until)>Date.now())PG[x.game]=x});renderProg()}
+const pgLeft=x=>!x.until?"sans limite":(m=>m>=60?Math.floor(m/60)+" h "+(m%60)+" min":m+" min")(Math.max(1,Math.round((Date.parse(x.until)-Date.now())/6e4)));
+function renderProg(){const q=($("#pgQ").value||"").trim().toUpperCase(),L=GMS.filter(g=>!q||g[1].includes(q));
+ $("#pgG").innerHTML=L.map(g=>`<button data-g="${g[0]}" class="${PG[g[0]]?"on":""}"><img src="/img/g/${g[0]}.jpg" alt="" loading="lazy"><b>${g[1]}</b>${PG[g[0]]?`<i>${PG[g[0]].val}</i>`:""}</button>`).join("")||'<div class="mu">Aucun jeu trouvé.</div>';
+ $("#pgG").querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>pgOpen(b.dataset.g));
+ const A=Object.values(PG);$("#pgAct").style.display=A.length?"":"none";
+ $("#pgList").innerHTML=A.map(x=>{const g=GMS.find(y=>y[0]===x.game)||[x.game,x.game];return `<div class="pgr"><img src="/img/g/${x.game}.jpg" alt=""><div><b>${g[1]}</b><small>${pgLeft(x)}</small></div><em>${x.val}</em><button data-d="${x.game}">Retirer</button></div>`}).join("");
+ $("#pgList").querySelectorAll("[data-d]").forEach(b=>b.onclick=async()=>{await SB.from("admin_prog").delete().eq("game",b.dataset.d);toast("Programmation retirée");loadProg()})}
+function pgOpen(id){const g=GMS.find(x=>x[0]===id);if(!g)return;pgCur=g;const [lb,ph,ex]=pgInfo(g);
+ $("#pgI").src="/img/g/"+id+".jpg";$("#pgN").textContent=g[1];$("#pgT").textContent=g[2]==="crash"?"Jeu crash":"Type : "+g[2];$("#pgL").textContent=lb;$("#pgV").placeholder=ph;$("#pgV").value=PG[id]?PG[id].val:"";
+ $("#pgV").inputMode=g[2]==="crash"?"decimal":"text";$("#pgX").innerHTML=ex.map(v=>`<button>${v}</button>`).join("");$("#pgX").querySelectorAll("button").forEach(b=>b.onclick=()=>{$("#pgV").value=b.textContent});$("#pgM").classList.add("on")}
+$("#pgC").onclick=()=>$("#pgM").classList.remove("on");
+$("#pgM").onclick=e=>{if(e.target.id==="pgM")$("#pgM").classList.remove("on")};
+$("#pgS").onclick=async()=>{let v=$("#pgV").value.trim().replace(",",".");if(!v)return toast("Entre un résultat");
+ if(pgCur[2]==="crash"){const n=parseFloat(v.replace(/[x×]/gi,""));if(!(n>=1.01&&n<=1000))return toast("Multiplicateur entre 1.01 et 1000");v=n.toFixed(2)}
+ const m=+$("#pgD").value,r=await SB.from("admin_prog").upsert({game:pgCur[0],val:v,until:m?new Date(Date.now()+m*6e4).toISOString():null,updated_at:new Date().toISOString()});
+ if(r.error)return toast("Erreur : "+r.error.message);$("#pgM").classList.remove("on");toast(pgCur[1]+" programmé : "+v);loadProg()};
+$("#pgQ").oninput=renderProg;
+document.querySelector('.nav[data-v="prog"]').addEventListener("click",loadProg);setInterval(()=>{if($("#v-prog").classList.contains("on"))renderProg()},30000);
 const go=v=>{if(!TT[v])v="dash";$$(".nav").forEach(b=>b.classList.toggle("on",b.dataset.v===v));$$(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));$("#ttl").textContent=TT[v];st.s("v",v);scrollTo(0,0)};
 $$(".nav").forEach(b=>b.onclick=()=>go(b.dataset.v));
 $$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
