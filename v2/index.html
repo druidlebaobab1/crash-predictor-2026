@@ -672,6 +672,59 @@ body.mem .cat .lk{display:none!important}
 #toast{bottom:auto!important;top:calc(14px + env(safe-area-inset-top));transform:translate(-50%,-20px)!important;display:flex;align-items:center;gap:10px;max-width:calc(100% - 32px);padding:11px 16px 11px 12px!important;border-radius:16px!important;background:linear-gradient(135deg,#1d1a12,#0f0e0b)!important;border:1px solid rgba(201,168,76,.55)!important;box-shadow:0 14px 34px rgba(0,0,0,.6),0 0 0 4px rgba(201,168,76,.06);font-size:13.5px!important;color:#f3ead2;z-index:9999!important}
 #toast:before{content:"";width:22px;height:22px;flex:none;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 12.5l3.2 3.2L17 9' fill='none' stroke='%231a1405' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat,linear-gradient(135deg,#f1dc9c,#c9a84c)}
 #toast.on{transform:translate(-50%,0)!important}
+
+/* v85 */
+.pl li:before{content:none!important}
+.pl li{align-items:center!important;gap:6px!important}
+.pl .fi{display:inline-flex;gap:2px;flex:none;color:var(--g1)}
+.pl[data-pl=essentiel] .fi{color:#8fbcf5}
+.pl .fi svg{width:15px;height:15px}
+.pl .pfc{display:block;font-size:11px;font-weight:700;color:var(--mu);margin:2px 0 4px}
+.pl[data-pl=elite]:not(.on){box-shadow:0 0 0 1px rgba(201,168,76,.25),0 0 18px rgba(201,168,76,.12)!important;background:linear-gradient(180deg,rgba(201,168,76,.07),transparent 55%),var(--p1)!important}
+.pl[data-pl=elite].on{border-color:var(--g1)!important}
+#m-pay .psheet{justify-content:flex-start!important}
+#payS1{flex:1 0 auto!important}
+#payOne{flex:1;display:flex;flex-direction:column;gap:10px}
+#payOne .pv3{flex:1}
+.pv3k{justify-content:space-between}.pv3g{flex:1;align-content:space-evenly}
+.pv3g{grid-template-columns:repeat(4,1fr)!important;gap:7px!important;width:100%}
+.pv3g img{width:100%!important;height:auto!important;aspect-ratio:1;max-width:46px}
+.pv3b span{white-space:nowrap}
+.secure{gap:12px!important;font-size:11.5px!important;color:#cfc8b6!important}
+.secure svg{width:15px;height:15px;fill:none;stroke:var(--g1);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.g4 .tile{height:54px!important;gap:3px!important;padding:6px 4px!important}
+.g4 .tile svg{width:18px!important;height:18px!important}
+#v-home{padding-bottom:30px!important}
+.secure{gap:9px!important;font-size:10.5px!important;flex-wrap:nowrap!important}.secure span{white-space:nowrap}
+/* profil sans défilement */
+#v-account{gap:7px!important;padding-top:10px!important;padding-bottom:10px!important}
+#v-account .prof{padding:10px 12px;gap:12px}
+#v-account .pav{width:56px!important;height:56px!important;flex:none}
+#accName{font-size:16px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#accMail{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pid{display:inline-flex;align-items:center;gap:6px;margin-top:5px;padding:3px 4px 3px 9px;border-radius:9px;border:1px solid rgba(201,168,76,.4);background:rgba(201,168,76,.07);font-size:12px}
+.pid span{color:var(--mu);font-weight:700;font-size:10.5px;letter-spacing:.8px}
+.pid b{color:var(--g1);letter-spacing:.8px}
+.pid button{width:22px;height:22px;display:grid;place-items:center;border-radius:6px;background:rgba(201,168,76,.15);border:0;color:var(--g1)}
+.pid svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.admln{display:flex;align-items:center;justify-content:center;height:28px;border-radius:10px;border:1px solid var(--g2);color:var(--g1);font-size:12.5px;font-weight:800;text-decoration:none;background:rgba(201,168,76,.06);flex:none}
+#subCard{padding:10px 14px!important;gap:6px!important}
+#subCard .rw{min-height:0}
+#subCard .k{font-size:13px;font-weight:800}
+#subCard .dl{font-size:20px!important}
+.sxp{height:28px;padding:0 12px;border-radius:9px;border:0;background:linear-gradient(90deg,#c9a84c,#f1dc9c 50%,#c9a84c);color:#16130a;font-weight:800;font-size:12px}
+.subx.ess .sxp{background:linear-gradient(90deg,#5d97de,#a9cdf7 50%,#5d97de)}
+#v-account .qk button{height:34px!important}
+#v-account .setl{gap:5px!important}
+#setA{flex:1 1 auto}
+#v-account .setl>button,#v-account .setl>a{flex:1 1 0;min-height:34px!important;max-height:48px;padding:4px 12px!important}
+#v-account .setl .si{width:30px!important;height:30px!important;border-radius:9px!important}
+#v-account .setl .si svg{width:16px;height:16px}
+#v-account .setl b{font-size:13.5px!important}
+#v-account .setl small{font-size:11px!important;display:block!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;-webkit-line-clamp:unset}
+#v-account .setl .sout{flex:0 0 40px;min-height:40px!important}
+@media (max-height:740px){#v-account{gap:5px!important;padding-top:8px!important}#v-account .pav{width:46px!important;height:46px!important}#v-account .prof{padding:6px 10px!important}.pid{margin-top:3px}#accEdit{padding:5px 9px!important}#subCard .k{font-size:12.5px}.sxp{height:24px}#subCard .rw .mu{font-size:11px!important}#v-account .qk button{height:30px!important}#v-account .setl>button,#v-account .setl>a{min-height:30px!important}#v-account .setl .si{width:26px!important;height:26px!important}#v-account .setl .sout{flex:0 0 34px;min-height:34px!important}.admln{height:26px}#subCard{padding:8px 12px!important;gap:4px!important}#subCard .dl{font-size:17px!important}#v-account .prof{padding:8px 10px}#v-account .setl small{display:none!important}#v-account .frc ul{display:none}}
+#m-ids .setl>button{min-height:50px}
 </style>
 <script>addEventListener("error",function(e){var i=e.target;if(!i||i.tagName!=="IMG")return;var n=+(i.dataset.rt||0);if(n<2){i.dataset.rt=n+1;var u=i.getAttribute("src").split("?")[0];setTimeout(function(){i.src=u+"?r="+Date.now()},700+n*1500)}else if(!i.dataset.fb){i.dataset.fb=1;i.src="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 50"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2414"/><stop offset="1" stop-color="#0c0b08"/></linearGradient></defs><rect width="40" height="50" fill="url(#g)"/><path d="M20 18l2.4 5 5.4.6-4 3.7 1.1 5.3-4.9-2.7-4.9 2.7 1.1-5.3-4-3.7 5.4-.6z" fill="#C9A84C" opacity=".55"/></svg>')}},true);</script>
 <style>html,body,*{touch-action:pan-x pan-y!important}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style><script>(function(){var o={passive:false},p=function(e){e.preventDefault()};["gesturestart","gesturechange","gestureend"].forEach(function(t){document.addEventListener(t,p,o)});document.addEventListener("touchmove",function(e){if(e.touches.length>1||(e.scale&&e.scale!==1))e.preventDefault()},o);document.addEventListener("dblclick",p,o);var l=0;document.addEventListener("touchend",function(e){var n=Date.now();if(n-l<300&&!(e.target.closest&&e.target.closest("input,textarea,select,button,a,label,[data-go],[data-open],[data-pay],[onclick]")))e.preventDefault();l=n},o)})();</script>
@@ -741,7 +794,7 @@ body.mem .cat .lk{display:none!important}
     <div class="cta2"><button class="btn" data-open="pay">Débloquer dès 10 $</button><button class="btn dk" data-go="casino">Les jeux</button></div>
    </div>
    <div class="cats">
-    <button class="cat" data-go="casino" style="background-image:url(img/u-casino.jpg)"><i class="lk"><img src="img/lock.svg" alt="">PREMIUM</i><b>Casino</b><span>120 jeux · 1win, 1xBet, Betclic</span></button>
+    <button class="cat" data-go="casino" style="background-image:url(img/u-casino.jpg)"><i class="lk"><img src="img/lock.svg" alt="">PREMIUM</i><b>Casino</b><span>1win, 1xBet, Betclic & autres</span></button>
     <button class="cat" data-go="paris" style="background-image:url(img/u-paris.jpg)"><i class="lk"><img src="img/lock.svg" alt="">PREMIUM</i><b>Paris sportifs</b><span>Pronostics et scores exacts</span></button>
     <button class="cat" data-go="lotto" style="background-image:url(img/u-lotto.jpg)"><i class="lk"><img src="img/lock.svg" alt="">PREMIUM</i><b>Loterie</b><span>Numéros par pays</span></button>
     <button class="cat" data-go="trading" style="background-image:url(img/u-trading.jpg)"><i class="lk"><img src="img/lock.svg" alt="">PREMIUM</i><b>Trading</b><span>Crypto, forex, or</span></button>
@@ -884,31 +937,28 @@ body.mem .cat .lk{display:none!important}
   <!-- COMPTE -->
   <section class="view" id="v-account">
    <div class="card prof"><label class="pav" id="accAv"><span id="accIni"><svg><use href="#i-person"/></svg></span><i><svg><use href="#i-cam"/></svg></i><input type="file" accept="image/*" id="accFile" hidden></label>
-    <div style="min-width:0;flex:1"><b id="accName" style="font-size:18px">Visiteur</b><div class="mu" id="accMail"></div><span class="tag" id="accSub">Aucun compte</span></div><button class="btn dk sm" id="accEdit" style="width:auto;padding:7px 10px;font-size:13px;flex:none">Modifier</button></div>
+    <div style="min-width:0;flex:1"><b id="accName">Visiteur</b><div class="mu" id="accMail"></div><div class="pid" id="accPid"><span>ID</span><b id="accPidV"></b><button id="pidCp" aria-label="Copier"><svg viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.2a1.7 1.7 0 0 0-1.7-1.7H6.2a1.7 1.7 0 0 0-1.7 1.7v7.6a1.7 1.7 0 0 0 1.7 1.7h2.3"/></svg></button></div><span class="tag" id="accSub">Aucun compte</span></div><button class="btn dk sm" id="accEdit" style="width:auto;padding:7px 10px;font-size:13px;flex:none">Modifier</button></div>
+   <a class="admln" id="admBtn" href="/admin" style="display:none">Dashboard Admin</a>
    <div class="goldc subx" id="subCard" style="padding:14px 16px">
-    <div class="rw"><div class="k">Mon abonnement · <span id="subPlan">Essentiel</span></div><span class="tag t-w" id="subState">ACTIF</span></div>
+    <div class="rw"><div class="k"><span id="subPlan">Essentiel</span> · <span id="subState">ACTIF</span></div><button class="sxp" data-open="pay">Prolonger</button></div>
     <div class="rw"><span class="dl" id="subLeft">30 j</span><span class="mu" style="font-size:12px">jusqu'au <b id="subDate" style="color:#fff">—</b></span></div>
-    <div class="rw sday"><span id="subDay"></span><span id="subPct"></span></div>
     <div class="bar"><div id="subBar" style="width:100%"></div></div>
-    <span class="mu" style="font-size:11.5px" id="subHint">Chaque jour compte : renouvelle avant la fin pour garder tes signaux.</span>
    </div>
    <div class="frc" id="freeCard"><div class="frh"><span class="frb"><svg viewBox="0 0 24 24"><path d="M3.5 8l4.5 4 4-7 4 7 4.5-4-1.5 11h-14z"/><path d="M5 19h14"/></svg></span><div><b>Débloque tous tes signaux</b><small>Casino, paris, loterie et trading dès 10 $</small></div></div><ul><li>120 jeux casino avec signal en direct</li><li>Score exact de chaque match</li><li>Alertes dès qu'un score est validé</li></ul><button class="frgo" data-open="pay">Débloquer mon accès</button></div>
    <div class="qk"><button data-go="discipline"><svg viewBox="0 0 24 24"><path d="M12 2.5l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10v-6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Mon budget</button><button data-go="tools"><svg viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8 7h8M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 15h.01M8.5 18.5h.01M12 18.5h3.5"/></svg>Calculateurs</button><button data-open="install"><svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Installer l'app</button></div>
-   <div class="setl">
+   <div class="setl" id="setA">
     <button data-open="hist"><span class="si"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></svg></span><span><b>Mes positions casino</b><small>Historique avec le logo de chaque jeu</small></span><svg class="chv" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
     <button data-open="pay" id="tSub"><span class="si"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg></span><span><b>Mon abonnement</b><small id="stSb"></small></span><svg class="chv" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
-    <button id="stPseudo" class=lg><span class="si"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span><span><b>Modifier mon pseudo</b><small id="stPsN"></small></span><svg class="chv" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
-    <button data-open="pwd" class=lg><span class="si"><svg viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.3"/></svg></span><span><b>Changer mon mot de passe</b><small>Sans te déconnecter</small></span><svg class="chv" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
-    <button data-open="mail" class=lg><span class="si"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span><span><b>Changer mon e-mail</b><small id="stMl"></small></span><svg class="chv" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+    <button data-open="ids" class=lg><span class="si"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/></svg></span><span><b>Mon compte</b><small id="stPsN"></small></span><svg class="chv" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
     <button data-open="lang"><span class="si"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg></span><span><b>Langue</b><small id="stLg"></small></span><svg class="chv" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
     <button id="stNtf"><span class="si"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></span><span><b>Alertes de gains</b><small id="stNt"></small></span><i class="tg" id="stNg"></i></button>
-    <button id="stSnd"><span class="si"><svg viewBox="0 0 24 24"><path d="M9 18V5.5l11-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></span><span><b>Musique d'ambiance</b><small id="stSn"></small></span><i class="tg" id="stTg"></i></button>
-    <button data-go="academy"><span class="si"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.5 6-1.5 9 0v14c-3-1.5-6-1.5-9 0zM12 5.5c3-1.5 6-1.5 9 0v14c-3-1.5-6-1.5-9 0z"/></svg></span><span><b>Académie</b><small>Guides et méthodes</small></span><svg class="chv" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+    
+    
     <button id="tChat"><span class="si"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span><span><b>Contact</b><small>Écris-nous par chat</small></span><svg class="chv" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
-    <button data-open="terms"><span class="si"><svg viewBox="0 0 24 24"><path d="M6 2.5h8l4.5 4.5v14.5H6z"/><path d="M14 2.5V7h4.5M9 12h6M9 16h6"/></svg></span><span><b>Conditions d'utilisation</b></span><svg class="chv" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+    
    </div>
    <div class="setl">
-    <a class="sadm" id="admBtn" href="/admin" style="display:none"><span class="si"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg></span><span><b>Dashboard Admin</b></span><svg class="chv" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
+    
     <button id="logout" class="sout" style="display:none"><span class="si"><svg viewBox="0 0 24 24"><path d="M14 4h4.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H14"/><path d="M10 8l-4 4 4 4M6 12h10"/></svg></span><span><b>Se déconnecter</b></span></button>
    </div>
   </section>
@@ -960,7 +1010,7 @@ body.mem .cat .lk{display:none!important}
 
 <div class="modal" id="m-pay"><div class="sheet psheet">
  <div id="payS1">
- <div class="row"><div><h3>Débloque OVOFA</h3><span class="mu" style="font-size:12.5px">Choisis ta formule et ta durée</span></div><button class="aux2" data-close aria-label="Fermer">×</button></div>
+ <div class="row"><div><h3 id="payH">Débloque OVOFA</h3><span class="mu" id="payHs" style="font-size:12.5px">Choisis ta formule et ta durée</span></div><button class="aux2" data-close aria-label="Fermer">×</button></div>
  <div class="plans" id="payPlans"></div>
  <div class="durs" id="payDur"></div>
  <div class="sum"><div><small>Total à payer</small><b id="payTot">10 $</b></div><div style="text-align:right"><small id="payPer"></small><small id="payFc"></small></div></div>
@@ -968,7 +1018,7 @@ body.mem .cat .lk{display:none!important}
  <div class="ptab" id="payTab"><button class="on" data-t="crypto">Crypto</button><button data-t="mobile">Mobile Money</button><button data-t="card">Carte</button></div>
  <div class="pmx" id="payM"></div>
  <button class="pmore" id="payMore"></button>
- <div class="secure"><span><img class="lki" src="img/lock.svg" alt="">Paiement sécurisé</span><span>⚡ Activation rapide</span><span>↺ Sans engagement</span></div>
+ <div class="secure"><span><svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></svg>Paiement sécurisé</span><span><svg viewBox="0 0 24 24"><path d="M13.2 2.8 5 13.4h6.2l-1.1 7.8 8.4-10.9h-6.3z"/></svg>Activation rapide</span><span><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.5" rx="2.4"/><path d="M8.5 11V8a3.5 3.5 0 0 1 6.8-1.2"/></svg>Sans engagement</span></div>
  </div>
  <div id="payS2" style="display:none"></div>
 </div></div>
@@ -980,6 +1030,7 @@ body.mem .cat .lk{display:none!important}
  <div class="gst"><div><span>Délai de sécurité</span><b id="coolTxt">30 min</b></div><div><span>Positions aujourd'hui</span><b id="posToday">0</b></div></div>
  <p class="gtip"><b>Conseil · <span id="tipGame"></span></b> <span id="tipTxt"></span></p>
 </div></div>
+<div class="modal" id="m-ids"><div class="sheet"><h3>Mon compte</h3><div class="setl"><button id="stPseudo"><span class="si"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span><span><b>Modifier mon pseudo</b></span><svg class="chv" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><button data-open="pwd"><span class="si"><svg viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.3"/></svg></span><span><b>Changer mon mot de passe</b></span><svg class="chv" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><button data-open="mail"><span class="si"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span><span><b>Changer mon e-mail</b><small id="stMl"></small></span><svg class="chv" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><button data-open="terms"><span class="si"><svg viewBox="0 0 24 24"><path d="M6 2.5h8l4.5 4.5v14.5H6z"/><path d="M14 2.5V7h4.5M9 12h6M9 16h6"/></svg></span><span><b>Conditions d'utilisation</b></span><svg class="chv" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div><button class="btn dk" data-close>Fermer</button></div></div>
 <div class="modal" id="m-pseudo"><div class="sheet"><h3>Modifier mon pseudo</h3><p class="mu" style="font-size:12.5px;margin:-4px 0 2px">C'est le nom affiché sur ton compte.</p><input id="psI" maxlength="24" autocomplete="off"><button class="btn" id="psGo">Enregistrer</button><button class="btn dk" data-close>Annuler</button></div></div>
 <div class="modal" id="m-hist"><div class="sheet"><h3>Historique de mes positions</h3><p class="mu" style="font-size:12px;margin:-4px 0 4px">Enregistré sur cet appareil · 100 dernières positions</p><div class="hil" id="hist"></div><button class="btn dk" data-close>Fermer</button></div></div>
 <div class="modal" id="m-pwd"><div class="sheet"><h3>Changer mon mot de passe</h3><input id="pw1" type="password" placeholder="Nouveau mot de passe (8 caractères min.)" autocomplete="new-password"><input id="pw2" type="password" placeholder="Confirme le mot de passe" autocomplete="new-password"><button class="btn" id="pwGo">Enregistrer</button><button class="btn dk" data-close>Annuler</button></div></div>
@@ -1014,7 +1065,7 @@ const calc=()=>{const S=+$("#tS").value,O=+$("#tO").value;$("#tW").textContent=f
  const os=[...document.querySelectorAll("#cbIn input")].map(i=>+i.value).filter(v=>v>1),T=os.reduce((a,b)=>a*b,1),CS=+$("#cbS").value;$("#cbO").textContent=os.length?f2(T):"—";$("#cbW").textContent=os.length?f2(T*CS):"—";
 };
 setTimeout(()=>{document.querySelectorAll("#v-tools input").forEach(i=>i.oninput=calc);calc()},0);
-const CFG={name:"Ovofa",cool:30};let PLANK="",isAdm=false,PHOTO="";
+const CFG={name:"Ovofa",cool:30};let PLANK="",isAdm=false,PHOTO="",PUNTIL=0;
 const $=s=>document.querySelector(s);
 const st={g:(k,d)=>{try{return JSON.parse(localStorage.getItem("tz_"+k))??d}catch{return d}},s:(k,v)=>{try{localStorage.setItem("tz_"+k,JSON.stringify(v))}catch{}}};
 let member=st.g("member",false);
@@ -1072,12 +1123,12 @@ $("#suV").onclick=async()=>{if(suBusy)return;const c=$("#suC").value,B=$("#suV")
  busy(B,false,"Valider");done(data.session)};
 const loadMe=async s=>{if(!SB)return;if(!s){const r=await SB.auth.getSession();s=r.data.session}if(!s)s=await KEEP.restore();
  if(!s){localStorage.removeItem("tz_user");member=false;st.s("member",false);render();return}
- let {data:p,error:pe}=await SB.from("profiles").select("pseudo,email,premium_until,created_at,plan,avatar_url").eq("id",s.user.id).maybeSingle();
+ let {data:p,error:pe}=await SB.from("profiles").select("pseudo,email,premium_until,created_at,plan,avatar_url,pub_id").eq("id",s.user.id).maybeSingle();
  if(pe){const r2=await SB.from("profiles").select("pseudo,email,premium_until,created_at").eq("id",s.user.id).maybeSingle();p=r2.data}
- const ad=await SB.from("admins").select("id").eq("id",s.user.id).maybeSingle();isAdm=!!ad.data;if(isAdm)loadProgA();$("#admBtn").style.display=isAdm?"flex":"none";
+ const ad=await SB.from("admins").select("id").eq("id",s.user.id).maybeSingle();isAdm=!!ad.data;if(isAdm)loadProgA();$("#admBtn").style.display=isAdm?"":"none";
  PHOTO=(p&&p.avatar_url)||"";if(PHOTO)st.s("photo",PHOTO);
  const u={n:(p&&p.pseudo)||(s.user.user_metadata||{}).pseudo||s.user.email.split("@")[0],e:s.user.email,at:p?Date.parse(p.created_at):Date.now()};
- st.s("user",u);member=isAdm||!!(p&&p.premium_until&&Date.parse(p.premium_until)>Date.now());PLANK=isAdm?"admin":(p&&p.plan)==="elite"?"elite":"essentiel";CFG.cool=isAdm?0:PLANK==="elite"?5:30;
+ st.s("user",u);member=isAdm||!!(p&&p.premium_until&&Date.parse(p.premium_until)>Date.now());PLANK=(p&&p.plan)==="elite"||(isAdm&&!(p&&p.plan))?"elite":"essentiel";CFG.cool=PLANK==="elite"?5:30;PUNTIL=p&&p.premium_until?Date.parse(p.premium_until):0;st.s("pid",(p&&p.pub_id)||"");
  if(p&&p.premium_until)st.s("until",Date.parse(p.premium_until));st.s("member",member);render();loadCoupons();if(member&&!isAdm&&p&&p.premium_until){const k=st.g("seenU",null);if(k!==p.premium_until){if((k!==null||st.g("mkpend",0))&&Date.now()-WINAT>15000)winShow(p.plan,mkUntil(p));st.s("seenU",p.premium_until)}}
  };
 const DEV=st.g("dev",null)||(()=>{const d=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());st.s("dev",d);return d})();
@@ -1095,7 +1146,7 @@ $("#cinF").onsubmit=async e=>{e.preventDefault();const t=$("#cin").value.trim();
  $("#cin").value="";const {error}=await SB.from("messages").insert({user_id:user.id,body:t});if(error)return toast("Envoi impossible, réessaie");chLoad()};
 setTimeout(()=>loadMe(),0);
 const openAuth=(m,next)=>{auNext=!!next;suSet(m||"in");$("#m-signup").classList.add("open")};
-const openPay=()=>{document.querySelectorAll(".modal").forEach(x=>x.classList.remove("open"));payBack();$("#m-pay").classList.add("open")};
+const openPay=()=>{document.querySelectorAll(".modal").forEach(x=>x.classList.remove("open"));payBack();const ex=member&&!!PUNTIL;if(ex&&!openPay._s){pPlan=PLANK==="essentiel"?"essentiel":"elite"}openPay._s=0;$("#payH").textContent=ex?"Prolonger mon abonnement":"Débloque OVOFA";$("#payHs").textContent=ex?(PLANK==="essentiel"?"Essentiel":"Élite")+" actif jusqu'au "+new Date(PUNTIL).toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric"})+" · le temps s'ajoute":"Choisis ta formule et ta durée";renderPay();$("#m-pay").classList.add("open")};
 const resize=(f,cb)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas"),z=320;c.width=c.height=z;const k=Math.max(z/im.width,z/im.height),w=im.width*k,h=im.height*k;c.getContext("2d").drawImage(im,(z-w)/2,(z-h)/2,w,h);cb(c.toDataURL("image/jpeg",.85))};im.src=r.result};r.readAsDataURL(f)};
 $("#accFile").onchange=e=>{const f=e.target.files[0];if(!f)return;resize(f,async d=>{st.s("photo",d);render();if(!SB)return;const {data:{user}}=await SB.auth.getUser();if(!user)return;
  const blob=await (await fetch(d)).blob(),path=user.id+"/avatar.jpg";const up=await SB.storage.from("avatars").upload(path,blob,{upsert:true,contentType:"image/jpeg",cacheControl:"31536000"});
@@ -1125,9 +1176,9 @@ $("#insGo").onclick=async()=>{if(!INSP)return;INSP.prompt();const c=await INSP.u
 addEventListener("appinstalled",()=>{st.s("pnd",0);st.s("pndAt",0)});
 setTimeout(()=>{pushSub(false);pushMaybe()},3000);
 {const q=new URLSearchParams(location.search),g=q.get("go");if(g&&["paris","casino","lotto","trading","results","account"].includes(g))setTimeout(()=>go(g),400);if(q.get("pay"))setTimeout(()=>openPay(),900);const T=q.get("t"),MI=q.get("m");if(g==="paris"&&(T==="s"||T==="w")){let n=0;const fx=()=>{const b=document.querySelector(`#fmDay button[data-d="${T}"]`);if(b&&!b.classList.contains("on"))b.click();const e=MI&&document.querySelector(`.fm[data-id="${MI}"]`);if(e){e.scrollIntoView({behavior:"smooth",block:"center"});e.classList.add("fmHl");setTimeout(()=>e.classList.remove("fmHl"),3500)}else if(++n<20)setTimeout(fx,500)};setTimeout(fx,900)}if(g||q.get("pay"))history.replaceState(null,"",location.pathname)}
-$("#stPseudo").onclick=()=>$("#accEdit").click();
+$("#stPseudo").onclick=()=>$("#accEdit").click();$("#pidCp").onclick=()=>{const v=st.g("pid","");if(navigator.clipboard)navigator.clipboard.writeText(v).then(()=>toast("Identifiant copié"),()=>{});else toast(v)};
 $("#stNtf").onclick=()=>{if(!PUSH_OK)return toast("Non disponible sur ce navigateur.");if(IOS&&!STANDALONE){document.querySelector('[data-open="install"]').click();return}if(Notification.permission==="default")return pushAsk();toast(Notification.permission==="granted"?"Alertes déjà activées ✓":"Active les notifications d'OVOFA dans les réglages du téléphone.")};
-$("#stSnd").onclick=()=>{const b=document.getElementById("sndB");b&&b.click();setTimeout(render,50)};
+if($("#stSnd"))$("#stSnd").onclick=()=>{const b=document.getElementById("sndB");b&&b.click();setTimeout(render,50)};
 $("#pwGo").onclick=async()=>{const a=$("#pw1").value,b=$("#pw2").value;if(a.length<8)return toast("8 caractères minimum.");if(a!==b)return toast("Les deux mots de passe ne sont pas identiques.");const B=$("#pwGo");B.disabled=true;const r=await SB.auth.updateUser({password:a});B.disabled=false;if(r.error)return toast(msg(r.error));$("#pw1").value=$("#pw2").value="";$("#m-pwd").classList.remove("open");toast("Mot de passe changé ✓")};
 $("#mlGo").onclick=async()=>{const e=$("#ml1").value.trim();if(!/^\S+@\S+\.\S+$/.test(e))return toast("Adresse e-mail invalide.");const B=$("#mlGo");B.disabled=true;const r=await SB.auth.updateUser({email:e});B.disabled=false;if(r.error)return toast(msg(r.error));$("#m-mail").classList.remove("open");toast("Lien envoyé à "+e+". Ouvre-le pour confirmer.")};
 $("#accEdit").onclick=()=>{const u=st.g("user",null);if(!u)return openAuth("in");$("#psI").value=u.n;$("#m-pseudo").classList.add("open");setTimeout(()=>$("#psI").focus(),250)};
@@ -1356,7 +1407,7 @@ function fmCard(m){const MEM=document.body.classList.contains("mem"),hideL=!MEM&
  const st=hideL?"Terminé":m.result?`<span class="tag ${TAG[m.result][1]}">${TAG[m.result][0]}</span>`:live?`<span class="lvd">${FST[m.status]}</span>`:done?"Terminé":["PST","CANC","ABD"].includes(m.status)?"Reporté":"";
  const sc=(live||done)?`${m.gh??0} - ${m.ga??0}<small>${done?"Final":"Score"}</small>`:`<small>${tm}</small>`;
  const bk=m.sport==="basket",pr=bk&&p.ph!=null?`<div class="fp3 fp2"><div><span>1 · ${o.h||"—"}</span><b>${p.ph}%</b><i style="--w:${p.ph}%"></i></div><div><span>2 · ${o.a||"—"}</span><b>${p.pa}%</b><i style="--w:${p.pa}%"></i></div></div>`:p.ph!=null?`<div class="fp3"><div><span>1 · ${o.h||"—"}</span><b>${p.ph}%</b><i style="--w:${p.ph}%"></i></div><div><span>X · ${o.d||"—"}</span><b>${p.pd}%</b><i style="--w:${p.pd}%"></i></div><div><span>2 · ${o.a||"—"}</span><b>${p.pa}%</b><i style="--w:${p.pa}%"></i></div></div>`:`<div class="mu" style="font-size:12px;text-align:center">Cotes pas encore disponibles</div>`;
- const tip=t&&t.code?`<div class="ftip"><div class="r"><div><span class="mu" style="font-size:11px;font-weight:800">NOTRE CONSEIL · ${t.p} %</span><b>${esc(t.label)}</b></div><span class="od">${(+t.odd).toFixed(2)}</span></div>${t.scores?`<div class="fsx"><div class="${m.score_hit?"hit":""}"><span>${bk?"SCORE ESTIMÉ":"SCORE EXACT"}</span><b>${t.scores[0][0]}</b>${m.score_hit?"<i>✓</i>":""}</div><div class="scs">Autres scores possibles :${t.scores.slice(1).map(x=>`<em>${x[0]}</em>`).join("")}</div></div>`:""}</div>`:(p.ph!=null&&(!t||hideL)?`<div class="ftip flk" data-pay><img src="img/lock.svg" alt=""> <b style="display:inline">${bk?"Conseil du match":"Conseil et score exact"}</b><div class="mu" style="font-size:12px">Réservé aux membres · Débloquer dès 10 $</div></div>`:"");
+ const tip=t&&t.code?`<div class="ftip"><div class="r"><div><span class="mu" style="font-size:11px;font-weight:800">NOTRE CONSEIL · ${t.p} %</span><b>${esc(t.label)}</b></div><span class="od">${(+t.odd).toFixed(2)}</span></div>${t.scores?`<div class="fsx"><div class="${m.score_hit?"hit":""}"><span>${bk?"SCORE ESTIMÉ":"SCORE EXACT"}</span><b>${t.scores[0][0]}</b>${m.score_hit?"<i>✓</i>":""}</div><div class="scs">Autres scores possibles :${t.scores.slice(1).map(x=>`<em>${x[0]}</em>`).join("")}</div></div>`:""}</div>`:(p.ph!=null&&(!t||hideL)?`<div class="ftip flk" data-pay><img src="img/lock.svg" alt=""> <b style="display:inline">${bk?"Conseil du match":"Conseil et score exact"}</b><div class="mu" style="font-size:12px">${bk&&MEM?"Basket réservé aux membres Élite":"Réservé aux membres · Débloquer dès 10 $"}</div></div>`:"");
  return `<div class="fm" data-id="${m.id}"><div class="fmt"><span>${esc(m.league)}</span><span>${st}</span></div><div class="fmv"><div class="tm"><img src="${esc(m.home_logo||"")}" alt="" loading="lazy">${esc(m.home)}</div><div class="sc">${sc}</div><div class="tm"><img src="${esc(m.away_logo||"")}" alt="" loading="lazy">${esc(m.away)}</div></div>${pr}${tip}</div>`}
 function dLab(k){const t=dkey(new Date()),y=dkey(new Date(Date.now()-864e5));return k===t?"Aujourd'hui":k===y?"Hier":new Date(k+"T12:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})}
 function openAllSc(){const L=FW.filter(m=>m.score_hit).sort((a,b)=>b.day.localeCompare(a.day)||b.kickoff.localeCompare(a.kickoff));let h="",c="";L.forEach(m=>{if(m.day!==c){c=m.day;h+=`<div class="fmg dt">${dLab(c)}</div>`}h+=fmCard(m)});
@@ -1426,10 +1477,14 @@ function winsDraw(){const d=winsData();
  [["#fmStats","#fmWs","#fmWins"],["#resStats","#resWs","#resList"]].forEach(([a,b,c])=>{if(!$(a))return;$(a).innerHTML=wStats(d);wSeg(b,d);$(c).innerHTML=wList(d,wTab)});
  if($("#hwL")){const H=[...d.S,...d.W.filter(m=>!m.score_hit)].slice(0,10);$("#hwSt").innerHTML=wStats(d);$("#hwL").innerHTML=H.map(wMini).join("")||`<div class="empty" style="width:100%">Nos pronostics gagnés s'afficheront ici chaque jour.</div>`}}
 function renderRes(){winsDraw()}
-const PLANS={essentiel:{n:"ESSENTIEL",m:10,f:["Casino : 120 jeux","1 signal / 30 min","Foot et basket","Score exact de chaque match","Loterie : monde et Afrique","Trading : crypto, or, forex","Alertes de gains","Support prioritaire"],x:[]},elite:{n:"ÉLITE",m:30,f:["Casino : 120 jeux","1 signal / 5 min","Foot et basket","Score exact de chaque match","Loterie : monde et Afrique","Trading : crypto, or, forex","Alertes de gains","Support VIP","Badge Élite"],x:[]}};
-const DUR=[[1,1,""],[3,.9,"−10 %"],[12,.75,"−25 %"]];let pPlan="elite",pDur=1,pTab="crypto",pSel="",VAULT={};
+const PLANS={essentiel:{n:"ESSENTIEL",m:10,f:["Casino : 120 jeux","1 signal / 30 min","Foot","Score exact","Loterie mondiale","Trading : crypto, forex"],x:[]},elite:{n:"ÉLITE",m:30,f:["Casino : 120 jeux","1 signal / 5 min","Foot et basket","Score exact","Loterie mondiale","Trading : crypto, forex","Alertes de gains","Support prioritaire","Badge Élite"],x:[]}};
+const FI={casino:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.2"/><path d="M12 3v3.2M12 17.8V21M3 12h3.2M17.8 12H21M5.6 5.6l2.3 2.3M16.1 16.1l2.3 2.3M18.4 5.6l-2.3 2.3M7.9 16.1l-2.3 2.3"/>',sig:'<path d="M13.2 2.8 5 13.4h6.2l-1.1 7.8 8.4-10.9h-6.3z"/>',foot:'<circle cx="12" cy="12" r="9"/><path d="M12 7.6l3.5 2.5-1.3 4.1H9.8l-1.3-4.1z"/><path d="M12 7.6V3.1M15.5 10.1l4.3-1.4M14.2 14.2l2.7 3.7M9.8 14.2l-2.7 3.7M8.5 10.1 4.2 8.7"/>',bask:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.7 5.7c3.3 3.3 3.3 9.3 0 12.6M18.3 5.7c-3.3 3.3-3.3 9.3 0 12.6"/>',score:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/>',lotto:'<path d="M4 7.5A1.5 1.5 0 0 1 5.5 6h13A1.5 1.5 0 0 1 20 7.5V10a2 2 0 0 0 0 4v2.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 16.5V14a2 2 0 0 0 0-4z"/><path d="M14.5 6.5v11" stroke-dasharray="1.6 1.9"/>',trade:'<path d="M3.5 20.5h17"/><path d="M5 16.5l4.5-4.5 3.5 3 6.5-7"/><path d="M15 8h4.5v4.5"/>',bell:'<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 1.6H4.4z"/><path d="M10 20.4a2 2 0 0 0 4 0"/>',sup:'<path d="M4.5 14v-2a7.5 7.5 0 0 1 15 0v2"/><rect x="3.5" y="13" width="4" height="6" rx="1.6"/><rect x="16.5" y="13" width="4" height="6" rx="1.6"/><path d="M18.5 19v.3c0 1.4-1.8 2.2-4.5 2.2"/>',crown:'<path d="M3.5 8.2 8 12.3l4-6.6 4 6.6 4.5-4.1-1.9 10.3H5.4z"/>'};
+const fic=t=>/^Casino/.test(t)?["casino"]:/signal/.test(t)?["sig"]:/basket/.test(t)?["foot","bask"]:/^Foot/.test(t)?["foot"]:/^Score/.test(t)?["score"]:/^Loterie/.test(t)?["lotto"]:/^Trading/.test(t)?["trade"]:/^Alertes/.test(t)?["bell"]:/^Support/.test(t)?["sup"]:["crown"];
+const fsv=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${FI[k]}</svg>`;
+const fcfa=u=>(Math.ceil(u*(MKR||660)/5)*5).toLocaleString("fr-FR")+" FCFA";
+const DUR=[[1,1,""],[3,.9,"−10 %"],[12,.75,"−25 %"]];let pPlan="essentiel",pDur=1,pTab="crypto",pSel="",VAULT={};
 const price=(k,d)=>Math.round(PLANS[k].m*d*DUR.find(x=>x[0]===d)[1]);
-const plCard=(k,sel)=>{const P2=PLANS[k];return `<button class="pl ${sel?"on":""}" data-pl="${k}">${k==="elite"?'<span class="rib">RECOMMANDÉ</span>':""}<span class="nm2">${P2.n}</span><span class="pr">${P2.m} $<small> /mois</small></span><ul>${P2.f.map(t=>`<li>${t}</li>`).join("")}${P2.x.map(t=>`<li class="no">${t}</li>`).join("")}</ul></button>`};
+const plCard=(k,sel)=>{const P2=PLANS[k];return `<button class="pl ${sel?"on":""}" data-pl="${k}">${k==="elite"?'<span class="rib">RECOMMANDÉ</span>':""}<span class="nm2">${P2.n}</span><span class="pr">${P2.m} $<small> /mois</small></span><span class="pfc">≈ ${fcfa(P2.m)}</span><ul>${P2.f.map(t=>`<li><i class="fi">${fic(t).map(fsv).join("")}</i><span>${t}</span></li>`).join("")}${P2.x.map(t=>`<li class="no">${t}</li>`).join("")}</ul></button>`};
 const SI="img/si/";
 const PMX={crypto:[["usdt", "USDT", "", "", "", "", "", "Tether", [["usdt_trc20", "TRON (TRC20)", "tron"], ["usdt_bep20", "BNB Chain (BEP20)", "evm"], ["usdt_erc20", "Ethereum (ERC20)", "evm"], ["usdt_pol", "Polygon", "evm"]]],["btc", "Bitcoin", "", "", "", "", "", "BTC", [["btcb", "BNB Chain (BEP20)", "evm", "btcb"]]],["eth", "Ethereum", "", "", "", "", "", "ETH", [["eth", "Ethereum (ERC20)", "evm", "eth"], ["eth_bep20", "BNB Chain (BEP20)", "evm", "eth_bep20"]]],["usdc", "USDC", "", "", "", "", "", "USD Coin", [["usdc_bep20", "BNB Chain (BEP20)", "evm"], ["usdc_erc20", "Ethereum (ERC20)", "evm"], ["usdc_pol", "Polygon", "evm"]]],["bnb", "BNB", "", "", "", "", "", "BNB", [["bnb", "BNB Chain (BEP20)", "evm", "bnb"]]],["sol", "Solana", "", "", "", "", "", "SOL", [["sol_bep20", "BNB Chain (BEP20)", "evm", "sol_bep20"]]],["xrp", "XRP", "", "", "", "", "", "XRP", [["xrp_bep20", "BNB Chain (BEP20)", "evm", "xrp_bep20"]]],["doge", "Dogecoin", "", "", "", "", "", "DOGE", [["doge_bep20", "BNB Chain (BEP20)", "evm", "doge_bep20"]]],["trx", "TRON", "", "", "", "", "", "TRX", [["trx", "TRON (TRC20)", "tron", "trx"], ["trx_bep20", "BNB Chain (BEP20)", "evm", "trx_bep20"]]],["ton", "Toncoin", "", "", "", "", "", "TON", [["ton_bep20", "BNB Chain (BEP20)", "evm", "ton_bep20"]]],["ltc", "Litecoin", "", "", "", "", "", "LTC", [["ltc_bep20", "BNB Chain (BEP20)", "evm", "ltc_bep20"]]],["ada", "Cardano", "", "", "", "", "", "ADA", [["ada_bep20", "BNB Chain (BEP20)", "evm", "ada_bep20"]]],["pol", "Polygon", "", "", "", "", "", "POL", [["pol", "Polygon", "evm", "pol"]]],["shib", "Shiba Inu", "", "", "", "", "", "SHIB", [["shib_bep20", "BNB Chain (BEP20)", "evm", "shib_bep20"]]],["pepe", "Pepe", "", "", "", "", "", "PEPE", [["pepe_bep20", "BNB Chain (BEP20)", "evm", "pepe_bep20"]]],["avax", "Avalanche", "", "", "", "", "", "AVAX", [["avax_bep20", "BNB Chain (BEP20)", "evm", "avax_bep20"]]],["dot", "Polkadot", "", "", "", "", "", "DOT", [["dot_bep20", "BNB Chain (BEP20)", "evm", "dot_bep20"]]],["link", "Chainlink", "", "", "", "", "", "LINK", [["link_bep20", "BNB Chain (BEP20)", "evm", "link_bep20"]]],["bch", "Bitcoin Cash", "", "", "", "", "", "BCH", [["bch_bep20", "BNB Chain (BEP20)", "evm", "bch_bep20"]]],["uni", "Uniswap", "", "", "", "", "", "UNI", [["uni_bep20", "BNB Chain (BEP20)", "evm", "uni_bep20"]]],["atom", "Cosmos", "", "", "", "", "", "ATOM", [["atom_bep20", "BNB Chain (BEP20)", "evm", "atom_bep20"]]],["fil", "Filecoin", "", "", "", "", "", "FIL", [["fil_bep20", "BNB Chain (BEP20)", "evm", "fil_bep20"]]],["near", "NEAR", "", "", "", "", "", "NEAR", [["near_bep20", "BNB Chain (BEP20)", "evm", "near_bep20"]]],["dai", "DAI", "", "", "", "", "", "Dai", [["dai_bep20", "BNB Chain (BEP20)", "evm"]]]],
 mobile:[["orange", "Orange Money", "#ff7900", "orange", "", "", "", "Côte d'Ivoire, Sénégal, Mali, Cameroun…"], ["mtn", "MTN MoMo", "#ffcc00", "", "", "MTN", "#004f71", "Côte d'Ivoire, Cameroun, Bénin, Ghana…"], ["wave", "Wave", "#1dc8f2", "", "", "wave", "", "Sénégal, Côte d'Ivoire, Mali, Burkina…"], ["moov", "Moov Money", "#0a5bd3", "", "", "moov", "", "Côte d'Ivoire, Bénin, Togo, Niger…"], ["flooz", "Flooz", "#00a651", "", "", "Flooz", "", "Togo, Bénin"], ["tmoney", "T-Money", "#ffd200", "", "", "T-Money", "#111", "Togo"], ["free", "Free Money", "#cd0000", "", "", "free", "", "Sénégal"], ["emoney", "E-Money", "#0072bc", "", "", "E-Money", "", "Sénégal (Expresso)"], ["wizall", "Wizall Money", "#e4003a", "", "", "Wizall", "", "Sénégal, Côte d'Ivoire"], ["celtiis", "Celtiis Cash", "#00a3e0", "", "", "Celtiis", "", "Bénin"], ["mobicash", "Mobicash", "#f39200", "", "", "Mobicash", "", "Mali, Burkina Faso"], ["coris", "Coris Money", "#00539b", "", "", "Coris", "", "Burkina Faso"], ["sank", "Sank Money", "#e30613", "", "", "Sank", "", "Burkina Faso"], ["telecelbf", "Telecel Money", "#e60000", "", "", "Telecel", "", "Burkina Faso"], ["airtel", "Airtel Money", "#e40000", "", "", "airtel", "", "Niger, Tchad, Congo, Gabon…"], ["eu", "Express Union", "#00843d", "", "", "EU", "", "Cameroun"], ["djamo", "Djamo", "#111", "", "", "Djamo", "", "Côte d'Ivoire, Sénégal"], ["push", "Push CI", "#5b2dce", "", "", "Push", "", "Côte d'Ivoire"], ["mvola", "MVola", "#ffd100", "", "", "MVola", "#111", "Madagascar"], ["lumicash", "Lumicash", "#ff6600", "", "", "Lumicash", "", "Burundi"], ["mpesa", "M-Pesa", "#46b04a", "", "", "M-PESA", "", "RD Congo, Kenya, Tanzanie…"], ["afrimoney", "Afrimoney", "#e31e24", "", "", "Afri", "", "RD Congo, Gambie"], ["telecelgh", "Telecel Cash", "#e60000", "", "", "Telecel", "", "Ghana"], ["atmoney", "AT Money", "#003da5", "", "", "AT", "", "Ghana"], ["opay", "OPay", "#1dcf9f", "", "", "OPay", "#04342a", "Nigeria"], ["palmpay", "PalmPay", "#6c2bd9", "", "", "PalmPay", "", "Nigeria"]],
@@ -1474,11 +1529,11 @@ function cryptoPick(sel){const S2=$("#payS2");$("#payS1").style.display="none";S
 const LOCK='<svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>';
 function payOneDraw(t,full){$("#payMore").style.display="none";const o=$("#payOne"),P=PLANS[pPlan],nm=P.n[0]+P.n.slice(1).toLowerCase();
  const sv=nm+" · "+pDur+" mois"+(full>t?" · tu économises "+(full-t)+" $":"")+" · sans renouvellement";
- const lg=a=>a.map(x=>`<img src="img/pm/${x}.png" alt="">`).join("");
- const MM=["wave","orange","mtn","moov","free","airtel","celtiis","mpesa","togocel","flooz","visa","mc"],CR=["usdt","btc","eth","usdc","bnb","sol","trx","ton","xrp","ltc","doge","ada"];
+ const lg=a=>a.map(x=>`<img src="img/pm/${x}.${x==="mc"?"svg":"png"}" alt="">`).join("");
+ const MM=["wave","orange","mtn","moov","free","airtel","celtiis","mpesa","togocel","flooz","mobicash","sank","tmoney","wizall","visa","mc"],CR=["usdt","btc","eth","usdc","bnb","sol","trx","ton","xrp","ltc","doge","ada","avax","link","dot","pol"];
  o.innerHTML=`<div class="pv3">`+(MKON?`<button id="pvMm" class="pv3k on"><span class="pv3g">${lg(MM)}</span><b>Mobile Money</b><small>et carte bancaire</small></button>`:"")+
   `<button id="pvAll" class="pv3k${MKON?"":" on"}"><span class="pv3g r">${lg(CR)}</span><b>Crypto</b><small>${PMX.crypto.length} monnaies</small></button></div>`+
-  (MKON?`<button class="pv3b" id="payGo">${LOCK}<span>Payer ${t} $</span></button>`:"")+`<small class="psv" id="paySv">${sv}</small>`;
+  (MKON?`<button class="pv3b" id="payGo">${LOCK}<span>Payer ${t} $ · ${fcfa(t)}</span></button>`:"");
  const g=o.querySelector("#payGo");if(g){g.onclick=payMkGo;o.querySelector("#pvMm").onclick=payMkGo}
  o.querySelector("#pvAll").onclick=()=>cryptoPick();}
 async function payMkGo(){const b=$("#payGo"),t=price(pPlan,pDur),b0=b.innerHTML;
@@ -1653,12 +1708,12 @@ function render(){try{renderHist()}catch(e){}
  renderGames();renderSig();renderCnt();renderMk();renderLot();renderD();renderParis();if(typeof loadFoot==="function")loadFoot();renderPay();
  renderSport();$("#homeAna").innerHTML=ANA.filter(a=>a.s!=="p").slice(0,3).map(anaRow).join("");
  const w=ANA.filter(a=>a.s==="w").length,l=ANA.filter(a=>a.s==="l").length;
- const since=st.g("since",Date.now());$("#subCard").style.display=member?"":"none";$("#subCard").classList.toggle("ess",member&&!isAdm&&PLANK!=="elite");$("#freeCard").style.display=member?"none":"";if($("#stSb"))$("#stSb").textContent=member?(isAdm?"Admin · illimité":(PLANK==="elite"?"Élite":"Essentiel")+" · actif"):"Aucun abonnement actif";
+ const since=st.g("since",Date.now());$("#subCard").style.display=member?"":"none";$("#subCard").classList.toggle("ess",member&&PLANK!=="elite");$("#freeCard").style.display=member?"none":"";if($("#stSb"))$("#stSb").textContent=member?(PLANK==="elite"?"Élite":"Essentiel")+" · prolonger ou changer":"Aucun abonnement actif";
  const un=st.g("until",since+30*864e5),dl=Math.max(0,Math.ceil((un-Date.now())/864e5));
- $("#subDate").textContent=isAdm?"illimité":new Date(un).toLocaleDateString("fr-FR",{day:"2-digit",month:"long",year:"numeric"});
- const tot=dl>90?360:dl>30?90:30,used=Math.min(tot,tot-dl);$("#subLeft").textContent=isAdm?"∞":dl+(dl>1?" jours":" jour");$("#subBar").style.width=isAdm?"100%":Math.max(3,used/tot*100)+"%";$("#subBar").classList.toggle("end",!isAdm&&dl<=3);$("#subDay").textContent=isAdm?"":"Jour "+Math.max(1,used)+" sur "+tot;$("#subPct").textContent=isAdm?"":Math.round(used/tot*100)+" % utilisé";
- $("#subState").textContent=isAdm?"ADMIN":dl<=3?"EXPIRE BIENTÔT":"ACTIF";$("#subHint").textContent=isAdm?"Compte administrateur : tout est débloqué, sans abonnement.":dl<=3?"Ton accès se termine bientôt : renouvelle pour ne rien manquer.":"Chaque jour compte : renouvelle avant la fin pour garder tes signaux.";
- const H1=$("#heroCta h1"),HP=$("#heroCta p");if(member){H1.innerHTML="Tes signaux sont<br><em>prêts.</em>";HP.textContent=isAdm?"Abonnement Élite actif":(PLANK==="elite"?"Élite":"Essentiel")+" · "+dl+" jours restants"}else{H1.innerHTML="Les signaux des pros,<br><em>chaque jour.</em>";HP.textContent="Casino · Paris sportifs · Loterie · Trading"}
+ $("#subDate").textContent=new Date(un).toLocaleDateString("fr-FR",{day:"2-digit",month:"long",year:"numeric"});
+ const tot=dl>90?365:dl>30?90:30,used=Math.min(tot,tot-dl);$("#subLeft").textContent=dl+(dl>1?" jours":" jour");$("#subBar").style.width=Math.max(3,used/tot*100)+"%";$("#subBar").classList.toggle("end",dl<=3);
+ $("#subState").textContent=dl<=3?"expire bientôt":"actif";
+ const H1=$("#heroCta h1"),HP=$("#heroCta p");if(member){H1.innerHTML="Tes signaux sont<br><em>prêts.</em>";HP.textContent=(PLANK==="elite"?"Élite":"Essentiel")+" · "+dl+" jours restants"}else{H1.innerHTML="Les signaux des pros,<br><em>chaque jour.</em>";HP.textContent="Casino · Paris sportifs · Loterie · Trading"}
  const nm=(typeof FM!=="undefined"?FM:[]).filter(m=>m.day===dkey(new Date())).length,nt=nm?nm+" matchs prédits aujourd'hui":"Les matchs du jour arrivent";
  const N=member?[["Ton accès est actif","Règle ton budget du jour dans Mon budget avant de jouer."],["Pronostics du jour",nt+", avec notre conseil et le score exact."],["Rappel","Une position, puis une pause. C'est la méthode."]]:[["Bienvenue sur "+CFG.name,"Crée ton compte gratuit, puis débloque tes signaux dès 10 $."],["Pronostics du jour",nt+". Le score exact est réservé aux membres."],["Offre longue durée","3 mois : −10 % · 12 mois : −25 %. Sans renouvellement automatique."]];
  const sn=st.g("nseen",0);$("#notifList").innerHTML=SNOTES.map(n=>`<div class="li nmsg${n.id>sn?" new":""}"><div><b>${esc(n.title)}</b><div class="mu">${esc(n.body)}</div></div></div>`).join("")+N.map(n=>`<div class="li"><div><b>${n[0]}</b><div class="mu">${n[1]}</div></div></div>`).join("");bellN();
@@ -1669,9 +1724,9 @@ function render(){try{renderHist()}catch(e){}
  const U=st.g("user",null),PH=st.g("photo",null);
  $("#accAv").style.backgroundImage=PH?`url("${PH}")`:"";$("#accIni").style.opacity=PH?0:1;
  $("#accName").textContent=U?U.n:"Visiteur";$("#accMail").textContent=U?U.e:"Crée ton compte pour commencer";
- $("#accSub").textContent=isAdm?"ADMINISTRATEUR · TOUT DÉBLOQUÉ":member?(PLANK==="elite"?"ÉLITE ACTIF":"ESSENTIEL ACTIF"):U?"COMPTE GRATUIT":"AUCUN COMPTE";$("#subPlan").textContent=isAdm?"Admin":PLANK==="elite"?"Élite":"Essentiel";$("#accSub").className="tag "+(member?"t-w":"t-p");$("#accEdit").textContent=U?"Modifier":"Se connecter";
+ const PID=st.g("pid","");$("#accPid").style.display=U&&PID?"":"none";$("#accPidV").textContent=PID;$("#accSub").style.display=U&&PID?"none":"";$("#accSub").textContent=U?"COMPTE GRATUIT":"AUCUN COMPTE";$("#subPlan").textContent=PLANK==="elite"?"Élite":"Essentiel";$("#accSub").className="tag "+(member?"t-w":"t-p");$("#accEdit").textContent=U?"Modifier":"Se connecter";
  $("#av").innerHTML=PH?`<img src="${PH}" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover">`:`<svg><use href="#i-person"/></svg>`;
- $("#logout").style.display=st.g("user",null)?"flex":"none";document.querySelectorAll(".setl .lg").forEach(x=>x.style.display=U?"":"none");$("#stPsN").textContent=U?U.n:"";$("#stMl").textContent=U?U.e:"";const so=localStorage.getItem("ovs")!=="0";$("#stSn").textContent=so?"Activée · Nuit Luxe":"Coupée";$("#stTg").classList.toggle("on",so);if(typeof PUSH_OK!=="undefined"){const np=PUSH_OK?Notification.permission:"no";$("#stNt").textContent=np==="granted"?"Activées":np==="denied"?"Bloquées dans les réglages du téléphone":IOS&&!STANDALONE?"Installe l'application pour les recevoir":PUSH_OK?"Désactivées":"Non disponibles sur ce navigateur";$("#stNg").classList.toggle("on",np==="granted")}document.body.classList.toggle("in",!!U);
+ $("#logout").style.display=st.g("user",null)?"flex":"none";document.querySelectorAll(".setl .lg").forEach(x=>x.style.display=U?"":"none");$("#stPsN").textContent=U?U.n:"";$("#stMl").textContent=U?U.e:"";const so=localStorage.getItem("ovs")!=="0";if(typeof PUSH_OK!=="undefined"){const np=PUSH_OK?Notification.permission:"no";$("#stNt").textContent=np==="granted"?"Activées":np==="denied"?"Bloquées dans les réglages du téléphone":IOS&&!STANDALONE?"Installe l'application pour les recevoir":PUSH_OK?"Désactivées":"Non disponibles sur ce navigateur";$("#stNg").classList.toggle("on",np==="granted")}document.body.classList.toggle("in",!!U);
 }
 render();
 if("serviceWorker" in navigator){const hadC=!!navigator.serviceWorker.controller;navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener("controllerchange",()=>{if(hadC)location.reload()})}

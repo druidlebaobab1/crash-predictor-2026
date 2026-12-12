@@ -2,7 +2,7 @@
 (function(){
 var LANGS=[["fr","🇫🇷","Français"],["en","🇬🇧","English"],["es","🇪🇸","Español"],["pt","🇧🇷","Português"],["de","🇩🇪","Deutsch"],["it","🇮🇹","Italiano"],["ru","🇷🇺","Русский"],["tr","🇹🇷","Türkçe"],["zh","🇨🇳","中文"],["hi","🇮🇳","हिन्दी"]];
 var CODES=LANGS.map(function(l){return l[0]});
-var V="19",D=null,cur="fr",busy=false;
+var V="20",D=null,cur="fr",busy=false;
 var TO=new WeakMap(),AO=new WeakMap(),ATTR=["placeholder","aria-label","title"];
 var SKIP="script,style,noscript,textarea,svg,code,[data-noi18n]";
 var PUN="\\s\\d.,:;+\\-−–%$€×·()\\/!?…→›»«✓★⚡🎯🛑↺";
@@ -83,7 +83,7 @@ var LOC={fr:"fr-FR",en:"en-GB",es:"es-ES",pt:"pt-BR",de:"de-DE",it:"it-IT",ru:"r
 function lw(o,f){var g=o[f];o[f]=function(l){var a=[].slice.call(arguments);if(typeof l==="string"&&/^fr/i.test(l)&&cur!=="fr")a[0]=LOC[cur];return g.apply(this,a)}}
 lw(Date.prototype,"toLocaleDateString");lw(Date.prototype,"toLocaleString");lw(Date.prototype,"toLocaleTimeString");
 /* Règle : un texte trop long pour son bouton se réduit tout seul */
-var FIT=".aff .at,.tile,button,.btn,.cxb,.pill,.tag,.chip,.seg>*,.tab,.tabs>*,nav a,nav button,.lk,.badge";
+var FIT=".aff .at,.secure,.admln,.tile,button,.btn,.cxb,.pill,.tag,.chip,.seg>*,.tab,.tabs>*,nav a,nav button,.lk,.badge";
 function fit(el){
  var cw=el.clientWidth;if(!cw)return;
  var key=cw+"|"+el.textContent.length+"|"+cur;if(el._fk===key)return;
