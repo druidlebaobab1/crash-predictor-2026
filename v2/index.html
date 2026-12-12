@@ -531,10 +531,14 @@ body:not(.mem) #v-home .hero{flex:none;height:clamp(200px,30dvh,250px)!important
 .npi{position:relative;width:38px;height:38px}.npi img{width:38px;height:38px;border-radius:10px}.npi i{position:absolute;top:-6px;right:-7px;font-style:normal;font-size:13px;animation:ldot 1.6s infinite}
 .npt b{display:block;font-size:14px}.npt span{display:block;font-size:11.5px;color:var(--mu);line-height:1.35;margin-top:1px}.npb{grid-column:1/-1;display:flex;gap:6px}.npb .btn{flex:1;height:36px;font-size:13px;padding:0 10px}.npb .btn.dk{flex:.55}
 .nwait{position:fixed;left:50%;top:calc(10px + var(--sat));transform:translateX(-50%);z-index:96;padding:9px 14px;border-radius:999px;background:#17140c;border:1px solid rgba(226,199,127,.5);color:#F1DC9C;font-size:13px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.5);white-space:nowrap}
-.isx{display:flex;flex-direction:column;gap:12px}.ihd{display:flex;align-items:center;gap:12px}.ihd img{width:52px;height:52px;border-radius:13px;box-shadow:0 4px 14px rgba(201,168,76,.3)}.ihd h3{margin:0}.ihd span{font-size:13px;color:var(--mu)}
-.isteps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;counter-reset:s}.isteps li{counter-increment:s;position:relative;display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px;border-radius:14px;background:#121214;border:1px solid var(--ln2)}.isteps li:before{content:counter(s);position:absolute;top:-7px;left:-5px;width:20px;height:20px;border-radius:50%;background:var(--gold);color:#16130a;font-size:11.5px;font-weight:900;display:grid;place-items:center}
-.isteps i{flex:0 0 44px;height:44px;border-radius:12px;background:#1d1d21;border:1px solid #2c2c32;display:grid;place-items:center;color:#4da3ff;font-style:normal}.isteps i svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.isteps i img{width:34px;height:34px;border-radius:8px}.isteps i.tx{font-size:10.5px;letter-spacing:-.2px;font-weight:800;color:#4da3ff}
-.isteps b{display:block;font-size:14px;margin-bottom:2px}.isteps span{display:block;font-size:12.5px;color:var(--mu);line-height:1.45}.isteps em{display:inline-grid;vertical-align:middle;width:20px;height:16px;color:#4da3ff}.isteps em svg{width:18px;height:18px;fill:currentColor;stroke:none}
+#m-install{align-items:center;padding:16px}#m-install .sheet.isx{position:relative;max-width:360px;border-radius:22px;border:1px solid #2b3b57;background:#0e1626;padding:22px 18px 18px;gap:10px;align-items:center;text-align:center;box-shadow:none}
+.isx .ix{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;border:1px solid #2b3b57;background:#16213a;color:#c9d6ee;font-size:14px;display:grid;place-items:center;padding:0}
+.isx .iic{width:60px;height:60px;border-radius:15px;border:1px solid #2b3b57}.isx h3{margin:2px 0 0;font-size:20px;color:#fff}.isx .isub{margin:0;font-size:13.5px;color:#9fb0cc;line-height:1.4}
+.isteps{list-style:none;margin:4px 0 0;padding:0;width:100%;display:flex;flex-direction:column;gap:8px;text-align:left}.isteps li{display:flex;align-items:center;gap:11px;padding:11px 11px 11px 12px;border-radius:14px;background:#131e33;border:1px solid #24334f}
+.isteps em{flex:0 0 26px;height:26px;border-radius:50%;background:#2f6fec;color:#fff;font-style:normal;font-size:13.5px;font-weight:800;display:grid;place-items:center}
+.isteps li>div{flex:1;min-width:0}.isteps b{display:block;font-size:14.5px;color:#fff;margin-bottom:1px}.isteps span{display:block;font-size:12.5px;color:#9fb0cc;line-height:1.4}
+.isteps i{flex:0 0 40px;height:40px;border-radius:11px;background:#fff;display:grid;place-items:center;color:#2f6fec;font-style:normal}.isteps i svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.isteps i.tx{flex-basis:auto;padding:0 8px;font-size:12px;font-weight:800}
+@media(max-height:620px){.isx .iic{width:44px;height:44px}.isx .ifin{display:none}#m-install .sheet.isx{gap:8px;padding-top:16px}}.isx .iapp{width:100%;text-align:left}.isx .ifin{margin:2px 0 0;font-size:12.5px;color:#9fb0cc;line-height:1.4}.isx .ibt{width:100%;background:#2f6fec!important;color:#fff!important;border:0!important;box-shadow:none!important;font-weight:800}
 .iapp{display:none;padding:12px;border-radius:14px;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.4);font-size:13px;line-height:1.5}.iapp.on{display:block}.iapp b{display:block;color:var(--g1);margin-bottom:2px}.iapp span{color:#d9d4ca}.iapp i{display:inline-grid;vertical-align:middle;width:18px;height:14px}.iapp i svg{width:16px;height:16px;fill:currentColor}
 .ins{display:flex;flex-direction:column;gap:8px}.ins div{padding:12px;border-radius:14px;background:#121214;border:1px solid var(--ln2);font-size:13px;line-height:1.55}.ins b{display:block;margin-bottom:3px}.ins span{color:var(--mu)}.ins em{font-style:normal;color:var(--g1);font-weight:800}
 .setl{display:flex;flex-direction:column;border-radius:16px;background:var(--p2);border:1px solid var(--ln);overflow:hidden}.setl button{display:flex;align-items:center;gap:10px;padding:8px 12px;background:none;border:0;border-bottom:1px solid var(--ln);color:var(--tx);text-align:left;min-height:46px}.setl button:last-child{border-bottom:0}.setl .si{width:26px;height:26px;flex:none;border-radius:8px;display:grid;place-items:center;background:rgba(201,168,76,.1);color:var(--g1);font-size:12.5px}.setl span:nth-child(2){display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}.setl b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.setl small{font-size:10.5px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -668,6 +672,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulati
 .gst+.gtip,.gtip{line-height:1.5}
 #sigCard .meta{justify-content:center}
 body.mem .cat .lk{display:none!important}
+.iosapp .app{grid-template-rows:calc(var(--top) + var(--sat)) 1fr calc(var(--nav) + max(8px,calc(var(--sab) - 14px)))}.iosapp nav{padding-bottom:max(8px,calc(var(--sab) - 14px))!important}
+.cat .lk{top:7px!important;left:7px!important;bottom:auto!important;height:17px!important;min-height:0!important;max-height:17px!important;box-sizing:border-box!important;padding:0 7px 0 5px!important;line-height:15px!important;font-size:7.5px!important;white-space:nowrap!important;transform:none!important;vertical-align:top}.cat .lk:before{width:8px!important;height:9px!important}
 .cat[data-go=lotto]{background-size:auto 82%!important;background-position:62% 70%!important;background-repeat:no-repeat!important;background-color:#070707!important}
 .cpban,.trban{align-items:flex-start!important;min-height:122px!important;padding-top:12px!important}.cpban>div,.trban>div:first-child{padding-top:0}.cpban b,.trban b{margin-top:10px!important}
 .bdg2{display:inline-flex;align-items:center;gap:6px;padding:4px 10px!important}
@@ -782,7 +788,7 @@ body.mem .cat .lk{display:none!important}
 <style>html,body,*{touch-action:pan-x pan-y!important}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style><script>(function(){var o={passive:false},p=function(e){e.preventDefault()};["gesturestart","gesturechange","gestureend"].forEach(function(t){document.addEventListener(t,p,o)});document.addEventListener("touchmove",function(e){if(e.touches.length>1||(e.scale&&e.scale!==1))e.preventDefault()},o);document.addEventListener("dblclick",p,o);var l=0;document.addEventListener("touchend",function(e){var n=Date.now();if(n-l<300&&!(e.target.closest&&e.target.closest("input,textarea,select,button,a,label,[data-go],[data-open],[data-pay],[onclick]")))e.preventDefault();l=n},o)})();</script>
 </head>
 <body class="onhome">
-<script>(function(){try{var ios=/iphone|ipod/i.test(navigator.userAgent),sa=navigator.standalone===true||matchMedia("(display-mode: standalone)").matches;if(!ios||!sa)return;var d=document.createElement("div");d.style.cssText="position:fixed;top:0;height:env(safe-area-inset-top);width:1px;visibility:hidden";document.body.appendChild(d);var h=d.getBoundingClientRect().height;d.remove();var tall=Math.max(screen.height,screen.width)>=812;if(h<10)document.documentElement.style.setProperty("--sat",(tall?50:20)+"px");var b=document.createElement("div");b.style.cssText="position:fixed;bottom:0;height:env(safe-area-inset-bottom);width:1px;visibility:hidden";document.body.appendChild(b);var hb=b.getBoundingClientRect().height;b.remove();if(hb<5&&tall)document.documentElement.style.setProperty("--sab","24px");document.documentElement.classList.add("iosapp")}catch(e){}})();</script>
+<script>(function(){try{var ios=/iphone|ipod/i.test(navigator.userAgent),sa=navigator.standalone===true||matchMedia("(display-mode: standalone)").matches;if(!ios||!sa)return;var d=document.createElement("div");d.style.cssText="position:fixed;top:0;height:env(safe-area-inset-top);width:1px;visibility:hidden";document.body.appendChild(d);var h=d.getBoundingClientRect().height;d.remove();var tall=Math.max(screen.height,screen.width)>=812;if(tall&&h<44)document.documentElement.style.setProperty("--sat",Math.max(h,50)+"px");else if(h<10)document.documentElement.style.setProperty("--sat","20px");var b=document.createElement("div");b.style.cssText="position:fixed;bottom:0;height:env(safe-area-inset-bottom);width:1px;visibility:hidden";document.body.appendChild(b);var hb=b.getBoundingClientRect().height;b.remove();if(hb<5&&tall)document.documentElement.style.setProperty("--sab","24px");document.documentElement.classList.add("iosapp")}catch(e){}})();</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <defs>
   <linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E2C77F"/><stop offset=".5" stop-color="#C9A84C"/><stop offset="1" stop-color="#A3863A"/></linearGradient>
@@ -1102,15 +1108,18 @@ body.mem .cat .lk{display:none!important}
  <form class="cin" id="cinF"><input id="cin" placeholder="Écris ton message…" maxlength="2000" autocomplete="off"><button class="btn" type="submit">Envoyer</button></form>
 </div></div>
 <div class="modal" id="m-install"><div class="sheet isx">
- <div class="ihd"><img src="icon-192.png" alt=""><div><h3>Installer OVOFA</h3><span>Sur ton iPhone, en 4 étapes</span></div></div>
+ <button class="ix" data-close aria-label="Fermer">✕</button>
+ <img class="iic" src="icon-192.png" alt="">
+ <h3>Installer OVOFA</h3>
+ <p class="isub">3 gestes dans Safari, c'est fait en 30 secondes.</p>
  <div class="iapp" id="insApp"><b>Ouvre d'abord OVOFA dans Safari</b><span>Tu es dans une autre application. Touche <i><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/></svg></i> en haut à droite, puis « Ouvrir dans le navigateur » ou « Ouvrir dans Safari ».</span></div>
  <ol class="isteps">
-  <li><i><svg viewBox="0 0 24 24"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M8 10H6.5A1.5 1.5 0 0 0 5 11.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8a1.5 1.5 0 0 0-1.5-1.5H16"/></svg></i><div><b>Touche le bouton Partager</b><span id="insS1">En bas de l'écran, au milieu. Si tu ne le vois pas, touche d'abord <em><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/></svg></em> en bas à droite.</span></div></li>
-  <li><i><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg></i><div><b>Choisis « Sur l'écran d'accueil »</b><span>Fais glisser la liste vers le haut si tu ne le vois pas tout de suite.</span></div></li>
-  <li><i class="tx">Ajouter</i><div><b>Touche « Ajouter »</b><span>En haut à droite. L'icône OVOFA apparaît sur ton écran.</span></div></li>
-  <li><i><img src="icon-192.png" alt=""></i><div><b>Ouvre OVOFA depuis l'icône</b><span>Tu restes connecté et tu peux activer les alertes de gains.</span></div></li>
+  <li><em>1</em><div><b>Touche Partager</b><span id="insS1">Le carré avec une flèche, en bas de l'écran.</span></div><i><svg viewBox="0 0 24 24"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M8 10H6.5A1.5 1.5 0 0 0 5 11.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8a1.5 1.5 0 0 0-1.5-1.5H16"/></svg></i></li>
+  <li><em>2</em><div><b>« Sur l'écran d'accueil »</b><span>Descends un peu la liste pour le trouver.</span></div><i><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg></i></li>
+  <li><em>3</em><div><b>Touche « Ajouter »</b><span>En haut à droite. C'est installé !</span></div><i class="tx">Ajouter</i></li>
  </ol>
- <button class="btn dk" data-close>J'ai compris</button></div></div>
+ <p class="ifin">Ouvre ensuite OVOFA depuis la nouvelle icône sur ton écran.</p>
+ <button class="btn ibt" data-close>J'ai compris</button></div></div>
 <div class="npr" id="npr"><div class="npc"><div class="npi"><img src="icon-192.png" alt=""><i>🔔</i></div><div class="npt"><b>Ne rate aucun gain</b><span>Alerte dès qu'un score exact ou une grosse cote est validé.</span></div><div class="npb"><button class="btn" id="nprGo">Activer les alertes</button><button class="btn dk" id="nprNo">Plus tard</button></div></div></div>
 
 <script>
@@ -1236,7 +1245,7 @@ $("#npr").onclick=e=>{if(e.target.id==="npr")$("#nprNo").click()};
 let INSP=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();INSP=e});
 const INAPP=/FBAN|FBAV|FB_IAB|Instagram|Line\/|TikTok|Snapchat/i.test(navigator.userAgent);
 async function doInstall(){if(STANDALONE)return toast("L'application est déjà installée ✓");
- if(!IOS&&!INSP&&!INAPP){toast("Préparation de l'installation…");for(let i=0;i<20&&!INSP;i++)await new Promise(r=>setTimeout(r,150))}
+ if(!IOS&&!INSP&&!INAPP){for(let i=0;i<20&&!INSP;i++)await new Promise(r=>setTimeout(r,150))}
  if(INSP){const P0=INSP;INSP=null;P0.prompt();const c=await P0.userChoice.catch(()=>({}));if(c.outcome==="accepted")toast("Installation en cours ✓");return}
  if(!IOS){if(INAPP||!/Chrome\//.test(navigator.userAgent)||/SamsungBrowser|EdgA|OPR|MiuiBrowser/.test(navigator.userAgent)){location.href="intent://"+location.host+"/#Intent;scheme=https;package=com.android.chrome;end";return}
   return toast("Dans Chrome : menu ⋮ puis « Installer l'application »")}
@@ -1806,6 +1815,6 @@ render();
 if("serviceWorker" in navigator){const hadC=!!navigator.serviceWorker.controller;navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener("controllerchange",()=>{if(hadC)location.reload()})}
 }
 </script>
-<script src="snd.js?v=4"></script><script src="i18n.js?v=15"></script>
+<script src="snd.js?v=4"></script><script src="i18n.js?v=16"></script>
 </body>
 </html>
