@@ -7,7 +7,7 @@ const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SE
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info, x-cron", "Access-Control-Allow-Methods": "POST, OPTIONS" };
 const out = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { ...CORS, "Content-Type": "application/json" } });
 
-type Sub = { endpoint: string; p256dh: string; auth: string; user_id: string | null; lang: string | null; member?: boolean; cnt?: number; cnt_day?: string | null };
+type Sub = { endpoint: string; p256dh: string; auth: string; user_id: string | null; lang: string | null; member?: boolean; app?: boolean; dev?: string | null; cnt?: number; cnt_day?: string | null };
 const CAP = (s: Sub) => s.member ? 3 : 10; // abonnés : quelques alertes ; sans abonnement : jusqu'à 10 par jour
 const used = (s: Sub) => s.cnt_day === new Date().toISOString().slice(0, 10) ? (s.cnt ?? 0) : 0;
 type Msg = Record<string, [string, string]>; // lang -> [titre, texte]
@@ -123,8 +123,11 @@ async function vapid() {
   webpush.setVapidDetails("https://ovofa.com", v.pub, v.priv); READY = true; return true;
 }
 async function subs(): Promise<Sub[]> {
-  const { data } = await db.from("push_subs").select("endpoint,p256dh,auth,user_id,lang,cnt,cnt_day").lt("fails", 5).limit(20000);
-  const S = (data ?? []) as Sub[];
+  const { data } = await db.from("push_subs").select("endpoint,p256dh,auth,user_id,lang,dev,app,cnt,cnt_day").lt("fails", 5).limit(20000);
+  // une seule voie par personne : si elle a l'application avec les alertes, on ne passe plus par Chrome
+  const A = (data ?? []) as Sub[];
+  const hasApp = new Set(A.filter((s) => s.app).flatMap((s) => [s.user_id, s.dev].filter(Boolean) as string[]));
+  const S = A.filter((s) => s.app || !((s.user_id && hasApp.has(s.user_id)) || (s.dev && hasApp.has(s.dev))));
   const ids = [...new Set(S.map((s) => s.user_id).filter(Boolean))] as string[];
   const mem = new Set<string>();
   for (let i = 0; i < ids.length; i += 500) {
