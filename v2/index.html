@@ -675,6 +675,18 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulati
 .gst+.gtip,.gtip{line-height:1.5}
 #sigCard .meta{justify-content:center}
 body.mem .cat .lk{display:none!important}
+/* paiement crypto compact */
+#payS2{display:flex;flex-direction:column;gap:8px!important}
+#payS2 .pmh .lo{width:32px!important;height:32px!important}#payS2 .pmh b{font-size:15px!important}#payS2 .pmh .mu{font-size:11px!important}
+#payS2 .pamt{padding:7px 10px!important;border-radius:10px!important}#payS2 .pamt small{font-size:9.5px!important;letter-spacing:1px}#payS2 .pamt b{font-size:22px!important;line-height:1.25}#payS2 .pamt span{font-size:11.5px!important}
+#payS2 .pnet{padding:5px 10px!important;border-radius:10px!important}#payS2 .pnet span{font-size:11px!important}#payS2 .pnet b{font-size:13.5px!important}#payS2 .pnet select{font-size:16px!important}
+#payS2 .pwarn{font-size:11px!important;padding:6px 9px!important;border-radius:9px!important;line-height:1.35}
+#payS2 .qrw #payQR{width:148px!important;height:148px!important;padding:6px!important;border-radius:10px!important}
+#payS2 .addr{padding:7px 9px!important;gap:5px!important;border-radius:10px!important}#payS2 .addr>.mu{font-size:10.5px}
+#payS2 .adr2{display:flex;align-items:center;gap:8px}#payS2 .adr2 code{flex:1;min-width:0;font-size:11px!important;line-height:1.35}
+#payS2 #payCp{flex:none;width:auto!important;padding:7px 12px!important;font-size:12.5px!important;border-radius:8px!important;min-height:0}
+#payS2 .cwait{justify-content:center;white-space:nowrap;gap:8px!important;padding:7px 10px!important;font-size:11.5px!important;border-radius:10px!important;background:rgba(61,220,132,.06)!important;border:1px solid rgba(61,220,132,.35)!important;color:#9ff0c2}
+#payS2 .cwait .gen{margin:0!important;transform:none!important;gap:4px}#payS2 .cwait .gen i{width:6px!important;height:6px!important;background:#3ddc84!important}
 #payPlans .pl:not(.on){opacity:1!important;filter:none!important;border-color:rgba(255,255,255,.1)!important}#payPlans .pl:not(.on)>*:not(.rib){opacity:.6;filter:saturate(.6)}#payPlans .pl .rib{opacity:1!important;filter:none!important}
 .cat:after{content:"";position:absolute;left:0;right:0;top:0;height:46%;background:linear-gradient(180deg,rgba(0,0,0,.62),rgba(0,0,0,0));pointer-events:none}.cat .lk{z-index:2}
 /* coins plus droits (demande du propriétaire) */
@@ -1763,12 +1775,12 @@ async function payCrypto(id){
  const amt=o.amount||t;let net=m[8][0];
  const draw=()=>{const ad=net[2]==="tron"?o.tron:o.evm,nat=net[3],px=nat?o.px[nat]:1,q=nat&&px?(amt/px*1.01):amt;
   const qs=nat?q.toLocaleString("fr-FR",{maximumFractionDigits:q<1?5:q<100?3:1}):amt.toLocaleString("fr-FR");
-  S2.innerHTML=top+`<div class="pamt"><small>Montant à envoyer</small><b>${qs} ${nat?m[7]:m[1]}</b><span>${nat?"≈ "+amt+" $":"≈ "+(amt*600).toLocaleString("fr-FR")+" FCFA"}</span></div>
+  S2.innerHTML=top+`<div class="pamt"><small>Montant à envoyer</small><b>${qs} ${nat?m[7]:m[1]}</b><span>≈ ${amt} $ · ${Math.round(amt*660).toLocaleString("fr-FR")} FCFA</span></div>
   ${m[8].length>1?`<label class="pnet"><span>Réseau</span><select id="payNet">${m[8].map(x=>`<option value="${x[0]}"${x[0]===net[0]?" selected":""}>${x[1]}</option>`).join("")}</select></label>`:`<div class="pnet"><span>Réseau</span><b>${net[1]}</b></div>`}
   <div class="pwarn">Envoie uniquement par le réseau <b>${net[1]}</b>. Un autre réseau ferait perdre les fonds.</div>
   <div class="qrw"><div id="payQR"></div></div>
-  <div class="addr"><span class="mu" style="font-size:12px">Ton adresse ${m[1]} · ${net[1]}</span><code id="payAd">${ad}</code><button class="btn dk" id="payCp">Copier l'adresse</button></div>
-  <div class="cwait" id="cSt"><div class="gen"><i></i><i></i><i></i></div><span>En attente de ton paiement. Ton accès s'active tout seul.</span></div>`;
+  <div class="addr"><span class="mu">Ton adresse ${m[1]} · ${net[1]}</span><div class="adr2"><code id="payAd">${ad}</code><button class="btn dk" id="payCp">Copier</button></div></div>
+  <div class="cwait" id="cSt"><div class="gen"><i></i><i></i><i></i></div><span>En attente de ton paiement…</span></div>`;
   wire();$("#payCp").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(ad);toast("Adresse copiée")};
   if($("#payNet"))$("#payNet").onchange=e=>{net=m[8].find(x=>x[0]===e.target.value);draw()};
   loadQR().then(()=>{try{const qq=qrcode(0,"M");qq.addData(ad);qq.make();$("#payQR").innerHTML=qq.createSvgTag({cellSize:5,margin:2,scalable:true})}catch(e){}})};
@@ -1889,6 +1901,6 @@ render();
 if("serviceWorker" in navigator){const hadC=!!navigator.serviceWorker.controller;navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener("controllerchange",()=>{if(hadC)location.reload()})}
 }
 </script>
-<script src="snd.js?v=4"></script><script src="i18n.js?v=20"></script>
+<script src="snd.js?v=4"></script><script src="i18n.js?v=21"></script>
 </body>
 </html>
