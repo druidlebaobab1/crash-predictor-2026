@@ -17,10 +17,10 @@ const out = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s
 /* ---------- réseaux ---------- */
 const TGS = ["https://tron-rpc.publicnode.com", "https://api.trongrid.io"];
 const USDT_TRON = "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t";
-type Evm = { chain: any; rpc: string[]; native: string; px: string; tokens: Record<string, [`0x${string}`, number]> };
+type Evm = { chain: any; rpc: string[]; native: string; px: string; tokens: Record<string, [`0x${string}`, number, string?]> };
 const EVM: Record<string, Evm> = {
   bsc: { chain: bsc, rpc: ["https://bsc-dataseed.binance.org", "https://bsc-rpc.publicnode.com"], native: "bnb", px: "BNBUSDT",
-    tokens: { usdt_bep20: ["0x55d398326f99059fF775485246999027B3197955", 18], usdc_bep20: ["0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d", 18] } },
+    tokens: { usdt_bep20: ["0x55d398326f99059fF775485246999027B3197955", 18], usdc_bep20: ["0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d", 18], btcb: ["0x7130d2A12B9BCbFAe4f2634d864A1Ee1Ce3Ead9c", 18, "BTCUSDT"], eth_bep20: ["0x2170Ed0880ac9A755fd29B2688956BD959F933F8", 18, "ETHUSDT"], xrp_bep20: ["0x1D2F0da169ceB9fC7B3144628dB156f3F6c60dBE", 18, "XRPUSDT"], doge_bep20: ["0xbA2aE424d960c26247Dd6c32edC70B295c744C43", 8, "DOGEUSDT"], ada_bep20: ["0x3EE2200Efb3400fAbB9AacF31297cBdD1d435D47", 18, "ADAUSDT"], ltc_bep20: ["0x4338665CBB7B2485A8855A139b75D5e34AB0DB94", 18, "LTCUSDT"], dot_bep20: ["0x7083609fCE4d1d8Dc0C979AAb8c869Ea2C873402", 18, "DOTUSDT"], link_bep20: ["0xF8A0BF9cF54Bb92F17374d9e9A321E6a111a51bD", 18, "LINKUSDT"], shib_bep20: ["0x2859e4544C4bB03966803b044A93563Bd2D0DD4D", 18, "SHIBUSDT"], trx_bep20: ["0xCE7de646e7208a4Ef112cb6ed5038FA6cC6b12e3", 6, "TRXUSDT"], avax_bep20: ["0x1CE0c2827e2eF14D5C4f29a091d735A204794041", 18, "AVAXUSDT"], sol_bep20: ["0x570A5D26f7765Ecb712C0924E4De545B89fD43dF", 18, "SOLUSDT"], ton_bep20: ["0x76A797A59Ba2C17726896976B7B3747BfD1d220f", 9, "TONUSDT"], dai_bep20: ["0x1AF3F329e8BE154074D8769D1FFa4eE058B1DBc3", 18], fdusd_bep20: ["0xc5f0f7b66764F6ec8C8Dff7BA683102295E16409", 18], pepe_bep20: ["0x25d887Ce7a35172C62FeBFD67a1856F20FaEbB00", 18, "PEPEUSDT"], bch_bep20: ["0x8fF795a6F4D97E7887C79beA79aba5cc76444aDf", 18, "BCHUSDT"], uni_bep20: ["0xBf5140A22578168FD562DCcF235E5D43A02ce9B1", 18, "UNIUSDT"], atom_bep20: ["0x0Eb3a705fc54725037CC9e008bDede697f62F335", 18, "ATOMUSDT"], fil_bep20: ["0x0D8Ce2A99Bb6e3B7Db580eD848240e4a0F9aE153", 18, "FILUSDT"], near_bep20: ["0x1Fa4a73a3F0133f0025378af00236f3aBDEE5D63", 18, "NEARUSDT"] } },
   eth: { chain: mainnet, rpc: ["https://ethereum-rpc.publicnode.com", "https://eth.drpc.org"], native: "eth", px: "ETHUSDT",
     tokens: { usdt_erc20: ["0xdAC17F958D2ee523a2206206994597C13D831ec7", 6], usdc_erc20: ["0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48", 6] } },
   polygon: { chain: polygon, rpc: ["https://polygon-bor-rpc.publicnode.com", "https://polygon.drpc.org"], native: "pol", px: "POLUSDT",
@@ -183,9 +183,14 @@ async function scanEvm(key: any, net: string) {
   const { data: rows } = await db.from("coffre_assets").select("asset,base").eq("key_id", key.id);
   const base: Record<string, number> = {}; (rows ?? []).forEach((r: any) => (base[r.asset] = +r.base));
   const items: [string, number, number][] = []; // asset, solde, prix
-  for (const [asset, [tok, d]] of Object.entries(E.tokens)) {
-    const b = Number(formatUnits(await c.readContract({ address: tok, abi: ERC20, functionName: "balanceOf", args: [key.evm] }) as bigint, d));
-    items.push([asset, b, 1]);
+  const TL = Object.entries(E.tokens);
+  const bals = await c.multicall({ allowFailure: true, contracts: TL.map(([, [tok]]) => ({ address: tok, abi: ERC20, functionName: "balanceOf", args: [key.evm] })) });
+  for (let i = 0; i < TL.length; i++) {
+    const [asset, [, d, sym]] = TL[i], r: any = bals[i];
+    if (r.status !== "success") continue; // lecture ratée : on ne touche pas au compté
+    const b = Number(formatUnits(r.result as bigint, d));
+    if (b === 0 && !(asset in base)) continue;
+    items.push([asset, b, sym ? await price(sym) : 1]);
   }
   items.push([E.native, Number(formatUnits(await c.getBalance({ address: key.evm }), 18)), await price(E.px)]);
   for (const [asset, bal, px] of items) {
@@ -347,6 +352,7 @@ Deno.serve(async (req) => {
       if (body.plan) amount = await rpc("coffre_invoice", { p_user: user.id, p_plan: body.plan, p_months: +body.months });
       const px: Record<string, number> = {};
       for (const [s, sym] of [["bnb", "BNBUSDT"], ["eth", "ETHUSDT"], ["pol", "POLUSDT"], ["trx", "TRXUSDT"]]) px[s] = await price(sym).catch(() => 0);
+      for (const E of Object.values(EVM)) for (const [k, [, , sym]] of Object.entries(E.tokens)) if (sym) px[k] = await price(sym).catch(() => 0);
       return out({ tron: k.tron, evm: k.evm, amount, px });
     }
     if (a === "check") { // vérifie maintenant l'adresse du joueur (pendant qu'il attend)
