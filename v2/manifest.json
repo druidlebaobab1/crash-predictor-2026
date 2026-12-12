@@ -1,5 +1,7 @@
 {
+  "id": "/",
   "name": "Ovofa",
+  "description": "Signaux casino, pronostics foot, loterie et trading.",
   "short_name": "Ovofa",
   "start_url": "./",
   "scope": "./",

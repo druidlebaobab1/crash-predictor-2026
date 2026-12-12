@@ -38,7 +38,8 @@ main{padding:22px 28px 60px;min-width:0}
 .pgl{display:flex;flex-direction:column;gap:8px;margin-top:8px}.pgr{display:flex;align-items:center;gap:10px;padding:8px;border-radius:12px;background:#0e0e10;border:1px solid var(--line)}.pgr img{width:38px;height:38px;border-radius:9px;object-fit:cover}.pgr div{flex:1;min-width:0}.pgr b{display:block;font-size:13px}.pgr small{color:var(--mu);font-size:11px}.pgr em{font-style:normal;font-weight:900;color:#E2C77F;font-size:16px}.pgr button{background:none;border:1px solid #5a2a2c;color:#f08a8d;border-radius:9px;padding:6px 9px;font-size:12px}
 .pgm{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.7);display:none;align-items:flex-end;justify-content:center}.pgm.on{display:flex}.pgs{width:100%;max-width:520px;background:#111113;border:1px solid var(--line);border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
 .pgh{display:flex;align-items:center;gap:12px}.pgh img{width:52px;height:52px;border-radius:12px;object-fit:cover}.pgh b{display:block;font-size:16px}.pgh small{color:var(--mu);font-size:12px}
-.pgf{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--mu);font-weight:700}.pgf input,.pgf select{background:#0b0b0c;border:1px solid #2a2a2e;border-radius:12px;padding:12px 14px;color:#fff;font-weight:700;font-size:16px}
+.pgf{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--mu);font-weight:700}.pgf textarea{background:#0b0b0c;border:1px solid #2a2a2e;border-radius:12px;padding:12px 14px;color:#fff;font:600 16px inherit;font-size:16px;resize:vertical}.kp3{margin-bottom:12px}
+.pgf input,.pgf select{background:#0b0b0c;border:1px solid #2a2a2e;border-radius:12px;padding:12px 14px;color:#fff;font-weight:700;font-size:16px}
 .pgx{display:flex;flex-wrap:wrap;gap:6px}.pgx button{background:#18181b;border:1px solid #2a2a2e;color:var(--tx);border-radius:9px;padding:7px 11px;font-weight:700;font-size:13px}.pgb{display:flex;gap:8px}.pgb .btn{flex:1}
 .lv{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 13px;display:flex;align-items:center;gap:10px}
 .lv i{width:9px;height:9px;border-radius:50%;flex:none}.lv b{font-size:20px;font-weight:800;line-height:1}.lv small{display:block;color:var(--mu);font-size:11px;font-weight:600;margin-top:3px}
@@ -160,6 +161,7 @@ body.locked .app{visibility:hidden}
  <button class="nav" data-v="pub"><svg><use href="#i-pub"/></svg>Réglages</button>
  <button class="nav" data-v="res"><svg><use href="#i-res"/></svg>Résultats</button>
  <button class="nav" data-v="jeux"><svg><use href="#i-res"/></svg>Jeux suivis</button>
+ <button class="nav" data-v="ntf"><svg><use href="#i-msg"/></svg>Notifications</button>
  <button class="nav" data-v="prog"><svg><use href="#i-res"/></svg>Programmer les jeux</button>
  <div class="foot">Données en direct</div>
 </aside>
@@ -276,6 +278,15 @@ body.locked .app{visibility:hidden}
   <div class="card"><h3>Valider les résultats</h3><p class="mu" style="margin:-4px 0 10px">Touche ✓ ou ✗ pour chaque match. Le coupon passe automatiquement en Gagné ou Perdu. Tu peux corriger à tout moment.</p><div id="resBody"></div></div>
  </section>
 
+ <section class="view" id="v-ntf">
+  <div class="kp3" id="ntSt"></div>
+  <div class="card"><h3>Envoyer une notification</h3><p class="mu" style="font-size:12.5px;margin:4px 0 10px">Les alertes automatiques partent seules : scores exacts validés, grosses cotes gagnées (au plus toutes les 2 h), pronostics du jour à 9 h, numéros de loterie à 12 h et rappel d'offre à 18 h pour ceux qui n'ont pas d'abonnement.</p>
+   <label class="pgf"><span>Titre</span><input id="ntT" maxlength="80" placeholder="ex. Cote 3.50 validée ✓"></label>
+   <label class="pgf" style="margin-top:8px"><span>Message</span><textarea id="ntB" maxlength="220" rows="3" placeholder="ex. Encore un pronostic gagné aujourd'hui. Viens voir les signaux du soir."></textarea></label>
+   <label class="pgf" style="margin-top:8px"><span>Destinataires</span><select id="ntG"><option value="all">Tout le monde</option><option value="free">Sans abonnement</option><option value="members">Abonnés</option></select></label>
+   <button class="btn" id="ntS" style="margin-top:10px;width:100%">Envoyer</button></div>
+  <div class="card tbl"><h3>Dernières notifications envoyées</h3><table><thead><tr><th>Date</th><th>Type</th><th>Titre</th><th>Reçues</th></tr></thead><tbody id="ntL"></tbody></table></div>
+ </section>
  <section class="view" id="v-prog">
   <div class="card"><h3>Programmer un résultat</h3><p class="mu" style="font-size:12.5px;margin:4px 0 0">Choisis un jeu et le résultat voulu. Il s'affiche <b>uniquement sur ton compte admin</b> quand tu demandes une position, pendant la durée choisie. Les joueurs ne sont pas concernés.</p></div>
   <div class="card" id="pgAct" style="display:none"><h3>Programmations actives</h3><div id="pgList" class="pgl"></div></div>
@@ -488,7 +499,7 @@ async function cpLoad(){const r=await SB.from("coupons").select("*").order("day"
  $$(".rb").forEach(b=>b.onclick=async()=>{const c=CP.find(x=>x.id==b.dataset.c),it=c.items[+b.dataset.k];it.s=it.s===b.dataset.s?"p":b.dataset.s;const s=stOf(c.items);const r=await SB.from("coupons").update({items:c.items,status:s}).eq("id",c.id);if(r.error)return toast("Échec");toast(s==="w"?"Coupon gagné ✓":s==="l"?"Coupon perdu":"Résultat enregistré");cpLoad()})}
 let GSD=7;async function gsLoad(){$("#gsP").innerHTML=[[1,"Aujourd'hui"],[7,"7 jours"],[30,"30 jours"]].map(([d,l])=>`<button class="chip ${d===GSD?"on":""}" data-gd="${d}">${l}</button>`).join("");$$("[data-gd]").forEach(b=>b.onclick=()=>{GSD=+b.dataset.gd;gsLoad()});
  const r=await SB.rpc("admin_game_stats",{p_days:GSD});$("#gsBody").innerHTML=(r.data||[]).map((g,i)=>`<tr><td>${i+1}</td><td><b>${esc(g.game)}</b></td><td>${g.opens}</td><td>${g.signals}</td><td>${g.players}</td></tr>`).join("")||`<tr><td colspan="5" class="mu">${r.error?"Lance d'abord la mise à jour SQL n°3":"Pas encore de données."}</td></tr>`}
-const TT={traf:"Visites",dash:"Tableau de bord",members:"Membres",pays:"Paiements",vault:"Mobile & carte",cof:"Coffre crypto",pub:"Réglages",res:"Résultats",jeux:"Jeux suivis",prog:"Programmer les jeux",msgs:"Messages"};
+const TT={traf:"Visites",dash:"Tableau de bord",members:"Membres",pays:"Paiements",vault:"Mobile & carte",cof:"Coffre crypto",pub:"Réglages",res:"Résultats",jeux:"Jeux suivis",prog:"Programmer les jeux",ntf:"Notifications",msgs:"Messages"};
 const CFN={usdt_trc20:"USDT TRC20",trx:"TRX",usdt_bep20:"USDT BEP20",usdc_bep20:"USDC BEP20",bnb:"BNB",usdt_erc20:"USDT ERC20",usdc_erc20:"USDC ERC20",eth:"ETH",usdt_pol:"USDT Polygon",usdc_pol:"USDC Polygon",pol:"POL"};
 const CFK={credit:"Paiement crédité",gas:"Essence envoyée",sweep:"Envoyé vers toi",sweep_err:"Erreur d'envoi",scan_err:"Vérification en erreur",reservoir_vide:"Réservoir vide : recharge-le"};
 const cfInv=b=>SB.functions.invoke("coffre",{body:b}).then(r=>r.data||{error:r.error&&r.error.message});
@@ -541,6 +552,16 @@ $("#pgS").onclick=async()=>{let v=$("#pgV").value.trim().replace(",",".");if(!v)
  if(r.error)return toast("Erreur : "+r.error.message);$("#pgM").classList.remove("on");toast(pgCur[1]+" programmé : "+v);loadProg()};
 $("#pgQ").oninput=renderProg;
 document.querySelector('.nav[data-v="prog"]').addEventListener("click",loadProg);setInterval(()=>{if($("#v-prog").classList.contains("on"))renderProg()},30000);
+
+/* ---- Notifications ---- */
+async function ntCall(b){const s=(await SB.auth.getSession()).data.session;const r=await fetch("https://femfenzmuboggbxvdbvm.supabase.co/functions/v1/push",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+(s?s.access_token:"")},body:JSON.stringify(b)});return r.json()}
+const NTK={score:"Score exact",win:"Grosse cote",daily:"Pronostics du jour",lotto:"Loterie",promo:"Rappel d'offre",admin:"Manuel",welcome:"Bienvenue"};
+async function loadNtf(){const st=await ntCall({a:"admin_stats"}).catch(()=>({}));
+ $("#ntSt").innerHTML=`<div class="lbar g" style="margin:0"><span class="dot"></span><div class="tx"><small>Appareils avec alertes activées</small><em>${st.members||0} abonnés · ${st.free||0} sans abonnement</em></div><b>${st.total||0}</b></div>`;
+ const L=await SB.from("push_log").select("kind,title,sent,at").order("at",{ascending:false}).limit(30);
+ $("#ntL").innerHTML=(L.data||[]).filter(x=>x.kind!=="welcome").map(x=>`<tr><td>${new Date(x.at).toLocaleString("fr-FR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})}</td><td>${NTK[x.kind]||x.kind}</td><td>${x.title||""}</td><td>${x.sent}</td></tr>`).join("")||'<tr><td colspan="4" class="mu">Aucune notification pour l’instant.</td></tr>'}
+$("#ntS").onclick=async()=>{const t=$("#ntT").value.trim(),b=$("#ntB").value.trim();if(!t||!b)return toast("Titre et message obligatoires");if(!confirm("Envoyer cette notification ?"))return;$("#ntS").disabled=true;const r=await ntCall({a:"admin_send",title:t,body:b,target:$("#ntG").value}).catch(()=>({error:"réseau"}));$("#ntS").disabled=false;if(r.error)return toast("Erreur : "+r.error);toast("Envoyée à "+r.sent+" appareil(s)");$("#ntT").value=$("#ntB").value="";loadNtf()};
+document.querySelector('.nav[data-v="ntf"]').addEventListener("click",loadNtf);
 const go=v=>{if(!TT[v])v="dash";$$(".nav").forEach(b=>b.classList.toggle("on",b.dataset.v===v));$$(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));$("#ttl").textContent=TT[v];st.s("v",v);scrollTo(0,0)};
 $$(".nav").forEach(b=>b.onclick=()=>go(b.dataset.v));
 $$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
