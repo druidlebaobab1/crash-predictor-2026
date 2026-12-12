@@ -200,7 +200,7 @@ body.mem .u .lk{display:none}
 .steps div{background:var(--p1);border:1px solid var(--ln);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:2px;font-size:12.5px}
 .steps i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#140d03;font-weight:800;font-size:12px;display:grid;place-items:center;margin-bottom:4px}
 .steps span{font-size:10.5px;color:var(--mu)}
-@media(max-height:780px){#v-home .steps{display:none}}@media(max-height:700px){#v-home .g4{display:none}}
+@media(max-height:780px){body.mem #v-home .steps{display:none}}@media(max-height:700px){body.mem #v-home .g4{display:none}}
 .perks{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;background:linear-gradient(120deg,rgba(201,168,76,.12),transparent);border:1px solid rgba(201,168,76,.3);border-radius:14px;padding:12px;font-size:12px;font-weight:600}
 .perks span{display:flex;align-items:center;gap:6px}.perks svg{width:15px;height:15px;color:var(--g2);flex:none}
 .pm i.cr{width:28px;height:28px;border-radius:50%;font-size:14px}
@@ -513,7 +513,7 @@ body.onhome .fab{display:none!important}
 .faq{display:flex;flex-direction:column;gap:8px}.faq details{background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px}.faq summary{font-weight:700;font-size:14px;cursor:pointer;list-style:none;display:flex;justify-content:space-between}.faq summary::after{content:"+";color:var(--g1);font-weight:800}.faq details[open] summary::after{content:"−"}.faq p{font-size:13px;color:var(--mu);margin-top:8px;line-height:1.45}
 body:not(.mem) #v-home{overflow-y:auto!important;touch-action:auto}body:not(.mem) #v-home>*{flex-shrink:0}
 body:not(.mem) #v-home .hero{flex:none;height:clamp(200px,30dvh,250px)!important}body:not(.mem) #v-home .cats{flex:none;grid-template-rows:auto}body:not(.mem) #v-home .cat{height:clamp(108px,16dvh,130px)!important}
-.cat .lk{position:relative!important;top:auto!important;right:auto!important;align-self:flex-start;order:-1;margin-bottom:6px;font-size:8.5px!important;letter-spacing:1px!important;padding:3px 7px 3px 5px!important;gap:4px!important;background:rgba(0,0,0,.55)!important;border-color:rgba(201,168,76,.5)!important}.cat .lk img{width:8px!important;height:10px!important}
+.cat .lk{position:absolute!important;top:8px!important;left:8px!important;right:auto!important;margin:0!important;display:inline-flex!important;align-items:center;font-style:normal;font-size:7.5px!important;font-weight:800;letter-spacing:1.3px!important;line-height:1!important;padding:4px 7px 4px 5px!important;gap:4px!important;border-radius:999px!important;color:#F1DC9C!important;background:linear-gradient(135deg,rgba(20,16,8,.82),rgba(0,0,0,.7))!important;border:1px solid rgba(226,199,127,.65)!important;box-shadow:0 2px 10px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.04);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}.cat .lk img{display:none!important}.cat .lk:before{content:"";width:9px;height:10px;flex:none;background:linear-gradient(180deg,#F5E2A8,#B8923F);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 18 20%27%3E%3Cpath d=%27M4 8V6a5 5 0 0 1 10 0v2h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zm2.5 0h5V6a2.5 2.5 0 0 0-5 0z%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 18 20%27%3E%3Cpath d=%27M4 8V6a5 5 0 0 1 10 0v2h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zm2.5 0h5V6a2.5 2.5 0 0 0-5 0z%27/%3E%3C/svg%3E") center/contain no-repeat}
 .trs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.trs div{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;font-size:11px;font-weight:700;color:#d9d4ca;background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:10px 4px}.trs svg{width:18px;height:18px;color:var(--g1)}
 .vsub{font-size:12.5px;color:var(--mu);margin:-6px 0 0}
 .vmx{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px;scroll-snap-type:x mandatory}.vmx::-webkit-scrollbar{display:none}
@@ -543,7 +543,29 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulati
 .bell{width:34px;height:34px}.cxb{height:34px;padding:0 12px;font-size:12.5px;flex:none;white-space:nowrap}.av{width:34px!important;height:34px!important;flex:none}
 @media(max-width:389px){.top{gap:6px!important;padding-left:10px;padding-right:10px}.top>svg{width:30px;height:30px}.wm b{font-size:15px;letter-spacing:2px}.wm small{font-size:7px;letter-spacing:1.1px}.hb,.bell{width:31px;height:31px}.lgb span{font-size:17px}.cxb{height:31px;padding:0 10px;font-size:11.5px}.av{width:31px!important;height:31px!important}}
 @media(max-width:339px){.wm small{display:none}}
+.vwait,.okw{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:28px 6px 10px}.vwait h2,.okw h2{font-size:22px;margin:4px 0 0}.vwait p,.okw p{color:var(--mu);font-size:14px;line-height:1.5;margin:0;max-width:330px}.okw p b{color:var(--tx)}
+.vr{position:relative;width:92px;height:92px;display:grid;place-items:center}.vr i{position:absolute;inset:0;border-radius:50%;border:3px solid rgba(201,168,76,.18);border-top-color:var(--g1);animation:vsp 1.1s linear infinite}.vr svg{width:34px;height:34px;fill:none;stroke:var(--g1);stroke-width:1.8}
+@keyframes vsp{to{transform:rotate(360deg)}}
+.vst{width:100%;max-width:340px;display:flex;flex-direction:column;gap:8px;margin-top:6px}.vst div{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#121214;border:1px solid var(--ln2);font-size:14px;color:var(--mu);text-align:left}.vst b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;border:1px solid var(--ln2);flex:none}
+.vst .on{color:var(--tx)}.vst .on b{background:#1f9d63;border-color:#1f9d63;color:#fff}.vst .cur{color:var(--tx);border-color:rgba(201,168,76,.45)}.vst .cur b{border:0;position:relative}.vst .cur b i{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(201,168,76,.2);border-top-color:var(--g1);animation:vsp .9s linear infinite}
+.vsec{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mu);margin-top:4px}.vsec svg{width:15px;height:15px;fill:none;stroke:#2fd08a;stroke-width:1.8}
+.okr{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(201,168,76,.28),rgba(201,168,76,0) 70%);animation:okg 2.4s ease-in-out infinite}.okr svg{width:78px;height:78px;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.okr circle{stroke:var(--g1);stroke-dasharray:151;stroke-dashoffset:151;animation:okd .7s ease forwards}.okr path{stroke:#E2C77F;stroke-dasharray:40;stroke-dashoffset:40;animation:okd .45s .6s ease forwards}
+@keyframes okd{to{stroke-dashoffset:0}}@keyframes okg{50%{box-shadow:0 0 50px rgba(201,168,76,.35)}}
+.okt{letter-spacing:2.5px;font-weight:800;font-size:11px;color:#2fd08a}.okl{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:340px;margin:4px 0 6px}.okl span{padding:10px;border-radius:12px;background:#121214;border:1px solid rgba(201,168,76,.3);font-size:13px;font-weight:700}
+.okw .btn,.vwait .btn{max-width:340px}
+#heroCta .bdg{position:absolute;top:12px;left:14px;font-size:8.5px!important;letter-spacing:1.4px;padding:3px 9px 3px 7px!important;gap:7px;background:rgba(0,0,0,.55)}
+#heroCta .bdg i{position:relative;width:6px;height:6px;background:#2fd08a;box-shadow:none;animation:ldot 1.6s ease-in-out infinite}#heroCta .bdg i:after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px solid #2fd08a;opacity:0;animation:lring 1.6s ease-out infinite}
+@keyframes ldot{0%,100%{opacity:1}50%{opacity:.35}}@keyframes lring{0%{transform:scale(.4);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+#heroCta .btn{padding:9px 10px!important;font-size:13.5px!important;min-height:0;border-radius:12px}#heroCta .btn.dk{padding:9px 14px!important}
+.vg>div{padding:6px 6px 10px!important;gap:5px!important;cursor:pointer}.vg>div>img{width:100%;aspect-ratio:1;object-fit:cover;object-position:center 30%;border-radius:10px;background:#1a1a1c}
+#payOne{display:flex;flex-direction:column;gap:8px;align-items:stretch}.pgo{height:50px;font-size:16px!important;border-radius:14px;box-shadow:0 10px 28px rgba(201,168,76,.28)}.psv{text-align:center;font-size:11.5px;color:var(--mu)}
+.plg{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;padding:10px 8px;border-radius:14px;background:#0f0f11;border:1px solid var(--ln)}.plg img{width:30px;height:30px;border-radius:8px;object-fit:contain;background:#fff}.plg span{font-size:10.5px;color:var(--mu);font-weight:700;margin-left:2px}
+.pcr{background:none;border:0;color:var(--mu);font-size:12.5px;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:2px;align-self:center}
+#m-pay .pl{padding:12px 11px 11px;gap:6px;border-radius:16px}#m-pay .pl .pr{font-size:25px}#m-pay .pl ul{font-size:12px}#m-pay .pl .nm2{font-size:11.5px}
+.durs{gap:6px}.durs button{padding:7px 4px;font-size:13px;border-radius:12px;flex-direction:row;justify-content:center;gap:5px}.durs button small{font-size:10.5px}
+.psheet>div{gap:10px!important}
 </style>
+<script>addEventListener("error",function(e){var i=e.target;if(!i||i.tagName!=="IMG")return;var n=+(i.dataset.rt||0);if(n<2){i.dataset.rt=n+1;var u=i.getAttribute("src").split("?")[0];setTimeout(function(){i.src=u+"?r="+Date.now()},700+n*1500)}else if(!i.dataset.fb){i.dataset.fb=1;i.src="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 50"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2414"/><stop offset="1" stop-color="#0c0b08"/></linearGradient></defs><rect width="40" height="50" fill="url(#g)"/><path d="M20 18l2.4 5 5.4.6-4 3.7 1.1 5.3-4.9-2.7-4.9 2.7 1.1-5.3-4-3.7 5.4-.6z" fill="#C9A84C" opacity=".55"/></svg>')}},true);</script>
 <style>html,body,*{touch-action:pan-x pan-y!important}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style><script>(function(){var o={passive:false},p=function(e){e.preventDefault()};["gesturestart","gesturechange","gestureend"].forEach(function(t){document.addEventListener(t,p,o)});document.addEventListener("touchmove",function(e){if(e.touches.length>1||(e.scale&&e.scale!==1))e.preventDefault()},o);document.addEventListener("dblclick",p,o);var l=0;document.addEventListener("touchend",function(e){var n=Date.now();if(n-l<300&&!(e.target.closest&&e.target.closest("input,textarea,select,button,a,label,[data-go],[data-open],[data-pay],[onclick]")))e.preventDefault();l=n},o)})();</script>
 </head>
 <body class="onhome">
@@ -629,7 +651,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulati
     <p class="vsub" id="visN">Chaque jour, plus de 100 matchs analysés dans le monde entier.</p>
     <div class="vmx" id="visM"></div>
     <div class="sh"><h2>Signaux casino en direct</h2><button data-go="casino">120 jeux</button></div>
-    <div class="vg"><div><svg><use href="#g-aviator"/></svg><b>Aviator</b><span><svg><use href="#i-lock"/></svg>x?.??</span></div><div><svg><use href="#g-jetx"/></svg><b>JetX</b><span><svg><use href="#i-lock"/></svg>x?.??</span></div><div><svg><use href="#g-spaceman"/></svg><b>Spaceman</b><span><svg><use href="#i-lock"/></svg>x?.??</span></div><div><svg><use href="#g-mines"/></svg><b>Mines</b><span><svg><use href="#i-lock"/></svg>x?.??</span></div><div><svg><use href="#g-chicken"/></svg><b>Chicken Road</b><span><svg><use href="#i-lock"/></svg>x?.??</span></div><div><svg><use href="#g-plinko"/></svg><b>Plinko</b><span><svg><use href="#i-lock"/></svg>x?.??</span></div></div>
+    <div class="vg"><div data-go="casino"><img src="img/g/aviator.jpg" alt="Aviator" loading="lazy" decoding="async"><b>Aviator</b><span><svg><use href="#i-lock"/></svg>x?.??</span></div><div data-go="casino"><img src="img/g/jetx.jpg" alt="JetX" loading="lazy" decoding="async"><b>JetX</b><span><svg><use href="#i-lock"/></svg>x?.??</span></div><div data-go="casino"><img src="img/g/spaceman.jpg" alt="Spaceman" loading="lazy" decoding="async"><b>Spaceman</b><span><svg><use href="#i-lock"/></svg>x?.??</span></div><div data-go="casino"><img src="img/g/mines1w.jpg" alt="Mines" loading="lazy" decoding="async"><b>Mines</b><span><svg><use href="#i-lock"/></svg>x?.??</span></div><div data-go="casino"><img src="img/g/chicken.jpg" alt="Chicken Road" loading="lazy" decoding="async"><b>Chicken Road</b><span><svg><use href="#i-lock"/></svg>x?.??</span></div><div data-go="casino"><img src="img/g/plinko1w.jpg" alt="Plinko" loading="lazy" decoding="async"><b>Plinko</b><span><svg><use href="#i-lock"/></svg>x?.??</span></div></div>
     <div class="sh"><h2>Ce que tu débloques</h2></div>
     <div class="vf">
      <div style="background-image:url(img/u-paris.jpg)"><b>Pronostics foot</b><span>Notre conseil et le score exact pour plus de 100 matchs par jour, du monde entier.</span></div>
@@ -817,10 +839,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulati
 
 <div class="modal" id="m-pay"><div class="sheet psheet">
  <div id="payS1">
- <div class="row"><div><h3>Débloque OVOFA</h3><span class="mu" style="font-size:12.5px">Choisis ta formule et ton moyen de paiement</span></div><button class="aux2" data-close aria-label="Fermer">×</button></div>
+ <div class="row"><div><h3>Débloque OVOFA</h3><span class="mu" style="font-size:12.5px">Choisis ta formule et ta durée</span></div><button class="aux2" data-close aria-label="Fermer">×</button></div>
  <div class="plans" id="payPlans"></div>
  <div class="durs" id="payDur"></div>
  <div class="sum"><div><small>Total à payer</small><b id="payTot">10 $</b></div><div style="text-align:right"><small id="payPer"></small><small id="payFc"></small></div></div>
+ <div id="payOne"><button class="btn pgo" id="payGo">Payer</button><small class="psv" id="paySv"></small><div class="plg" id="payLg"></div></div>
  <div class="ptab" id="payTab"><button class="on" data-t="crypto">Crypto</button><button data-t="mobile">Mobile Money</button><button data-t="card">Carte</button></div>
  <div class="pmx" id="payM"></div>
  <button class="pmore" id="payMore"></button>
@@ -933,7 +956,7 @@ const DEV=st.g("dev",null)||(()=>{const d=(crypto.randomUUID?crypto.randomUUID()
 const track=()=>SB&&SB.rpc("track",{p_device:DEV,p_country:CC||""}).then(()=>{},()=>{});
 const BOT=navigator.webdriver;const live=()=>!BOT&&document.visibilityState==="visible"&&track();
 const leave=()=>{if(BOT||!SB)return;try{fetch(SB_URL+"/rest/v1/rpc/track_leave",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json",apikey:SB_KEY},body:JSON.stringify({p_device:DEV})})}catch(e){}};
-setTimeout(live,1500);setInterval(live,25000);
+setTimeout(live,1500);setInterval(live,10000);
 document.addEventListener("visibilitychange",()=>document.visibilityState==="visible"?live():leave());addEventListener("pagehide",leave);
 let chT=0;const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const chLoad=async()=>{const {data:{user}}=await SB.auth.getUser();if(!user)return;const {data}=await SB.from("messages").select("id,from_admin,body,created_at").eq("user_id",user.id).order("created_at").limit(300);
@@ -1232,7 +1255,7 @@ function renderRes(){
 const PLANS={essentiel:{n:"ESSENTIEL",m:10,f:["Casino : 120 jeux","Paris sportifs","Loterie et trading","1 position toutes les 30 min"],x:[]},elite:{n:"ÉLITE",m:30,f:["Tout Essentiel inclus","1 position toutes les 10 min","Signaux en avant-première"],x:[]}};
 const DUR=[[1,1,""],[3,.9,"−10 %"],[12,.75,"−25 %"]];let pPlan="elite",pDur=1,pTab="crypto",pSel="",VAULT={};
 const price=(k,d)=>Math.round(PLANS[k].m*d*DUR.find(x=>x[0]===d)[1]);
-const plCard=(k,sel)=>{const P2=PLANS[k];return `<button class="pl ${sel?"on":""}" data-pl="${k}">${k==="elite"?'<span class="rib">RECOMMANDÉ</span>':""}<span class="nm2">${P2.n}</span><span class="pr">${P2.m} $<small> /mois</small></span><span class="fx">≈ ${(Math.ceil(P2.m*(MKR||600)/5)*5).toLocaleString("fr-FR")} FCFA · ${Math.round(P2.m*600/656)} €</span><ul>${P2.f.map(t=>`<li>${t}</li>`).join("")}${P2.x.map(t=>`<li class="no">${t}</li>`).join("")}</ul></button>`};
+const plCard=(k,sel)=>{const P2=PLANS[k];return `<button class="pl ${sel?"on":""}" data-pl="${k}">${k==="elite"?'<span class="rib">RECOMMANDÉ</span>':""}<span class="nm2">${P2.n}</span><span class="pr">${P2.m} $<small> /mois</small></span><ul>${P2.f.map(t=>`<li>${t}</li>`).join("")}${P2.x.map(t=>`<li class="no">${t}</li>`).join("")}</ul></button>`};
 const SI="img/si/";
 const PMX={crypto:[["usdt","USDT","#26a17b","","","","","Tether",[["usdt_trc20","TRON (TRC20)","tron"],["usdt_bep20","BNB Chain (BEP20)","evm"],["usdt_erc20","Ethereum (ERC20)","evm"],["usdt_pol","Polygon","evm"]]],
 ["usdc","USDC","#2775ca","","","","","USD Coin",[["usdc_bep20","BNB Chain (BEP20)","evm"],["usdc_erc20","Ethereum (ERC20)","evm"],["usdc_pol","Polygon","evm"]]],
@@ -1249,9 +1272,15 @@ function renderPay(){
  const ps=$("#homePlans");if(ps){ps.innerHTML=plCard("essentiel")+plCard("elite",true);ps.querySelectorAll("[data-pl]").forEach(b=>b.onclick=()=>{pPlan=b.dataset.pl;openPay()})}
  $("#payPlans").innerHTML=plCard("essentiel",pPlan==="essentiel")+plCard("elite",pPlan==="elite");
  $("#payPlans").querySelectorAll("[data-pl]").forEach(b=>b.onclick=()=>{pPlan=b.dataset.pl;renderPay()});
- $("#payDur").innerHTML=DUR.map(([d,k,l])=>`<button class="${d===pDur?"on":""}" data-d="${d}">${d} mois${l?`<small>${l}</small>`:"<span>sans engagement</span>"}${l?`<span>${Math.round(PLANS[pPlan].m*k*10)/10} $/mois</span>`:""}</button>`).join("");
+ $("#payDur").innerHTML=DUR.map(([d,k,l])=>`<button class="${d===pDur?"on":""}" data-d="${d}">${d} mois${l?`<small>${l}</small>`:""}</button>`).join("");
  $("#payDur").querySelectorAll("button").forEach(b=>b.onclick=()=>{pDur=+b.dataset.d;renderPay()});
  const t=price(pPlan,pDur),full=PLANS[pPlan].m*pDur;$("#payTot").textContent=t+" $";$("#payPer").textContent=(PLANS[pPlan].n[0]+PLANS[pPlan].n.slice(1).toLowerCase())+" · "+pDur+" mois";$("#payFc").textContent=(full>t?"Tu économises "+(full-t)+" $ · ":"")+"≈ "+(Math.ceil(t*(MKR||600)/5)*5).toLocaleString("fr-FR")+" FCFA";
+ const one=MKON&&pTab!=="crypto";["#payOne"].forEach(x=>$(x).style.display=one?"":"none");["#payTab","#payM"].forEach(x=>$(x).style.display=one?"none":"");$(".psheet .sum").style.display=one?"none":"";
+ if(one){$("#payGo").textContent="Payer "+t+" $";$("#paySv").textContent=(PLANS[pPlan].n[0]+PLANS[pPlan].n.slice(1).toLowerCase())+" · "+pDur+" mois"+(full>t?" · tu économises "+(full-t)+" $":"")+" · sans renouvellement";
+  $("#payLg").innerHTML=PLG.map(x=>`<img src="img/pm/${x}.png" alt="${x}">`).join("")+`<span>+ d'autres</span>`;$("#payGo").onclick=payMkGo}
+ if(!$("#payCr")){const c=document.createElement("button");c.id="payCr";c.className="pcr";$("#payMore").after(c);c.onclick=()=>{pTab=pTab==="crypto"?"mobile":"crypto";renderPay()}}
+ $("#payCr").style.display=MKON?"":"none";$("#payCr").textContent=pTab==="crypto"?"← Payer par Mobile Money ou carte":"Payer en crypto · USDT, USDC, BNB…";
+ if(one)return;
  $("#payTab").querySelectorAll("button").forEach(b=>{b.classList.toggle("on",b.dataset.t===pTab);b.onclick=()=>{pTab=b.dataset.t;pAll=false;renderPay()}});
  const hasV=Object.keys(VAULT).length,av=k=>k==="crypto"?PMX.crypto:MKON&&k==="mobile"?MKM.map(i=>PMX.mobile.find(m=>m[0]===i)).filter(Boolean):MKON&&k==="card"?PMX.card:hasV?PMX[k].filter(m=>VAULT[m[0]]):PMX[k];
  $("#payTab").querySelectorAll("button").forEach(b=>b.style.display=av(b.dataset.t).length?"":"none");
@@ -1267,6 +1296,13 @@ function renderPay(){
 var MKON=false,MKR=600,MKC="XOF";const MKM=["wave","orange","mtn","moov","airtel","mpesa"];
 const mkInv=b=>SB.functions.invoke("mkt",{body:b}).then(r=>r.data||{error:(r.error&&r.error.context&&r.error.context.status)?"Le service de paiement ne répond pas. Réessaie dans un instant.":"Connexion impossible. Vérifie ta connexion internet."});
 setTimeout(()=>{if(SB)mkInv({a:"on"}).then(r=>{MKON=!!r.on;MKR=+r.rate||600;MKC=r.cur||"XOF";if(MKON){if(pTab==="crypto"&&!pSel)pTab="mobile";renderPay()}})},300);
+const PLG=["wave","orange","mtn","moov","airtel","mpesa","flooz","visa","mc"];
+async function payMkGo(){const b=$("#payGo"),t=price(pPlan,pDur);
+ const {data:{user}}=await SB.auth.getUser();if(!user){$("#m-pay").classList.remove("open");return openAuth("up",true)}
+ b.disabled=true;b.innerHTML='<span class="gen" style="margin:0;transform:scale(.6)"><i></i><i></i><i></i></span>';
+ const r=await mkInv({a:"checkout",plan:pPlan,months:pDur});
+ if(r&&r.url){st.s("mkpend",Date.now());location.href=r.url;return}
+ b.disabled=false;b.textContent="Payer "+t+" $";toast((r&&r.error)||"Erreur, réessaie.")}
 async function payMk(id){
  const m=PMX[pTab].find(x=>x[0]===id)||PMX.card[0],t=price(pPlan,pDur),z=(MKC==="XOF"||MKC==="XAF")?5:1,fc=Math.ceil(t*MKR/z)*z,cn=MKC==="XOF"||MKC==="XAF"?"FCFA":MKC,S2=$("#payS2");
  const {data:{user}}=await SB.auth.getUser();if(!user){$("#m-pay").classList.remove("open");return openAuth("up",true)}
@@ -1279,20 +1315,29 @@ async function payMk(id){
  S2.querySelector("[data-close]").onclick=()=>$("#m-pay").classList.remove("open");
  $("#mkGo").onclick=async()=>{const b=$("#mkGo");b.disabled=true;b.textContent="Ouverture du paiement…";$("#mkEr").textContent="";
   const r=await mkInv({a:"checkout",plan:pPlan,months:pDur,});
-  if(r&&r.url){location.href=r.url;return}
+  if(r&&r.url){st.s("mkpend",Date.now());location.href=r.url;return}
   b.disabled=false;b.textContent=`Payer ${fc.toLocaleString("fr-FR")} ${cn}`;$("#mkEr").innerHTML=`<b style="color:var(--hi)">${esc((r&&r.error)||"Erreur, réessaie.")}</b>`};
 }
+const mkUntil=pr=>pr&&pr.premium_until?new Date(pr.premium_until).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"}):"";
+function mkWin(r){const S2=$("#payS2");openPay();$("#payS1").style.display="none";S2.style.display="";
+ S2.innerHTML=`<div class="okw"><div class="okr"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div><small class="okt">PAIEMENT CONFIRMÉ</small><h2>Accès débloqué</h2><p>Ton abonnement <b>${esc((r.plan==="elite"?"Élite":"Essentiel"))}</b> est actif${mkUntil(r.profile)?` jusqu'au <b>${mkUntil(r.profile)}</b>`:""}.</p><div class="okl"><span>✓ Signaux casino</span><span>✓ Pronostics foot</span><span>✓ Loterie</span><span>✓ Trading</span></div><button class="btn" id="mkOk">Voir mes signaux</button></div>`;
+ $("#mkOk").onclick=()=>{$("#m-pay").classList.remove("open");go&&go("home")};st.s("mkpend",0);loadMe()}
+async function mkPoll(max,onTick){for(let i=0;i<max;i++){const r=await mkInv({a:"status"}).catch(()=>({}));onTick&&onTick(i);
+  if(r.status==="completed")return r;if(r.status==="payment_failed"||r.status==="abandoned")return r;
+  await new Promise(z=>setTimeout(z,r.error==="auth"?1200:2500))}return {status:"slow"}}
 async function mkReturn(){
- const q=new URLSearchParams(location.search);if(q.get("paid")!=="mk")return;history.replaceState(null,"",location.pathname);
+ const q=new URLSearchParams(location.search);
+ if(q.get("paid")!=="mk"){const pd=st.g("mkpend",0);if(pd&&Date.now()-pd<36e5){const r=await mkPoll(240);if(r.status==="completed"){mkWin(r);toast("Paiement reçu ✓")}else if(r.status!=="slow")st.s("mkpend",0)}return}
+ history.replaceState(null,"",location.pathname);st.s("mkpend",Date.now());
  openPay();const S2=$("#payS2");$("#payS1").style.display="none";S2.style.display="";
- const view=(h)=>{S2.innerHTML=`<div class="row"><b style="font-size:18px">Paiement</b><button class="aux2" data-close aria-label="Fermer">×</button></div>`+h;S2.querySelector("[data-close]").onclick=()=>$("#m-pay").classList.remove("open")};
- view(`<div class="cwait"><div class="gen"><i></i><i></i><i></i></div><b>Vérification de ton paiement…</b><span class="mu" style="font-size:12.5px">Ne ferme pas cette page, cela prend quelques secondes.</span></div>`);
- for(let i=0;i<30;i++){const r=await mkInv({a:"status"});
-  if(r.status==="completed"){view(`<div class="addr" style="text-align:center"><b style="font-size:20px;color:var(--ok)">Paiement reçu ✓</b><span class="mu">Ton abonnement ${esc((r.plan||"").toUpperCase())} est actif. Bienvenue chez OVOFA !</span></div><button class="btn" id="mkOk">Voir mes signaux</button>`);$("#mkOk").onclick=()=>location.replace("/");return}
-  if(r.status==="payment_failed"||r.status==="abandoned"){view(`<div class="addr"><b>Le paiement n'a pas abouti.</b><span class="mu" style="font-size:12.5px">Aucun montant n'a été validé. Tu peux réessayer avec le même moyen ou un autre.</span></div><button class="btn" id="mkRe">Réessayer</button>`);$("#mkRe").onclick=()=>{payBack();renderPay()};return}
-  if(r.error==="auth"){await new Promise(z=>setTimeout(z,1500));continue}
-  await new Promise(z=>setTimeout(z,4000))}
- view(`<div class="addr"><b>Paiement en cours de confirmation.</b><span class="mu" style="font-size:12.5px">Ton accès s'activera tout seul dès que l'opérateur aura confirmé, en général en quelques minutes. Tu peux fermer cette page.</span></div>`);
+ S2.innerHTML=`<div class="vwait"><div class="vr"><i></i><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></div><h2>Confirmation de ton paiement</h2><p>Ton opérateur confirme le paiement. Ton accès s'ouvre automatiquement ici, sans rien faire.</p>
+ <div class="vst"><div class="on"><b>✓</b><span>Paiement envoyé</span></div><div class="cur"><b><i></i></b><span>Confirmation par l'opérateur</span></div><div><b>3</b><span>Activation de ton accès</span></div></div>
+ <div class="vsec"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Paiement sécurisé · <span id="vT">0 s</span></div></div>`;
+ const t0=Date.now();const ti=setInterval(()=>{const e=$("#vT");if(!e)return clearInterval(ti);const s=Math.round((Date.now()-t0)/1e3);e.textContent=s<60?s+" s":Math.floor(s/60)+" min "+String(s%60).padStart(2,"0")},1000);
+ const r=await mkPoll(360);clearInterval(ti);
+ if(r.status==="completed")return mkWin(r);
+ if(r.status==="payment_failed"||r.status==="abandoned"){st.s("mkpend",0);S2.innerHTML=`<div class="vwait"><h2>Le paiement n'a pas abouti</h2><p>Aucun montant n'a été validé. Tu peux réessayer.</p><button class="btn" id="mkRe">Réessayer</button></div>`;$("#mkRe").onclick=()=>{payBack();renderPay()};return}
+ S2.innerHTML=`<div class="vwait"><h2>Confirmation en cours</h2><p>Ton opérateur n'a pas encore confirmé. Ton accès s'activera tout seul dès sa confirmation, même si tu fermes cette page.</p><button class="btn dk" data-close>Fermer</button></div>`;
 }
 setTimeout(mkReturn,1200);
 let pAll=false,QRL=null;
@@ -1434,6 +1479,6 @@ render();
 if("serviceWorker" in navigator){const hadC=!!navigator.serviceWorker.controller;navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener("controllerchange",()=>{if(hadC)location.reload()})}
 }
 </script>
-<script src="i18n.js?v=1"></script>
+<script src="snd.js?v=1"></script><script src="i18n.js?v=2"></script>
 </body>
 </html>

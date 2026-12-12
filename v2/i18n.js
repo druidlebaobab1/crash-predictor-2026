@@ -2,7 +2,7 @@
 (function(){
 var LANGS=[["fr","🇫🇷","Français"],["en","🇬🇧","English"],["es","🇪🇸","Español"],["pt","🇧🇷","Português"],["de","🇩🇪","Deutsch"],["it","🇮🇹","Italiano"],["ru","🇷🇺","Русский"],["tr","🇹🇷","Türkçe"],["zh","🇨🇳","中文"],["hi","🇮🇳","हिन्दी"]];
 var CODES=LANGS.map(function(l){return l[0]});
-var V="1",D=null,cur="fr",busy=false;
+var V="2",D=null,cur="fr",busy=false;
 var TO=new WeakMap(),AO=new WeakMap(),ATTR=["placeholder","aria-label","title"];
 var SKIP="script,style,noscript,textarea,svg,code,[data-noi18n]";
 var PUN="\\s\\d.,:;+\\-−–%$€×·()\\/!?…→›»«✓★⚡🎯🛑↺";
@@ -99,27 +99,12 @@ function fitAll(){document.querySelectorAll(FIT).forEach(function(el){try{fit(el
 var ft=0;function fitSoon(){clearTimeout(ft);ft=setTimeout(fitAll,120)}
 addEventListener("resize",fitSoon);document.addEventListener("click",function(){setTimeout(fitAll,60)},true);
 
-/* Son d'ambiance calme, démarre au premier toucher, coupable en haut */
-var AC=null,G=null,on=true;try{on=localStorage.getItem("ovs")!=="0"}catch(e){}
-function btn(){var b=document.getElementById("sndB");if(b){b.classList.toggle("on",on&&!!AC);b.classList.toggle("off",!on)}}
-function start(){
- if(!on||navigator.webdriver)return;
- if(AC){AC.resume();G.gain.cancelScheduledValues(AC.currentTime);G.gain.setTargetAtTime(0.055,AC.currentTime,1.2);btn();return}
- var C=window.AudioContext||window.webkitAudioContext;if(!C)return;
- AC=new C();G=AC.createGain();G.gain.value=0;
- var lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.value=900;lp.Q.value=0.4;
- var dl=AC.createDelay(2),fb=AC.createGain(),wet=AC.createGain();dl.delayTime.value=0.48;fb.gain.value=0.42;wet.gain.value=0.35;
- lp.connect(G);lp.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(G);G.connect(AC.destination);
- var lfo=AC.createOscillator(),lg=AC.createGain();lfo.frequency.value=0.05;lg.gain.value=380;lfo.connect(lg);lg.connect(lp.frequency);lfo.start();
- var chords=[[110,164.81,196,246.94,329.63],[87.31,130.81,174.61,220,261.63],[98,146.83,196,246.94,293.66],[82.41,123.47,164.81,207.65,246.94]];
- var vs=chords[0].map(function(f,i){var o=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain();o.type="sine";o2.type="triangle";o.frequency.value=f;o2.frequency.value=f*2;o2.detune.value=6;g.gain.value=i?0.13:0.2;var g2=AC.createGain();g2.gain.value=0.25;o.connect(g);o2.connect(g2);g2.connect(g);g.connect(lp);o.start();o2.start();return [o,o2]});
- var ci=0;setInterval(function(){if(!AC||AC.state!=="running")return;ci=(ci+1)%chords.length;var t=AC.currentTime;vs.forEach(function(p,i){p[0].frequency.setTargetAtTime(chords[ci][i],t,1.6);p[1].frequency.setTargetAtTime(chords[ci][i]*2,t,1.6)})},9000);
- G.gain.setTargetAtTime(0.055,AC.currentTime,1.5);btn();
-}
-function stop(){if(AC&&G){G.gain.setTargetAtTime(0,AC.currentTime,0.25);setTimeout(function(){if(!on&&AC)AC.suspend()},900)}btn()}
-var taps=0;
-document.addEventListener("pointerdown",function(e){if(e.target.closest&&e.target.closest("#sndB"))return;if(++taps>=1&&on&&(!AC||AC.state!=="running"))start()},true);
-document.addEventListener("visibilitychange",function(){if(!AC)return;if(document.hidden)AC.suspend();else if(on)AC.resume()});
+/* Son d'ambiance : démarre au premier toucher, coupable en haut (moteur dans snd.js) */
+var on=true;try{on=localStorage.getItem("ovs")!=="0"}catch(e){}
+function btn(){var b=document.getElementById("sndB");if(b){b.classList.toggle("on",on&&window.OVSND&&OVSND.on());b.classList.toggle("off",!on)}}
+function start(){if(!on||navigator.webdriver||!window.OVSND)return;if(!OVSND.on())OVSND.play(OVSND.DEF);btn()}
+function stop(){window.OVSND&&OVSND.stop();btn()}
+document.addEventListener("pointerdown",function(e){if(e.target.closest&&e.target.closest("#sndB"))return;if(on&&window.OVSND&&!OVSND.on())start()},true);
 function init(){
  var b=document.getElementById("sndB");if(b)b.onclick=function(e){e.stopPropagation();on=!on;try{localStorage.setItem("ovs",on?"1":"0")}catch(x){}on?start():stop()};
  btn();

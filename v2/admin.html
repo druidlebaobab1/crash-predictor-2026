@@ -294,7 +294,7 @@ const sel=async(t,full,lite)=>{let r=await SB.from(t).select(full).order("create
 async function load(){
  const r=await sel("profiles","id,email,pseudo,country,premium_until,created_at,last_seen,avatar_url,plan","id,email,pseudo,country,premium_until,created_at,last_seen");
  if(r.error){toast("Erreur de chargement des membres");return}
- const t=Date.now();M=r.data.filter(x=>x.id!==ME).map(x=>{const e=x.premium_until?Date.parse(x.premium_until):0;return {id:x.id,n:x.pseudo||(x.email||"").split("@")[0],e:x.email||"",c:x.country||"",cn:CN(x.country),s:e>t?(x.plan==="elite"?"elite":"paid"):e?"exp":"free",j:Date.parse(x.created_at),x:e,on:t-Date.parse(x.last_seen)<75e3,ph:x.avatar_url||""}});
+ const t=Date.now();M=r.data.filter(x=>x.id!==ME).map(x=>{const e=x.premium_until?Date.parse(x.premium_until):0;return {id:x.id,n:x.pseudo||(x.email||"").split("@")[0],e:x.email||"",c:x.country||"",cn:CN(x.country),s:e>t?(x.plan==="elite"?"elite":"paid"):e?"exp":"free",j:Date.parse(x.created_at),x:e,on:t-Date.parse(x.last_seen)<3e4,ph:x.avatar_url||""}});
  const r2=await sel("payments","user_id,email,amount,currency,method,plan,created_at","user_id,email,amount,currency,method,created_at");
  P=(r2.data||[]).map(p=>({u:p.user_id,e:p.email,a:+p.amount,cur:p.currency,m:p.method||"Autre",pl:p.plan||"essentiel",t:Date.parse(p.created_at)}));
  const r3=await SB.from("pay_requests").select("*").eq("status","pending").order("created_at",{ascending:false}).limit(500);RQ=r3.data||[];
@@ -498,7 +498,7 @@ $("#rf").onclick=()=>refresh($("#rf"));
 const start=async()=>{const {data:{session}}=await SB.auth.getSession();if(!session){$("#login").style.display="flex";return}
  const {data:ad}=await SB.from("admins").select("id").eq("id",session.user.id).maybeSingle();
  ME=session.user.id;if(!ad){$("#lgErr").textContent="Ce compte n'a pas accès à l'administration";$("#login").style.display="flex";return}
- document.body.classList.remove("locked");$("#login").style.display="none";go("dash");cpReset();cpLoad();gsLoad();cfLoad();mkInv({a:"admin_mk"}).then(mkShow);mkOrd();await refresh();setInterval(()=>refresh(),15000)};
+ document.body.classList.remove("locked");$("#login").style.display="none";go("dash");cpReset();cpLoad();gsLoad();cfLoad();mkInv({a:"admin_mk"}).then(mkShow);mkOrd();await refresh();setInterval(()=>refresh(),8000)};
 $("#lgF").onsubmit=async e=>{e.preventDefault();$("#lgErr").textContent="";const {error}=await SB.auth.signInWithPassword({email:$("#lgE").value.trim().toLowerCase(),password:$("#lgP").value});if(error){$("#lgErr").textContent="E-mail ou mot de passe incorrect";return}start()};
 start();
 }
