@@ -198,6 +198,11 @@ body.locked .app{visibility:hidden}
  </section>
 
  <section class="view" id="v-vault">
+  <div class="card"><h3>Paiement Maketou (Mobile Money + carte)</h3>
+   <p class="mu" style="font-size:13px;margin:4px 0 12px">Dans Maketou : crée un produit « OVOFA » en <b>Prix libre</b> (prix minimum le plus bas possible), publie-le, puis copie son identifiant public (bouton Partager). Crée ensuite une clé API (Autres → Clés API). La clé reste sur le serveur, elle n'apparaît jamais sur le site.</p>
+   <form class="form" id="mkF"><label class="full">Clé API Maketou<input name="k" type="password" placeholder="Laisse vide pour garder la clé actuelle" autocomplete="off" autocapitalize="none"></label><label class="full">Identifiant public du produit<input name="p" placeholder="ex. 7b63442b-200f-…" autocomplete="off" autocapitalize="none"></label><label>Devise du produit<input name="c" value="XOF" maxlength="3" autocapitalize="characters"></label><label>Taux pour 1 $<input name="r" type="number" value="600" step="1"></label><button class="btn full" type="submit">Enregistrer</button></form>
+   <p id="mkSt" class="mu" style="font-size:13px;margin-top:10px"></p>
+   <div id="mkO" style="margin-top:10px"></div></div>
   <div class="tot"><span>Total reçu depuis le lancement<small>tous moyens confondus</small></span><b id="vTot">0 $</b></div>
   <div class="vbal" id="vBal"></div>
   <div class="card"><h3>Mes adresses de réception</h3>
@@ -232,11 +237,6 @@ body.locked .app{visibility:hidden}
  </section>
 
  <section class="view" id="v-pub">
-  <div class="card"><h3>Paiement Maketou (Mobile Money + carte)</h3>
-   <p class="mu" style="font-size:13px;margin:4px 0 12px">Dans Maketou : crée un produit « OVOFA » en <b>Prix libre</b> (prix minimum le plus bas possible), publie-le, puis copie son identifiant public (bouton Partager). Crée ensuite une clé API (Autres → Clés API). La clé reste sur le serveur, elle n'apparaît jamais sur le site.</p>
-   <form class="form" id="mkF"><label class="full">Clé API Maketou<input name="k" type="password" placeholder="Laisse vide pour garder la clé actuelle" autocomplete="off" autocapitalize="none"></label><label class="full">Identifiant public du produit<input name="p" placeholder="ex. 7b63442b-200f-…" autocomplete="off" autocapitalize="none"></label><label>Devise du produit<input name="c" value="XOF" maxlength="3" autocapitalize="characters"></label><label>Taux pour 1 $<input name="r" type="number" value="600" step="1"></label><button class="btn full" type="submit">Enregistrer</button></form>
-   <p id="mkSt" class="mu" style="font-size:13px;margin-top:10px"></p>
-   <div id="mkO" style="margin-top:10px"></div></div>
   <div class="card"><h3>Clé API-Football</h3>
    <p class="mu" style="font-size:13px;margin:4px 0 12px">Colle ta clé ici. Elle est vérifiée puis gardée en sécurité sur le serveur : elle n'apparaît jamais sur le site.</p>
    <form class="form" id="afF"><label class="full">Ta clé API-Football<input name="k" type="password" placeholder="Colle ta clé ici" autocomplete="off" autocapitalize="none"></label><button class="btn full" type="submit">Enregistrer la clé</button></form>
@@ -498,7 +498,7 @@ $("#rf").onclick=()=>refresh($("#rf"));
 const start=async()=>{const {data:{session}}=await SB.auth.getSession();if(!session){$("#login").style.display="flex";return}
  const {data:ad}=await SB.from("admins").select("id").eq("id",session.user.id).maybeSingle();
  ME=session.user.id;if(!ad){$("#lgErr").textContent="Ce compte n'a pas accès à l'administration";$("#login").style.display="flex";return}
- document.body.classList.remove("locked");$("#login").style.display="none";go("dash");cpReset();cpLoad();gsLoad();cfLoad();await refresh();setInterval(()=>refresh(),30000)};
+ document.body.classList.remove("locked");$("#login").style.display="none";go("dash");cpReset();cpLoad();gsLoad();cfLoad();mkInv({a:"admin_mk"}).then(mkShow);mkOrd();await refresh();setInterval(()=>refresh(),30000)};
 $("#lgF").onsubmit=async e=>{e.preventDefault();$("#lgErr").textContent="";const {error}=await SB.auth.signInWithPassword({email:$("#lgE").value.trim().toLowerCase(),password:$("#lgP").value});if(error){$("#lgErr").textContent="E-mail ou mot de passe incorrect";return}start()};
 start();
 }
