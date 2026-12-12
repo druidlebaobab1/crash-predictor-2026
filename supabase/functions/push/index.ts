@@ -76,17 +76,29 @@ const M = {
     zh: ["你的信号在等你 🔓", `${sc >= 2 ? "今日已命中 " + sc + " 个准确比分。" : ""}10 美元起解锁赌场、足球、彩票和交易信号。`],
     hi: ["आपके सिग्नल इंतज़ार में 🔓", `${sc >= 2 ? "आज " + sc + " सटीक स्कोर सही। " : ""}कैसीनो, फ़ुटबॉल, लॉटरी और ट्रेडिंग 10 $ से अनलॉक करें।`],
   }),
-  casino: (): Msg => ({
-    fr: ["Signaux casino en direct 🎰", "Aviator, Lucky Jet, Crash, Mines… le bon moment pour jouer et pour encaisser."],
-    en: ["Live casino signals 🎰", "Aviator, Lucky Jet, Crash, Mines… the right moment to play and to cash out."],
-    es: ["Señales de casino en vivo 🎰", "Aviator, Lucky Jet, Crash, Mines… el momento justo para jugar y retirar."],
-    pt: ["Sinais de cassino ao vivo 🎰", "Aviator, Lucky Jet, Crash, Mines… o momento certo para jogar e sacar."],
-    de: ["Live-Casino-Signale 🎰", "Aviator, Lucky Jet, Crash, Mines… der richtige Moment zum Spielen und Auszahlen."],
-    it: ["Segnali casino in diretta 🎰", "Aviator, Lucky Jet, Crash, Mines… il momento giusto per giocare e incassare."],
-    ru: ["Сигналы казино онлайн 🎰", "Aviator, Lucky Jet, Crash, Mines… лучший момент, чтобы играть и забирать."],
-    tr: ["Canlı casino sinyalleri 🎰", "Aviator, Lucky Jet, Crash, Mines… oynamak ve çekmek için doğru an."],
-    zh: ["赌场实时信号 🎰", "Aviator、Lucky Jet、Crash、Mines……下注与兑现的最佳时机。"],
-    hi: ["लाइव कैसीनो सिग्नल 🎰", "Aviator, Lucky Jet, Crash, Mines… खेलने और कैश आउट का सही समय।"],
+  casino: (g: string, x: string): Msg => ({
+    fr: [`${g} : signal x${x} 🚀`, `Les cotes montent sur ${g} en ce moment. Ouvre l'app pour voir le bon moment.`],
+    en: [`${g}: signal x${x} 🚀`, `Odds are climbing on ${g} right now. Open the app to see the right moment.`],
+    es: [`${g}: señal x${x} 🚀`, `Las cuotas suben en ${g} ahora mismo. Abre la app para ver el momento justo.`],
+    pt: [`${g}: sinal x${x} 🚀`, `As odds estão subindo no ${g} agora. Abra o app para ver o momento certo.`],
+    de: [`${g}: Signal x${x} 🚀`, `Die Quoten steigen gerade bei ${g}. Öffne die App für den richtigen Moment.`],
+    it: [`${g}: segnale x${x} 🚀`, `Le quote salgono su ${g} adesso. Apri l'app per il momento giusto.`],
+    ru: [`${g}: сигнал x${x} 🚀`, `Коэффициенты в ${g} сейчас растут. Открой приложение, чтобы поймать момент.`],
+    tr: [`${g}: sinyal x${x} 🚀`, `${g} oranları şu an yükseliyor. Doğru anı görmek için uygulamayı aç.`],
+    zh: [`${g}：信号 x${x} 🚀`, `${g} 赔率正在上升。打开应用查看最佳时机。`],
+    hi: [`${g}: सिग्नल x${x} 🚀`, `${g} पर अभी ऑड्स बढ़ रहे हैं। सही समय देखने के लिए ऐप खोलें।`],
+  }),
+  trading: (): Msg => ({
+    fr: ["Signaux trading à jour 📈", "Bitcoin, or, EUR/USD… achat ou vente : notre avis du jour est prêt."],
+    en: ["Trading signals updated 📈", "Bitcoin, gold, EUR/USD… buy or sell: today's call is ready."],
+    es: ["Señales de trading actualizadas 📈", "Bitcoin, oro, EUR/USD… compra o venta: nuestra opinión de hoy está lista."],
+    pt: ["Sinais de trading atualizados 📈", "Bitcoin, ouro, EUR/USD… compra ou venda: nossa análise de hoje está pronta."],
+    de: ["Trading-Signale aktualisiert 📈", "Bitcoin, Gold, EUR/USD… Kauf oder Verkauf: unsere Einschätzung ist bereit."],
+    it: ["Segnali trading aggiornati 📈", "Bitcoin, oro, EUR/USD… acquisto o vendita: la nostra analisi di oggi è pronta."],
+    ru: ["Торговые сигналы обновлены 📈", "Биткоин, золото, EUR/USD… покупка или продажа: наш прогноз на сегодня готов."],
+    tr: ["Trading sinyalleri güncellendi 📈", "Bitcoin, altın, EUR/USD… al ya da sat: bugünkü görüşümüz hazır."],
+    zh: ["交易信号已更新 📈", "比特币、黄金、EUR/USD……买入还是卖出：今日观点已就绪。"],
+    hi: ["ट्रेडिंग सिग्नल अपडेट 📈", "Bitcoin, सोना, EUR/USD… खरीदें या बेचें: आज की राय तैयार है।"],
   }),
   evening: (n: number): Msg => ({
     fr: ["Les matchs du soir sont analysés ⚽", `${n} matchs ce soir : notre conseil et le score exact sont prêts.`],
@@ -184,7 +196,10 @@ async function tick() {
   const once = async (key: string, hour: number, fn: () => Promise<number | undefined>) => { if (h >= hour && st[key] !== today) { r[key] = await fn(); st[key] = today; } };
   await once("daily", 9, async () => { const { count } = await db.from("foot_matches").select("id", { count: "exact", head: true }).eq("day", today); return count ? send("daily", M.daily(count, we), "/?go=paris", () => true, await getS()) : 0; });
   await once("lotto", 12, async () => send("lotto", M.lotto(), "/?go=lotto", (s) => !s.member, await getS()));
-  await once("casino", 15, async () => send("casino", M.casino(), "/?go=casino", (s) => !s.member, await getS()));
+  const CG = ["Aviator", "Lucky Jet", "Crash", "JetX"], cx = () => (3.5 + Math.random() * 5.4).toFixed(2), pick = () => CG[Math.floor(Math.random() * CG.length)];
+  await once("casino", 14, async () => send("casino", M.casino(pick(), cx()), "/?go=casino", (s) => !s.member, await getS()));
+  await once("trading", 16, async () => now.getUTCDate() % 2 ? send("trading", M.trading(), "/?go=trading", (s) => !s.member, await getS()) : 0);
+  await once("casino2", 21, async () => send("casino", M.casino(pick(), cx()), "/?go=casino", (s) => !s.member, await getS()));
   await once("promo", 18, async () => { const { count } = await db.from("foot_matches").select("id", { count: "exact", head: true }).eq("score_hit", true).eq("day", today); return send("promo", M.promo(count ?? 0), "/?pay=1", (s) => !s.member, await getS()); });
   await once("evening", 19, async () => { const { count } = await db.from("foot_matches").select("id", { count: "exact", head: true }).eq("day", today).gte("kickoff", new Date().toISOString()); return (count ?? 0) >= 5 ? send("evening", M.evening(count!), "/?go=paris", (s) => !s.member, await getS()) : 0; });
   await db.from("coffre_cfg").upsert({ k: "push_last", v: st });

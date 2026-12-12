@@ -555,7 +555,7 @@ document.querySelector('.nav[data-v="prog"]').addEventListener("click",loadProg)
 
 /* ---- Notifications ---- */
 async function ntCall(b){const s=(await SB.auth.getSession()).data.session;const r=await fetch("https://femfenzmuboggbxvdbvm.supabase.co/functions/v1/push",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+(s?s.access_token:"")},body:JSON.stringify(b)});return r.json()}
-const NTK={score:"Score exact",win:"Grosse cote",daily:"Pronostics du jour",lotto:"Loterie",promo:"Rappel d'offre",casino:"Casino",evening:"Matchs du soir",admin:"Manuel",welcome:"Bienvenue"};
+const NTK={score:"Score exact",win:"Grosse cote",daily:"Pronostics du jour",lotto:"Loterie",promo:"Rappel d'offre",casino:"Casino",trading:"Trading",evening:"Matchs du soir",admin:"Manuel",welcome:"Bienvenue"};
 async function loadNtf(){const st=await ntCall({a:"admin_stats"}).catch(()=>({}));
  $("#ntSt").innerHTML=`<div class="lbar g" style="margin:0"><span class="dot"></span><div class="tx"><small>Appareils avec alertes activées</small><em>${st.members||0} abonnés · ${st.free||0} sans abonnement</em></div><b>${st.total||0}</b></div>`;
  const L=await SB.from("push_log").select("kind,title,sent,at").order("at",{ascending:false}).limit(30);
