@@ -2,7 +2,7 @@
 (function(){
 var LANGS=[["fr","🇫🇷","Français"],["en","🇬🇧","English"],["es","🇪🇸","Español"],["pt","🇧🇷","Português"],["de","🇩🇪","Deutsch"],["it","🇮🇹","Italiano"],["ru","🇷🇺","Русский"],["tr","🇹🇷","Türkçe"],["zh","🇨🇳","中文"],["hi","🇮🇳","हिन्दी"]];
 var CODES=LANGS.map(function(l){return l[0]});
-var V="7",D=null,cur="fr",busy=false;
+var V="8",D=null,cur="fr",busy=false;
 var TO=new WeakMap(),AO=new WeakMap(),ATTR=["placeholder","aria-label","title"];
 var SKIP="script,style,noscript,textarea,svg,code,[data-noi18n]";
 var PUN="\\s\\d.,:;+\\-−–%$€×·()\\/!?…→›»«✓★⚡🎯🛑↺";
@@ -101,12 +101,12 @@ addEventListener("resize",fitSoon);document.addEventListener("click",function(){
 
 /* Son d'ambiance : démarre au premier toucher, coupable en haut (moteur dans snd.js) */
 var on=true;try{on=localStorage.getItem("ovs")!=="0"}catch(e){}
-function btn(){var b=document.getElementById("sndB");if(b){b.classList.toggle("on",on&&window.OVSND&&OVSND.on());b.classList.toggle("off",!on)}}
+function btn(){document.querySelectorAll("#sndB,.sndF").forEach(function(b){b.classList.toggle("on",!!(on&&window.OVSND&&OVSND.on()));b.classList.toggle("off",!on)})}
 function start(){if(!on||navigator.webdriver||!window.OVSND)return;if(!OVSND.on())OVSND.play(OVSND.DEF);btn()}
 function stop(){window.OVSND&&OVSND.stop();btn()}
-document.addEventListener("pointerdown",function(e){if(e.target.closest&&e.target.closest("#sndB"))return;if(on&&window.OVSND&&!OVSND.on())start()},true);
+var taps=0;document.addEventListener("pointerdown",function(e){if(e.target.closest&&e.target.closest("#sndB,.sndF"))return;if(++taps<3)return;if(on&&window.OVSND&&!OVSND.on())start()},true);
 function init(){
- var b=document.getElementById("sndB");if(b)b.onclick=function(e){e.stopPropagation();on=!on;try{localStorage.setItem("ovs",on?"1":"0")}catch(x){}on?start():stop()};
+ document.querySelectorAll("#sndB,.sndF").forEach(function(b){b.onclick=function(e){e.stopPropagation();on=!on;try{localStorage.setItem("ovs",on?"1":"0")}catch(x){}on?start():stop()}});
  btn();
  mo.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});
  set(pick(),false);
