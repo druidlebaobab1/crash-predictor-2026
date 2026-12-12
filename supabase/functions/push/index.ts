@@ -7,13 +7,27 @@ const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SE
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info, x-cron", "Access-Control-Allow-Methods": "POST, OPTIONS" };
 const out = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { ...CORS, "Content-Type": "application/json" } });
 
-type Sub = { endpoint: string; p256dh: string; auth: string; user_id: string | null; lang: string | null; member?: boolean };
+type Sub = { endpoint: string; p256dh: string; auth: string; user_id: string | null; lang: string | null; member?: boolean; cnt?: number; cnt_day?: string | null };
+const CAP = (s: Sub) => s.member ? 3 : 10; // abonnés : quelques alertes ; sans abonnement : jusqu'à 10 par jour
+const used = (s: Sub) => s.cnt_day === new Date().toISOString().slice(0, 10) ? (s.cnt ?? 0) : 0;
 type Msg = Record<string, [string, string]>; // lang -> [titre, texte]
 const LANGS = ["fr", "en", "es", "pt", "de", "it", "ru", "tr", "zh", "hi"];
 const lg = (l: string | null) => { const c = (l || "fr").slice(0, 2).toLowerCase(); return LANGS.includes(c) ? c : "en"; };
 
 // ---------- modèles de messages (10 langues) ----------
 const M = {
+  score2: (list: string): Msg => ({
+    fr: ["Scores exacts validés ✓", `${list}. Nos scores exacts sont tombés pile.`],
+    en: ["Exact scores confirmed ✓", `${list}. Our exact scores were spot on.`],
+    es: ["Marcadores exactos acertados ✓", `${list}. Nuestros marcadores exactos fueron perfectos.`],
+    pt: ["Placares exatos confirmados ✓", `${list}. Nossos placares exatos acertaram em cheio.`],
+    de: ["Exakte Ergebnisse getroffen ✓", `${list}. Unsere exakten Ergebnisse waren genau richtig.`],
+    it: ["Risultati esatti centrati ✓", `${list}. I nostri risultati esatti erano perfetti.`],
+    ru: ["Точные счета угаданы ✓", `${list}. Наши точные счета совпали.`],
+    tr: ["Kesin skorlar tuttu ✓", `${list}. Kesin skor tahminlerimiz tam isabet.`],
+    zh: ["准确比分命中 ✓", `${list}。我们的准确比分完全命中。`],
+    hi: ["सटीक स्कोर सही ✓", `${list}. हमारे सटीक स्कोर बिल्कुल सही रहे।`],
+  }),
   score: (m: string, s: string): Msg => ({
     fr: ["Score exact validé ✓", `${m} : ${s}. Notre score exact est tombé pile.`],
     en: ["Exact score confirmed ✓", `${m}: ${s}. Our exact score was spot on.`],
@@ -26,17 +40,17 @@ const M = {
     zh: ["准确比分命中 ✓", `${m}：${s}。我们的准确比分完全命中。`],
     hi: ["सटीक स्कोर सही ✓", `${m}: ${s}. हमारा सटीक स्कोर बिल्कुल सही रहा।`],
   }),
-  win: (lab: string, odd: string, m: string, n: number): Msg => ({
-    fr: [`Cote ${odd} validée ✓`, `${lab} (${m}).${n > 1 ? ` ${n} pronostics gagnés aujourd'hui.` : ""}`],
-    en: [`Odds ${odd} won ✓`, `${lab} (${m}).${n > 1 ? ` ${n} winning tips today.` : ""}`],
-    es: [`Cuota ${odd} ganada ✓`, `${lab} (${m}).${n > 1 ? ` ${n} pronósticos ganados hoy.` : ""}`],
-    pt: [`Odd ${odd} confirmada ✓`, `${lab} (${m}).${n > 1 ? ` ${n} palpites certos hoje.` : ""}`],
-    de: [`Quote ${odd} gewonnen ✓`, `${lab} (${m}).${n > 1 ? ` ${n} gewonnene Tipps heute.` : ""}`],
-    it: [`Quota ${odd} vinta ✓`, `${lab} (${m}).${n > 1 ? ` ${n} pronostici vinti oggi.` : ""}`],
-    ru: [`Коэф. ${odd} сыграл ✓`, `${lab} (${m}).${n > 1 ? ` ${n} выигрышных прогнозов сегодня.` : ""}`],
-    tr: [`${odd} oran tuttu ✓`, `${lab} (${m}).${n > 1 ? ` Bugün ${n} kazanan tahmin.` : ""}`],
-    zh: [`赔率 ${odd} 命中 ✓`, `${lab}（${m}）。${n > 1 ? `今日已命中 ${n} 场。` : ""}`],
-    hi: [`ऑड्स ${odd} जीते ✓`, `${lab} (${m}).${n > 1 ? ` आज ${n} टिप्स जीते।` : ""}`],
+  win: (lab: string, odd: string, m: string): Msg => ({
+    fr: [`Cote ${odd} validée ✓`, `${lab} · ${m}. Validé à l'instant.`],
+    en: [`Odds ${odd} won ✓`, `${lab} · ${m}. Confirmed just now.`],
+    es: [`Cuota ${odd} ganada ✓`, `${lab} · ${m}. Acertado ahora mismo.`],
+    pt: [`Odd ${odd} confirmada ✓`, `${lab} · ${m}. Confirmado agora.`],
+    de: [`Quote ${odd} gewonnen ✓`, `${lab} · ${m}. Gerade bestätigt.`],
+    it: [`Quota ${odd} vinta ✓`, `${lab} · ${m}. Appena confermato.`],
+    ru: [`Коэф. ${odd} сыграл ✓`, `${lab} · ${m}. Только что подтверждено.`],
+    tr: [`${odd} oran tuttu ✓`, `${lab} · ${m}. Az önce onaylandı.`],
+    zh: [`赔率 ${odd} 命中 ✓`, `${lab} · ${m}。刚刚确认。`],
+    hi: [`ऑड्स ${odd} जीते ✓`, `${lab} · ${m}. अभी पुष्टि हुई।`],
   }),
   daily: (n: number, we: boolean): Msg => ({
     fr: [we ? "Gros week-end de foot ⚽" : "Pronostics du jour prêts ⚽", `${n} matchs analysés aujourd'hui : notre conseil et le score exact t'attendent.`],
@@ -50,17 +64,41 @@ const M = {
     zh: [we ? "足球大周末 ⚽" : "今日预测已就绪 ⚽", `今日已分析 ${n} 场比赛：我们的建议和准确比分等你查看。`],
     hi: [we ? "फ़ुटबॉल का बड़ा वीकेंड ⚽" : "आज के प्रेडिक्शन तैयार ⚽", `आज ${n} मैच विश्लेषित: हमारी टिप और सटीक स्कोर तैयार हैं।`],
   }),
-  promo: (w: number): Msg => ({
-    fr: ["Tes signaux t'attendent 🔓", `${w ? w + " pronostics gagnés cette semaine. " : ""}Débloque casino, foot, loterie et trading dès 10 $.`],
-    en: ["Your signals are waiting 🔓", `${w ? w + " winning tips this week. " : ""}Unlock casino, football, lottery and trading from $10.`],
-    es: ["Tus señales te esperan 🔓", `${w ? w + " pronósticos ganados esta semana. " : ""}Desbloquea casino, fútbol, lotería y trading desde 10 $.`],
-    pt: ["Seus sinais esperam por você 🔓", `${w ? w + " palpites certos esta semana. " : ""}Desbloqueie cassino, futebol, loteria e trading a partir de 10 $.`],
-    de: ["Deine Signale warten 🔓", `${w ? w + " gewonnene Tipps diese Woche. " : ""}Casino, Fußball, Lotto und Trading ab 10 $ freischalten.`],
-    it: ["I tuoi segnali ti aspettano 🔓", `${w ? w + " pronostici vinti questa settimana. " : ""}Sblocca casino, calcio, lotteria e trading da 10 $.`],
-    ru: ["Твои сигналы ждут 🔓", `${w ? w + " выигрышных прогнозов за неделю. " : ""}Открой казино, футбол, лотерею и трейдинг от 10 $.`],
-    tr: ["Sinyallerin seni bekliyor 🔓", `${w ? "Bu hafta " + w + " kazanan tahmin. " : ""}Casino, futbol, piyango ve trading 10 $'dan başlayan fiyatlarla.`],
-    zh: ["你的信号在等你 🔓", `${w ? "本周已命中 " + w + " 场。" : ""}10 美元起解锁赌场、足球、彩票和交易信号。`],
-    hi: ["आपके सिग्नल इंतज़ार में 🔓", `${w ? "इस हफ़्ते " + w + " टिप्स जीते। " : ""}कैसीनो, फ़ुटबॉल, लॉटरी और ट्रेडिंग 10 $ से अनलॉक करें।`],
+  promo: (sc: number): Msg => ({
+    fr: ["Tes signaux t'attendent 🔓", `${sc >= 2 ? sc + " scores exacts validés aujourd'hui. " : ""}Débloque casino, foot, loterie et trading dès 10 $.`],
+    en: ["Your signals are waiting 🔓", `${sc >= 2 ? sc + " exact scores confirmed today. " : ""}Unlock casino, football, lottery and trading from $10.`],
+    es: ["Tus señales te esperan 🔓", `${sc >= 2 ? sc + " marcadores exactos acertados hoy. " : ""}Desbloquea casino, fútbol, lotería y trading desde 10 $.`],
+    pt: ["Seus sinais esperam por você 🔓", `${sc >= 2 ? sc + " placares exatos confirmados hoje. " : ""}Desbloqueie cassino, futebol, loteria e trading a partir de 10 $.`],
+    de: ["Deine Signale warten 🔓", `${sc >= 2 ? sc + " exakte Ergebnisse heute getroffen. " : ""}Casino, Fußball, Lotto und Trading ab 10 $ freischalten.`],
+    it: ["I tuoi segnali ti aspettano 🔓", `${sc >= 2 ? sc + " risultati esatti centrati oggi. " : ""}Sblocca casino, calcio, lotteria e trading da 10 $.`],
+    ru: ["Твои сигналы ждут 🔓", `${sc >= 2 ? "Сегодня угадано точных счетов: " + sc + ". " : ""}Открой казино, футбол, лотерею и трейдинг от 10 $.`],
+    tr: ["Sinyallerin seni bekliyor 🔓", `${sc >= 2 ? "Bugün " + sc + " kesin skor tuttu. " : ""}Casino, futbol, piyango ve trading 10 $'dan başlayan fiyatlarla.`],
+    zh: ["你的信号在等你 🔓", `${sc >= 2 ? "今日已命中 " + sc + " 个准确比分。" : ""}10 美元起解锁赌场、足球、彩票和交易信号。`],
+    hi: ["आपके सिग्नल इंतज़ार में 🔓", `${sc >= 2 ? "आज " + sc + " सटीक स्कोर सही। " : ""}कैसीनो, फ़ुटबॉल, लॉटरी और ट्रेडिंग 10 $ से अनलॉक करें।`],
+  }),
+  casino: (): Msg => ({
+    fr: ["Signaux casino en direct 🎰", "Aviator, Lucky Jet, Crash, Mines… le bon moment pour jouer et pour encaisser."],
+    en: ["Live casino signals 🎰", "Aviator, Lucky Jet, Crash, Mines… the right moment to play and to cash out."],
+    es: ["Señales de casino en vivo 🎰", "Aviator, Lucky Jet, Crash, Mines… el momento justo para jugar y retirar."],
+    pt: ["Sinais de cassino ao vivo 🎰", "Aviator, Lucky Jet, Crash, Mines… o momento certo para jogar e sacar."],
+    de: ["Live-Casino-Signale 🎰", "Aviator, Lucky Jet, Crash, Mines… der richtige Moment zum Spielen und Auszahlen."],
+    it: ["Segnali casino in diretta 🎰", "Aviator, Lucky Jet, Crash, Mines… il momento giusto per giocare e incassare."],
+    ru: ["Сигналы казино онлайн 🎰", "Aviator, Lucky Jet, Crash, Mines… лучший момент, чтобы играть и забирать."],
+    tr: ["Canlı casino sinyalleri 🎰", "Aviator, Lucky Jet, Crash, Mines… oynamak ve çekmek için doğru an."],
+    zh: ["赌场实时信号 🎰", "Aviator、Lucky Jet、Crash、Mines……下注与兑现的最佳时机。"],
+    hi: ["लाइव कैसीनो सिग्नल 🎰", "Aviator, Lucky Jet, Crash, Mines… खेलने और कैश आउट का सही समय।"],
+  }),
+  evening: (n: number): Msg => ({
+    fr: ["Les matchs du soir sont analysés ⚽", `${n} matchs ce soir : notre conseil et le score exact sont prêts.`],
+    en: ["Tonight's matches are analysed ⚽", `${n} matches tonight: our tip and the exact score are ready.`],
+    es: ["Los partidos de esta noche están analizados ⚽", `${n} partidos esta noche: nuestro consejo y el marcador exacto están listos.`],
+    pt: ["Os jogos da noite foram analisados ⚽", `${n} jogos hoje à noite: nossa dica e o placar exato estão prontos.`],
+    de: ["Die Abendspiele sind analysiert ⚽", `${n} Spiele heute Abend: unser Tipp und das exakte Ergebnis sind bereit.`],
+    it: ["Le partite di stasera sono analizzate ⚽", `${n} partite stasera: il nostro consiglio e il risultato esatto sono pronti.`],
+    ru: ["Вечерние матчи разобраны ⚽", `${n} матчей сегодня вечером: наш совет и точный счёт готовы.`],
+    tr: ["Akşam maçları analiz edildi ⚽", `Bu akşam ${n} maç: tavsiyemiz ve kesin skor hazır.`],
+    zh: ["今晚比赛已分析 ⚽", `今晚 ${n} 场比赛：我们的建议和准确比分已就绪。`],
+    hi: ["शाम के मैच विश्लेषित ⚽", `आज शाम ${n} मैच: हमारी टिप और सटीक स्कोर तैयार।`],
   }),
   lotto: (): Msg => ({
     fr: ["Les numéros du jour sont prêts 🎟️", "Nos combinaisons analysées pour les tirages d'aujourd'hui."],
@@ -85,7 +123,7 @@ async function vapid() {
   webpush.setVapidDetails("https://ovofa.com", v.pub, v.priv); READY = true; return true;
 }
 async function subs(): Promise<Sub[]> {
-  const { data } = await db.from("push_subs").select("endpoint,p256dh,auth,user_id,lang").lt("fails", 5).limit(20000);
+  const { data } = await db.from("push_subs").select("endpoint,p256dh,auth,user_id,lang,cnt,cnt_day").lt("fails", 5).limit(20000);
   const S = (data ?? []) as Sub[];
   const ids = [...new Set(S.map((s) => s.user_id).filter(Boolean))] as string[];
   const mem = new Set<string>();
@@ -98,14 +136,16 @@ async function subs(): Promise<Sub[]> {
 }
 async function send(kind: string, msg: Msg, url: string, filter: (s: Sub) => boolean, S?: Sub[]) {
   if (!(await vapid())) return 0;
-  const L = (S ?? await subs()).filter(filter);
+  const today = new Date().toISOString().slice(0, 10);
+  const L = (S ?? await subs()).filter(filter).filter((s) => kind === "admin" || kind === "welcome" || used(s) < CAP(s));
   let ok = 0;
   for (let i = 0; i < L.length; i += 50) {
     await Promise.all(L.slice(i, i + 50).map(async (s) => {
       const [title, body] = msg[lg(s.lang)] ?? msg.en;
       try {
         await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, JSON.stringify({ title, body, url, tag: kind }), { TTL: 6 * 3600, urgency: "normal" });
-        ok++; await db.from("push_subs").update({ last_ok: new Date().toISOString(), fails: 0 }).eq("endpoint", s.endpoint);
+        ok++; const n = used(s) + 1; s.cnt = n; s.cnt_day = today;
+        await db.from("push_subs").update({ last_ok: new Date().toISOString(), fails: 0, ...(kind === "welcome" ? {} : { cnt: n, cnt_day: today }) }).eq("endpoint", s.endpoint);
       } catch (e: any) {
         const code = e?.statusCode;
         if (code === 404 || code === 410) await db.from("push_subs").delete().eq("endpoint", s.endpoint);
@@ -125,32 +165,25 @@ async function tick() {
   const st: any = C?.v ?? {}, now = new Date(), h = now.getUTCHours(), today = ymd(now), dow = now.getUTCDay(), we = dow === 0 || dow === 6;
   let S: Sub[] | null = null; const getS = async () => S ??= await subs();
 
-  // 1) résultats validés (au plus 1 envoi toutes les 2 h, entre 8 h et 23 h)
-  if (h >= 8 && h <= 22 && Date.now() - (+st.res || 0) > 2 * 3600e3) {
-    const { data: W } = await db.from("foot_matches").select("id,home,away,gh,ga,tip,score_hit,result").eq("result", "w").eq("pushed", false).gte("day", ymd(new Date(Date.now() - 2 * 864e5))).limit(200);
-    const w = W ?? [];
-    if (w.length) {
-      const hit = w.find((m: any) => m.score_hit);
-      const big = [...w].sort((a: any, b: any) => (+b.tip?.odd || 0) - (+a.tip?.odd || 0))[0];
-      if (hit) r.score = await send("score", M.score(`${hit.home} – ${hit.away}`, `${hit.gh}-${hit.ga}`), "/?go=results", () => true, await getS());
-      else if (big && +big.tip?.odd >= 1.6) r.win = await send("win", M.win(big.tip.label, (+big.tip.odd).toFixed(2), `${big.home} – ${big.away}`, w.length), "/?go=results", () => true, await getS());
-      await db.from("foot_matches").update({ pushed: true }).in("id", w.map((m: any) => m.id));
-      if (r.score != null || r.win != null) st.res = Date.now();
-    }
+  // 1) À L'INSTANT : scores exacts validés et grosses cotes (2.00 et plus) gagnées
+  const { data: W } = await db.from("foot_matches").select("id,home,away,gh,ga,tip,score_hit,updated_at").eq("result", "w").eq("pushed", false).limit(300);
+  const w = (W ?? []) as any[], fresh = w.filter((m) => Date.now() - Date.parse(m.updated_at) < 3 * 3600e3);
+  if (fresh.length && h >= 7 && h <= 23) {
+    const hits = fresh.filter((m) => m.score_hit);
+    if (hits.length === 1) { const m = hits[0]; r.score = await send("score", M.score(`${m.home} – ${m.away}`, `${m.gh}-${m.ga}`), `/?go=paris&t=s&m=${m.id}`, () => true, await getS()); }
+    else if (hits.length > 1) r.score = await send("score", M.score2(hits.slice(0, 3).map((m) => `${m.home} ${m.gh}-${m.ga} ${m.away}`).join(" · ")), `/?go=paris&t=s&m=${hits[0].id}`, () => true, await getS());
+    const big = fresh.filter((m) => !m.score_hit && +m.tip?.odd >= 2).sort((a, b) => +b.tip.odd - +a.tip.odd)[0];
+    if (big) r.win = await send("win", M.win(big.tip.label, (+big.tip.odd).toFixed(2), `${big.home} ${big.gh}-${big.ga} ${big.away}`), `/?go=paris&t=w&m=${big.id}`, (s) => !s.member, await getS());
   }
-  // 2) pronostics du jour : 9 h (heure d'Abidjan = UTC)
-  if (h >= 9 && st.daily !== today) {
-    const { count } = await db.from("foot_matches").select("id", { count: "exact", head: true }).eq("day", today);
-    if (count) r.daily = await send("daily", M.daily(count, we), "/?go=paris", () => true, await getS());
-    st.daily = today;
-  }
-  // 3) loterie : 12 h, pour ceux sans abonnement
-  if (h >= 12 && st.lotto !== today) { r.lotto = await send("lotto", M.lotto(), "/?go=lotto", (s) => !s.member, await getS()); st.lotto = today; }
-  // 4) rappel d'offre : 18 h, sans abonnement (tous les jours le week-end, sinon un jour sur deux)
-  if (h >= 18 && st.promo !== today && (we || now.getUTCDate() % 2 === 0)) {
-    const { count } = await db.from("foot_matches").select("id", { count: "exact", head: true }).eq("result", "w").gte("day", ymd(new Date(Date.now() - 7 * 864e5)));
-    r.promo = await send("promo", M.promo(count ?? 0), "/?pay=1", (s) => !s.member, await getS()); st.promo = today;
-  }
+  if (w.length && (h >= 7 && h <= 23 || w.some((m) => Date.now() - Date.parse(m.updated_at) >= 3 * 3600e3))) await db.from("foot_matches").update({ pushed: true }).in("id", w.filter((m) => h >= 7 && h <= 23 || Date.now() - Date.parse(m.updated_at) >= 3 * 3600e3).map((m) => m.id));
+
+  // 2) programme du jour (heure d'Abidjan = UTC)
+  const once = async (key: string, hour: number, fn: () => Promise<number | undefined>) => { if (h >= hour && st[key] !== today) { r[key] = await fn(); st[key] = today; } };
+  await once("daily", 9, async () => { const { count } = await db.from("foot_matches").select("id", { count: "exact", head: true }).eq("day", today); return count ? send("daily", M.daily(count, we), "/?go=paris", () => true, await getS()) : 0; });
+  await once("lotto", 12, async () => send("lotto", M.lotto(), "/?go=lotto", (s) => !s.member, await getS()));
+  await once("casino", 15, async () => send("casino", M.casino(), "/?go=casino", (s) => !s.member, await getS()));
+  await once("promo", 18, async () => { const { count } = await db.from("foot_matches").select("id", { count: "exact", head: true }).eq("score_hit", true).eq("day", today); return send("promo", M.promo(count ?? 0), "/?pay=1", (s) => !s.member, await getS()); });
+  await once("evening", 19, async () => { const { count } = await db.from("foot_matches").select("id", { count: "exact", head: true }).eq("day", today).gte("kickoff", new Date().toISOString()); return (count ?? 0) >= 5 ? send("evening", M.evening(count!), "/?go=paris", (s) => !s.member, await getS()) : 0; });
   await db.from("coffre_cfg").upsert({ k: "push_last", v: st });
   return r;
 }
