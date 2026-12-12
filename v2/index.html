@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<script>/* Android : sans viewport-fit=cover, Chrome ne trace plus la ligne claire au-dessus des boutons du téléphone */if(/Android/i.test(navigator.userAgent))document.querySelector('meta[name="viewport"]').setAttribute("content","width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no");</script>
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -674,6 +675,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulati
 .gst+.gtip,.gtip{line-height:1.5}
 #sigCard .meta{justify-content:center}
 body.mem .cat .lk{display:none!important}
+.cat:after{content:"";position:absolute;left:0;right:0;top:0;height:46%;background:linear-gradient(180deg,rgba(0,0,0,.62),rgba(0,0,0,0));pointer-events:none}.cat .lk{z-index:2}
+/* coins plus droits (demande du propriétaire) */
+#v-home .hero,#v-home .cat,#v-home .g4 .tile,#v-home .nums>*,#v-home .hxm,#v-home .hxs button,#v-home .hero .btn,#v-home .aff,#v-home .aff .alg,#hwSt>div,#v-home .fmc,#v-home .card{border-radius:6px!important}
+#v-home .cat .lk,#v-home .hxs em{border-radius:4px!important}
 .aux,.aux2,.xb,.ix{border:1.5px solid rgba(226,199,127,.9)!important;color:#F5E3A6!important;background:#15120b!important;box-shadow:0 0 0 3px rgba(226,199,127,.12),0 0 12px rgba(226,199,127,.4)!important;font-size:21px!important;font-weight:700!important;line-height:1!important;display:grid!important;place-items:center!important;padding:0!important}#m-signup .aux,.modal .aux,.modal .aux2,.modal .xb{font-size:25px!important}.aux svg,.aux2 svg,.xb svg,.ix svg{width:16px!important;height:16px!important;stroke-width:2.6!important}
 .aff:has(.alg.w){background:linear-gradient(90deg,#050b18,#0a1630)!important;border-color:rgba(110,140,200,.45)!important;box-shadow:none!important}.aff:has(.alg.w) .ach{color:#4f7fd0}.alg.w{background:linear-gradient(135deg,#123683,#0a1d4d)!important;border:1px solid rgba(255,255,255,.12)}
 .lgb span{font-size:16px!important}@media(max-width:389px){.lgb span{font-size:15px!important}}
@@ -1267,7 +1272,7 @@ const M=["PSG-OM","Real-Betis","Arsenal-Spurs","Inter-Milan","Bayern-BVB","Lyon-
 const K=["Lakers-Celtics","Bulls-Knicks","Real-Barça","Efes-Fener","Heat-Nets","Suns-Mavs"];
 const T=["BTC/USD","ETH/USD","XAU/USD","EUR/USD","GBP/JPY","SOL/USD","USD/CHF","EUR/JPY","XRP/USD","BNB/USD"];
 const L=["EuroMillions","Powerball","Loto","Lotto 6/49","SuperEnalotto","Mega Millions"];
-const F=[()=>[["c","SCAN "],["",R(G)+" #"+I(10000,99999)]],()=>[["y","SIGNAL "],["",R(G)+" x"+N(1.3,4.8)]],()=>[["g","WIN "],["",R(G)+" x"+N(1.2,3.4)]],()=>{const b=Math.random()<.55;return[[b?"g":"r",b?"BUY ":"SELL "],["",R(T)+" "+N(50,99,1)+"%"]]},()=>[["c","FOOT "],["",R(M)+" "+I(0,3)+"-"+I(0,2)+" "+I(61,88)+"%"]],()=>[["c","BASKET "],["",R(K)+" "+I(201,236)+"+"]],()=>[["y","LOTO "],["",[0,0,0,0].map(()=>I(1,49)).join("·")]],()=>[["d","MODEL "],["d","v4."+I(1,9)+" sync OK"]],()=>[["d","RSI "],["",R(T)+" "+N(28,72,1)]],()=>[["g","OK "],["",R(M)+" over "+N(1.5,3.5,1)]],()=>[["d","SEED "],["d","0x"+Math.random().toString(16).slice(2,8)]],()=>[["y","DRAW "],["",R(L)+" "+I(60,93)+"%"]]];
+const F=[()=>[["c","SCAN "],["",R(G)+" #"+I(10000,99999)]],()=>[["y","SIGNAL "],["",R(G)+" x"+N(1.3,4.8)]],()=>[["g","WIN "],["",R(G)+" x"+N(1.2,3.4)]],()=>{const b=Math.random()<.55;return[[b?"g":"r",b?"BUY ":"SELL "],["",R(T)+" "+N(50,99,1)+"%"]]},()=>[["c","FOOT "],["",R(M)+" "+I(0,3)+"-"+I(0,2)+" "+I(61,88)+"%"]],()=>[["c","BASKET "],["",R(K)+" "+I(201,236)+"+"]],()=>[["y","LOTO "],["",(()=>{const z=new Set();while(z.size<4)z.add(I(1,49));return [...z].sort((x,y)=>x-y).join("·")})()]],()=>[["d","MODEL "],["d","v4."+I(1,9)+" sync OK"]],()=>[["d","RSI "],["",R(T)+" "+N(28,72,1)]],()=>[["g","OK "],["",R(M)+" over "+N(1.5,3.5,1)]],()=>[["d","SEED "],["d","0x"+Math.random().toString(16).slice(2,8)]],()=>[["y","DRAW "],["",R(L)+" "+I(60,93)+"%"]]];
 const pad=n=>String(n).padStart(2,"0");let last=-1;
 function line(){let f;do{f=I(0,F.length-1)}while(f===last);last=f;const p=F[f](),d=new Date(),el=document.createElement("div");el.innerHTML="<u>"+pad(d.getMinutes())+":"+pad(d.getSeconds())+"</u>"+p.map(x=>x[0]?'<span class="'+x[0]+'">'+x[1]+"</span>":x[1]).join("");return el}
 function cap(){const h=B.clientHeight-9,l=8.2*1.62;return Math.max(3,Math.floor(h/l))}
