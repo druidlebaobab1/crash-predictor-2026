@@ -536,6 +536,7 @@ body:not(.mem) #v-home .hero{flex:none;height:clamp(200px,30dvh,250px)!important
 .suerr{margin:0;min-height:0;text-align:center;font-size:13px;font-weight:700;color:var(--hi);line-height:1.4}.suerr:empty{display:none}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}body,button,a,input,select,textarea,label{touch-action:manipulation}input,select,textarea{font-size:16px!important}#suC{font-size:22px!important}
 </style>
+<style>html,body,*{touch-action:pan-x pan-y!important}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style><script>(function(){var o={passive:false},p=function(e){e.preventDefault()};["gesturestart","gesturechange","gestureend"].forEach(function(t){document.addEventListener(t,p,o)});document.addEventListener("touchmove",function(e){if(e.touches.length>1||(e.scale&&e.scale!==1))e.preventDefault()},o);document.addEventListener("dblclick",p,o);var l=0;document.addEventListener("touchend",function(e){var n=Date.now();if(n-l<300&&!(e.target.closest&&e.target.closest("input,textarea,select")))e.preventDefault();l=n},o)})();</script>
 </head>
 <body class="onhome">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
