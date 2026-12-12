@@ -17,3 +17,13 @@ Un membre reste connecté tant qu'il ne se déconnecte pas lui-même. Le jeton d
 est aussi gardé dans un cookie serveur HttpOnly de 400 jours (`worker/index.js`, routes `/k/save`,
 `/k/get`, `/k/clear`) ; `loadMe` restaure la session depuis ce cookie si le navigateur a vidé son stockage.
 Côté Supabase : `sessions_timebox` et `sessions_inactivity_timeout` doivent rester à 0.
+
+## Textes qui s'adaptent (règle à vie)
+Aucun texte ne doit déborder, quelle que soit la langue ou la taille du téléphone (petits iPhone, Android).
+`v2/i18n.js` réduit tout seul la taille d'un texte trop long pour son bouton ou sa tuile (fonction `fit`),
+puis le passe sur 2 lignes si besoin. Tout nouveau texte doit être vérifié dans les 10 langues à 360 px et 375 px.
+
+## 10 langues
+Français par défaut ; la langue du téléphone est détectée (fr, en, es, pt, de, it, ru, tr, zh, hi, sinon anglais).
+Drapeau dans l'en-tête à côté de la cloche. Traductions dans `v2/i18n/<code>.json` (clé = texte français exact) :
+tout nouveau texte français du site doit y être ajouté. Les noms de jeux, de marques (1win, 1xBet, Betclic) et de ligues ne se traduisent pas.
