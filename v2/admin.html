@@ -28,6 +28,9 @@ main{padding:22px 28px 60px;min-width:0}
 .live4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
 .live4{display:flex!important;flex-direction:column;gap:8px}
 .lbar{position:relative;display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;overflow:hidden;border:1px solid}.lbar .tx{flex:1;min-width:0}.lbar small{display:block;font-size:12.5px;font-weight:800}.lbar em{display:block;font-style:normal;font-size:11.5px;color:var(--mu);margin-top:2px}.lbar b{font-size:30px;font-weight:900;line-height:1}
+#live4{display:none!important}#liveTop{cursor:pointer;margin-bottom:12px}#liveTop .lbar{margin-bottom:10px}
+#liveTop .lbar.g{padding:22px 18px;border-width:2px}#liveTop .lbar.g small{font-size:17px}#liveTop .lbar.g em{font-size:13.5px;margin-top:4px}#liveTop .lbar.g b{font-size:52px}#liveTop .lbar.g .dot{width:16px;height:16px}
+#liveTop .lbar.o{padding:14px 16px}#liveTop .lbar.o small{font-size:14px}#liveTop .lbar.o b{font-size:34px}
 .lbar .dot{width:12px;height:12px;border-radius:50%;flex:none;animation:lbp 1.4s infinite}
 .lbar.g{background:linear-gradient(90deg,rgba(47,208,138,.16),rgba(47,208,138,.03));border-color:rgba(47,208,138,.45)}.lbar.g .dot{background:#2fd08a;box-shadow:0 0 0 0 rgba(47,208,138,.7)}.lbar.g b,.lbar.g small{color:#2fd08a}
 .lbar.o{background:linear-gradient(90deg,rgba(226,199,127,.15),rgba(226,199,127,.03));border-color:rgba(226,199,127,.45)}.lbar.o .dot{background:#E2C77F;--c:rgba(226,199,127,.7)}.lbar.o b,.lbar.o small{color:#E2C77F}
@@ -154,7 +157,7 @@ main{padding:14px 12px 40px!important;max-width:980px;margin:0 auto;width:100%}
 .grp h4{font-size:12px;letter-spacing:2px;color:var(--mu);margin:0 0 10px;font-weight:800}
 .mg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .mb{display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:8px;border-radius:12px;border:1.5px solid;font-weight:800;font-size:14.5px;cursor:pointer;text-align:center;line-height:1.2}
-.mb i{font-style:normal;background:#ff3b5c;color:#fff;border-radius:12px;padding:1px 8px;font-size:12.5px}.mb i:empty{display:none}
+.mb i{font-style:normal;background:#ff3b5c;color:#fff;border-radius:12px;padding:1px 8px;font-size:12.5px}.mb i:empty{display:none}#wTr,#wCt{background:#2a2f3a}
 .c1{border-color:#8a2a4a;background:#24101a;color:#ff8fb0}.c2{border-color:#8a6a1f;background:#221a0c;color:#f5c95a}.c3{border-color:#2b4f8a;background:#0e1a2e;color:#8cb8ff}
 .c4{border-color:#1f7a5a;background:#0c2219;color:#5fe3a8}.c5{border-color:#1f6f8a;background:#0b1e26;color:#6fd3f5}.c6{border-color:#6a3a9a;background:#1a1028;color:#c9a2ff}
 .st2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
@@ -224,8 +227,7 @@ main{padding-top:calc(14px + var(--sat))!important;padding-bottom:calc(40px + va
 <div id="home">
   <button class="mrf" id="rf2"><svg><use href="#i-ref"/></svg>Actualiser</button>
   <a class="mbk" href="/"><svg width="16" height="16"><use href="#i-back"/></svg>Retour au site</a>
-  <button class="wc gr" data-go="traf"><b>📊 Fréquentation</b><em class="pn" id="wTr">…</em><span>visiteurs, inscrits, connectés : aujourd'hui, hier, 7 et 30 jours</span></button>
-  <button class="wc bl" data-go="ctry"><b>🌍 Pays</b><em class="pn" id="wCt">…</em><span>d'où viennent les inscrits et l'argent</span></button>
+  <div id="liveTop" data-go="traf"></div>
   <button class="wc go" data-mf2="prem"><b>👑 Abonnés</b><em class="pn" id="wAb">…</em><span>qui a payé, quelle formule, jours restants</span></button>
   <div class="grp"><h4>💬 JOUEURS & MESSAGES</h4><div class="mg">
    <button class="mb c3" data-mf2="all">👥 Membres <i id="mbM"></i></button>
@@ -245,6 +247,10 @@ main{padding-top:calc(14px + var(--sat))!important;padding-bottom:calc(40px + va
    <button class="mb c2" data-go="pub">🎟️ Coupons & réglages</button>
    <button class="mb c4" data-go="res">✅ Résultats</button>
    <button class="mb c3" data-go="jeux">🏆 Jeux les plus suivis</button>
+  </div></div>
+  <div class="grp"><h4>📊 STATISTIQUES</h4><div class="mg">
+   <button class="mb c4" data-go="traf">📊 Fréquentation <i id="wTr"></i></button>
+   <button class="mb c3" data-go="ctry">🌍 Pays <i id="wCt"></i></button>
   </div></div>
   <div class="st2" id="st2"></div>
   <div class="vbx" data-go="chk"><h3>🔎 ABONNEMENTS À VÉRIFIER</h3><div class="r"><div><b id="vbN">0</b><span>paiements à vérifier</span></div><div><b id="vbR">0</b><span>demandes en attente</span></div></div></div>
@@ -476,6 +482,7 @@ function dash(){
  const vis=trSum(a,b,"visitors"),visP=trSum(pa,pb,"visitors"),unread=new Set(MS.filter(x=>!x.ad&&!x.r).map(x=>x.u)).size;
  const tot=Math.max(LV.v,on.length),fr=on.length-onP;
  $("#live4").innerHTML=`<div class="lbar g"><span class="dot"></span><div class="tx"><small>En ligne sur le site maintenant</small><em>${LV.v} ${LV.v>1?"visiteurs":"visiteur"} · ${on.length} ${on.length>1?"membres connectés":"membre connecté"}${fr>0?" · "+fr+" gratuit"+(fr>1?"s":""):""}</em></div><b>${tot}</b></div><div class="lbar o"><span class="dot"></span><div class="tx"><small>Abonnés actifs en ligne</small><em>${onP?"Ils utilisent leur abonnement en ce moment":"Aucun abonné connecté pour l'instant"}</em></div><b>${onP}</b></div>`;
+ $("#liveTop").innerHTML=$("#live4").innerHTML;
  perUI("#per");$("#perL").textContent=pl(PP.length,"paiement")+" "+l;$("#perT").textContent=usd2(sumP(PP));
  const mrr=act.reduce((n,m)=>n+(m.s==="elite"?30:10),0),payers=new Set(P.map(p=>p.u)).size;
  $("#kpis").innerHTML=[
