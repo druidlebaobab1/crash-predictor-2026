@@ -870,7 +870,12 @@ document.addEventListener("click",e=>{
  if(e.target.closest("[data-close]")||e.target.classList.contains("modal"))e.target.closest(".modal").classList.remove("open");
 });
 $("#av").onclick=()=>go("account");$("#cxb").onclick=()=>openAuth("in");
-const SB=window.supabase?window.supabase.createClient("https://femfenzmuboggbxvdbvm.supabase.co","sb_publishable_lJVw2blPJNhAk7vdlgtDiw_gcMgKA4s"):null;
+const SB=window.supabase?window.supabase.createClient("https://femfenzmuboggbxvdbvm.supabase.co","sb_publishable_lJVw2blPJNhAk7vdlgtDiw_gcMgKA4s",{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}}):null;
+/* connexion à vie : le jeton de rafraîchissement est aussi gardé dans un cookie serveur de 400 jours */
+const KEEP={save:rt=>fetch("/k/save",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({rt}),credentials:"same-origin"}).catch(()=>{}),
+ clear:()=>fetch("/k/clear",{method:"POST",credentials:"same-origin"}).catch(()=>{}),
+ async restore(){try{const r=await fetch("/k/get",{credentials:"same-origin",cache:"no-store"}).then(r=>r.json());if(!r||!r.rt)return null;const {data,error}=await SB.auth.refreshSession({refresh_token:r.rt});if(error){if(error.status>=400&&error.status<500)KEEP.clear();return null}return data.session}catch(e){return null}}};
+let KEEPrt="";if(SB)SB.auth.onAuthStateChange((ev,s)=>{if(s&&s.refresh_token&&s.refresh_token!==KEEPrt){KEEPrt=s.refresh_token;KEEP.save(s.refresh_token)}if(ev==="SIGNED_OUT"){KEEPrt="";KEEP.clear()}});
 let auM="in",auK="",suMail="",CC="";
 fetch("/cdn-cgi/trace").then(r=>r.text()).then(t=>{const m=t.match(/loc=([A-Z]{2})/);if(m)CC=m[1]}).catch(()=>{});
 const busy=(b,on,t)=>{b.disabled=on;if(t)b.textContent=t};
@@ -903,7 +908,7 @@ $("#suV").onclick=async()=>{if(suBusy)return;const c=$("#suC").value,B=$("#suV")
  if(error){const ss=(await SB.auth.getSession()).data.session;if(ss&&auK==="signup"){busy(B,false,"Valider");return done(ss)}busy(B,false,"Valider");return E(((error.message||"").toLowerCase().includes("expired")?"Ce code a expiré. Touche « Renvoyer le code » pour en recevoir un nouveau.":"Code incorrect. Vérifie les 6 chiffres et réessaie."))}
  if(auK==="reset"){const r=await SB.auth.updateUser({password:$("#suNP").value});busy(B,false,"Valider");if(r.error)return toast(msg(r.error));return done(data.session,"Mot de passe changé · ")}
  busy(B,false,"Valider");done(data.session)};
-const loadMe=async s=>{if(!SB)return;if(!s){const r=await SB.auth.getSession();s=r.data.session}
+const loadMe=async s=>{if(!SB)return;if(!s){const r=await SB.auth.getSession();s=r.data.session}if(!s)s=await KEEP.restore();
  if(!s){localStorage.removeItem("tz_user");member=false;st.s("member",false);render();return}
  let {data:p,error:pe}=await SB.from("profiles").select("pseudo,email,premium_until,created_at,plan,avatar_url").eq("id",s.user.id).maybeSingle();
  if(pe){const r2=await SB.from("profiles").select("pseudo,email,premium_until,created_at").eq("id",s.user.id).maybeSingle();p=r2.data}
