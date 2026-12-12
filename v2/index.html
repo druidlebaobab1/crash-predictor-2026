@@ -674,6 +674,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulati
 .gst+.gtip,.gtip{line-height:1.5}
 #sigCard .meta{justify-content:center}
 body.mem .cat .lk{display:none!important}
+.aux,.aux2,.xb,.ix{border:1.5px solid rgba(226,199,127,.9)!important;color:#F5E3A6!important;background:#15120b!important;box-shadow:0 0 0 3px rgba(226,199,127,.12),0 0 12px rgba(226,199,127,.4)!important;font-size:21px!important;font-weight:700!important;line-height:1!important;display:grid!important;place-items:center!important;padding:0!important}#m-signup .aux,.modal .aux,.modal .aux2,.modal .xb{font-size:25px!important}.aux svg,.aux2 svg,.xb svg,.ix svg{width:16px!important;height:16px!important;stroke-width:2.6!important}
 .aff:has(.alg.w){background:linear-gradient(90deg,#050b18,#0a1630)!important;border-color:rgba(110,140,200,.45)!important;box-shadow:none!important}.aff:has(.alg.w) .ach{color:#4f7fd0}.alg.w{background:linear-gradient(135deg,#123683,#0a1d4d)!important;border:1px solid rgba(255,255,255,.12)}
 .lgb span{font-size:16px!important}@media(max-width:389px){.lgb span{font-size:15px!important}}
 html{background:#000}
@@ -1043,7 +1044,7 @@ html{background:#000}
 <div class="modal" id="m-signup"><div class="sheet au">
  <button class="aux" data-close aria-label="Fermer">×</button>
  <svg class="aulogo"><use href="#logo"/></svg>
- <p class="autag">Pronostics, signaux et analyses chaque jour.</p>
+ <p class="autag">Prédictions casino, foot, loterie et trading chaque jour.</p>
  <div class="seg" id="auTab"><button data-m="in" class="on">Connexion</button><button data-m="up">Créer un compte</button></div>
  <form id="auF" autocomplete="on">
   <h3 id="auH">Content de te revoir</h3>
@@ -1180,10 +1181,10 @@ const suSet=m=>{auM=m;document.querySelectorAll("#auTab button").forEach(b=>b.cl
  $("#suGo").textContent=goLbl();$("#auF").style.display="";$("#auC").style.display="none"};
 document.querySelectorAll("#auTab button").forEach(b=>b.onclick=()=>suSet(b.dataset.m));
 $("#suFg").onclick=e=>{e.preventDefault();suSet("fg")};
-$("#suBk").onclick=e=>{e.preventDefault();suSet(auM)};
-const showCode=(k,e)=>{auK=k;$("#suErr").textContent="";suMail=e;$("#suTo").textContent=e;$("#auCH").textContent=k==="reset"?"Nouveau mot de passe":"Vérifie ton e-mail";$("#suNP").style.display=k==="reset"?"":"none";$("#auF").style.display="none";$("#auC").style.display="";$("#suC").value="";setTimeout(()=>$("#suC").focus(),100)};
+$("#suBk").onclick=e=>{e.preventDefault();try{localStorage.removeItem("aupend")}catch(x){}suSet(auM)};
+const showCode=(k,e)=>{try{localStorage.setItem("aupend",JSON.stringify({k,e,m:auM,t:Date.now()}))}catch(x){}auK=k;$("#suErr").textContent="";suMail=e;$("#suTo").textContent=e;$("#auCH").textContent=k==="reset"?"Nouveau mot de passe":"Vérifie ton e-mail";$("#suNP").style.display=k==="reset"?"":"none";$("#auF").style.display="none";$("#auC").style.display="";$("#suC").value="";setTimeout(()=>$("#suC").focus(),100)};
 const msg=e=>{const m=((e&&e.message)||"").toLowerCase();return m.includes("invalid login")?"E-mail ou mot de passe incorrect":m.includes("already registered")||m.includes("already been registered")?"Un compte existe déjà avec cet e-mail":m.includes("rate")||m.includes("seconds")?"Patiente un instant puis réessaie":m.includes("password")?"Mot de passe trop faible (8 caractères min.)":"Une erreur est survenue, réessaie"};
-const done=async(sess,w)=>{$("#m-signup").classList.remove("open");await loadMe(sess);const nm=st.g("user",{}).n||"";if(w&&w.indexOf("Bon retour")<0)toast(w+nm);if(!member&&auNext)setTimeout(()=>$("#m-pay").classList.add("open"),400);auNext=false};
+const done=async(sess,w)=>{try{localStorage.removeItem("aupend");localStorage.removeItem("audraft")}catch(x){}$("#m-signup").classList.remove("open");await loadMe(sess);const nm=st.g("user",{}).n||"";if(w&&w.indexOf("Bon retour")<0)toast(w+nm);if(!member&&auNext)setTimeout(()=>$("#m-pay").classList.add("open"),400);auNext=false};
 let auNext=false;
 $("#auF").onsubmit=async ev=>{ev.preventDefault();const n=$("#suN").value.trim(),e=$("#suE").value.trim().toLowerCase(),p=$("#suP").value,B=$("#suGo");
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e))return toast("Adresse e-mail invalide");if(!SB)return toast("Connexion impossible, réessaie");
@@ -1225,6 +1226,13 @@ $("#fab").onclick=()=>$("#tChat").click();
 $("#cinF").onsubmit=async e=>{e.preventDefault();const t=$("#cin").value.trim();if(!t)return;const {data:{user}}=await SB.auth.getUser();if(!user)return openAuth("in");
  $("#cin").value="";const {error}=await SB.from("messages").insert({user_id:user.id,body:t});if(error)return toast("Envoi impossible, réessaie");chLoad()};
 setTimeout(()=>loadMe(),0);
+/* inscription verrouillée : on revient toujours au même écran (code) tant que la personne ne ferme pas */
+$("#m-signup .aux").addEventListener("click",()=>{try{localStorage.removeItem("aupend");localStorage.removeItem("audraft")}catch(x){}});
+["suN","suE"].forEach(id=>$("#"+id).addEventListener("input",()=>{try{localStorage.setItem("audraft",JSON.stringify({n:$("#suN").value,e:$("#suE").value,m:auM,t:Date.now()}))}catch(x){}}));
+$("#suC").addEventListener("input",()=>{try{const P=JSON.parse(localStorage.getItem("aupend")||"null");if(P){P.c=$("#suC").value;localStorage.setItem("aupend",JSON.stringify(P))}}catch(x){}});
+function auResume(){try{if(st.g("user",null))return;const P=JSON.parse(localStorage.getItem("aupend")||"null");if(P&&Date.now()-P.t<864e5){const M=$("#m-signup");if(M.classList.contains("open")&&$("#auC").style.display!=="none")return;M.classList.add("open");suSet(P.m==="fg"?"fg":P.m||"up");const c=P.c||"";showCode(P.k,P.e);if(c){$("#suC").value=c;$("#suC").dispatchEvent(new Event("input"))}return}
+ const D=JSON.parse(localStorage.getItem("audraft")||"null");if(D&&Date.now()-D.t<864e5&&(D.n||D.e)){const M=$("#m-signup");if(!M.classList.contains("open")){M.classList.add("open");suSet(D.m||"up")}if(!$("#suN").value)$("#suN").value=D.n||"";if(!$("#suE").value)$("#suE").value=D.e||""}}catch(x){}}
+setTimeout(auResume,600);document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(auResume,300)});addEventListener("pageshow",()=>setTimeout(auResume,300));
 const openAuth=(m,next)=>{auNext=!!next;suSet(m||"in");$("#m-signup").classList.add("open")};
 const openPay=()=>{document.querySelectorAll(".modal").forEach(x=>x.classList.remove("open"));payBack();const ex=member&&!!PUNTIL;if(!openPay._s)pPlan="essentiel";openPay._s=0;$("#payH").textContent=ex?"Prolonger mon abonnement":"Débloque OVOFA";$("#payHs").textContent=ex?(PLANK==="essentiel"?"Essentiel":"Élite")+" actif jusqu'au "+new Date(PUNTIL).toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric"})+" · le temps s'ajoute":"Choisis ta formule et ta durée";renderPay();$("#m-pay").classList.add("open")};
 const resize=(f,cb)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas"),z=320;c.width=c.height=z;const k=Math.max(z/im.width,z/im.height),w=im.width*k,h=im.height*k;c.getContext("2d").drawImage(im,(z-w)/2,(z-h)/2,w,h);cb(c.toDataURL("image/jpeg",.85))};im.src=r.result};r.readAsDataURL(f)};
@@ -1824,6 +1832,6 @@ render();
 if("serviceWorker" in navigator){const hadC=!!navigator.serviceWorker.controller;navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener("controllerchange",()=>{if(hadC)location.reload()})}
 }
 </script>
-<script src="snd.js?v=4"></script><script src="i18n.js?v=18"></script>
+<script src="snd.js?v=4"></script><script src="i18n.js?v=19"></script>
 </body>
 </html>
