@@ -280,11 +280,16 @@ body.locked .app{visibility:hidden}
 
  <section class="view" id="v-ntf">
   <div class="kp3" id="ntSt"></div>
-  <div class="card"><h3>Envoyer une notification</h3><p class="mu" style="font-size:12.5px;margin:4px 0 10px">Les alertes automatiques partent seules : scores exacts validés, grosses cotes gagnées (au plus toutes les 2 h), pronostics du jour à 9 h, numéros de loterie à 12 h et rappel d'offre à 18 h pour ceux qui n'ont pas d'abonnement.</p>
+  <div class="card"><h3>Envoyer une notification</h3><p class="mu" style="font-size:12.5px;margin:4px 0 10px">Les alertes automatiques partent seules : scores exacts validés et grosses cotes à l'instant, pronostics du jour, loterie, casino, trading. Abonnés : 3 par jour au plus. Sans abonnement : 10 par jour au plus.</p>
    <label class="pgf"><span>Titre</span><input id="ntT" maxlength="80" placeholder="ex. Cote 3.50 validée ✓"></label>
    <label class="pgf" style="margin-top:8px"><span>Message</span><textarea id="ntB" maxlength="220" rows="3" placeholder="ex. Encore un pronostic gagné aujourd'hui. Viens voir les signaux du soir."></textarea></label>
    <label class="pgf" style="margin-top:8px"><span>Destinataires</span><select id="ntG"><option value="all">Tout le monde</option><option value="free">Sans abonnement</option><option value="members">Abonnés</option></select></label>
    <button class="btn" id="ntS" style="margin-top:10px;width:100%">Envoyer</button></div>
+  <div class="card"><h3>Messages de la cloche 🔔</h3><p class="mu" style="font-size:12.5px;margin:4px 0 10px">Ces messages restent dans la cloche du site. Les membres et visiteurs voient un chiffre tant qu'ils ne les ont pas lus.</p>
+   <label class="pgf"><span>Titre</span><input id="snT" maxlength="80" placeholder="ex. Nouveau : le basket est arrivé 🏀"></label>
+   <label class="pgf" style="margin-top:8px"><span>Message</span><textarea id="snB" maxlength="400" rows="3" placeholder="ex. Retrouve chaque jour les meilleurs matchs NBA et EuroLeague dans Paris."></textarea></label>
+   <button class="btn" id="snS" style="margin-top:10px;width:100%">Publier dans la cloche</button>
+   <div id="snL" style="margin-top:12px;display:flex;flex-direction:column;gap:8px"></div></div>
   <div class="card tbl"><h3>Dernières notifications envoyées</h3><table><thead><tr><th>Date</th><th>Type</th><th>Titre</th><th>Reçues</th></tr></thead><tbody id="ntL"></tbody></table></div>
  </section>
  <section class="view" id="v-prog">
@@ -562,6 +567,11 @@ async function loadNtf(){const st=await ntCall({a:"admin_stats"}).catch(()=>({})
  $("#ntL").innerHTML=(L.data||[]).filter(x=>x.kind!=="welcome").map(x=>`<tr><td>${new Date(x.at).toLocaleString("fr-FR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})}</td><td>${NTK[x.kind]||x.kind}</td><td>${x.title||""}</td><td>${x.sent}</td></tr>`).join("")||'<tr><td colspan="4" class="mu">Aucune notification pour l’instant.</td></tr>'}
 $("#ntS").onclick=async()=>{const t=$("#ntT").value.trim(),b=$("#ntB").value.trim();if(!t||!b)return toast("Titre et message obligatoires");if(!confirm("Envoyer cette notification ?"))return;$("#ntS").disabled=true;const r=await ntCall({a:"admin_send",title:t,body:b,target:$("#ntG").value}).catch(()=>({error:"réseau"}));$("#ntS").disabled=false;if(r.error)return toast("Erreur : "+r.error);toast("Envoyée à "+r.sent+" appareil(s)");$("#ntT").value=$("#ntB").value="";loadNtf()};
 document.querySelector('.nav[data-v="ntf"]').addEventListener("click",loadNtf);
+async function loadSn(){const {data}=await SB.from("site_notes").select("id,title,body,at").order("id",{ascending:false}).limit(50);
+ $("#snL").innerHTML=(data||[]).map(n=>`<div style="display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid #2a2a2e;border-radius:12px"><div style="flex:1;min-width:0"><b style="font-size:13.5px">${esc(n.title)}</b><div class="mu" style="font-size:12.5px;margin-top:2px">${esc(n.body)}</div><small class="mu" style="font-size:11px">${new Date(n.at).toLocaleString("fr-FR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})}</small></div><button class="btn" data-sndel="${n.id}" style="background:#3a1517;color:#ff8a8a;padding:6px 10px;font-size:12px">Supprimer</button></div>`).join("")||'<div class="mu" style="font-size:12.5px">Aucun message dans la cloche.</div>';
+ $("#snL").querySelectorAll("[data-sndel]").forEach(b=>b.onclick=async()=>{if(!confirm("Supprimer ce message de la cloche ?"))return;const r=await SB.from("site_notes").delete().eq("id",b.dataset.sndel);if(r.error)return toast("Erreur : "+r.error.message);toast("Message supprimé");loadSn()})}
+$("#snS").onclick=async()=>{const t=$("#snT").value.trim(),b=$("#snB").value.trim();if(!t)return toast("Le titre est obligatoire");const r=await SB.from("site_notes").insert({title:t,body:b});if(r.error)return toast("Erreur : "+r.error.message);$("#snT").value="";$("#snB").value="";toast("Publié dans la cloche ✓");loadSn()};
+document.querySelector('.nav[data-v="ntf"]').addEventListener("click",loadSn);
 const go=v=>{if(!TT[v])v="dash";$$(".nav").forEach(b=>b.classList.toggle("on",b.dataset.v===v));$$(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));$("#ttl").textContent=TT[v];st.s("v",v);scrollTo(0,0)};
 $$(".nav").forEach(b=>b.onclick=()=>go(b.dataset.v));
 $$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
