@@ -473,7 +473,7 @@ function dash(){
  const [a,b,l,pa,pb]=rng(),inR=(t,x,y)=>t>=x&&t<y,cmp=per!=="all",av=x=>"avant : "+x;
  const S=M.filter(m=>inR(m.j,a,b)),Sp=M.filter(m=>inR(m.j,pa,pb)),PP=P.filter(p=>inR(p.t,a,b)),Pp=P.filter(p=>inR(p.t,pa,pb));
  const act=M.filter(isPrem),el=act.filter(m=>m.s==="elite"),soon=act.filter(m=>m.x-now<3*D),on=M.filter(m=>m.on),onP=on.filter(isPrem).length;
- const vis=trSum(a,b,"visitors"),visP=trSum(pa,pb,"visitors"),unread=MS.filter(x=>!x.ad&&!x.r).length;
+ const vis=trSum(a,b,"visitors"),visP=trSum(pa,pb,"visitors"),unread=new Set(MS.filter(x=>!x.ad&&!x.r).map(x=>x.u)).size;
  const tot=Math.max(LV.v,on.length),fr=on.length-onP;
  $("#live4").innerHTML=`<div class="lbar g"><span class="dot"></span><div class="tx"><small>En ligne sur le site maintenant</small><em>${LV.v} ${LV.v>1?"visiteurs":"visiteur"} · ${on.length} ${on.length>1?"membres connectés":"membre connecté"}${fr>0?" · "+fr+" gratuit"+(fr>1?"s":""):""}</em></div><b>${tot}</b></div><div class="lbar o"><span class="dot"></span><div class="tx"><small>Abonnés actifs en ligne</small><em>${onP?"Ils utilisent leur abonnement en ce moment":"Aucun abonné connecté pour l'instant"}</em></div><b>${onP}</b></div>`;
  perUI("#per");$("#perL").textContent=pl(PP.length,"paiement")+" "+l;$("#perT").textContent=usd2(sumP(PP));
@@ -545,7 +545,7 @@ function ntOpen(id){const m=M.find(x=>x.id===id);if(!m)return;
  $("#oGo").onclick=async()=>{const t=$("#oT").value.trim(),b=$("#oB").value.trim();if(!t||!b)return toast("Titre et message obligatoires");const r=await ntCall({a:"admin_send",title:t,body:b,target:"u:"+m.id}).catch(()=>({}));ovC();toast(r&&r.sent?"Notification envoyée ✓":"Ce joueur n'a pas activé les alertes")}}
 const CN2=(l,n,f,cls)=>`<button class="cn" data-mf2="${f}"><span>${l}</span><b class="${cls||(n?"":"z")}">${n}</b></button>`;
 function homeDraw(){
- const t0=d0f(),c=f=>M.filter((MF.find(x=>x[0]===f)||MF[0])[2]).length,act=M.filter(isPrem),un=MS.filter(x=>!x.ad&&!x.r).length;
+ const t0=d0f(),c=f=>M.filter((MF.find(x=>x[0]===f)||MF[0])[2]).length,act=M.filter(isPrem),un=new Set(MS.filter(x=>!x.ad&&!x.r).map(x=>x.u)).size;
  $("#tcnt").textContent=M.length+" inscrits (total)";
  const vT=trSum(t0,Infinity,"visitors"),vY=trSum(t0-D,t0,"visitors");
  $("#wTr").textContent=vT;$("#wCt").textContent=new Set(M.map(m=>m.c).filter(Boolean)).size;$("#wAb").textContent=act.length;
