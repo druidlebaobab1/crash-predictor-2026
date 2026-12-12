@@ -682,9 +682,9 @@ body.mem .cat .lk{display:none!important}
 #payS2 .pnet{padding:5px 10px!important;border-radius:10px!important}#payS2 .pnet span{font-size:11px!important}#payS2 .pnet b{font-size:13.5px!important}#payS2 .pnet select{font-size:16px!important}
 #payS2 .pwarn{font-size:11px!important;padding:6px 9px!important;border-radius:9px!important;line-height:1.35}
 #payS2 .qrw #payQR{width:148px!important;height:148px!important;padding:6px!important;border-radius:10px!important}
-#payS2 .addr{padding:7px 9px!important;gap:5px!important;border-radius:10px!important}#payS2 .addr>.mu{font-size:10.5px}
-#payS2 .adr2{display:flex;align-items:center;gap:8px}#payS2 .adr2 code{flex:1;min-width:0;font-size:11px!important;line-height:1.35}
-#payS2 #payCp{flex:none;width:auto!important;padding:7px 12px!important;font-size:12.5px!important;border-radius:8px!important;min-height:0}
+#payS2 .addr{padding:7px 8px!important;gap:5px!important;border-radius:10px!important}#payS2 .addr>.mu{font-size:10.5px}
+#payS2 .adr2{display:flex;align-items:center;gap:8px}#payS2 .adr2 code{flex:1;min-width:0;font-size:11px!important;line-height:1.35;white-space:nowrap;overflow:hidden;word-break:normal!important}#payS2 .pwarn{white-space:nowrap;overflow:hidden}#payS2 .cwait span{white-space:nowrap;overflow:hidden;min-width:0}
+#payS2 #payCp{flex:none;width:auto!important;padding:6px 9px!important;font-size:12px!important;border-radius:8px!important;min-height:0}
 #payS2 .cwait{justify-content:center;white-space:nowrap;gap:8px!important;padding:7px 10px!important;font-size:11.5px!important;border-radius:10px!important;background:rgba(61,220,132,.06)!important;border:1px solid rgba(61,220,132,.35)!important;color:#9ff0c2}
 #payS2 .cwait .gen{margin:0!important;transform:none!important;gap:4px}#payS2 .cwait .gen i{width:6px!important;height:6px!important;background:#3ddc84!important}
 #payPlans .pl:not(.on){opacity:1!important;filter:none!important;border-color:rgba(255,255,255,.1)!important}#payPlans .pl:not(.on)>*:not(.rib){opacity:.6;filter:saturate(.6)}#payPlans .pl .rib{opacity:1!important;filter:none!important}
@@ -1768,6 +1768,7 @@ async function payCrypto(id){
  const {data:{user}}=await SB.auth.getUser();if(!user){$("#m-pay").classList.remove("open");return openAuth("up",true)}
  $("#payS1").style.display="none";S2.style.display="";$("#m-pay .sheet").scrollTop=0;
  const top=`<div class="row"><button class="pbk" onclick="cryptoPick('${id}')">← Retour</button><button class="aux2" data-close aria-label="Fermer">×</button></div><div class="row"><div class="pmh">${lo(m)}<div><b>${m[1]}</b><span class="mu">${PLANS[pPlan].n} · ${pDur} mois</span></div></div></div>`;
+ const oneLine=()=>S2.querySelectorAll(".pwarn,#payAd,.cwait span").forEach(e=>{e.style.fontSize="";let f=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth+1&&f>7.5){f-=.25;e.style.setProperty("font-size",f+"px","important")}});
  const wire=()=>{S2.querySelector("[data-close]").onclick=()=>{clearInterval(CPT);$("#m-pay").classList.remove("open")}};
  S2.innerHTML=top+`<div class="cwait"><div class="gen"><i></i><i></i><i></i></div><span class="mu">Préparation de ton adresse…</span></div>`;wire();
  const {data:o,error}=await SB.functions.invoke("coffre",{body:{a:"open",plan:pPlan,months:pDur}});
@@ -1777,11 +1778,11 @@ async function payCrypto(id){
   const qs=nat?q.toLocaleString("fr-FR",{maximumFractionDigits:q<1?5:q<100?3:1}):amt.toLocaleString("fr-FR");
   S2.innerHTML=top+`<div class="pamt"><small>Montant à envoyer</small><b>${qs} ${nat?m[7]:m[1]}</b><span>≈ ${amt} $ · ${Math.round(amt*660).toLocaleString("fr-FR")} FCFA</span></div>
   ${m[8].length>1?`<label class="pnet"><span>Réseau</span><select id="payNet">${m[8].map(x=>`<option value="${x[0]}"${x[0]===net[0]?" selected":""}>${x[1]}</option>`).join("")}</select></label>`:`<div class="pnet"><span>Réseau</span><b>${net[1]}</b></div>`}
-  <div class="pwarn">Envoie uniquement par le réseau <b>${net[1]}</b>. Un autre réseau ferait perdre les fonds.</div>
+  <div class="pwarn">Envoie uniquement par le réseau <b>${net[1]}</b></div>
   <div class="qrw"><div id="payQR"></div></div>
   <div class="addr"><span class="mu">Ton adresse ${m[1]} · ${net[1]}</span><div class="adr2"><code id="payAd">${ad}</code><button class="btn dk" id="payCp">Copier</button></div></div>
   <div class="cwait" id="cSt"><div class="gen"><i></i><i></i><i></i></div><span>En attente de ton paiement…</span></div>`;
-  wire();$("#payCp").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(ad);toast("Adresse copiée")};
+  wire();setTimeout(oneLine,30);setTimeout(oneLine,400);$("#payCp").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(ad);toast("Adresse copiée")};
   if($("#payNet"))$("#payNet").onchange=e=>{net=m[8].find(x=>x[0]===e.target.value);draw()};
   loadQR().then(()=>{try{const qq=qrcode(0,"M");qq.addData(ad);qq.make();$("#payQR").innerHTML=qq.createSvgTag({cellSize:5,margin:2,scalable:true})}catch(e){}})};
  draw();
