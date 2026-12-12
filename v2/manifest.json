@@ -51,5 +51,9 @@
     "sports",
     "entertainment",
     "finance"
+  ],
+  "display_override": [
+    "fullscreen",
+    "standalone"
   ]
 }
