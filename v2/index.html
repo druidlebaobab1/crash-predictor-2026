@@ -716,7 +716,7 @@ body.mem .cat .lk{display:none!important}
 .subx.ess .sxp{background:linear-gradient(90deg,#5d97de,#a9cdf7 50%,#5d97de)}
 #v-account .qk button{height:34px!important}
 #v-account .setl{gap:5px!important}
-#setA{flex:1 1 auto}
+#setA{flex:0 0 auto}
 #v-account .setl>button,#v-account .setl>a{flex:1 1 0;min-height:34px!important;max-height:48px;padding:4px 12px!important}
 #v-account .setl .si{width:30px!important;height:30px!important;border-radius:9px!important}
 #v-account .setl .si svg{width:16px;height:16px}
@@ -725,6 +725,12 @@ body.mem .cat .lk{display:none!important}
 #v-account .setl .sout{flex:0 0 40px;min-height:40px!important}
 @media (max-height:740px){#v-account{gap:5px!important;padding-top:8px!important}#v-account .pav{width:46px!important;height:46px!important}#v-account .prof{padding:6px 10px!important}.pid{margin-top:3px}#accEdit{padding:5px 9px!important}#subCard .k{font-size:12.5px}.sxp{height:24px}#subCard .rw .mu{font-size:11px!important}#v-account .qk button{height:30px!important}#v-account .setl>button,#v-account .setl>a{min-height:30px!important}#v-account .setl .si{width:26px!important;height:26px!important}#v-account .setl .sout{flex:0 0 34px;min-height:34px!important}.admln{height:26px}#subCard{padding:8px 12px!important;gap:4px!important}#subCard .dl{font-size:17px!important}#v-account .prof{padding:8px 10px}#v-account .setl small{display:none!important}#v-account .frc ul{display:none}}
 #m-ids .setl>button{min-height:50px}
+.pv3g.m{grid-template-columns:repeat(3,1fr)!important;gap:9px!important}
+.pv3g.m img{max-width:52px}
+#v-account{padding-bottom:26px!important}
+#subCard{padding:8px 12px!important;gap:4px!important}
+#subCard .dl{font-size:17px!important}
+.sxp{height:25px}
 </style>
 <script>addEventListener("error",function(e){var i=e.target;if(!i||i.tagName!=="IMG")return;var n=+(i.dataset.rt||0);if(n<2){i.dataset.rt=n+1;var u=i.getAttribute("src").split("?")[0];setTimeout(function(){i.src=u+"?r="+Date.now()},700+n*1500)}else if(!i.dataset.fb){i.dataset.fb=1;i.src="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 50"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2414"/><stop offset="1" stop-color="#0c0b08"/></linearGradient></defs><rect width="40" height="50" fill="url(#g)"/><path d="M20 18l2.4 5 5.4.6-4 3.7 1.1 5.3-4.9-2.7-4.9 2.7 1.1-5.3-4-3.7 5.4-.6z" fill="#C9A84C" opacity=".55"/></svg>')}},true);</script>
 <style>html,body,*{touch-action:pan-x pan-y!important}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style><script>(function(){var o={passive:false},p=function(e){e.preventDefault()};["gesturestart","gesturechange","gestureend"].forEach(function(t){document.addEventListener(t,p,o)});document.addEventListener("touchmove",function(e){if(e.touches.length>1||(e.scale&&e.scale!==1))e.preventDefault()},o);document.addEventListener("dblclick",p,o);var l=0;document.addEventListener("touchend",function(e){var n=Date.now();if(n-l<300&&!(e.target.closest&&e.target.closest("input,textarea,select,button,a,label,[data-go],[data-open],[data-pay],[onclick]")))e.preventDefault();l=n},o)})();</script>
@@ -1530,8 +1536,8 @@ const LOCK='<svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10"
 function payOneDraw(t,full){$("#payMore").style.display="none";const o=$("#payOne"),P=PLANS[pPlan],nm=P.n[0]+P.n.slice(1).toLowerCase();
  const sv=nm+" · "+pDur+" mois"+(full>t?" · tu économises "+(full-t)+" $":"")+" · sans renouvellement";
  const lg=a=>a.map(x=>`<img src="img/pm/${x}.${x==="mc"?"svg":"png"}" alt="">`).join("");
- const MM=["wave","orange","mtn","moov","free","airtel","celtiis","mpesa","togocel","flooz","mobicash","sank","tmoney","wizall","visa","mc"],CR=["usdt","btc","eth","usdc","bnb","sol","trx","ton","xrp","ltc","doge","ada","avax","link","dot","pol"];
- o.innerHTML=`<div class="pv3">`+(MKON?`<button id="pvMm" class="pv3k on"><span class="pv3g">${lg(MM)}</span><b>Mobile Money</b><small>et carte bancaire</small></button>`:"")+
+ const MM=["wave","orange","mtn","moov","free","airtel","celtiis","mpesa","togocel","flooz","visa","mc"],CR=["usdt","btc","eth","usdc","bnb","sol","trx","ton","xrp","ltc","doge","ada","avax","link","dot","pol"];
+ o.innerHTML=`<div class="pv3">`+(MKON?`<button id="pvMm" class="pv3k on"><span class="pv3g m">${lg(MM)}</span><b>Mobile Money</b><small>et carte bancaire</small></button>`:"")+
   `<button id="pvAll" class="pv3k${MKON?"":" on"}"><span class="pv3g r">${lg(CR)}</span><b>Crypto</b><small>${PMX.crypto.length} monnaies</small></button></div>`+
   (MKON?`<button class="pv3b" id="payGo">${LOCK}<span>Payer ${t} $ · ${fcfa(t)}</span></button>`:"");
  const g=o.querySelector("#payGo");if(g){g.onclick=payMkGo;o.querySelector("#pvMm").onclick=payMkGo}
