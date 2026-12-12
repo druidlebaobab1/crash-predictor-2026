@@ -11,3 +11,9 @@ Le propriétaire exige que le site ne s'agrandisse jamais, sur iPhone comme sur 
   le `touchmove` à deux doigts et le double `touchend` rapide ;
 - tous les champs (`input`, `select`, `textarea`) en `font-size` 16 px minimum.
 Toute nouvelle page doit les recevoir aussi. Le contrôle `.github/workflows/zoom-lock.yml` échoue si l'un manque.
+
+## Connexion à vie (règle à vie, ne jamais retirer)
+Un membre reste connecté tant qu'il ne se déconnecte pas lui-même. Le jeton de rafraîchissement
+est aussi gardé dans un cookie serveur HttpOnly de 400 jours (`worker/index.js`, routes `/k/save`,
+`/k/get`, `/k/clear`) ; `loadMe` restaure la session depuis ce cookie si le navigateur a vidé son stockage.
+Côté Supabase : `sessions_timebox` et `sessions_inactivity_timeout` doivent rester à 0.
