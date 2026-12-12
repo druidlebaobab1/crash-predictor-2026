@@ -70,5 +70,5 @@ var cur=-1,VOL=.42;
 function play(i){if(!ctx())return;AC.resume();stop(true);P=PR[i];cur=i;step=0;bar=0;nextT=AC.currentTime+.1;M.gain.cancelScheduledValues(AC.currentTime);M.gain.setValueAtTime(M.gain.value,AC.currentTime);M.gain.linearRampToValueAtTime(VOL*(P.vol||1),AC.currentTime+1.5);T=setInterval(tick,40);tick()}
 function stop(quick){if(T){clearInterval(T);T=null}if(AC&&M){M.gain.cancelScheduledValues(AC.currentTime);M.gain.setValueAtTime(M.gain.value,AC.currentTime);M.gain.linearRampToValueAtTime(0,AC.currentTime+(quick?.05:.5))}if(!quick)cur=-1}
 document.addEventListener("visibilitychange",function(){if(!AC)return;if(document.hidden)AC.suspend();else if(T)AC.resume()});
-window.OVSND={list:PR,play:play,stop:stop,cur:function(){return cur},on:function(){return !!T},DEF:0};
+window.OVSND={list:PR,play:play,stop:stop,cur:function(){return cur},on:function(){return !!T},DEF:2};
 })();
