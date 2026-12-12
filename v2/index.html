@@ -880,6 +880,7 @@ body.mem #v-home .hero.hx{height:auto!important}
 @media (min-width:410px){#sndB{margin-right:8px}}
 @media (max-width:384px){#sndB,.top .lgb,.top .bell{width:31px!important;height:31px!important}#sndB svg{width:15px;height:15px}}
 .isx .ix{display:none!important}
+#cd .row{display:none!important}#cd .bar{margin-top:0!important}.gst>div:first-child{display:none!important}.gst{grid-template-columns:1fr!important}
 nav{background:#000!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 #v-discipline,#v-tools{gap:8px!important;padding-top:10px!important}
 #v-discipline .ttl h2,#v-tools .ttl h2{font-size:21px!important}#v-discipline .ttl span{font-size:11.5px}
@@ -1248,7 +1249,7 @@ const calc=()=>{const S=+$("#tS").value,O=+$("#tO").value;$("#tW").textContent=f
  const os=[...document.querySelectorAll("#cbIn input")].map(i=>+i.value).filter(v=>v>1),T=os.reduce((a,b)=>a*b,1),CS=+$("#cbS").value;$("#cbO").textContent=os.length?f2(T):"—";$("#cbW").textContent=os.length?f2(T*CS):"—";
 };
 setTimeout(()=>{document.querySelectorAll("#v-tools input").forEach(i=>i.oninput=calc);calc()},0);
-const CFG={name:"Ovofa",cool:1};let PLANK="",isAdm=false,PHOTO="",PUNTIL=0;
+const CFG={name:"Ovofa",cool:30};let PLANK="",isAdm=false,PHOTO="",PUNTIL=0;
 const $=s=>document.querySelector(s);
 const st={g:(k,d)=>{try{return JSON.parse(localStorage.getItem("tz_"+k))??d}catch{return d}},s:(k,v)=>{try{localStorage.setItem("tz_"+k,JSON.stringify(v))}catch{}}};
 let member=st.g("member",false);
@@ -1311,7 +1312,7 @@ const loadMe=async s=>{if(!SB)return;if(!s){const r=await SB.auth.getSession();s
  const ad=await SB.from("admins").select("id").eq("id",s.user.id).maybeSingle();isAdm=!!ad.data;if(isAdm)loadProgA();$("#admBtn").style.display=isAdm?"":"none";
  PHOTO=(p&&p.avatar_url)||"";try{const lg=(document.documentElement.lang||"fr").slice(0,2);if(p&&p.lang!==lg)SB.from("profiles").update({lang:lg}).eq("id",s.user.id).then(()=>{})}catch(e){}if(PHOTO)st.s("photo",PHOTO);
  const u={n:(p&&p.pseudo)||(s.user.user_metadata||{}).pseudo||s.user.email.split("@")[0],e:s.user.email,at:p?Date.parse(p.created_at):Date.now()};
- st.s("user",u);member=isAdm||!!(p&&p.premium_until&&Date.parse(p.premium_until)>Date.now());PLANK=(p&&p.plan)==="elite"||(isAdm&&!(p&&p.plan))?"elite":"essentiel";CFG.cool=1;PUNTIL=p&&p.premium_until?Date.parse(p.premium_until):0;st.s("pid",(p&&p.pub_id)||"");
+ st.s("user",u);member=isAdm||!!(p&&p.premium_until&&Date.parse(p.premium_until)>Date.now());PLANK=(p&&p.plan)==="elite"||(isAdm&&!(p&&p.plan))?"elite":"essentiel";CFG.cool=PLANK==="elite"?5:30;PUNTIL=p&&p.premium_until?Date.parse(p.premium_until):0;st.s("pid",(p&&p.pub_id)||"");
  if(p&&p.premium_until)st.s("until",Date.parse(p.premium_until));st.s("member",member);render();loadCoupons();if(member&&!isAdm&&p&&p.premium_until){const k=st.g("seenU",null);if(k!==p.premium_until){if((k!==null||st.g("mkpend",0))&&Date.now()-WINAT>15000)winShow(p.plan,mkUntil(p));st.s("seenU",p.premium_until)}}
  };
 const DEV=st.g("dev",null)||(()=>{const d=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());st.s("dev",d);return d})();
