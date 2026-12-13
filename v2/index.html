@@ -787,13 +787,14 @@ html,body{background:#000!important;height:100%;height:100dvh;margin:0}
 /* scores v90 */
 .fsx.one{display:block}.fsx.one>div:first-child{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;padding:8px 10px 24px!important}.fsx.one b{font-size:26px}.fsx.one .hit i{width:18px!important;height:18px!important;font-size:11px!important;bottom:6px}
 .ftip .od.ok{display:flex;flex-direction:column;align-items:center;line-height:1.1}.ftip .od .okc{margin-top:3px;width:17px;height:17px;border-radius:50%;background:#2fd08a;color:#06150e;font-style:normal;font-size:10.5px;font-weight:900;display:grid;place-items:center}
-.modal.full{align-items:stretch}.modal.full .sheet{max-width:560px;width:100%;height:100%;max-height:none!important;border-radius:0;border:0;padding-top:calc(16px + var(--sat));display:flex;flex-direction:column}.modal.full .fml{flex:1;overflow:auto;min-height:0}#m-allsc .sheet{padding-bottom:calc(10px + var(--sab,0px))}
-#m-allsc .ash{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 14px;margin:0 0 12px;border-radius:14px;border:1px solid rgba(226,199,127,.35);background:linear-gradient(135deg,rgba(226,199,127,.14),rgba(226,199,127,.03));flex:none}
-#m-allsc .asi{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#e9cf86,#b8913a);color:#141006}
-#m-allsc .ash h3{flex:1;min-width:0;margin:0!important;font-size:16px;line-height:1.2;font-weight:800;white-space:normal;overflow-wrap:anywhere;color:#f3e3b0}
-#m-allsc .asn{flex:none;min-width:30px;height:26px;padding:0 9px;border-radius:13px;display:grid;place-items:center;background:#2fd08a;color:#04140b;font-size:14px;font-weight:900}
+.modal.full{align-items:stretch}.modal.full .sheet{max-width:560px;width:100%;height:100%;max-height:none!important;border-radius:0;border:0;padding-top:calc(16px + var(--sat));display:flex;flex-direction:column}.modal.full .fml{flex:1;overflow:auto;min-height:0}#m-allsc .sheet{position:relative;padding-bottom:calc(10px + var(--sab,0px))}
+#m-allsc .asx{position:absolute;top:calc(var(--sat) + 10px);right:14px;z-index:3;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;display:grid;place-items:center;padding:0}
+#m-allsc .ash{flex:none;display:flex;align-items:center;gap:10px;margin:44px 0 14px;padding:0 0 12px;position:relative}
+#m-allsc .ash:after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:linear-gradient(90deg,#c9a84c,rgba(201,168,76,.25) 45%,transparent)}
+#m-allsc .asi{width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#e9cf86,#b8913a);color:#141006}
+#m-allsc .ash h3{flex:0 1 auto;min-width:0;margin:0!important;font-size:21px;line-height:1.2;font-weight:800;letter-spacing:-.2px;white-space:normal;overflow-wrap:anywhere;background:linear-gradient(90deg,#fff,#f1dc9c);-webkit-background-clip:text;background-clip:text;color:transparent}
+#m-allsc .asn{flex:none;min-width:28px;height:24px;padding:0 8px;border-radius:12px;display:grid;place-items:center;background:#2fd08a;color:#04140b;font-size:13.5px;font-weight:900}
 #m-allsc .asn:empty{display:none}
-#m-allsc .asx{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;display:grid;place-items:center;padding:0}
 
 /* accueil v98 : système de prédictions en direct */
 #v-home .hero.hx{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;gap:8px!important;padding:10px!important;background:radial-gradient(120% 90% at 0 0,#0a120e,#030504 62%)!important;border:1px solid rgba(201,168,76,.45)!important;height:clamp(236px,33dvh,272px)!important}
@@ -1178,7 +1179,7 @@ nav{background:#000!important;backdrop-filter:none!important;-webkit-backdrop-fi
  </div>
 </div></div>
 
-<div class="modal full" id="m-allsc"><div class="sheet"><div class="ash"><span class="asi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><h3>Scores exacts validés</h3><b class="asn" id="allScN"></b><button class="asx" data-close aria-label="Fermer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div id="allScL" class="fml"></div></div></div>
+<div class="modal full" id="m-allsc"><div class="sheet"><button class="asx" data-close aria-label="Fermer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="ash"><span class="asi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><h3>Scores exacts validés</h3><b class="asn" id="allScN"></b></div><div id="allScL" class="fml"></div></div></div>
 <div class="modal" id="m-terms"><div class="sheet terms">
  <h3>Conditions d'utilisation</h3>
  <p><b>Service.</b> <span class="bn"></span> fournit des prédictions pour le casino, les paris sportifs, la loterie et le trading, ainsi que des outils de gestion. Ce n'est ni un casino, ni un bookmaker, ni un conseiller financier agréé.</p>
