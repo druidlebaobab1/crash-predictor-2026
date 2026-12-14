@@ -484,7 +484,7 @@ function dash(){
  $("#live4").innerHTML=`<div class="lbar g"><span class="dot"></span><div class="tx"><small>En ligne sur le site maintenant</small><em>${LV.v} ${LV.v>1?"visiteurs":"visiteur"} · ${on.length} ${on.length>1?"membres connectés":"membre connecté"}${fr>0?" · "+fr+" gratuit"+(fr>1?"s":""):""}</em></div><b>${tot}</b></div><div class="lbar o"><span class="dot"></span><div class="tx"><small>Abonnés actifs en ligne</small><em>${onP?"Ils utilisent leur abonnement en ce moment":"Aucun abonné connecté pour l'instant"}</em></div><b>${onP}</b></div>`;
  $("#liveTop").innerHTML=$("#live4").innerHTML;
  perUI("#per");$("#perL").textContent=pl(PP.length,"paiement")+" "+l;$("#perT").textContent=usd2(sumP(PP));
- const mrr=act.reduce((n,m)=>n+(m.s==="elite"?30:10),0),payers=new Set(P.map(p=>p.u)).size;
+ const mrr=act.reduce((n,m)=>n+(m.s==="elite"?10:5),0),payers=new Set(P.map(p=>p.u)).size;
  $("#kpis").innerHTML=[
   K("Visiteurs",vis,cmp?av(visP)+" "+delta(vis,visP):"depuis le lancement","var(--bl)"),
   K("Inscriptions",S.length,cmp?av(Sp.length)+" "+delta(S.length,Sp.length):"depuis le lancement","var(--vi)"),
@@ -562,7 +562,7 @@ function homeDraw(){
  $("#st2").innerHTML=S2("🆕 Inscriptions aujourd'hui",c("today"),c("yest"))+S2("💳 Paiements aujourd'hui",PT.length,PY.length)+S2("💰 Argent encaissé",sumP(PT),sumP(PY),usd2)+S2("👀 Visiteurs aujourd'hui",vT,vY);
  $("#cA").innerHTML=CN2("Inscriptions du jour",c("today"),"today")+CN2("Inscriptions d'hier",c("yest"),"yest")+CN2("Total des inscrits",M.length,"all")+CN2("En ligne maintenant",c("on"),"on")+CN2("Joueurs en français",c("fr"),"fr")+CN2("Autres langues",c("other"),"other")+CN2("Jamais abonnés",c("free"),"free")+CN2("Abonnés en ligne",M.filter(m=>m.on&&isPrem(m)).length,"prem");
  $("#cB").innerHTML=CN2("Abonnés actifs",act.length,"prem")+CN2("Élite",c("elite"),"elite")+CN2("Essentiel",c("ess"),"ess")+CN2("Expirent sous 3 jours",c("soon"),"soon",c("soon")?"r":"z")+CN2("Abonnements expirés",c("exp"),"exp")+CN2("Abonnés français",act.filter(isFr).length,"prem");
- $("#totA").textContent="Revenu mensuel des abonnés : "+usd2(act.reduce((n,m)=>n+(m.s==="elite"?30:10),0));
+ $("#totA").textContent="Revenu mensuel des abonnés : "+usd2(act.reduce((n,m)=>n+(m.s==="elite"?10:5),0));
  const P7=P.filter(p=>p.t>=t0-6*D),CC=(l,n,cls)=>`<button class="cn" data-go="pays"><span>${l}</span><b class="${cls||(n?"":"z")}">${n}</b></button>`;
  $("#cC").innerHTML=CC("Paiements du jour",PT.length)+CC("Paiements d'hier",PY.length)+CC("Paiements 7 jours",P7.length)+CC("Tous les paiements",P.length)+CC("Mobile Money / carte",P.filter(p=>/Maketou|Mobile|Carte/i.test(p.m)).length)+CC("Crypto",P.filter(p=>/rypto/i.test(p.m)).length)+CC("Payeurs différents",new Set(P.map(p=>p.u)).size)+CC("Demandes en attente",RQ.length,RQ.length?"r":"z");
  $("#totC").textContent="Total encaissé : "+usd2(sumP(P));
@@ -708,7 +708,7 @@ async function cfLoad(){const d=await cfInv({a:"admin_status"});if(d.error){$("#
 const afShow=r=>{$("#afSt").innerHTML=r.error?`<b style="color:#ff6b6b">${esc(r.error)}</b>`:r.set?`<b style="color:#2fd08a">✓ Clé active</b> · offre ${esc(r.plan||"")} · ${r.limit||"?"} requêtes/jour · clé ${esc(r.end)}`:"Aucune clé enregistrée."};
 cfInv({a:"admin_foot_key"}).then(afShow);
 const mkInv=b=>SB.functions.invoke("mkt",{body:b}).then(r=>r.data||{error:r.error&&r.error.message});
-const mkShow=r=>{const f=$("#mkF");if(r.error){$("#mkSt").innerHTML=`<b style="color:#ff6b6b">${esc(r.error)}</b>`;return}if(r.product)f.p.value=r.product;f.c.value=r.cur||"XOF";f.r.value=r.rate||600;$("#mkSt").innerHTML=r.key&&r.product?`<b style="color:#2fd08a">✓ Paiement actif</b> · clé ${esc(r.end)} · 10 $ = ${Math.ceil(10*r.rate)} ${esc(r.cur)}`:"Pas encore configuré."};
+const mkShow=r=>{const f=$("#mkF");if(r.error){$("#mkSt").innerHTML=`<b style="color:#ff6b6b">${esc(r.error)}</b>`;return}if(r.product)f.p.value=r.product;f.c.value=r.cur||"XOF";f.r.value=r.rate||600;$("#mkSt").innerHTML=r.key&&r.product?`<b style="color:#2fd08a">✓ Paiement actif</b> · clé ${esc(r.end)} · 5 $ = ${Math.ceil(5*r.rate)} ${esc(r.cur)}`:"Pas encore configuré."};
 const mkOrd=()=>mkInv({a:"admin_mk_orders"}).then(r=>{$("#mkO").innerHTML=(r.orders||[]).length?`<b style="font-size:13px">Dernières commandes</b>`+r.orders.slice(0,10).map(o=>`<div class="mu" style="font-size:12px;padding:4px 0;border-bottom:1px solid #222">#${o.id} · ${esc(o.plan)} ${o.months} mois · ${o.amount_local} ${esc(o.currency)} · <b style="color:${o.status==="completed"?"#2fd08a":"#d9d4ca"}">${esc(o.status)}</b> · ${new Date(o.created_at).toLocaleString("fr-FR")}</div>`).join(""):""});
 mkInv({a:"admin_mk"}).then(mkShow);mkOrd();
 $("#mkF").onsubmit=async e=>{e.preventDefault();const f=e.target;$("#mkSt").textContent="Vérification…";const r=await mkInv({a:"admin_mk",key:f.k.value.trim()||undefined,product:f.p.value.trim(),cur:f.c.value.trim(),rate:f.r.value});mkShow(r);if(!r.error){f.k.value="";toast("Enregistré")}};
