@@ -1431,7 +1431,7 @@ let game=GAMES[0];
 const RISK=["RISQUE FAIBLE","RISQUE MOYEN","RISQUE ÉLEVÉ"];
 const CATN={crash:"Crash",mini:"Mini-jeu",live:"Live & tables",slots:"Machine à sous"};
 const homeG=()=>{const e=$("#homeG");if(e)e.innerHTML=["aviator","jetx","spaceman","mines1w","chicken","plinko1w"].map(id=>GAMES.find(g=>g[0]===id)).filter(Boolean).map(g=>emb(g,9).replace(/data-g="[^"]*"/,'data-go="casino"')).join("")};setTimeout(homeG,0);
-const emb=(g,i)=>`<button class="gw" data-g="${g[0]}"><span class="gt ${g[1].length>14?"l2":g[1].length>9?"l1":""}"><img src="img/g/${g[0]}.jpg?v=5" alt="${g[1]}" loading="lazy">${g[4]?`<span class="pv pv-${g[4]}">${g[4].toUpperCase()}</span>`:""}<b>${g[1]}</b>${i<6?'<span class="hot">🔥 TOP</span>':""}</span><span class="gnm">${g[1].toLowerCase()}</span><span class="gsb">${CATN[g[3]]||"Casino"}</span></button>`;
+const emb=(g,i)=>`<button class="gw" data-g="${g[0]}"><span class="gt ${g[1].length>14?"l2":g[1].length>9?"l1":""}"><img src="img/g/${g[0]}.jpg?v=6" alt="${g[1]}" loading="lazy">${g[4]?`<span class="pv pv-${g[4]}">${g[4].toUpperCase()}</span>`:""}<b>${g[1]}</b>${i<6?'<span class="hot">🔥 TOP</span>':""}</span><span class="gnm">${g[1].toLowerCase()}</span><span class="gsb">${CATN[g[3]]||"Casino"}</span></button>`;
 const GCAT=[["all","Tous"],["crash","Crash"],["mini","Mini-jeux"],["live","Live & tables"],["slots","Machines à sous"]];let gcat="all";
 const AM=[1.23,1.54,1.93,2.41,4.02,6.71,11.18,27.97,69.93,349.68],CM=[1.03,1.07,1.12,1.17,1.23,1.29,1.36,1.44];
 function viz(p,an){
@@ -1490,9 +1490,9 @@ const openGame=k=>{game=GAMES.find(g=>g[0]===k);gEv(k,"open");if(!member)return 
 $("#gq").oninput=renderGames;
 function renderSig(){
  const p=st.g("p_"+game[0],null);if(p&&p.h)p.h=p.h.replace(/(<div class="meta"><span>Mise[^<]*<\/span>)(<span>[^<]*<\/span>)+/g,"$1");
- $("#gName").textContent="Ta position";$("#gmImg").src="img/g/"+game[0]+".jpg?v=5";$("#gmName").textContent=gTitle(game[1]);$("#gmCat").textContent=(GCAT.find(c=>c[0]===game[3])||["",""])[1];$("#coolTxt").textContent=(CFG.cool||1)+" min";
+ $("#gName").textContent="Ta position";$("#gmImg").src="img/g/"+game[0]+".jpg?v=6";$("#gmName").textContent=gTitle(game[1]);$("#gmCat").textContent=(GCAT.find(c=>c[0]===game[3])||["",""])[1];$("#coolTxt").textContent=(CFG.cool||1)+" min";
  
- $("#stBg").style.backgroundImage=`url(img/g/${game[0]}.jpg?v=3)`;$("#stSp").src="img/g/"+game[0]+".jpg?v=5";
+ $("#stBg").style.backgroundImage=`url(img/g/${game[0]}.jpg?v=3)`;$("#stSp").src="img/g/"+game[0]+".jpg?v=6";
  const cr=game[2]==="crash";$("#stage").className="stage"+(cr?" cr":"")+(p?" has":"");
  if(cr&&p){const tg=parseFloat((p.h.match(/×([\d.]+)/)||[0,2])[1]);$("#sigBody").innerHTML="";flyAnim(tg,p.fresh,p.h);if(p.fresh){p.fresh=0;st.s("p_"+game[0],p)}}
  else if(cr){$("#sigBody").innerHTML="";requestAnimationFrame(idleCr)}
