@@ -305,8 +305,8 @@ main{padding-top:calc(14px + var(--sat))!important;padding-bottom:calc(40px + va
    <label>Texte du bouton doré<input id="mlBt" maxlength="40" value="Voir les pronostics"></label>
    <label>Lien du bouton<input id="mlL" value="https://ovofa.com/"></label>
    <button class="btn" id="mlGo" style="background:#c9a84c;border:0;color:#16130a;font-weight:800">🚀 Envoyer l'e-mail</button>
-   <label style="margin-top:10px">Reprendre à partir du n° (laisser vide pour un nouvel envoi)<input id="mlOff" type="number" inputmode="numeric" min="0" placeholder="Ex. : 150" style="font-size:16px"></label>
-   <div class="prg" id="mlP"></div>
+   <label style="margin-top:10px">Ancien envoi coupé : déjà envoyé aux n premiers (sinon laisser vide)<input id="mlOff" type="number" inputmode="numeric" min="0" placeholder="Ex. : 150" style="font-size:16px"></label>
+   <div class="prg" id="mlP"></div><div class="prg" id="mlPend" style="display:none"></div>
    <div style="margin:16px 0 6px;padding-top:14px;border-top:1px solid #2a2619"><label>Adresse e-mail pour le test (seulement elle reçoit)<input id="mlTo" type="email" inputmode="email" autocomplete="email" placeholder="votre@email.com" style="font-size:16px"></label>
    <button class="btn" id="mlTest" style="width:100%;background:#2a2f3a;border:0;color:#f2efe6;font-weight:700;margin-top:4px">📨 M'envoyer un test</button></div></div></div>
   <div class="card"><h3>Réglages Brevo (une seule fois)</h3><p class="mu" style="font-size:12.5px;margin:4px 0 10px">La clé Brevo reste enregistrée côté serveur, jamais dans le site. Brevo gratuit : 300 e-mails par jour.</p><div class="mlf">
@@ -587,19 +587,23 @@ function chk(){if(!$("#ckMk"))return;
  $$("[data-ao]").forEach(b=>b.onclick=()=>{const [u,p,mo]=b.dataset.ao.split("|");actOpen(u,p,+mo)});
  $$("#ckRq [data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));mBind()}
 const mlInv=b=>SB.functions.invoke("mail",{body:b}).then(async r=>{if(r.data)return r.data;let m=(r.error&&r.error.message)||"Erreur";try{const j=await r.error.context.json();if(j&&j.error)m=j.error}catch(e){}return{error:m}});
-async function mlLoad(){const c=await mlInv({a:"cfg_get"});$("#mkK").textContent=c.key?"(enregistrée "+c.end+")":"(pas encore enregistrée)";if(c.from)$("#mlF").value=c.from;if(c.name)$("#mlN").value=c.name;
+async function mlLoad(){mlPending();const c=await mlInv({a:"cfg_get"});$("#mkK").textContent=c.key?"(enregistrée "+c.end+")":"(pas encore enregistrée)";if(c.from)$("#mlF").value=c.from;if(c.name)$("#mlN").value=c.name;
  const n=await mlInv({a:"count"});MLN=n;$("#mlCnt").textContent=n.error?n.error:`Pays francophones : ${n.fr} joueur(s) · Autres pays : ${n.other} joueur(s)`}
 let MLN={};
 const mlBody=()=>({subject:$("#mlS").value.trim(),title:$("#mlH").value.trim(),body:$("#mlB").value,btn:$("#mlBt").value.trim(),link:$("#mlL").value.trim()});
 $("#mlSave").onclick=async()=>{const r=await mlInv({a:"cfg_set",key:$("#mlK").value.trim(),from:$("#mlF").value.trim(),name:$("#mlN").value.trim()});$("#mlK").value="";toast(r.ok?"Réglages enregistrés ✓":"Erreur : "+r.error);mlLoad()};
 $("#mlTest").onclick=async()=>{const B=mlBody();if(!B.subject)return toast("Écris l'objet de l'e-mail");if(!B.body.trim())return toast("Écris ton message");const to=$("#mlTo").value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to))return toast("Écris ton adresse e-mail pour le test");const r=await mlInv({a:"test",to,...B});toast(r.error?"Test non envoyé : "+r.error:"✅ Test envoyé seulement à "+r.to)};
 SB.auth.getSession().then(r=>{const e=r.data.session&&r.data.session.user.email;if(e&&!$("#mlTo").value)$("#mlTo").value=e});
-$("#mlGo").onclick=async()=>{const T=$("#mlT"),B=mlBody();if(!B.subject)return toast("Écris l'objet de l'e-mail");if(!B.body.trim())return toast("Écris ton message");const nb=MLN[T.value==="all"?"total":T.value];
- const RK="mlResume",RS=(()=>{try{return JSON.parse(localStorage.getItem(RK)||"null")}catch(e){return null}})();let off=0;const MO=parseInt($("#mlOff").value,10);
- if(MO>0){if(!confirm("Reprendre l'envoi de « "+B.subject+" » à partir du n° "+MO+" ? Les "+MO+" premiers ne le recevront pas une deuxième fois."))return;off=MO}
- else if(RS&&RS.s===B.subject&&RS.t===T.value&&RS.o>0){if(confirm("Le dernier envoi de « "+B.subject+" » s'est arrêté après "+RS.o+" e-mails. Reprendre à partir de là, sans renvoyer aux "+RS.o+" premiers ?"))off=RS.o;else if(!confirm("Tout renvoyer depuis le début ? Les "+RS.o+" premiers le recevront deux fois."))return}
- else if(!confirm("Envoyer « "+B.subject+" » à "+(nb!=null?nb+" joueur(s) — ":"")+T.options[T.selectedIndex].text+" ?"))return;const P2=$("#mlP"),G=$("#mlGo");G.disabled=true;P2.style.display="block";let sent=off,fail=0,tries=0;
- while(off!==null){P2.textContent="Envoi en cours… "+sent+" envoyé(s)";const r=await mlInv({a:"send",target:T.value,offset:off,...B});if(r.error){if(++tries<3){await new Promise(z=>setTimeout(z,4000));continue}localStorage.setItem(RK,JSON.stringify({s:B.subject,t:T.value,o:off}));P2.textContent="Arrêté après "+sent+" envoi(s) : "+r.error+". Appuyez de nouveau sur Envoyer pour reprendre là où ça s'est arrêté.";G.disabled=false;return}tries=0;sent+=r.sent;fail+=r.failed||0;off=r.next;if(off===null){localStorage.removeItem(RK);$("#mlOff").value=""}else localStorage.setItem(RK,JSON.stringify({s:B.subject,t:T.value,o:off}));P2.textContent=(off===null?"✅ Terminé — ":"Envoi en cours… ")+sent+" / "+r.total+" envoyé(s)"+(fail?" · "+fail+" adresse(s) refusée(s)":"")}G.disabled=false};
+async function mlRun(B,tv,skip){const P2=$("#mlP"),G=$("#mlGo");G.disabled=true;P2.style.display="block";$("#mlPend").style.display="none";let sent=0,fail=0,tries=0,next=1,first=true;
+ while(next!==null){const r=await mlInv({a:"send",target:tv,skip:first?skip:0,...B});if(r.error){if(++tries<4){P2.textContent="Connexion coupée, nouvel essai…";await new Promise(z=>setTimeout(z,5000));continue}P2.textContent="Arrêté : "+r.error+". Rien n'est perdu : rouvrez cette page, le bouton « Reprendre l'envoi » continuera là où ça s'est arrêté.";G.disabled=false;return}
+ first=false;tries=0;sent+=r.sent;fail+=r.failed||0;next=r.next;P2.textContent=(next===null?"✅ Terminé — ":"Envoi en cours… ")+r.done+" / "+r.total+" envoyé(s)"+(fail?" · "+fail+" adresse(s) refusée(s)":"")}
+ $("#mlOff").value="";G.disabled=false}
+$("#mlGo").onclick=async()=>{const T=$("#mlT"),B=mlBody();if(!B.subject)return toast("Écris l'objet de l'e-mail");if(!B.body.trim())return toast("Écris ton message");const nb=MLN[T.value==="all"?"total":T.value];const MO=parseInt($("#mlOff").value,10)||0;
+ if(!confirm("Envoyer « "+B.subject+" » à "+(nb!=null?nb+" joueur(s) — ":"")+T.options[T.selectedIndex].text+" ?\n\nSi ce même e-mail a déjà été envoyé il y a moins de 6 h, ceux qui l'ont reçu ne le recevront pas une deuxième fois."))return;mlRun(B,T.value,MO)};
+async function mlPending(){const r=await mlInv({a:"pending"}),p=r&&r.pending,E=$("#mlPend");if(!p){E.style.display="none";return}
+ E.style.display="block";E.innerHTML="⚠️ Envoi interrompu : « "+esc(p.subject)+" » — "+p.sent+" / "+p.total+" envoyé(s).<br><button class=\"btn\" id=\"mlRes\" style=\"width:100%;margin-top:8px;background:#c9a84c;border:0;color:#16130a;font-weight:800\">▶️ Reprendre l'envoi</button>";
+ $("#mlRes").onclick=()=>{$("#mlS").value=p.subject||"";$("#mlH").value=p.title||"";$("#mlB").value=p.body||"";$("#mlBt").value=p.btn||"";$("#mlL").value=p.link||"";const T=$("#mlT");if([...T.options].some(o=>o.value===p.target))T.value=p.target;
+  if(!confirm("Reprendre l'envoi de « "+p.subject+" » ? Seuls ceux qui ne l'ont pas encore reçu le recevront ("+(p.total-p.sent)+")."))return;mlRun(mlBody(),p.target,0)}}
 function bindAct(){$$("[data-act]").forEach(b=>b.onclick=async()=>{const m=M.find(x=>x.id==b.dataset.act);const base=Math.max(Date.now(),m.x||0);const {error}=await SB.rpc("set_premium",{uid:m.id,until:new Date(base+30*D).toISOString()});if(error)return toast("Échec : "+error.message);toast("Abonnement activé pour 30 jours : "+m.n);load()})}
 $("#q").oninput=members;
 const addPay=(e,a,c,m,months,plan)=>SB.rpc("admin_add_payment",{p_email:e,p_amount:a,p_currency:c,p_method:m,p_days:months*30+(months===12?5:0),p_plan:plan});

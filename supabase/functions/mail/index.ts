@@ -24,18 +24,18 @@ const fill = (htm: string, x: To) => htm.replace(/\{\{ params\.hello \}\}/g, esc
 // Clé SMTP (xsmtpsib-) : relais SMTP Brevo, port 465. Une adresse refusée n'arrête pas l'envoi des autres.
 async function smtp(c: Cfg, subject: string, htm: string, to: To[]) {
   const t = nodemailer.createTransport({ host: "smtp-relay.brevo.com", port: 465, secure: true, pool: true, maxConnections: 3, auth: { user: c.user || "b853be001@smtp-brevo.com", pass: c.key! } });
-  let ok = 0, last = "";
+  const ok: string[] = [], bad: string[] = []; let last = "";
   try {
     for (const x of to) {
-      try { await t.sendMail({ from: { name: c.name || "OVOFA", address: c.from! }, to: x.email, subject, html: fill(htm, x) }); ok++; }
-      catch (e) { last = (e as Error).message; if (/auth|535|credential/i.test(last)) throw new Error("Clé Brevo refusée : vérifie la clé SMTP dans les réglages."); }
+      try { await t.sendMail({ from: { name: c.name || "OVOFA", address: c.from! }, to: x.email, subject, html: fill(htm, x) }); ok.push(x.email); }
+      catch (e) { last = (e as Error).message; if (/auth|535|credential/i.test(last)) throw new Error("Clé Brevo refusée : vérifie la clé SMTP dans les réglages."); bad.push(x.email); }
     }
   } finally { t.close(); }
-  if (!ok && to.length) throw new Error("Brevo n'a rien accepté : " + last.slice(0, 160));
-  return ok;
+  if (!ok.length && to.length) throw new Error("Brevo n'a rien accepté : " + last.slice(0, 160));
+  return { ok, bad };
 }
 
-async function brevo(c: Cfg, subject: string, htm: string, to: To[]) {
+async function brevo(c: Cfg, subject: string, htm: string, to: To[]): Promise<{ ok: string[]; bad: string[] }> {
   if (c.key!.startsWith("xsmtpsib")) return smtp(c, subject, htm, to);
   const hello = (x: To) => x.prenom ? `Bonjour ${x.prenom},` : "Bonjour,";
   const r = await fetch("https://api.brevo.com/v3/smtp/email", {
@@ -43,7 +43,7 @@ async function brevo(c: Cfg, subject: string, htm: string, to: To[]) {
     body: JSON.stringify({ sender: { email: c.from, name: c.name || "OVOFA" }, subject, htmlContent: htm, messageVersions: to.map((x) => ({ to: [{ email: x.email }], params: { prenom: x.prenom || "", hello: hello(x) } })) }),
   });
   if (!r.ok) throw new Error("Brevo " + r.status + " : " + (await r.text()).slice(0, 200));
-  return to.length;
+  return { ok: to.map((x) => x.email), bad: [] };
 }
 
 Deno.serve(async (req) => {
@@ -72,6 +72,10 @@ Deno.serve(async (req) => {
       const tot = (data ?? []).length, mem = (m ?? []).length;
       return out({ fr, other: tot - fr, total: tot, members: mem, free: tot - mem });
     }
+    if (b.a === "pending") {
+      const { data: cp } = await db.from("mail_campaigns").select("target,subject,title,body,btn,link,sent,total").eq("done", false).gt("updated_at", new Date(Date.now() - 6 * 3600e3).toISOString()).order("id", { ascending: false }).limit(1).maybeSingle();
+      return out({ pending: cp ?? null });
+    }
     if (!c.key || !c.from) return out({ error: "Ajoute d'abord ta clé Brevo et l'adresse d'envoi (réglages en bas de cette page)." }, 400);
     const subject = String(b.subject ?? "").slice(0, 120), body = String(b.body ?? "").slice(0, 5000);
     const title = String(b.title ?? "").trim().slice(0, 90);
@@ -87,16 +91,32 @@ Deno.serve(async (req) => {
       return out({ sent: 1, to });
     }
     if (b.a === "send") {
-      const T = String(b.target ?? "all"), off = Math.max(0, +b.offset || 0), now = Date.now();
+      // Chaque envoi est enregistré (mail_campaigns) avec les adresses déjà servies (mail_log) :
+      // le même e-mail renvoyé dans les 6 h reprend là où il s'est arrêté, personne ne le reçoit deux fois.
+      const T = String(b.target ?? "all"), now = Date.now();
+      const h = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode([T, subject, title, body, btn, link].join("\u0001"))))).map((x) => x.toString(16).padStart(2, "0")).join("");
       const { data } = await db.from("profiles").select("email,pseudo,country,lang,premium_until").not("email", "is", null).order("created_at").limit(20000);
       const L = (data ?? []).filter((p) => {
         const fr = p.lang ? p.lang === "fr" : FR.has(String(p.country || "").toUpperCase()), act = p.premium_until && Date.parse(p.premium_until) > now;
         return T === "fr" ? fr : T === "other" ? !fr : T === "members" ? act : T === "free" ? !act : true;
       });
-      const part = L.slice(off, off + 20).map((p) => ({ email: p.email!, prenom: String(p.pseudo || "").trim().slice(0, 40) }));
-      const ok = part.length ? await brevo(c, subject, htm, part) : 0;
-      const next = off + part.length;
-      return out({ sent: ok, failed: part.length - ok, done: next, total: L.length, next: next < L.length ? next : null });
+      let { data: cp } = await db.from("mail_campaigns").select("id").eq("h", h).gt("created_at", new Date(now - 6 * 3600e3).toISOString()).order("id", { ascending: false }).limit(1).maybeSingle();
+      if (!cp) {
+        cp = (await db.from("mail_campaigns").insert({ h, target: T, subject, title, body, btn, link, total: L.length }).select("id").single()).data;
+        const skip = Math.max(0, Math.min(L.length, +b.skip || 0)); // reprise d'un ancien envoi interrompu (n° donné à la main)
+        if (skip) await db.from("mail_log").upsert(L.slice(0, skip).map((p) => ({ campaign_id: cp!.id, email: String(p.email).toLowerCase() })), { ignoreDuplicates: true });
+      }
+      const id = cp!.id;
+      const { data: lg } = await db.from("mail_log").select("email").eq("campaign_id", id).limit(50000);
+      const seen = new Set((lg ?? []).map((x) => x.email));
+      const todo = L.filter((p) => !seen.has(String(p.email).toLowerCase()));
+      const part = todo.slice(0, 20).map((p) => ({ email: p.email!, prenom: String(p.pseudo || "").trim().slice(0, 40) }));
+      const r = part.length ? await brevo(c, subject, htm, part) : { ok: [], bad: [] };
+      const rows = [...r.ok.map((e) => ({ campaign_id: id, email: e.toLowerCase(), ok: true })), ...r.bad.map((e) => ({ campaign_id: id, email: e.toLowerCase(), ok: false }))];
+      if (rows.length) await db.from("mail_log").upsert(rows, { ignoreDuplicates: true });
+      const done = seen.size + rows.length, left = Math.max(0, L.length - done);
+      await db.from("mail_campaigns").update({ total: L.length, sent: done, done: left === 0, updated_at: new Date().toISOString() }).eq("id", id);
+      return out({ sent: r.ok.length, failed: r.bad.length, done, total: L.length, next: left ? 1 : null });
     }
     return out({ error: "action" }, 400);
   } catch (e) { return out({ error: (e as Error).message }, 500); }
