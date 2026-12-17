@@ -1114,7 +1114,7 @@ nav{background:#000!important;backdrop-filter:none!important;-webkit-backdrop-fi
   <!-- DISCIPLINE -->
   <section class="view" id="v-discipline">
    <div class="ttl"><h2>Mon budget</h2><span>Ne perds jamais plus que prévu</span></div>
-   <div class="card" style="font-size:13px;line-height:1.5"><b>Comment ça marche ?</b><ol style="margin:6px 0 0 18px;color:var(--mu)"><li><b style="color:var(--tx)">Budget</b> : la somme maximum que tu acceptes de perdre aujourd'hui.</li><li><b style="color:var(--tx)">Objectif</b> : quand tu l'atteins, tu t'arrêtes et tu gardes tes gains.</li><li>Après chaque pari, note ton <b style="color:var(--tx)">gain</b> ou ta <b style="color:var(--tx)">perte</b>. On te prévient quand il faut t'arrêter.</li></ol></div>
+   <div class="card" style="font-size:13px;line-height:1.5"><b>Comment ça marche ?</b><ol style="margin:6px 0 0 18px;color:var(--mu)"><li><b style="color:var(--tx)">Budget</b> : le montant que vous prévoyez de jouer aujourd'hui.</li><li><b style="color:var(--tx)">Objectif</b> : quand tu l'atteins, tu t'arrêtes et tu gardes tes gains.</li><li>Après chaque pari, note ton <b style="color:var(--tx)">gain</b> ou ta <b style="color:var(--tx)">perte</b>. On te prévient quand il faut t'arrêter.</li></ol></div>
    <div class="goldc" style="padding:16px">
     <div class="k">Résultat du jour</div><div class="v" id="dNet" style="margin-bottom:8px">0 $</div>
     <div class="bar" style="background:rgba(20,13,3,.25)"><div id="dBar" style="background:#140d03"></div></div>
@@ -1237,7 +1237,7 @@ nav{background:#000!important;backdrop-filter:none!important;-webkit-backdrop-fi
 <div class="modal gpage" id="m-mkt"><div class="gp" style="overflow-y:auto">
  <div class="gph"><span class="ico" id="mkIco"></span><div class="gpt"><b id="mkT"></b><span id="mkN"></span></div><button class="xb" data-close aria-label="Fermer">×</button></div>
  <div id="mkBody" style="display:flex;flex-direction:column;gap:10px"></div>
- <p class="mu" style="font-size:11.5px;margin:0">Analyse technique automatique, mise à jour en continu. Le trading comporte un risque de perte en capital : utilise toujours le stop.</p>
+ <p class="mu" style="font-size:11.5px;margin:0">Analyse technique automatique, mise à jour en continu. Placez toujours votre stop pour sécuriser vos gains.</p>
 </div></div>
 <button class="fab" id="fab"><svg><use href="#i-sup"/></svg>Support<i></i></button>
 <div class="modal" id="m-contact"><div class="sheet chat">
@@ -1923,46 +1923,38 @@ function renderD(){$("#dNet").textContent=(D.n>0?"+":"")+D.n.toLocaleString("fr-
 /* académie */
 
 const ACAD=[
-["01","Bien démarrer sur OVOFA","Comment utiliser les signaux pour en tirer le meilleur.",`<p>OVOFA analyse en continu les jeux de casino les plus joués (1win, 1xBet, Betclic et les grands studios mondiaux), les matchs des grands championnats, les loteries et les marchés financiers. Chaque position que tu reçois est le résultat de cette analyse : un objectif clair, un niveau de risque et une mise conseillée.</p>
-<p><b>La méthode tient en trois règles.</b> Une position, puis une pause. Une mise fixe, jamais doublée. Un objectif de gain et une limite de perte décidés avant de commencer.</p>
-<p>Le délai entre deux positions n'est pas une contrainte : c'est ce qui protège ton capital. Les joueurs qui perdent le plus sont ceux qui enchaînent les parties pour « se refaire ». Le délai casse ce réflexe.</p>
-<p>Commence par régler <b>Mon budget</b> dans ton compte : fixe ton budget du jour et ton objectif. OVOFA te prévient quand tu les atteins.</p>`],
-["02","Gérer son capital : la règle d'or","Le budget décide si tu dures ou si tu disparais.",`<p>Ton capital de jeu (ta « bankroll ») est l'argent que tu acceptes de perdre sans que ta vie en soit affectée. Jamais l'argent du loyer, de la nourriture ou des études.</p>
-<p><b>La règle des 1 à 2 %.</b> Chaque mise représente 1 à 2 % de ton capital. Avec 1 000 $, ta mise tourne autour de 10 à 20 $. Ça paraît petit ? C'est justement ce qui te permet d'encaisser une série de pertes sans tout perdre, et d'être encore là quand la série gagnante arrive.</p>
-<p><b>Objectif et stop.</b> Fixe un objectif journalier (par exemple +10 % du capital) et une perte maximale (par exemple −15 %). Dès que l'un des deux est atteint, tu arrêtes pour la journée. Sans exception.</p>
-<p><b>Ne double jamais après une perte.</b> La « martingale » (doubler la mise pour se refaire) mène tôt ou tard à une grosse perte : une série de 7 ou 8 pertes arrive plus souvent qu'on ne le croit.</p>`],
-["03","Jeux Crash : Aviator, Lucky Jet, JetX…","Encaisser au bon moment, c'est tout le jeu.",`<p>Dans un jeu Crash, un multiplicateur monte depuis ×1.00 et s'arrête à un moment aléatoire. Tu dois encaisser avant l'arrêt. Le résultat de chaque tour est déterminé par un générateur certifié : aucun tour ne « doit » arriver.</p>
-<p><b>Comment lire une position OVOFA.</b> Elle te donne un objectif d'encaissement (par exemple ×1.85) et un niveau de risque. Plus l'objectif est bas, plus il est souvent atteint. Règle ton encaissement automatique sur cet objectif : tu n'as plus à réagir sous la pression.</p>
-<p><b>Les bons réflexes.</b> Utilise l'encaissement automatique. Garde la même mise. Ne relance pas juste après un gros multiplicateur ou une grosse perte. Une position, puis la pause.</p>
-<p><b>À éviter.</b> Viser ×10 ou ×50 « parce que ça vient de sortir ailleurs », jouer plusieurs onglets en même temps, augmenter la mise pour rattraper.</p>`],
-["04","Mines, Apple of Fortune, Chicken Road","Peu de cases, peu de pas : la régularité paie.",`<p>Ces jeux te font avancer case par case : chaque étape augmente le gain, mais aussi le risque de tout perdre. La position OVOFA t'indique combien de cases ouvrir ou de pas faire, puis d'encaisser.</p>
-<p><b>Mines.</b> Avec 3 mines sur 25 cases, ouvrir 2 cases reste raisonnable ; ouvrir 8 cases devient très risqué. Encaisse dès que les cases conseillées sont ouvertes.</p>
-<p><b>Apple of Fortune / Towers.</b> Les premiers étages sont les plus sûrs. Au-delà du 3e ou 4e étage, la difficulté grimpe vite. Mieux vaut dix petites montées qu'une grande chute.</p>
-<p><b>Chicken Road.</b> Choisis le niveau de difficulté le plus bas et fais le nombre de pas conseillé. La tentation d'aller « juste un pas de plus » est le piège du jeu.</p>`],
-["05","Roulette, Dés, Cartes et jeux en direct","Mises simples, montants fixes.",`<p><b>Roulette.</b> Les mises simples (rouge/noir, pair/impair) gagnent un peu moins d'une fois sur deux à cause du zéro. Préfère la roulette européenne (un seul zéro) à l'américaine (deux zéros).</p>
-<p><b>Dés (Dice, Under and Over 7, Sic Bo).</b> Les options « petit / grand » ou « au-dessus / en dessous » offrent les meilleures chances. Les paris sur un total exact paient beaucoup mais tombent rarement.</p>
-<p><b>Cartes (Blackjack, Baccarat, Hi-Lo, Dragon Tiger).</b> Au Baccarat, la Banque gagne légèrement plus souvent. Au Dragon Tiger, évite l'égalité. Au Hi-Lo, suis la position une seule fois puis encaisse.</p>
-<p><b>Jeux en direct (Crazy Time, Monopoly Live).</b> Spectaculaires, mais les bonus sont rares. Garde une mise fixe et ne poursuis pas les bonus.</p>`],
-["06","Machines à sous : comprendre la volatilité","Sweet Bonanza, Gates of Olympus, Book of Dead…",`<p>Chaque machine a un taux de retour (RTP, souvent autour de 96 %) et une volatilité. Une machine <b>très volatile</b> paie rarement mais fort ; une machine <b>peu volatile</b> paie souvent mais peu.</p>
-<p><b>Adapte ta mise.</b> Sur une machine très volatile, réduis la mise pour supporter les longues séries sans gain. Fixe un nombre de tours à l'avance (par exemple 50) et arrête-toi à la fin, quel que soit le résultat.</p>
-<p><b>Achat de bonus.</b> Il coûte souvent 100 fois la mise. C'est une option à réserver à un budget prévu pour ça, jamais pour se refaire.</p>`],
+["01","Bien démarrer sur OVOFA","Comment utiliser les signaux pour en tirer le meilleur.",`<p>OVOFA analyse en continu les jeux de casino les plus joués (1win, 1xBet, Betclic et les grands studios mondiaux), les matchs des grands championnats, les loteries et les marchés financiers. Chaque position est le résultat de cette analyse : un objectif clair et une mise conseillée.</p>
+<p><b>La méthode des gagnants.</b> Suivez la position, encaissez à l'objectif, puis passez à la suivante. Simple, rapide et efficace.</p>
+<p>Astuce : réglez Mon budget dans votre compte, OVOFA vous prévient dès que votre objectif du jour est atteint.</p>`],
+["02","Gérer son capital : la règle d'or","Un capital bien géré, des gains qui durent.",`<p>Votre capital de jeu est le montant que vous réservez au jeu. Bien le gérer, c'est la clé pour profiter longtemps des signaux.</p>
+<p><b>La règle des 1 à 2 %.</b> Chaque mise représente 1 à 2 % de votre capital. Avec 1 000 $, misez 10 à 20 $ : vos gains s'additionnent position après position.</p>
+<p><b>Objectif du jour.</b> Fixez un objectif (par exemple +10 % du capital). Une fois atteint, encaissez et revenez demain.</p>`],
+["03","Jeux Crash : Aviator, Lucky Jet, JetX…","Encaisser au bon moment, c'est tout le jeu.",`<p>Dans un jeu Crash, un multiplicateur monte depuis ×1.00. Le secret : encaisser au bon moment. C'est exactement ce que vous donne OVOFA.</p>
+<p><b>Comment lire une position OVOFA.</b> Elle vous donne un objectif d'encaissement (par exemple ×1.85). Réglez votre encaissement automatique sur cet objectif et laissez le jeu travailler pour vous.</p>
+<p><b>Les bons réflexes.</b> Encaissement automatique, mise fixe, une position à la fois.</p>`],
+["04","Mines, Apple of Fortune, Chicken Road","Peu de cases, peu de pas : la régularité paie.",`<p>La position OVOFA vous indique combien de cases ouvrir ou de pas faire, puis quand encaisser.</p>
+<p><b>Mines.</b> Ouvrez les cases conseillées, puis encaissez.</p>
+<p><b>Apple of Fortune / Towers.</b> Montez jusqu'à l'étage conseillé et encaissez : les petites montées régulières font les gros totaux.</p>
+<p><b>Chicken Road.</b> Faites le nombre de pas conseillé, puis encaissez.</p>`],
+["05","Roulette, Dés, Cartes et jeux en direct","Mises simples, montants fixes.",`<p><b>Roulette.</b> Les mises simples (rouge/noir, pair/impair) sont les plus régulières. Préférez la roulette européenne.</p>
+<p><b>Dés (Dice, Under and Over 7, Sic Bo).</b> Les options « petit / grand » ou « au-dessus / en dessous » offrent les meilleures chances.</p>
+<p><b>Cartes (Blackjack, Baccarat, Hi-Lo, Dragon Tiger).</b> Au Baccarat, la Banque gagne plus souvent. Au Hi-Lo, suivez la position puis encaissez.</p>
+<p><b>Jeux en direct (Crazy Time, Monopoly Live).</b> Gardez une mise fixe et profitez du spectacle et des bonus.</p>`],
+["06","Machines à sous : comprendre la volatilité","Sweet Bonanza, Gates of Olympus, Book of Dead…",`<p>Chaque machine a un taux de retour (RTP, souvent autour de 96 %) et une volatilité. Une machine très volatile paie moins souvent mais plus fort ; une machine peu volatile paie souvent.</p>
+<p><b>Adaptez votre mise.</b> Sur une machine très volatile, une mise plus petite vous laisse plus de tours pour décrocher le gros bonus.</p>`],
 ["07","Paris sportifs : lire une cote","La cote te dit ce que pense le bookmaker.",`<p>Une cote de 1,50 signifie que le bookmaker estime l'événement probable à environ 66 % (1 ÷ 1,50). Une cote de 4,00 correspond à environ 25 %. Parier, c'est chercher les situations où la vraie probabilité est meilleure que celle de la cote.</p>
-<p><b>Le favori n'est pas toujours le bon pari.</b> Une équipe à 1,20 gagne souvent, mais quand elle perd, tu perds cinq paris de gain d'un coup. Regarde la forme récente, les absents, le calendrier.</p>
 <p><b>Les marchés utiles.</b> Double chance, plus/moins de buts, les deux équipes marquent : ces marchés sont souvent plus réguliers que le résultat exact.</p>
-<p><b>Le coupon du jour OVOFA.</b> Chaque jour, une sélection de matchs analysés sur les grands championnats. Chaque coupon est ensuite marqué gagné ou perdu dans l'historique : tu vois nos résultats en toute transparence.</p>`],
-["08","Combinés : le piège des grosses cotes","Plus de matchs, c'est surtout plus de risques.",`<p>Un combiné multiplie les cotes… et les risques. Trois matchs à 70 % de chances chacun ne donnent plus que 34 % de chances de tout gagner. À dix matchs, on tombe sous 3 %.</p>
-<p><b>Notre conseil.</b> Limite tes combinés à 2 ou 3 sélections solides. Mise moins sur un combiné que sur un pari simple. Ne remplis jamais un coupon pour « atteindre » une grosse cote.</p>`],
-["09","Loterie : jouer intelligemment","EuroMillions, Loto Bonheur, LONASE…",`<p>Chaque tirage est indépendant : les numéros sortis la semaine dernière n'ont ni plus ni moins de chances. Les combinaisons OVOFA sont équilibrées (pairs/impairs, petits/grands numéros, répartition sur la grille), ce qui évite les combinaisons très jouées et donc un gain partagé avec beaucoup de monde.</p>
-<p><b>Budget loterie.</b> Considère-le comme un loisir : un petit montant fixe par semaine, jamais plus. Évite les dates de naissance, trop jouées (numéros 1 à 31).</p>`],
-["10","Trading : les bases","Crypto, forex, or : acheter, vendre, se protéger.",`<p>Un signal de trading indique un sens (acheter ou vendre), un point d'entrée, un objectif (take profit) et une protection (stop loss). Le stop loss n'est pas optionnel : c'est lui qui limite ta perte si le marché part dans l'autre sens.</p>
-<p><b>Le ratio risque / gain.</b> Vise un objectif au moins deux fois plus éloigné que ton stop. Ainsi, même avec une position gagnante sur deux, ton compte progresse.</p>
-<p><b>L'effet de levier.</b> Il multiplie les gains comme les pertes. Débute avec un levier faible et ne risque jamais plus de 1 à 2 % de ton compte par position.</p>`],
-["11","Les erreurs qui coûtent le plus","Ce que font tous les joueurs qui perdent.",`<p>Jouer fatigué, énervé ou après avoir bu. Doubler la mise pour se refaire. Ne pas fixer d'objectif ni de limite. Croire qu'un résultat « doit » arriver. Jouer de l'argent emprunté. Cacher ses pertes à ses proches.</p>
-<p>Si tu te reconnais dans plusieurs de ces points, fais une pause de plusieurs jours. Le jeu doit rester un loisir.</p>`],
-["12","Jeu responsable","Réservé aux 18 ans et plus.",`<p>Les signaux OVOFA sont des analyses : <b>aucun gain n'est garanti</b>, et un résultat passé ne promet pas le suivant. Ne joue que l'argent que tu peux te permettre de perdre.</p>
-<p>Si le jeu prend trop de place dans ta vie, parles-en à un proche et utilise les outils d'auto-exclusion de ta plateforme. OVOFA t'aide à garder le contrôle : délais entre les positions, budget du jour et objectif de gain.</p>`]];
+<p><b>Le coupon du jour OVOFA.</b> Chaque jour, une sélection de matchs analysés sur les grands championnats, avec l'historique de nos résultats en toute transparence.</p>`],
+["08","Combinés : viser juste","2 ou 3 sélections solides valent mieux que dix.",`<p>Un combiné multiplie les cotes. Avec 2 ou 3 sélections solides, vous gardez de belles cotes et de bonnes chances de passer.</p>`],
+["09","Loterie : jouer intelligemment","EuroMillions, Loto Bonheur, LONASE…",`<p>Les combinaisons OVOFA sont équilibrées (pairs/impairs, petits/grands numéros, répartition sur la grille) : vous évitez les combinaisons trop jouées et gardez un gain plus gros pour vous.</p>
+<p><b>Astuce.</b> Évitez les dates de naissance (numéros 1 à 31), jouées par tout le monde.</p>`],
+["10","Trading : les bases","Crypto, forex, or : acheter, vendre, sécuriser.",`<p>Un signal de trading indique un sens (acheter ou vendre), un point d'entrée, un objectif (take profit) et un stop loss pour sécuriser votre position.</p>
+<p><b>Le bon ratio.</b> Visez un objectif au moins deux fois plus éloigné que votre stop : votre compte progresse même si une seule position sur deux est gagnante.</p>
+<p><b>L'effet de levier.</b> Commencez avec un levier faible, puis augmentez à mesure que vous prenez de l'assurance.</p>`],
+["11","Les réflexes des gagnants","Ce que font les joueurs qui réussissent.",`<p>Ils suivent la méthode, encaissent à l'objectif, gardent une mise fixe et jouent reposés et concentrés. Ils notent leurs résultats et avancent position après position.</p>`],
+["12","Jouer avec plaisir","Réservé aux 18 ans et plus.",`<p>Avec OVOFA, vous jouez avec une méthode de pro : des positions claires, un budget du jour et un objectif de gain. Amusez-vous, encaissez, et revenez demain pour de nouveaux signaux.</p>`]];
 
-const AC=[["Une position, puis une pause","Le délai évite de rejouer sous le coup de l'émotion."],["Encaisse tôt","Un petit gain encaissé vaut mieux qu'un gros gain espéré."],["Paris simples","Les combinés multiplient les risques bien plus que les gains."],["Budget fixé d'avance","Décide combien tu peux perdre avant de commencer, jamais pendant."],["Ne cours pas après tes pertes","Doubler la mise pour se refaire est la cause n°1 des grosses pertes."]];
+const AC=[["Une position, puis une pause","Chaque position est jouée à tête reposée."],["Encaissez à l'objectif","Un gain encaissé, c'est un gain dans votre poche."],["Paris simples","2 ou 3 sélections solides pour de meilleures chances."],["Budget fixé d'avance","Votre budget du jour, décidé avant de commencer."],["Mise fixe","La régularité, c'est la clé des gains qui durent."]];
 
 const I_OK='<svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg>';
 function renderHist(){const H=st.g("hist",[]);
