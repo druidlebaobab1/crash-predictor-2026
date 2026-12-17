@@ -246,6 +246,99 @@ async function basket() {
   return r;
 }
 
+// ---------- autres sports (Élite) : 4 matchs max par sport et par jour, très peu de requêtes ----------
+const MS: Record<string, { host: string; off: number; lo: number; big: RegExp }> = {
+  hockey: { host: "v1.hockey", off: 910000000000, lo: 200000, big: /^(NHL|KHL|SHL|Liiga|Extraliga|National League|DEL|AHL|Champions League)$/ },
+  handball: { host: "v1.handball", off: 920000000000, lo: 300000, big: /(Champions League|Starligue|Bundesliga|ASOBAL|Handbollsligan|EHF|Liga Nationala|Premijer|Elkjop|DHB)/ },
+  volleyball: { host: "v1.volleyball", off: 930000000000, lo: 400000, big: /(Champions League|Club World|SuperLega|Serie A|PlusLiga|Ligue A|Superleague|SuperLiga|Bundesliga)/ },
+  rugby: { host: "v1.rugby", off: 940000000000, lo: 500000, big: /(Top 14|Pro D2|Champions Cup|Challenge Cup|Premiership|United Rugby|Six Nations|Super Rugby|Rugby Championship|World Cup)/ },
+};
+const MSDONE = new Set(["FT", "AOT", "AP", "AET", "PEN"]);
+const MSVOID = new Set(["POST", "CANC", "ABD", "AWD", "WO", "INTR"]);
+async function sapi(host: string, path: string) {
+  CALLS++;
+  const r = await fetch(`https://${host}.api-sports.io/` + path, { headers: { "x-apisports-key": KEY } });
+  if (!r.ok) throw new Error(host + " " + r.status);
+  const j = await r.json();
+  if (j?.errors && Object.keys(j.errors).length) throw new Error(host + " " + JSON.stringify(j.errors).slice(0, 120));
+  return j;
+}
+function pickOdds(r: any) {
+  for (const bk of [r?.bookmakers?.find((b: any) => b.id === 4), ...(r?.bookmakers ?? [])]) {
+    if (!bk) continue;
+    const bet = bk.bets?.find((b: any) => /^(Home\/Away|Match Winner|Winner)$/i.test(b.name)) ?? bk.bets?.find((b: any) => /3Way Result/i.test(b.name));
+    if (!bet) continue;
+    const h = +bet.values?.find((v: any) => /^(Home|1)$/i.test(v.value))?.odd, a = +bet.values?.find((v: any) => /^(Away|2)$/i.test(v.value))?.odd;
+    if (h && a) return { h, a };
+  }
+  return null;
+}
+async function msDay(sp: string, day: string) {
+  const c = MS[sp];
+  const { count } = await db.from("foot_matches").select("id", { count: "exact", head: true }).eq("sport", sp).eq("day", day);
+  const room = 4 - (count ?? 0);
+  if (room <= 0) return 0;
+  const all = (await sapi(c.host, `games?date=${day}&timezone=UTC`)).response ?? [];
+  const sc = (g: any) => (c.big.test(g.league.name) ? 0 : 1) + (/Women|U\d\d|Junior|Youth/i.test(g.league.name) ? 2 : 0);
+  const cand = all.filter((g: any) => g.status?.short === "NS" && new Date(g.date).getTime() > Date.now() + 30 * 60e3 && sc(g) < 2)
+    .sort((a: any, b: any) => sc(a) - sc(b) || a.date.localeCompare(b.date));
+  const { data: have } = await db.from("foot_matches").select("id").in("id", cand.map((g: any) => c.off + g.id));
+  const hv = new Set((have ?? []).map((x: any) => x.id));
+  let n = 0, tries = 0;
+  for (const g of cand) {
+    if (n >= room || tries >= room + 2) break;
+    if (hv.has(c.off + g.id)) continue;
+    tries++;
+    const o = pickOdds((await sapi(c.host, `odds?game=${g.id}`)).response?.[0]);
+    if (!o) continue;
+    const [ph, pa] = norm([o.h, o.a]);
+    const fav = ph >= pa ? "H" : "A";
+    if ((fav === "H" ? o.h : o.a) < 1.12) continue;
+    await db.from("foot_matches").upsert({
+      id: c.off + g.id, sport: sp, day, kickoff: g.date, league_id: c.lo + g.league.id, league: g.league.name, country: g.country?.name ?? "",
+      flag: g.country?.flag || g.league.logo, league_logo: g.league.logo, home: g.teams.home.name, away: g.teams.away.name,
+      home_logo: g.teams.home.logo, away_logo: g.teams.away.logo, status: "NS", gh: null, ga: null, updated_at: new Date().toISOString(),
+      odds: { h: o.h, a: o.a }, pred: { ph: Math.round(ph * 100), pa: Math.round(pa * 100) },
+      tip: { code: fav, label: "Victoire " + (fav === "H" ? g.teams.home.name : g.teams.away.name), p: Math.round(Math.max(ph, pa) * 100), odd: fav === "H" ? o.h : o.a },
+    });
+    n++;
+  }
+  return n;
+}
+async function msResults(sp: string) {
+  const c = MS[sp];
+  const { data } = await db.from("foot_matches").select("id,day,tip").eq("sport", sp).gte("day", ymd(new Date(Date.now() - 2 * 864e5)))
+    .lt("kickoff", new Date(Date.now() - 150 * 60e3).toISOString()).is("result", null).not("status", "in", "(FT,AOT,AP,AET,PEN,POST,CANC,ABD,AWD,WO)");
+  if (!data?.length) return 0;
+  const byId = new Map(data.map((m: any) => [m.id, m]));
+  let n = 0;
+  for (const day of [...new Set(data.map((m: any) => m.day))]) {
+    for (const g of (await sapi(c.host, `games?date=${day}&timezone=UTC`)).response ?? []) {
+      const m: any = byId.get(c.off + g.id); if (!m) continue;
+      const st = g.status.short, gh = g.scores?.home ?? null, ga = g.scores?.away ?? null;
+      const up: any = { status: st, gh, ga, updated_at: new Date().toISOString() };
+      if (MSDONE.has(st) && gh != null && ga != null && m.tip?.code) { up.result = (m.tip.code === "H" ? gh > ga : ga > gh) ? "w" : "l"; n++; }
+      if (MSVOID.has(st)) up.result = null;
+      await db.from("foot_matches").update(up).eq("id", m.id);
+    }
+  }
+  return n;
+}
+async function others() {
+  const { data: B } = await db.from("coffre_cfg").select("v").eq("k", "ms_last").maybeSingle();
+  const v: any = B?.v ?? {}, now = Date.now(), r: any = {};
+  for (const sp of Object.keys(MS)) {
+    const s: any = v[sp] ?? {};
+    try {
+      if (now - (+s.f || 0) > 12 * 3600e3) { r[sp] = 0; for (const d of [new Date(), new Date(now + 864e5)]) r[sp] += await msDay(sp, ymd(d)); s.f = now; }
+      if (now - (+s.r || 0) > 2 * 3600e3) { r[sp + "_done"] = await msResults(sp); s.r = now; }
+    } catch (e) { r[sp + "_err"] = (e as Error).message; s.f = Math.max(+s.f || 0, now - 11 * 3600e3); s.r = Math.max(+s.r || 0, now - 3600e3); }
+    v[sp] = s;
+  }
+  await db.from("coffre_cfg").upsert({ k: "ms_last", v });
+  return r;
+}
+
 async function tick(force = false) {
   const { data: k } = await db.from("coffre_cfg").select("v").eq("k", "apifootball").maybeSingle();
   KEY = (k?.v as any)?.key ?? "";
@@ -260,7 +353,9 @@ async function tick(force = false) {
   const finished = await results();
   let bk: any = {};
   try { bk = await basket(); } catch (e) { bk = { bkerr: (e as Error).message }; }
-  return { fetched, finished, ...bk, calls: CALLS };
+  let ms: any = {};
+  try { ms = await others(); } catch (e) { ms = { mserr: (e as Error).message }; }
+  return { fetched, finished, ...bk, ...ms, calls: CALLS };
 }
 
 Deno.serve(async (req) => {
