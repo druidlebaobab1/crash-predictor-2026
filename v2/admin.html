@@ -188,6 +188,7 @@ main{padding:14px 12px 40px!important;max-width:980px;margin:0 auto;width:100%}
 .top{padding-top:calc(12px + var(--sat))!important}
 main{padding-top:calc(14px + var(--sat))!important;padding-bottom:calc(40px + var(--sab))!important}
 .top{margin-top:calc(-14px - var(--sat))!important}
+.sbh{display:flex;align-items:center;justify-content:space-between;gap:8px}.sbh h3{margin:0}.sbr{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.sbr:first-child{border-top:0}.sbr .nm{flex:1;min-width:0}.sbr .nm b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sbr .nm small{display:block;color:var(--mu,#8a8577);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sbr .rt{text-align:right;font-size:12px;white-space:nowrap}.sbr .rt b{display:block;font-size:13.5px}.pl{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:6px;margin-left:6px;vertical-align:middle}.pl.e{background:#3a2f12;color:#f1dc9c}.pl.s{background:#1d2a3a;color:#9cc7f1}#sbTabs .on{background:#c9a84c;color:#16130a}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <style>html,body,*{touch-action:pan-x pan-y!important}input,select,textarea{font-size:16px!important}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style><script>(function(){var o={passive:false},p=function(e){e.preventDefault()};["gesturestart","gesturechange","gestureend"].forEach(function(t){document.addEventListener(t,p,o)});document.addEventListener("touchmove",function(e){if(e.touches.length>1||(e.scale&&e.scale!==1))e.preventDefault()},o);document.addEventListener("dblclick",p,o);var l=0;document.addEventListener("touchend",function(e){var n=Date.now();if(n-l<300&&!(e.target.closest&&e.target.closest("input,textarea,select,button,a,label,[data-go],[data-open],[data-pay],[onclick]")))e.preventDefault();l=n},o)})();</script>
@@ -229,6 +230,7 @@ main{padding-top:calc(14px + var(--sat))!important;padding-bottom:calc(40px + va
   <a class="mbk" href="/"><svg width="16" height="16"><use href="#i-back"/></svg>Retour au site</a>
   <div id="liveTop" data-go="traf"></div>
   <button class="wc go" data-mf2="prem"><b>👑 Abonnés</b><em class="pn" id="wAb">…</em><span>qui a payé, quelle formule, jours restants</span></button>
+  <button class="wc go" data-go="subs"><b>💎 Abonnements & relances</b><em class="pn" id="wSb">…</em><span>renouvellements, passages Élite, fins proches, paiements abandonnés</span></button>
   <div class="grp"><h4>💬 JOUEURS & MESSAGES</h4><div class="mg">
    <button class="mb c3" data-mf2="all">👥 Membres <i id="mbM"></i></button>
    <button class="mb c1" data-go="msgs">💬 Messages <i id="mbMsg"></i></button>
@@ -279,6 +281,12 @@ main{padding-top:calc(14px + var(--sat))!important;padding-bottom:calc(40px + va
   </div>
  </section>
 
+ <section class="view" id="v-subs">
+  <div class="kpis" id="sbK"></div>
+  <div class="kpis" id="sbK2"></div>
+  <div class="chips" id="sbTabs"></div>
+  <div class="card"><div class="sbh"><h3 id="sbT"></h3><button class="btn s" id="sbCp">📋 Copier les e-mails</button></div><p class="mu" id="sbD" style="font-size:12.5px;margin:2px 0 8px"></p><div id="sbL"></div></div>
+ </section>
  <section class="view" id="v-traf">
   <div class="chips" id="trPer"></div>
   <div class="kpis" id="trK"></div>
@@ -478,7 +486,7 @@ const perUI=id=>{$(id).innerHTML=PER.map(x=>`<button class="chip ${x[0]===per?"o
 const delta=(a,b)=>{const d=Math.round((a-b)*100)/100;return d===0?"<em class='mu'>stable</em>":`<em class="${d>0?"up":"dn"}">${d>0?"▲ +":"▼ "}${d}</em>`};
 const K=(t,v,s,c)=>`<div class="k" style="--c:${c||"#333"}"><small>${t}</small><b>${v}</b><i>${s}</i></div>`;
 const trSum=(a,b,k)=>TR.filter(r=>{const x=Date.parse(r.day+"T00:00:00");return x>=a&&x<b}).reduce((n,r)=>n+(+r[k]||0),0);
-function dash(){
+function dash(){if(!dash._s||Date.now()-dash._s>6e4){dash._s=Date.now();sbLoad()}
  const [a,b,l,pa,pb]=rng(),inR=(t,x,y)=>t>=x&&t<y,cmp=per!=="all",av=x=>"avant : "+x;
  const S=M.filter(m=>inR(m.j,a,b)),Sp=M.filter(m=>inR(m.j,pa,pb)),PP=P.filter(p=>inR(p.t,a,b)),Pp=P.filter(p=>inR(p.t,pa,pb));
  const act=M.filter(m=>isPrem(m)&&m.id!==ME&&!/@ovofa\.com$/i.test(m.e||"")),el=act.filter(m=>m.s==="elite"),soon=act.filter(m=>m.x-now<3*D),on=M.filter(m=>m.on),onP=on.filter(isPrem).length;
@@ -600,6 +608,28 @@ async function mlRun(B,tv,skip){const P2=$("#mlP"),G=$("#mlGo");G.disabled=true;
  $("#mlOff").value="";G.disabled=false;$("#mlStop").style.display="none";mlPending()}
 let mlStop=false;
 $("#mlStop").onclick=async()=>{mlStop=true;const b=$("#mlStop");b.disabled=true;b.textContent="Arrêt en cours…";await mlInv({a:"stop"});b.disabled=false;b.textContent="⛔ STOP — arrêter l'envoi";toast("Envoi arrêté")};
+
+let SB_D=null,SB_TAB="soon";
+const SBT={soon:["⏳ Fin dans 7 jours","Abonnés dont l'abonnement se termine dans les 7 prochains jours : à relancer avant la fin."],expired:["⌛ Terminés (30 jours)","Abonnement terminé et pas encore renouvelé : à relancer en priorité."],renew:["🔁 Ont renouvelé","Membres qui ont payé au moins 2 fois."],upgr:["👑 Passés à Élite","Membres qui avaient Essentiel puis ont pris Élite."],aband:["🛒 Paiement abandonné","Ont ouvert le paiement (30 derniers jours) sans payer ensuite : très chauds, à relancer."],active:["✅ Abonnés actifs","Tous les abonnements en cours, du plus proche de la fin au plus lointain."]};
+const sbD=d=>d?new Date(d).toLocaleDateString("fr-FR",{day:"2-digit",month:"short"}):"—";
+const sbJ=d=>Math.ceil((Date.parse(d)-Date.now())/864e5);
+const sbPl=p=>p==="elite"?'<span class="pl e">ÉLITE</span>':'<span class="pl s">ESSENTIEL</span>';
+async function sbLoad(){const {data,error}=await SB.rpc("admin_subs");if(error){$("#sbL").innerHTML='<p class="mu">Erreur : '+esc(error.message)+'</p>';return}SB_D=data;const k=data.k;
+ $("#wSb").textContent=k.exp7+k.expd+k.ab;
+ const pct=(a,b)=>b?Math.round(a/b*100)+" %":"—";
+ $("#sbK").innerHTML=[K("Abonnés actifs",k.actifs,k.ess+" Essentiel · "+k.eli+" Élite","var(--ok)"),K("Revenu ce mois",k.rev_m+" $","mois dernier : "+k.rev_pm+" $","#c9a84c"),K("Revenu total",k.rev_t+" $",k.payeurs+" payeur(s)","var(--bl)"),K("Conversion",pct(k.payeurs,k.inscrits),k.payeurs+" payeurs sur "+k.inscrits+" inscrits","var(--vi)")].join("");
+ $("#sbK2").innerHTML=[K("Renouvellements",k.renouv,"taux : "+pct(k.renouv,k.payeurs)+" des payeurs","var(--ok)"),K("Passés à Élite",k.upg,"depuis Essentiel","#c9a84c"),K("Fin dans 7 j",k.exp7,"terminés (30 j) : "+k.expd,"var(--ko)"),K("Paiements abandonnés",k.ab,"réussite paiement : "+pct(k.ord_ok,k.ord_all),"var(--ko)")].join("");
+ $("#sbTabs").innerHTML=Object.keys(SBT).map(t=>`<button class="chip${t===SB_TAB?" on":""}" data-sbt="${t}">${SBT[t][0]} (${(data[t]||[]).length})</button>`).join("");
+ $$("[data-sbt]").forEach(b=>b.onclick=()=>{SB_TAB=b.dataset.sbt;sbLoad.r()});sbLoad.r()}
+sbLoad.r=()=>{const d=SB_D,t=SB_TAB,L=d[t]||[];$$("[data-sbt]").forEach(b=>b.classList.toggle("on",b.dataset.sbt===t));$("#sbT").textContent=SBT[t][0];$("#sbD").textContent=SBT[t][1];
+ $("#sbL").innerHTML=L.length?L.map(x=>{let r="";
+  if(t==="soon"||t==="active"){const j=sbJ(x.until);r=`<b>${j} j</b>fin le ${sbD(x.until)}`}
+  else if(t==="expired")r=`<b>fini le ${sbD(x.until)}</b>vu ${x.last_seen?sbD(x.last_seen):"—"}`;
+  else if(t==="renew")r=`<b>${x.n} paiements · ${x.tot} $</b>dernier : ${sbD(x.l)}`;
+  else if(t==="upgr")r=`<b>Élite le ${sbD(x.at)}</b>jusqu'au ${sbD(x.until)}`;
+  else if(t==="aband")r=`<b>${x.amount_usd?x.amount_usd+" $":""} ${x.status==="payment_failed"?"échoué":x.status==="waiting_payment"?"en attente":"abandonné"}</b>${sbD(x.created_at)}`;
+  return `<div class="sbr"><div class="nm"><b>${esc(x.pseudo||"—")}${x.plan?sbPl(x.plan):""}</b><small>${esc(x.email||"")}${x.country?" · "+esc(x.country):""}${x.n>1&&t!=="renew"?" · "+x.n+" paiements":""}</small></div><div class="rt">${r}</div></div>`}).join(""):'<p class="mu" style="padding:10px 0">Personne dans cette liste pour le moment.</p>'};
+$("#sbCp").onclick=()=>{const L=(SB_D&&SB_D[SB_TAB])||[];const m=[...new Set(L.map(x=>x.email).filter(Boolean))].join(", ");if(!m)return toast("Aucune adresse dans cette liste");navigator.clipboard.writeText(m).then(()=>toast(L.length+" adresse(s) copiée(s)"),()=>prompt("Copiez les adresses :",m))};
 $("#mlGo").onclick=async()=>{const T=$("#mlT"),B=mlBody();if(!B.subject)return toast("Écris l'objet de l'e-mail");if(!B.body.trim())return toast("Écris ton message");const nb=MLN[T.value==="all"?"total":T.value];const MO=parseInt($("#mlOff").value,10)||0;
  if(!confirm("Envoyer « "+B.subject+" » à "+(nb!=null?nb+" joueur(s) — ":"")+T.options[T.selectedIndex].text+" ?\n\nSi ce même e-mail a déjà été envoyé il y a moins de 6 h, ceux qui l'ont reçu ne le recevront pas une deuxième fois."))return;mlRun(B,T.value,MO)};
 async function mlPending(){const r=await mlInv({a:"pending"}),p=r&&r.pending,E=$("#mlPend");if(!p){E.style.display="none";return}
@@ -704,7 +734,7 @@ async function cpLoad(){const r=await SB.from("coupons").select("*").order("day"
  $$(".rb").forEach(b=>b.onclick=async()=>{const c=CP.find(x=>x.id==b.dataset.c),it=c.items[+b.dataset.k];it.s=it.s===b.dataset.s?"p":b.dataset.s;const s=stOf(c.items);const r=await SB.from("coupons").update({items:c.items,status:s}).eq("id",c.id);if(r.error)return toast("Échec");toast(s==="w"?"Coupon gagné ✓":s==="l"?"Coupon perdu":"Résultat enregistré");cpLoad()})}
 let GSD=7;async function gsLoad(){$("#gsP").innerHTML=[[1,"Aujourd'hui"],[7,"7 jours"],[30,"30 jours"]].map(([d,l])=>`<button class="chip ${d===GSD?"on":""}" data-gd="${d}">${l}</button>`).join("");$$("[data-gd]").forEach(b=>b.onclick=()=>{GSD=+b.dataset.gd;gsLoad()});
  const r=await SB.rpc("admin_game_stats",{p_days:GSD});$("#gsBody").innerHTML=(r.data||[]).map((g,i)=>`<tr><td>${i+1}</td><td><b>${esc(g.game)}</b></td><td>${g.opens}</td><td>${g.signals}</td><td>${g.players}</td></tr>`).join("")||`<tr><td colspan="5" class="mu">${r.error?"Lance d'abord la mise à jour SQL n°3":"Pas encore de données."}</td></tr>`}
-const TT={ctry:"Pays",chk:"À vérifier",mail:"E-mail à tous",traf:"Fréquentation",dash:"OVOFA · Tableau admin",members:"Membres",pays:"Paiements",vault:"Mobile & carte",cof:"Coffre crypto",pub:"Réglages",res:"Résultats",jeux:"Jeux suivis",prog:"Mode vidéo",ntf:"Notifications",msgs:"Messages"};
+const TT={subs:"Abonnements & relances",ctry:"Pays",chk:"À vérifier",mail:"E-mail à tous",traf:"Fréquentation",dash:"OVOFA · Tableau admin",members:"Membres",pays:"Paiements",vault:"Mobile & carte",cof:"Coffre crypto",pub:"Réglages",res:"Résultats",jeux:"Jeux suivis",prog:"Mode vidéo",ntf:"Notifications",msgs:"Messages"};
 const CFN={usdt_trc20:"USDT TRC20",trx:"TRX",usdt_bep20:"USDT BEP20",usdc_bep20:"USDC BEP20",bnb:"BNB",usdt_erc20:"USDT ERC20",usdc_erc20:"USDC ERC20",eth:"ETH",usdt_pol:"USDT Polygon",usdc_pol:"USDC Polygon",pol:"POL"};
 const CFK={credit:"Paiement crédité",gas:"Essence envoyée",sweep:"Envoyé vers toi",sweep_err:"Erreur d'envoi",scan_err:"Vérification en erreur",reservoir_vide:"Réservoir vide : recharge-le"};
 const cfInv=b=>SB.functions.invoke("coffre",{body:b}).then(r=>r.data||{error:r.error&&r.error.message});
@@ -772,7 +802,7 @@ async function loadSn(){const {data}=await SB.from("site_notes").select("id,titl
  $("#snL").querySelectorAll("[data-sndel]").forEach(b=>b.onclick=async()=>{if(!confirm("Supprimer ce message de la cloche ?"))return;const r=await SB.from("site_notes").delete().eq("id",b.dataset.sndel);if(r.error)return toast("Erreur : "+r.error.message);toast("Message supprimé");loadSn()})}
 $("#snS").onclick=async()=>{const t=$("#snT").value.trim(),b=$("#snB").value.trim();if(!t)return toast("Le titre est obligatoire");const r=await SB.from("site_notes").insert({title:t,body:b});if(r.error)return toast("Erreur : "+r.error.message);$("#snT").value="";$("#snB").value="";toast("Publié dans la cloche ✓");loadSn()};
 document.querySelector('.nav[data-v="ntf"]').addEventListener("click",loadSn);
-const go=v=>{if(!TT[v])v="dash";document.body.classList.toggle("sub",v!=="dash");if(v==="mail")mlLoad();if(v==="chk")chkLoad();if(v==="prog"&&typeof loadProg==="function")loadProg();if(v==="ntf"&&typeof loadNtf==="function")loadNtf();$$(".nav").forEach(b=>b.classList.toggle("on",b.dataset.v===v));$$(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));$("#ttl").textContent=TT[v];st.s("v",v);scrollTo(0,0)};
+const go=v=>{if(!TT[v])v="dash";document.body.classList.toggle("sub",v!=="dash");if(v==="mail")mlLoad();if(v==="subs")sbLoad();if(v==="chk")chkLoad();if(v==="prog"&&typeof loadProg==="function")loadProg();if(v==="ntf"&&typeof loadNtf==="function")loadNtf();$$(".nav").forEach(b=>b.classList.toggle("on",b.dataset.v===v));$$(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));$("#ttl").textContent=TT[v];st.s("v",v);scrollTo(0,0)};
 $$(".nav").forEach(b=>b.onclick=()=>go(b.dataset.v));
 $$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));$("#bk").onclick=()=>go("dash");$("#rf2").onclick=()=>refresh($("#rf2"));
 const refresh=async btn=>{now=Date.now();btn&&btn.classList.add("spin");await Promise.all([loadTraf(),loadMsgs()]);await load();if(btn){btn.classList.remove("spin");toast("Chiffres actualisés")}};
