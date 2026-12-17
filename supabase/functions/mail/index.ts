@@ -79,11 +79,12 @@ Deno.serve(async (req) => {
     if (!subject || !body) return out({ error: "Objet et message obligatoires." }, 400);
     const htm = html(subject, title, body, btn, link);
     if (b.a === "test") {
-      // Test : une seule adresse, celle de l'admin connecté (jamais une autre).
-      if (!user.email) return out({ error: "Ton compte n'a pas d'adresse e-mail." }, 400);
-      const { data: pr } = await db.from("profiles").select("pseudo").eq("id", user.id).maybeSingle();
-      await brevo(c, subject, htm, [{ email: user.email, prenom: String(pr?.pseudo || "").trim().slice(0, 40) }]);
-      return out({ sent: 1, to: user.email });
+      // Test : une seule adresse, celle écrite par l'admin (sinon la sienne). Jamais la liste.
+      const to = String(b.to || user.email || "").trim().toLowerCase().slice(0, 160);
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)) return out({ error: "Adresse e-mail de test invalide." }, 400);
+      const { data: pr } = await db.from("profiles").select("pseudo").eq("email", to).maybeSingle();
+      await brevo(c, subject, htm, [{ email: to, prenom: String(pr?.pseudo || "").trim().slice(0, 40) }]);
+      return out({ sent: 1, to });
     }
     if (b.a === "send") {
       const T = String(b.target ?? "all"), off = Math.max(0, +b.offset || 0), now = Date.now();

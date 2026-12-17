@@ -305,8 +305,9 @@ main{padding-top:calc(14px + var(--sat))!important;padding-bottom:calc(40px + va
    <label>Texte du bouton doré<input id="mlBt" maxlength="40" value="Voir les pronostics"></label>
    <label>Lien du bouton<input id="mlL" value="https://ovofa.com/"></label>
    <button class="btn" id="mlGo" style="background:#c9a84c;border:0;color:#16130a;font-weight:800">🚀 Envoyer l'e-mail</button>
-   <button class="btn" id="mlTest" style="background:#2a2f3a;border:0;color:#f2efe6;font-weight:700;margin-top:8px">📨 M'envoyer un test</button>
-   <div class="prg" id="mlP"></div></div></div>
+   <div class="prg" id="mlP"></div>
+   <div style="margin:16px 0 6px;padding-top:14px;border-top:1px solid #2a2619"><label>Adresse e-mail pour le test (seulement elle reçoit)<input id="mlTo" type="email" inputmode="email" autocomplete="email" placeholder="votre@email.com" style="font-size:16px"></label>
+   <button class="btn" id="mlTest" style="width:100%;background:#2a2f3a;border:0;color:#f2efe6;font-weight:700;margin-top:4px">📨 M'envoyer un test</button></div></div></div>
   <div class="card"><h3>Réglages Brevo (une seule fois)</h3><p class="mu" style="font-size:12.5px;margin:4px 0 10px">La clé Brevo reste enregistrée côté serveur, jamais dans le site. Brevo gratuit : 300 e-mails par jour.</p><div class="mlf">
    <label>Clé SMTP Brevo <span id="mkK" class="mu"></span><input id="mlK" type="password" autocomplete="off" placeholder="xsmtpsib-…"></label>
    <label>Adresse d'envoi (validée dans Brevo)<input id="mlF" type="email" placeholder="contact@ovofa.com"></label>
@@ -590,7 +591,8 @@ async function mlLoad(){const c=await mlInv({a:"cfg_get"});$("#mkK").textContent
 let MLN={};
 const mlBody=()=>({subject:$("#mlS").value.trim(),title:$("#mlH").value.trim(),body:$("#mlB").value,btn:$("#mlBt").value.trim(),link:$("#mlL").value.trim()});
 $("#mlSave").onclick=async()=>{const r=await mlInv({a:"cfg_set",key:$("#mlK").value.trim(),from:$("#mlF").value.trim(),name:$("#mlN").value.trim()});$("#mlK").value="";toast(r.ok?"Réglages enregistrés ✓":"Erreur : "+r.error);mlLoad()};
-$("#mlTest").onclick=async()=>{const B=mlBody();if(!B.subject)return toast("Écris l'objet de l'e-mail");if(!B.body.trim())return toast("Écris ton message");const r=await mlInv({a:"test",...B});toast(r.error?"Test non envoyé : "+r.error:"Test envoyé à "+r.to)};
+$("#mlTest").onclick=async()=>{const B=mlBody();if(!B.subject)return toast("Écris l'objet de l'e-mail");if(!B.body.trim())return toast("Écris ton message");const to=$("#mlTo").value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to))return toast("Écris ton adresse e-mail pour le test");const r=await mlInv({a:"test",to,...B});toast(r.error?"Test non envoyé : "+r.error:"✅ Test envoyé seulement à "+r.to)};
+SB.auth.getSession().then(r=>{const e=r.data.session&&r.data.session.user.email;if(e&&!$("#mlTo").value)$("#mlTo").value=e});
 $("#mlGo").onclick=async()=>{const T=$("#mlT"),B=mlBody();if(!B.subject)return toast("Écris l'objet de l'e-mail");if(!B.body.trim())return toast("Écris ton message");const nb=MLN[T.value==="all"?"total":T.value];
  if(!confirm("Envoyer « "+B.subject+" » à "+(nb!=null?nb+" joueur(s) — ":"")+T.options[T.selectedIndex].text+" ?"))return;const P2=$("#mlP"),G=$("#mlGo");G.disabled=true;P2.style.display="block";let off=0,sent=0,fail=0;
  while(off!==null){P2.textContent="Envoi en cours… "+sent+" envoyé(s)";const r=await mlInv({a:"send",target:T.value,offset:off,...B});if(r.error){P2.textContent="Arrêté : "+r.error+" ("+sent+" envoyé(s))";G.disabled=false;return}sent+=r.sent;fail+=r.failed||0;off=r.next;P2.textContent=(off===null?"✅ Terminé — ":"Envoi en cours… ")+sent+" / "+r.total+" envoyé(s)"+(fail?" · "+fail+" adresse(s) refusée(s)":"")}G.disabled=false};
