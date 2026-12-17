@@ -93,7 +93,7 @@ Deno.serve(async (req) => {
         const fr = p.lang ? p.lang === "fr" : FR.has(String(p.country || "").toUpperCase()), act = p.premium_until && Date.parse(p.premium_until) > now;
         return T === "fr" ? fr : T === "other" ? !fr : T === "members" ? act : T === "free" ? !act : true;
       });
-      const part = L.slice(off, off + 50).map((p) => ({ email: p.email!, prenom: String(p.pseudo || "").trim().slice(0, 40) }));
+      const part = L.slice(off, off + 20).map((p) => ({ email: p.email!, prenom: String(p.pseudo || "").trim().slice(0, 40) }));
       const ok = part.length ? await brevo(c, subject, htm, part) : 0;
       const next = off + part.length;
       return out({ sent: ok, failed: part.length - ok, done: next, total: L.length, next: next < L.length ? next : null });
