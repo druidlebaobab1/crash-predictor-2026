@@ -24,12 +24,12 @@ begin
     'ab',(select count(*) from ab),
     'ord_ok',(select count(*) from mk_orders where status='completed'),
     'ord_all',(select count(*) from mk_orders)),
-  'soon',(select coalesce(json_agg(x order by x.until),'[]') from (select p.pseudo,p.email,p.country,coalesce(p.plan,'essentiel') plan,p.premium_until until,coalesce(c.c,0) n from p left join cnt c on c.user_id=p.id where p.premium_until>now() and p.premium_until<now()+interval '7 days') x),
-  'expired',(select coalesce(json_agg(x order by x.until desc),'[]') from (select p.pseudo,p.email,p.country,coalesce(p.plan,'essentiel') plan,p.premium_until until,p.last_seen,coalesce(c.c,0) n from p left join cnt c on c.user_id=p.id where p.premium_until<=now() and p.premium_until>now()-interval '30 days') x),
-  'renew',(select coalesce(json_agg(x order by x.l desc),'[]') from (select p.pseudo,p.email,p.country,coalesce(p.plan,'essentiel') plan,c.c n,c.tot,c.f,c.l,p.premium_until until from cnt c join p on p.id=c.user_id where c.c>=2) x),
-  'upgr',(select coalesce(json_agg(x order by x.at desc),'[]') from (select p.pseudo,p.email,p.country,u.at,p.premium_until until from up u join p on p.id=u.user_id) x),
-  'aband',(select coalesce(json_agg(x order by x.created_at desc),'[]') from (select p.pseudo,p.email,p.country,a.plan,a.amount_usd,a.status,a.created_at from ab a join p on p.id=a.user_id) x),
-  'active',(select coalesce(json_agg(x order by x.until),'[]') from (select p.pseudo,p.email,p.country,coalesce(p.plan,'essentiel') plan,p.premium_until until,coalesce(c.c,0) n,coalesce(c.tot,0) tot from p left join cnt c on c.user_id=p.id where p.premium_until>now()) x)
+  'soon',(select coalesce(json_agg(x order by x.until),'[]') from (select p.id,p.pseudo,p.email,p.country,coalesce(p.plan,'essentiel') plan,p.premium_until until,coalesce(c.c,0) n from p left join cnt c on c.user_id=p.id where p.premium_until>now() and p.premium_until<now()+interval '7 days') x),
+  'expired',(select coalesce(json_agg(x order by x.until desc),'[]') from (select p.id,p.pseudo,p.email,p.country,coalesce(p.plan,'essentiel') plan,p.premium_until until,p.last_seen,coalesce(c.c,0) n from p left join cnt c on c.user_id=p.id where p.premium_until<=now() and p.premium_until>now()-interval '30 days') x),
+  'renew',(select coalesce(json_agg(x order by x.l desc),'[]') from (select p.id,p.pseudo,p.email,p.country,coalesce(p.plan,'essentiel') plan,c.c n,c.tot,c.f,c.l,p.premium_until until from cnt c join p on p.id=c.user_id where c.c>=2) x),
+  'upgr',(select coalesce(json_agg(x order by x.at desc),'[]') from (select p.id,p.pseudo,p.email,p.country,u.at,p.premium_until until from up u join p on p.id=u.user_id) x),
+  'aband',(select coalesce(json_agg(x order by x.created_at desc),'[]') from (select p.id,p.pseudo,p.email,p.country,a.plan,a.amount_usd,a.status,a.created_at from ab a join p on p.id=a.user_id) x),
+  'active',(select coalesce(json_agg(x order by x.until),'[]') from (select p.id,p.pseudo,p.email,p.country,coalesce(p.plan,'essentiel') plan,p.premium_until until,coalesce(c.c,0) n,coalesce(c.tot,0) tot from p left join cnt c on c.user_id=p.id where p.premium_until>now()) x)
  ) into r;
  return r;
 end $$;
