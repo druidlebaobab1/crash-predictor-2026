@@ -66,11 +66,12 @@ Deno.serve(async (req) => {
       return out({ ok: true });
     }
     if (b.a === "count") {
-      const { data } = await db.from("profiles").select("country,lang").not("email", "is", null).limit(20000);
-      const fr = (data ?? []).filter((p) => p.lang ? p.lang === "fr" : FR.has(String(p.country || "").toUpperCase())).length;
-      const { data: m } = await db.from("profiles").select("id").not("email", "is", null).gt("premium_until", new Date().toISOString()).limit(20000);
-      const tot = (data ?? []).length, mem = (m ?? []).length;
-      return out({ fr, other: tot - fr, total: tot, members: mem, free: tot - mem });
+      const now = Date.now();
+      const { data } = await db.from("profiles").select("country,lang,premium_until").not("email", "is", null).limit(20000);
+      const all = data ?? [], act = (p: { premium_until: string | null }) => !!p.premium_until && Date.parse(p.premium_until) > now;
+      const free = all.filter((p) => !act(p)), isFr = (p: { lang: string | null; country: string | null }) => p.lang ? p.lang === "fr" : FR.has(String(p.country || "").toUpperCase());
+      const fr = free.filter(isFr).length;
+      return out({ fr, other: free.length - fr, total: free.length, members: all.length - free.length, all: all.length });
     }
     if (b.a === "stop") {
       await db.from("mail_campaigns").update({ stopped: true }).eq("done", false);
@@ -102,7 +103,9 @@ Deno.serve(async (req) => {
       const { data } = await db.from("profiles").select("email,pseudo,country,lang,premium_until").not("email", "is", null).order("created_at").limit(20000);
       const L = (data ?? []).filter((p) => {
         const fr = p.lang ? p.lang === "fr" : FR.has(String(p.country || "").toUpperCase()), act = p.premium_until && Date.parse(p.premium_until) > now;
-        return T === "fr" ? fr : T === "other" ? !fr : T === "members" ? act : T === "free" ? !act : true;
+        // Relance : jamais aux abonnés qui ont un abonnement en cours.
+        if (act) return false;
+        return T === "fr" ? fr : T === "other" ? !fr : true;
       });
       let { data: cp } = await db.from("mail_campaigns").select("id").eq("h", h).gt("created_at", new Date(now - 6 * 3600e3).toISOString()).order("id", { ascending: false }).limit(1).maybeSingle();
       if (!cp) {
