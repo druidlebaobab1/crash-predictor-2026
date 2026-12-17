@@ -81,7 +81,8 @@ Deno.serve(async (req) => {
     if (b.a === "test") {
       // Test : une seule adresse, celle de l'admin connecté (jamais une autre).
       if (!user.email) return out({ error: "Ton compte n'a pas d'adresse e-mail." }, 400);
-      await brevo(c, subject, htm, [{ email: user.email, prenom: "" }]);
+      const { data: pr } = await db.from("profiles").select("pseudo").eq("id", user.id).maybeSingle();
+      await brevo(c, subject, htm, [{ email: user.email, prenom: String(pr?.pseudo || "").trim().slice(0, 40) }]);
       return out({ sent: 1, to: user.email });
     }
     if (b.a === "send") {
