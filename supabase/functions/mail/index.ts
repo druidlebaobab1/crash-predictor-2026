@@ -78,6 +78,12 @@ Deno.serve(async (req) => {
     const btn = String(b.btn || "Ouvrir OVOFA").slice(0, 40), link = /^https:\/\//.test(String(b.link)) ? String(b.link) : "https://ovofa.com/";
     if (!subject || !body) return out({ error: "Objet et message obligatoires." }, 400);
     const htm = html(subject, title, body, btn, link);
+    if (b.a === "test") {
+      // Test : une seule adresse, celle de l'admin connecté (jamais une autre).
+      if (!user.email) return out({ error: "Ton compte n'a pas d'adresse e-mail." }, 400);
+      await brevo(c, subject, htm, [{ email: user.email, prenom: "" }]);
+      return out({ sent: 1, to: user.email });
+    }
     if (b.a === "send") {
       const T = String(b.target ?? "all"), off = Math.max(0, +b.offset || 0), now = Date.now();
       const { data } = await db.from("profiles").select("email,pseudo,country,lang,premium_until").not("email", "is", null).order("created_at").limit(20000);
