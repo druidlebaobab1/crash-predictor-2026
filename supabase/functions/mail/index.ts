@@ -72,6 +72,10 @@ Deno.serve(async (req) => {
       const tot = (data ?? []).length, mem = (m ?? []).length;
       return out({ fr, other: tot - fr, total: tot, members: mem, free: tot - mem });
     }
+    if (b.a === "stop") {
+      await db.from("mail_campaigns").update({ stopped: true }).eq("done", false);
+      return out({ ok: true });
+    }
     if (b.a === "pending") {
       const { data: cp } = await db.from("mail_campaigns").select("target,subject,title,body,btn,link,sent,total").eq("done", false).gt("updated_at", new Date(Date.now() - 6 * 3600e3).toISOString()).order("id", { ascending: false }).limit(1).maybeSingle();
       return out({ pending: cp ?? null });
@@ -107,6 +111,9 @@ Deno.serve(async (req) => {
         if (skip) await db.from("mail_log").upsert(L.slice(0, skip).map((p) => ({ campaign_id: cp!.id, email: String(p.email).toLowerCase() })), { ignoreDuplicates: true });
       }
       const id = cp!.id;
+      // Bouton STOP : au premier appel d'un envoi on repart, ensuite un STOP arrête tout de suite.
+      if (b.first) await db.from("mail_campaigns").update({ stopped: false }).eq("id", id);
+      else { const { data: st } = await db.from("mail_campaigns").select("stopped").eq("id", id).single(); if (st?.stopped) return out({ stopped: true, sent: 0, failed: 0, done: 0, total: L.length, next: null }); }
       const { data: lg } = await db.from("mail_log").select("email").eq("campaign_id", id).limit(50000);
       const seen = new Set((lg ?? []).map((x) => x.email));
       const todo = L.filter((p) => !seen.has(String(p.email).toLowerCase()));
