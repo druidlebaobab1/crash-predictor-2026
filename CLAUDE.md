@@ -30,6 +30,6 @@ tout nouveau texte français du site doit y être ajouté. Les noms de jeux, de 
 
 ## E-mails des clients (règle à vie, ne jamais retirer)
 Aucun agrégateur de paiement (Maketou, SasPay, ou tout autre) ne reçoit jamais la vraie adresse e-mail
-d'un client : seul Supabase la garde. `supabase/functions/mkt/index.ts` envoie à la place
-`client.<n° de commande>@ovofa.com` (fonction `privEmail`), jamais une adresse modifiée qui pourrait appartenir
-à un inconnu. Ni numéro de téléphone. Le nom envoyé est le pseudo du membre (sinon « Client »).
+d'un client : seul Supabase la garde. `supabase/functions/mkt/index.ts` (fonction `maskEmail`) envoie la même
+adresse avec le même domaine (@gmail.com…), mais 3 lettres changées au hasard dans la partie avant le @.
+Ni numéro de téléphone. Le nom envoyé est le pseudo du membre (sinon « Client »).

@@ -61,7 +61,7 @@ Deno.serve(async (req) => {
   try {
     const body = await req.json().catch(() => ({}));
     // ----- webhook Maketou : on ne croit pas le contenu, on relit le panier -----
-    if (url.searchParams.get("hook") === "sp") { // réveil SasPay : on relit les sessions en attente des 2 dernières heures
+    if (["sp", "saspay"].includes(url.searchParams.get("hook") ?? "")) { // réveil SasPay : on relit les sessions en attente des 2 dernières heures
       const { data: L } = await db.from("mk_orders").select("cart_id").like("cart_id", "sp:%").in("status", ["waiting_payment", "payment_failed"])
         .gte("created_at", new Date(Date.now() - 2 * 3600e3).toISOString()).order("id", { ascending: false }).limit(20);
       for (const o of L ?? []) await spSync(o.cart_id);
@@ -104,7 +104,7 @@ Deno.serve(async (req) => {
       const { data: ord, error: oe } = await db.from("mk_orders").insert({ user_id: user.id, plan, months, amount_usd: usd, amount_local: local, currency: c.cur }).select("id").single();
       if (oe) return out({ error: "Commande impossible, réessaie." }, 500);
       // RÈGLE À VIE : l'agrégateur ne reçoit JAMAIS la vraie adresse e-mail du client (seul Supabase l'a).
-      const mail = privEmail(ord.id);
+      const mail = maskEmail(user.email ?? "", ord.id);
       if (spk) {
         const r = await fetch(SP, { method: "POST", headers: { Authorization: `Bearer ${spk}`, "Content-Type": "application/json" }, body: JSON.stringify({
           amount: `${local}.00`, currency: c.cur, description: `OVOFA ${plan === "elite" ? "Élite" : "Essentiel"} ${months} mois`,
@@ -188,8 +188,14 @@ Deno.serve(async (req) => {
 });
 const show = (v: any) => ({ ok: true, key: !!v.key, end: v.key ? "…" + String(v.key).slice(-4) : "", product: v.product || "", rate: +v.rate || 600, cur: v.cur || "XOF" });
 
-// e-mail de remplacement : adresse professionnelle au nom d'OVOFA, unique par commande.
-// Jamais la vraie adresse du client, jamais l'adresse d'un inconnu (une adresse « modifiée » pourrait exister chez quelqu'un d'autre).
-function privEmail(id: number) {
-  return `client.${id}@ovofa.com`;
+// e-mail masqué : même domaine (@gmail.com…), 3 lettres remplacées au hasard — jamais la vraie adresse
+function maskEmail(e: string, id: number) {
+  const [l, d] = e.toLowerCase().split("@");
+  if (!l || !d) return `client${id}@gmail.com`;
+  const c = [...l.replace(/[^a-z0-9._-]/g, "")];
+  const pos = c.map((x, i) => (/[a-z]/.test(x) ? i : -1)).filter((i) => i >= 0).sort(() => Math.random() - 0.5).slice(0, 3);
+  const A = "abcdefghijklmnopqrstuvwxyz";
+  for (const i of pos) { let x; do x = A[Math.floor(Math.random() * 26)]; while (x === c[i]); c[i] = x; }
+  const m = c.join("");
+  return `${m === l ? `${m}${id}` : m}@${d}`;
 }
