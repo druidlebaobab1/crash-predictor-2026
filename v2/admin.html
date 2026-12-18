@@ -884,7 +884,7 @@ start();
 function iso(d){return d?new Date(d).toISOString().slice(0,16):""}
 async function load(){const c=sb();if(!c)return setTimeout(load,1500);const r=await c.rpc("admin_price_get");const d=r.data;if(!d)return setTimeout(load,4000);
  prE.value=d.cur_e;prL.value=d.cur_l;prNE.value=d.next_e||"";prNL.value=d.next_l||"";prU.value=iso(d.until);show(d)}
-function show(d){const u=d.until?Date.parse(d.until):0;prS.textContent=u&&u>Date.now()?"Compte à rebours actif jusqu'au "+new Date(u).toLocaleString("fr-FR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})+", puis "+d.next_e+" $ / "+d.next_l+" $.":"Pas de compte à rebours : prix fixes "+d.cur_e+" $ / "+d.cur_l+" $."}
+function show(d){const u=d.until?Date.parse(d.until):0;prS.textContent=u&&u>Date.now()?"Compte à rebours affiché jusqu'au "+new Date(u).toLocaleString("fr-FR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})+". Les prix ne changent jamais tout seuls.":"Pas de compte à rebours : prix fixes "+d.cur_e+" $ / "+d.cur_l+" $."}
 async function save(stop){const c=sb();const u=stop||!prU.value?null:new Date(prU.value+":00Z").toISOString();
  const ne=stop?null:(+prNE.value||null),nl=stop?null:(+prNL.value||null);
  if(u&&(!ne||!nl))return alert("Indiquez les prix qui s'appliqueront après le compte à rebours.");
