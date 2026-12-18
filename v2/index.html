@@ -1208,7 +1208,7 @@ nav{background:#000!important;backdrop-filter:none!important;-webkit-backdrop-fi
  <div id="payS1">
  <div class="row"><div><h3 id="payH">Débloque OVOFA</h3><span class="mu" id="payHs" style="font-size:12.5px">Choisis ta formule et ta durée</span></div><button class="aux2" data-close aria-label="Fermer">×</button></div>
  <div class="plans" id="payPlans"></div>
- <div class="pcd" id="payCd" hidden><span class="pcdi">⏱</span><span>Ce prix se termine dans</span><b id="payCdT" data-noi18n>23:59:59</b><span class="pcdn"><span>ensuite</span> <i id="payCdN" data-noi18n style="font-style:normal"></i></span></div>
+ <div class="pcd" id="payCd" hidden><span class="pcdi">⏱</span><span>Ce prix se termine dans</span><b id="payCdT" data-noi18n>23:59:59</b><span class="pcdn"><span>ensuite</span> <i id="payCdN" data-noi18n style="font-style:normal">16 $ / 30 $</i></span></div>
  <div class="durs" id="payDur"></div>
  <div class="sum"><div><small>Total à payer</small><b id="payTot">8 $</b></div><div style="text-align:right"><small id="payPer"></small><small id="payFc"></small></div></div>
  <div id="payOne"></div>
@@ -1747,9 +1747,9 @@ const fsv=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 const fcfa=u=>(Math.ceil(u*(MKR||600)/5)*5).toLocaleString("fr-FR")+" FCFA";
 /* prix réels lus sur le serveur + compte à rebours jusqu'au changement de prix programmé */
 (function(){var U=0,NE=0,NL=0;function f2(n){return(n<10?"0":"")+n}
-function tick(){var el=document.getElementById("payCd");if(!el)return;var r=U-Date.now();if(!U||r<=0){el.hidden=true;if(PLANS.essentiel.nx){PLANS.essentiel.nx=0;PLANS.elite.nx=0;try{renderPay()}catch(x){}}return}el.hidden=false;var h=Math.floor(r/36e5),m=Math.floor(r%36e5/6e4),sc=Math.floor(r%6e4/1e3);document.getElementById("payCdT").textContent=f2(h)+":"+f2(m)+":"+f2(sc);document.getElementById("payCdN").textContent=NE+" $ / "+NL+" $"}
+function tick(){var el=document.getElementById("payCd");if(!el)return;var r=U-Date.now();if(!U||r<=0){el.hidden=true;if(PLANS.essentiel.nx){PLANS.essentiel.nx=0;PLANS.elite.nx=0;try{renderPay()}catch(x){}}return}el.hidden=false;var h=Math.floor(r/36e5),m=Math.floor(r%36e5/6e4),sc=Math.floor(r%6e4/1e3);document.getElementById("payCdT").textContent=f2(h)+":"+f2(m)+":"+f2(sc);if(!NE){NE=PLANS.essentiel.m*2;NL=PLANS.elite.m*2}if(!PLANS.essentiel.nx){PLANS.essentiel.nx=NE;PLANS.elite.nx=NL;try{renderPay()}catch(x){}}document.getElementById("payCdN").textContent=NE+" $ / "+NL+" $"}
 function load(){try{if(!SB)return;SB.rpc("price_now").then(function(r){var d=r&&r.data;if(!d)return;if(d.e)PLANS.essentiel.m=+d.e;if(d.l)PLANS.elite.m=+d.l;U=d.until?Date.parse(d.until):0;NE=d.ne||0;NL=d.nl||0;if(U>Date.now()){PLANS.essentiel.nx=NE;PLANS.elite.nx=NL};try{renderPay()}catch(x){}tick()})}catch(x){}}
-load();setInterval(tick,1000)})();
+load();setInterval(tick,1000);setInterval(function(){if(!U||!NE)load()},15000);document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-open=pay]"))load()})})();
 const DUR=[[1,1,""],[3,.9,"−10 %"],[12,.75,"−25 %"]];let pPlan="essentiel",pDur=1,pTab="crypto",pSel="",VAULT={};
 const price=(k,d)=>Math.round(PLANS[k].m*d*DUR.find(x=>x[0]===d)[1]);
 const plCard=(k,sel)=>{const P2=PLANS[k];return `<button class="pl ${sel?"on":""}" data-pl="${k}">${k==="elite"?'<span class="rib">RECOMMANDÉ</span>':""}<span class="nm2">${P2.n}</span><span class="pr">${P2.nx?`<s class="pold" data-noi18n>${P2.nx} $</s>`:""}${P2.m} $<small> /mois</small></span><span class="pfc">≈ ${fcfa(P2.m)}</span><ul>${P2.f.map(t=>`<li><i class="fi">${fic(t).map(fsv).join("")}</i><span>${t}</span></li>`).join("")}${P2.x.map(t=>`<li class="no">${t}</li>`).join("")}</ul></button>`};
