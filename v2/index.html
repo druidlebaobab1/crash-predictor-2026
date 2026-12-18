@@ -1380,6 +1380,8 @@ function auResume(){try{if(st.g("user",null))return;const P=JSON.parse(localStor
  const D=JSON.parse(localStorage.getItem("audraft")||"null");if(D&&Date.now()-D.t<864e5&&(D.n||D.e)){const M=$("#m-signup");if(!M.classList.contains("open")){M.classList.add("open");suSet(D.m||"up")}if(!$("#suN").value)$("#suN").value=D.n||"";if(!$("#suE").value)$("#suE").value=D.e||""}}catch(x){}}
 setTimeout(auResume,600);document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(auResume,300)});addEventListener("pageshow",()=>setTimeout(auResume,300));
 const openAuth=(m,next)=>{auNext=!!next;suSet(m||"in");$("#m-signup").classList.add("open")};
+// pays du client (fuseau horaire, sinon région du téléphone) pour que la page de paiement s'ouvre sur son pays
+const payCountry=()=>{try{const z=Intl.DateTimeFormat().resolvedOptions().timeZone||"",T={Abidjan:"CI",Dakar:"SN",Lome:"TG","Porto-Novo":"BJ",Ouagadougou:"BF",Bamako:"ML",Niamey:"NE",Conakry:"GN",Freetown:"SL",Accra:"GH",Lagos:"NG",Douala:"CM",Libreville:"GA",Brazzaville:"CG",Kinshasa:"CD",Lubumbashi:"CD",Nairobi:"KE",Kampala:"UG",Kigali:"RW",Dar_es_Salaam:"TZ",Lusaka:"ZM",Maputo:"MZ"},c=T[z.split("/")[1]];if(z.startsWith("Africa/")&&c)return c;const r=(navigator.language||"").split("-")[1];return r&&/^[A-Z]{2}$/.test(r)?r:""}catch(e){return ""}};
 const openPay=()=>{fbE("InitiateCheckout");document.querySelectorAll(".modal").forEach(x=>x.classList.remove("open"));payBack();const ex=member&&!!PUNTIL;if(!openPay._s)pPlan="essentiel";openPay._s=0;$("#payH").textContent=ex?"Prolonger mon abonnement":"Débloque OVOFA";$("#payHs").textContent=ex?(PLANK==="essentiel"?"Essentiel":"Élite")+" actif jusqu'au "+new Date(PUNTIL).toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric"})+" · le temps s'ajoute":"Choisis ta formule et ta durée";renderPay();$("#m-pay").classList.add("open")};
 const resize=(f,cb)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas"),z=320;c.width=c.height=z;const k=Math.max(z/im.width,z/im.height),w=im.width*k,h=im.height*k;c.getContext("2d").drawImage(im,(z-w)/2,(z-h)/2,w,h);cb(c.toDataURL("image/jpeg",.85))};im.src=r.result};r.readAsDataURL(f)};
 $("#accFile").onchange=e=>{const f=e.target.files[0];if(!f)return;resize(f,async d=>{st.s("photo",d);render();if(!SB)return;const {data:{user}}=await SB.auth.getUser();if(!user)return;
@@ -1807,7 +1809,7 @@ function payOneDraw(t,full){$("#payMore").style.display="none";const o=$("#payOn
 async function payMkGo(){const b=$("#payGo"),t=price(pPlan,pDur),b0=b.innerHTML;
  const {data:{user}}=await SB.auth.getUser();if(!user){$("#m-pay").classList.remove("open");return openAuth("up",true)}
  b.disabled=true;b.innerHTML='<span class="gen" style="margin:0;transform:scale(.6)"><i></i><i></i><i></i></span>';
- const r=await mkInv({a:"checkout",lang:document.documentElement.lang,plan:pPlan,months:pDur});
+ const r=await mkInv({a:"checkout",lang:document.documentElement.lang,country:payCountry(),plan:pPlan,months:pDur});
  if(r&&r.url){st.s("mkpend",Date.now());location.href=r.url;return}
  b.disabled=false;b.innerHTML=b0;toast((r&&r.error)||"Erreur, réessaie.")}
 async function payMk(id){
@@ -1821,7 +1823,7 @@ async function payMk(id){
  <button class="btn" id="mkGo">Payer ${fc.toLocaleString("fr-FR")} ${cn}</button><p class="mu" id="mkEr" style="font-size:12.5px;text-align:center;margin:0"></p>`;
  S2.querySelector("[data-close]").onclick=()=>$("#m-pay").classList.remove("open");
  $("#mkGo").onclick=async()=>{const b=$("#mkGo");b.disabled=true;b.textContent="Ouverture du paiement…";$("#mkEr").textContent="";
-  const r=await mkInv({a:"checkout",lang:document.documentElement.lang,plan:pPlan,months:pDur,});
+  const r=await mkInv({a:"checkout",lang:document.documentElement.lang,country:payCountry(),plan:pPlan,months:pDur,});
   if(r&&r.url){st.s("mkpend",Date.now());location.href=r.url;return}
   b.disabled=false;b.textContent=`Payer ${fc.toLocaleString("fr-FR")} ${cn}`;$("#mkEr").innerHTML=`<b style="color:var(--hi)">${esc((r&&r.error)||"Erreur, réessaie.")}</b>`};
 }

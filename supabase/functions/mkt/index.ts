@@ -108,7 +108,7 @@ Deno.serve(async (req) => {
       if (spk) {
         const r = await fetch(SP, { method: "POST", headers: { Authorization: `Bearer ${spk}`, "Content-Type": "application/json" }, body: JSON.stringify({
           amount: `${local}.00`, currency: c.cur, description: `OVOFA ${plan === "elite" ? "Elite" : "Essentiel"} · ${months} ${monthWord(String(body.lang ?? ""), months)}`,
-          customer_email: mail, customer_name: ps, return_url: `${SITE}?paid=mk&o=${ord.id}`,
+          customer_email: mail, customer_name: ps, ...(/^[A-Z]{2}$/.test(String(body.country ?? "")) ? { country: String(body.country) } : {}), return_url: `${SITE}?paid=mk&o=${ord.id}`,
           metadata: { order: String(ord.id), plan, months: String(months) },
         }) });
         const j = await r.json().catch(() => ({}));
