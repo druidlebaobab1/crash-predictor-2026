@@ -1282,7 +1282,7 @@ $("#wm").innerHTML=$("#wm2").innerHTML=CFG.name.toUpperCase().replace(/^(...)/,"
 setTimeout(()=>$("#splash").classList.add("out"),1700);
 document.querySelectorAll(".bn").forEach(e=>e.textContent=CFG.name);
 
-function go(v){if(v==="account"&&!member)v="home";if((v==="discipline"||v==="tools")&&!member){openPay();return}document.body.classList.toggle("onhome",v==="home");document.querySelectorAll(".view").forEach(e=>e.classList.toggle("act",e.id==="v-"+v));
+function go(v){if(v==="account"&&!document.body.classList.contains("in")){openAuth("up");return}if((v==="discipline"||v==="tools")&&!member){openPay();return}document.body.classList.toggle("onhome",v==="home");document.querySelectorAll(".view").forEach(e=>e.classList.toggle("act",e.id==="v-"+v));
  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("act",b.dataset.go===v));}
 document.addEventListener("click",e=>{
  const wk=e.target.closest("[data-wk]");if(wk){wk.dataset.wk==="s"?openAllSc():goParis(wk.dataset.wk==="0"?0:wk.dataset.wk);return}
@@ -1291,7 +1291,7 @@ document.addEventListener("click",e=>{
  const o=e.target.closest("[data-open]");if(o&&o.dataset.open==="pay"){e.preventDefault();return openPay()}if(o){e.preventDefault();if(!o.closest(".modal"))document.querySelectorAll(".modal").forEach(m=>m.classList.remove("open"));$("#m-"+o.dataset.open).classList.add("open");return}
  if(e.target.closest("[data-close]")||e.target.classList.contains("modal"))e.target.closest(".modal").classList.remove("open");
 });
-$("#av").onclick=()=>go("account");$("#cxb").onclick=()=>openAuth("in");
+$("#av").onclick=()=>document.body.classList.contains("in")?go("account"):openAuth("up");$("#cxb").onclick=()=>openAuth("in");
 const SB_URL="https://femfenzmuboggbxvdbvm.supabase.co",SB_KEY="sb_publishable_lJVw2blPJNhAk7vdlgtDiw_gcMgKA4s";const SB=window.supabase?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}}):null;
 /* connexion à vie : le jeton de rafraîchissement est aussi gardé dans un cookie serveur de 400 jours */
 const KEEP={save:rt=>fetch("/k/save",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({rt}),credentials:"same-origin"}).catch(()=>{}),
