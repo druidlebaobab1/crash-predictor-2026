@@ -76,7 +76,7 @@ Deno.serve(async (req) => {
       return out({ ok: true });
     }
     const a = body.a as string;
-    if (a === "on") { const c = await cfg(); return out({ on: !!c, rate: c?.rate, cur: c?.cur }); }
+    if (a === "on") { const c = await cfg(); return out({ on: !!c, rate: c?.rate, cur: c?.cur, via: (await spKey()) ? "sp" : "mk" }); }
     if (a === "tick") { // rattrapage : paniers en attente des dernières 48 h
       if (!env("COFFRE_CRON") || req.headers.get("x-cron") !== env("COFFRE_CRON")) return out({ error: "forbidden" }, 403);
       const c = await cfg();
@@ -105,7 +105,7 @@ Deno.serve(async (req) => {
       if (oe) return out({ error: "Commande impossible, réessaie." }, 500);
       // RÈGLE À VIE : l'agrégateur ne reçoit JAMAIS la vraie adresse e-mail du client (seul Supabase l'a).
       const mail = maskEmail(user.email ?? "", ord.id);
-      if (spk) {
+      if (spk && !body.card) { // carte bancaire : Maketou (SasPay n'a que Mobile Money et crypto)
         const r = await fetch(SP, { method: "POST", headers: { Authorization: `Bearer ${spk}`, "Content-Type": "application/json" }, body: JSON.stringify({
           amount: `${local}.00`, currency: c.cur, description: `OVOFA ${plan === "elite" ? "Elite" : "Essentiel"} · ${months} ${monthWord(String(body.lang ?? ""), months)}`,
           customer_email: mail, customer_name: ps, ...(/^[A-Z]{2}$/.test(String(body.country ?? "")) ? { country: String(body.country) } : {}), return_url: `${SITE}?paid=mk&o=${ord.id}`,
