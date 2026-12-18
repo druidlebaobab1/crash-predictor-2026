@@ -1807,7 +1807,7 @@ function payOneDraw(t,full){$("#payMore").style.display="none";const o=$("#payOn
 async function payMkGo(){const b=$("#payGo"),t=price(pPlan,pDur),b0=b.innerHTML;
  const {data:{user}}=await SB.auth.getUser();if(!user){$("#m-pay").classList.remove("open");return openAuth("up",true)}
  b.disabled=true;b.innerHTML='<span class="gen" style="margin:0;transform:scale(.6)"><i></i><i></i><i></i></span>';
- const r=await mkInv({a:"checkout",plan:pPlan,months:pDur});
+ const r=await mkInv({a:"checkout",lang:document.documentElement.lang,plan:pPlan,months:pDur});
  if(r&&r.url){st.s("mkpend",Date.now());location.href=r.url;return}
  b.disabled=false;b.innerHTML=b0;toast((r&&r.error)||"Erreur, réessaie.")}
 async function payMk(id){
@@ -1821,7 +1821,7 @@ async function payMk(id){
  <button class="btn" id="mkGo">Payer ${fc.toLocaleString("fr-FR")} ${cn}</button><p class="mu" id="mkEr" style="font-size:12.5px;text-align:center;margin:0"></p>`;
  S2.querySelector("[data-close]").onclick=()=>$("#m-pay").classList.remove("open");
  $("#mkGo").onclick=async()=>{const b=$("#mkGo");b.disabled=true;b.textContent="Ouverture du paiement…";$("#mkEr").textContent="";
-  const r=await mkInv({a:"checkout",plan:pPlan,months:pDur,});
+  const r=await mkInv({a:"checkout",lang:document.documentElement.lang,plan:pPlan,months:pDur,});
   if(r&&r.url){st.s("mkpend",Date.now());location.href=r.url;return}
   b.disabled=false;b.textContent=`Payer ${fc.toLocaleString("fr-FR")} ${cn}`;$("#mkEr").innerHTML=`<b style="color:var(--hi)">${esc((r&&r.error)||"Erreur, réessaie.")}</b>`};
 }

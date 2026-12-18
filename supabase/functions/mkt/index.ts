@@ -107,7 +107,7 @@ Deno.serve(async (req) => {
       const mail = maskEmail(user.email ?? "", ord.id);
       if (spk) {
         const r = await fetch(SP, { method: "POST", headers: { Authorization: `Bearer ${spk}`, "Content-Type": "application/json" }, body: JSON.stringify({
-          amount: `${local}.00`, currency: c.cur, description: `OVOFA ${plan === "elite" ? "Élite" : "Essentiel"} ${months} mois`,
+          amount: `${local}.00`, currency: c.cur, description: `OVOFA ${plan === "elite" ? "Elite" : "Essentiel"} · ${months} ${monthWord(String(body.lang ?? ""), months)}`,
           customer_email: mail, customer_name: ps, return_url: `${SITE}?paid=mk&o=${ord.id}`,
           metadata: { order: String(ord.id), plan, months: String(months) },
         }) });
@@ -198,4 +198,11 @@ function maskEmail(e: string, id: number) {
   for (const i of pos) { let x; do x = A[Math.floor(Math.random() * 26)]; while (x === c[i]); c[i] = x; }
   const m = c.join("");
   return `${m === l ? `${m}${id}` : m}@${d}`;
+}
+
+// « mois » dans la langue du téléphone du client (la page SasPay se traduit seule, pas notre description)
+function monthWord(l: string, n: number) {
+  const k = l.slice(0, 2).toLowerCase(), one = n === 1;
+  const W: Record<string, [string, string]> = { fr: ["mois", "mois"], en: ["month", "months"], es: ["mes", "meses"], pt: ["mês", "meses"], de: ["Monat", "Monate"], it: ["mese", "mesi"], ru: ["мес.", "мес."], tr: ["ay", "ay"], zh: ["个月", "个月"], hi: ["महीना", "महीने"] };
+  const w = W[k] ?? W.en; return one ? w[0] : w[1];
 }
