@@ -207,6 +207,7 @@ main{padding-top:calc(14px + var(--sat))!important;padding-bottom:calc(40px + va
 <script>/* heure de Côte d'Ivoire (Abidjan, UTC+0) pour tout l'admin, quel que soit le fuseau du téléphone */(function(){["toLocaleString","toLocaleDateString","toLocaleTimeString"].forEach(function(f){var g=Date.prototype[f];Date.prototype[f]=function(l,o){o=Object.assign({},o||{});if(!o.timeZone)o.timeZone="Africa/Abidjan";return g.call(this,l,o)}})})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <style>html,body,*{touch-action:pan-x pan-y!important}input,select,textarea{font-size:16px!important}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style><script>(function(){var o={passive:false},p=function(e){e.preventDefault()};["gesturestart","gesturechange","gestureend"].forEach(function(t){document.addEventListener(t,p,o)});document.addEventListener("touchmove",function(e){if(e.touches.length>1||(e.scale&&e.scale!==1))e.preventDefault()},o);document.addEventListener("dblclick",p,o);var l=0;document.addEventListener("touchend",function(e){var n=Date.now();if(n-l<300&&!(e.target.closest&&e.target.closest("input,textarea,select,button,a,label,[data-go],[data-open],[data-pay],[onclick]")))e.preventDefault();l=n},o)})();</script>
+<style>.prc{padding:12px 14px;margin:10px 0}.prc h3{margin:0 0 8px;font-size:14px}.prg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.prc label{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--mu,#999)}.prc input{font-size:16px;padding:7px 9px;border-radius:9px;border:1px solid #333;background:#0d0d0f;color:#fff;width:100%;box-sizing:border-box}.prf{margin-top:8px}.prs{font-size:12px;margin:8px 0;color:#E2C77F}.prb{display:flex;gap:8px}.prb button{flex:1;padding:10px;border-radius:10px;border:0;font-weight:800;background:linear-gradient(135deg,#E2C77F,#A3863A);color:#111}.prb button.dk{background:#222;color:#fff;border:1px solid #444}</style>
 </head><body class="locked"><script>(function(){try{var ios=/iphone|ipod/i.test(navigator.userAgent),sa=navigator.standalone===true||(matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: fullscreen)").matches);if(!ios||!sa)return;var d=document.createElement("div");d.style.cssText="position:fixed;top:0;height:env(safe-area-inset-top);width:1px;visibility:hidden";document.body.appendChild(d);var h=d.getBoundingClientRect().height;d.remove();var tall=Math.max(screen.height,screen.width)>=812;document.documentElement.style.setProperty("--sat",(tall?Math.max(h,47)+12:Math.max(h,20)+8)+"px")}catch(e){}})();</script>
 <div id="login"><form id="lgF"><img src="logo.png" alt=""><h2>OVO<span style="color:#D4AF37">FA</span></h2><input id="lgE" type="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="E-mail admin" autocomplete="username" required><input id="lgP" type="password" placeholder="Mot de passe" autocomplete="current-password" required><button class="btn" type="submit">Entrer</button><div class="err" id="lgErr"></div></form></div>
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -271,6 +272,12 @@ main{padding-top:calc(14px + var(--sat))!important;padding-bottom:calc(40px + va
   </div></div>
   <div class="st2" id="st2"></div>
   <div class="vbx" data-go="chk"><h3>🔎 ABONNEMENTS À VÉRIFIER</h3><div class="r"><div><b id="vbN">0</b><span>paiements à vérifier</span></div><div><b id="vbR">0</b><span>demandes en attente</span></div></div></div>
+  <div class="card prc" id="prc"><h3>💲 PRIX DU SITE</h3>
+   <div class="prg"><label>Essentiel actuel $<input id="prE" type="number" min="1" step="1"></label><label>Élite actuel $<input id="prL" type="number" min="1" step="1"></label>
+   <label>Essentiel ensuite $<input id="prNE" type="number" min="1" step="1"></label><label>Élite ensuite $<input id="prNL" type="number" min="1" step="1"></label></div>
+   <label class="prf">Fin du compte à rebours (heure d'Abidjan)<input id="prU" type="datetime-local"></label>
+   <div class="prs" id="prS"></div>
+   <div class="prb"><button id="prSave">Enregistrer</button><button id="prStop" class="dk">Arrêter le compte à rebours</button></div></div>
   <div class="sh2"><i style="background:#2563eb">👤</i>A · INSCRIPTIONS</div><div class="cnts" id="cA"></div>
   <div class="sh2"><i style="background:#16a34a">👑</i>B · ABONNEMENTS</div><div class="cnts" id="cB"></div><div class="totb" id="totA"></div>
   <div class="sh2"><i style="background:#ea580c">💳</i>C · PAIEMENTS & ARGENT</div><div class="cnts" id="cC"></div><div class="totb" id="totC" style="background:linear-gradient(90deg,#ea580c,#f97316);color:#fff"></div>
@@ -468,7 +475,7 @@ let now=Date.now();const D=864e5,fd=t=>new Date(t).toLocaleDateString("fr-FR",{d
 const ago=t=>{const m=Math.max(0,Math.round((now-t)/6e4));return m<1?"à l'instant":m<60?`il y a ${m} min`:m<1440?`il y a ${Math.round(m/60)} h`:`il y a ${pl(Math.round(m/1440),"jour")}`};
 const PLAN={essentiel:{n:"Essentiel",p:{1:10,3:27,12:90}},elite:{n:"Élite",p:{1:30,3:81,12:270}}};
 const STAT={paid:["Essentiel","t-paid"],elite:["Élite","t-elite"],free:["Gratuit","t-free"],exp:["Expiré","t-ko"]};
-const SB=supabase.createClient("https://femfenzmuboggbxvdbvm.supabase.co","sb_publishable_lJVw2blPJNhAk7vdlgtDiw_gcMgKA4s");
+const SB=supabase.createClient("https://femfenzmuboggbxvdbvm.supabase.co","sb_publishable_lJVw2blPJNhAk7vdlgtDiw_gcMgKA4s");window.SB=SB;
 const CN=(()=>{try{const d=new Intl.DisplayNames(["fr"],{type:"region"});return c=>{try{return c?d.of(c):"Pays inconnu"}catch(e){return c}}}catch(e){return c=>c||"Pays inconnu"}})();
 const hue=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))%360;return h};
 const avatar=(m,cls="")=>{m=m||{};const h=hue(m.e||m.n||"x");return m.ph?`<span class="av ${cls}" style="background-image:url('${esc(m.ph)}')"><span class="f">${flag(m.c)}</span></span>`:`<span class="av ${cls}" style="background:linear-gradient(135deg,hsl(${h} 55% 45%),hsl(${(h+40)%360} 55% 28%))">${esc((m.n||"?").trim().charAt(0).toUpperCase())}<span class="f">${flag(m.c)}</span></span>`};
@@ -872,4 +879,16 @@ $("#lgF").onsubmit=async e=>{e.preventDefault();$("#lgErr").textContent="";const
 start();
 }
 </script>
+<script>/* réglage des prix : le site et les paiements lisent ces valeurs */
+(function(){function sb(){return window.SB||(typeof SB!=="undefined"?SB:null)}
+function iso(d){return d?new Date(d).toISOString().slice(0,16):""}
+async function load(){const c=sb();if(!c)return setTimeout(load,1500);const r=await c.rpc("admin_price_get");const d=r.data;if(!d)return setTimeout(load,4000);
+ prE.value=d.cur_e;prL.value=d.cur_l;prNE.value=d.next_e||"";prNL.value=d.next_l||"";prU.value=iso(d.until);show(d)}
+function show(d){const u=d.until?Date.parse(d.until):0;prS.textContent=u&&u>Date.now()?"Compte à rebours actif jusqu'au "+new Date(u).toLocaleString("fr-FR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})+", puis "+d.next_e+" $ / "+d.next_l+" $.":"Pas de compte à rebours : prix fixes "+d.cur_e+" $ / "+d.cur_l+" $."}
+async function save(stop){const c=sb();const u=stop||!prU.value?null:new Date(prU.value+":00Z").toISOString();
+ const ne=stop?null:(+prNE.value||null),nl=stop?null:(+prNL.value||null);
+ if(u&&(!ne||!nl))return alert("Indiquez les prix qui s'appliqueront après le compte à rebours.");
+ const r=await c.rpc("admin_price_set",{p_e:+prE.value,p_l:+prL.value,p_ne:ne,p_nl:nl,p_until:u});if(r.error)return alert(r.error.message);load();alert(stop?"Compte à rebours arrêté. Prix fixes.":"Prix enregistrés.")}
+document.addEventListener("click",e=>{if(e.target.id==="prSave")save(false);if(e.target.id==="prStop"&&confirm("Arrêter le compte à rebours et garder les prix actuels ?"))save(true)});
+setTimeout(load,2500)})();</script>
 </body></html>
