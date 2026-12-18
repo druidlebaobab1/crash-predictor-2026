@@ -20,8 +20,30 @@ async function cart(c: Cfg, id: string) {
   const r = await fetch(`${API}/${encodeURIComponent(id)}`, { headers: { Authorization: `Bearer ${c.key}` } });
   return { http: r.status, body: await r.json().catch(() => ({})) };
 }
-// relit le panier chez Maketou et active l'accès une seule fois s'il est payé
-async function sync(c: Cfg, id: string) {
+// ----- SasPay (Mobile Money) : même règle, on relit toujours le statut chez SasPay -----
+const SP = "https://api.saspay.me/api/v1/checkout-sessions/";
+async function spKey(): Promise<string> {
+  const { data } = await db.from("coffre_cfg").select("v").eq("k", "saspay").maybeSingle();
+  return data?.v?.key && data.v.on !== false ? String(data.v.key) : "";
+}
+async function spSync(id: string) {
+  const k = await spKey(); if (!k) return { status: "unknown" };
+  const r = await fetch(`${SP}${encodeURIComponent(id.slice(3))}/status/`, { headers: { Authorization: `Bearer ${k}` } });
+  const j = await r.json().catch(() => ({}));
+  const s = String(j?.data?.status ?? "");
+  if (!r.ok || !s) return { status: "unknown", http: r.status };
+  if (s === "SUCCESS" || s === "COMPLETED" || s === "PAID") {
+    const { data } = await db.rpc("mk_settle", { p_cart: id });
+    return { status: "completed", settle: data };
+  }
+  const st = s === "PENDING" ? "waiting_payment" : "payment_failed";
+  await db.from("mk_orders").update({ status: st }).eq("cart_id", id).neq("status", "completed");
+  return { status: st };
+}
+// relit le panier (Maketou ou SasPay) et active l'accès une seule fois s'il est payé
+async function sync(c: Cfg | null, id: string) {
+  if (id.startsWith("sp:")) return spSync(id);
+  if (!c) return { status: "unknown" };
   const { http, body } = await cart(c, id);
   if (http !== 200 || !body?.status) return { status: "unknown", http };
   const st = String(body.status);
@@ -39,6 +61,12 @@ Deno.serve(async (req) => {
   try {
     const body = await req.json().catch(() => ({}));
     // ----- webhook Maketou : on ne croit pas le contenu, on relit le panier -----
+    if (url.searchParams.get("hook") === "sp") { // réveil SasPay : on relit les sessions en attente des 2 dernières heures
+      const { data: L } = await db.from("mk_orders").select("cart_id").like("cart_id", "sp:%").in("status", ["waiting_payment", "payment_failed"])
+        .gte("created_at", new Date(Date.now() - 2 * 3600e3).toISOString()).order("id", { ascending: false }).limit(20);
+      for (const o of L ?? []) await spSync(o.cart_id);
+      return out({ ok: true });
+    }
     if (url.searchParams.get("hook")) {
       const c = await cfg();
       if (c && typeof body?.id === "string") {
@@ -51,7 +79,7 @@ Deno.serve(async (req) => {
     if (a === "on") { const c = await cfg(); return out({ on: !!c, rate: c?.rate, cur: c?.cur }); }
     if (a === "tick") { // rattrapage : paniers en attente des dernières 48 h
       if (!env("COFFRE_CRON") || req.headers.get("x-cron") !== env("COFFRE_CRON")) return out({ error: "forbidden" }, 403);
-      const c = await cfg(); if (!c) return out({ skip: true });
+      const c = await cfg();
       const { data: L } = await db.from("mk_orders").select("cart_id").in("status", ["waiting_payment", "payment_failed"])
         .gte("created_at", new Date(Date.now() - 48 * 3600e3).toISOString()).not("cart_id", "is", null).order("id", { ascending: false }).limit(20);
       const r = [];
@@ -64,19 +92,36 @@ Deno.serve(async (req) => {
     if (!user) return out({ error: "auth" }, 401);
 
     if (a === "checkout") {
-      const c = await cfg(); if (!c) return out({ error: "Paiement Mobile Money bientôt disponible." }, 503);
+      const c = await cfg(), spk = await spKey();
+      if (!c) return out({ error: "Paiement Mobile Money bientôt disponible." }, 503);
       const plan = String(body.plan), months = +body.months;
       if (!["essentiel", "elite"].includes(plan) || ![1, 3, 12].includes(months)) return out({ error: "Formule invalide." }, 400);
       const { data: usd } = await db.rpc("coffre_price", { p_plan: plan, p_months: months });
       const local = Math.ceil((+usd * c.rate) / (c.cur === "XOF" || c.cur === "XAF" ? 5 : 1)) * (c.cur === "XOF" || c.cur === "XAF" ? 5 : 1);
       const { data: pr } = await db.from("profiles").select("pseudo").eq("id", user.id).maybeSingle();
-      const ps = String(pr?.pseudo || (user.email ?? "").split("@")[0] || "Client").replace(/[^\p{L}\p{N} .'-]/gu, "").trim().slice(0, 40) || "Client";
+      const ps = String(pr?.pseudo || "Client").replace(/[^\p{L}\p{N} .'-]/gu, "").trim().slice(0, 40) || "Client";
       const [fn, ...rest] = ps.split(/\s+/), ln = rest.join(" ") || fn;
       const { data: ord, error: oe } = await db.from("mk_orders").insert({ user_id: user.id, plan, months, amount_usd: usd, amount_local: local, currency: c.cur }).select("id").single();
       if (oe) return out({ error: "Commande impossible, réessaie." }, 500);
+      // RÈGLE À VIE : l'agrégateur ne reçoit JAMAIS la vraie adresse e-mail du client (seul Supabase l'a).
+      const mail = privEmail(ord.id);
+      if (spk) {
+        const r = await fetch(SP, { method: "POST", headers: { Authorization: `Bearer ${spk}`, "Content-Type": "application/json" }, body: JSON.stringify({
+          amount: `${local}.00`, currency: c.cur, description: `OVOFA ${plan === "elite" ? "Élite" : "Essentiel"} ${months} mois`,
+          customer_email: mail, customer_name: ps, return_url: `${SITE}?paid=mk&o=${ord.id}`,
+          metadata: { order: String(ord.id), plan, months: String(months) },
+        }) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || !j?.data?.checkout_url || !j?.data?.id) {
+          await db.from("mk_orders").update({ status: "error" }).eq("id", ord.id);
+          return out({ error: "Le service de paiement ne répond pas. Réessaie dans un instant.", code: j?.code ?? r.status }, 502);
+        }
+        await db.from("mk_orders").update({ cart_id: "sp:" + j.data.id, status: "waiting_payment" }).eq("id", ord.id);
+        return out({ url: j.data.checkout_url, amount: local, cur: c.cur });
+      }
       const payload: Record<string, unknown> = {
         // confidentialité : Maketou ne reçoit ni l'e-mail, ni le nom, ni le numéro du client
-        productDocumentId: c.product, email: maskEmail(user.email ?? "", ord.id), firstName: fn, lastName: ln,
+        productDocumentId: c.product, email: mail, firstName: fn, lastName: ln,
         redirectURL: `${SITE}?paid=mk&o=${ord.id}`, webhookUrl: HOOK, customerPrice: local,
         meta: { userId: user.id, order: String(ord.id), plan, months: String(months) },
       };
@@ -93,7 +138,7 @@ Deno.serve(async (req) => {
       const c = await cfg();
       const { data: o } = await db.from("mk_orders").select("cart_id,status,plan,months").eq("user_id", user.id).not("cart_id", "is", null).order("id", { ascending: false }).limit(1).maybeSingle();
       let st = o?.status ?? "none";
-      if (c && o && o.status !== "completed") st = (await sync(c, o.cart_id)).status;
+      if (o && o.status !== "completed") st = (await sync(c, o.cart_id)).status;
       const { data: pr } = await db.from("profiles").select("plan,premium_until").eq("id", user.id).single();
       return out({ status: st, plan: o?.plan, months: o?.months, profile: pr });
     }
@@ -121,10 +166,16 @@ Deno.serve(async (req) => {
       return out(show(v));
     }
     if (a === "admin_mk_sync") { // l'admin relit une commande chez Maketou (paiement fait mais accès pas activé)
-      const c = await cfg(); if (!c) return out({ error: "Maketou non configuré." });
+      const c = await cfg();
       const { data: o } = await db.from("mk_orders").select("cart_id").eq("id", +body.id).maybeSingle();
       if (!o?.cart_id) return out({ status: "sans panier" });
       return out(await sync(c, o.cart_id));
+    }
+    if (a === "admin_via") { // choisir l'agrégateur : SasPay (sp) ou Maketou (mk)
+      const { data: cur } = await db.from("coffre_cfg").select("v").eq("k", "saspay").maybeSingle();
+      const v = cur?.v ?? {};
+      if (body.via === "sp" || body.via === "mk") { v.on = body.via === "sp"; await db.from("coffre_cfg").upsert({ k: "saspay", v }); }
+      return out({ via: v.key && v.on !== false ? "sp" : "mk", sp: !!v.key });
     }
     if (a === "admin_mk_orders") {
       const { data } = await db.from("mk_orders").select("id,user_id,plan,months,amount_usd,amount_local,currency,status,created_at,paid_at").order("id", { ascending: false }).limit(300);
@@ -137,13 +188,8 @@ Deno.serve(async (req) => {
 });
 const show = (v: any) => ({ ok: true, key: !!v.key, end: v.key ? "…" + String(v.key).slice(-4) : "", product: v.product || "", rate: +v.rate || 600, cur: v.cur || "XOF" });
 
-// e-mail masqué : 3 lettres remplacées par d'autres lettres au hasard (même domaine), rien d'autre
-function maskEmail(e: string, id: number) {
-  const [l, d] = e.toLowerCase().split("@");
-  if (!l || !d) return `client${id}@gmail.com`;
-  const c = [...l.replace(/[^a-z0-9._-]/g, "")];
-  const pos = c.map((x, i) => (/[a-z]/.test(x) ? i : -1)).filter((i) => i >= 0).sort(() => Math.random() - 0.5).slice(0, 3);
-  const A = "abcdefghijklmnopqrstuvwxyz";
-  for (const i of pos) { let x; do x = A[Math.floor(Math.random() * 26)]; while (x === c[i]); c[i] = x; }
-  return `${c.join("")}@${d}`;
+// e-mail de remplacement : adresse professionnelle au nom d'OVOFA, unique par commande.
+// Jamais la vraie adresse du client, jamais l'adresse d'un inconnu (une adresse « modifiée » pourrait exister chez quelqu'un d'autre).
+function privEmail(id: number) {
+  return `client.${id}@ovofa.com`;
 }

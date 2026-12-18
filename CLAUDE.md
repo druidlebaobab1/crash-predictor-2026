@@ -27,3 +27,9 @@ puis le passe sur 2 lignes si besoin. Tout nouveau texte doit être vérifié da
 Français par défaut ; la langue du téléphone est détectée (fr, en, es, pt, de, it, ru, tr, zh, hi, sinon anglais).
 Drapeau dans l'en-tête à côté de la cloche. Traductions dans `v2/i18n/<code>.json` (clé = texte français exact) :
 tout nouveau texte français du site doit y être ajouté. Les noms de jeux, de marques (1win, 1xBet, Betclic) et de ligues ne se traduisent pas.
+
+## E-mails des clients (règle à vie, ne jamais retirer)
+Aucun agrégateur de paiement (Maketou, SasPay, ou tout autre) ne reçoit jamais la vraie adresse e-mail
+d'un client : seul Supabase la garde. `supabase/functions/mkt/index.ts` envoie à la place
+`client.<n° de commande>@ovofa.com` (fonction `privEmail`), jamais une adresse modifiée qui pourrait appartenir
+à un inconnu. Ni numéro de téléphone. Le nom envoyé est le pseudo du membre (sinon « Client »).
