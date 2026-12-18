@@ -328,7 +328,7 @@ main{padding-top:calc(14px + var(--sat))!important;padding-bottom:calc(40px + va
  </section>
  <section class="view" id="v-mail">
   <div class="card"><p class="mu" id="mlCnt" style="font-size:13px;margin-bottom:10px">Chargement…</p><div class="mlf">
-   <label>Envoyer à<select id="mlT"><option value="fr">Pays francophones (message en français)</option><option value="other">Autres pays</option><option value="all">Tous les pays</option></select></label>
+   <label>Envoyer à<select id="mlT"><option value="fr">Pays francophones (message en français)</option><option value="other">Anglais : tous les non-francophones (message en anglais, « Hello »)</option><option value="all">Tous les pays</option></select></label>
    <label>Objet<input id="mlS" maxlength="120" placeholder="Ex. : 12 scores exacts validés hier ✅"></label>
    <label>Grand titre doré<input id="mlH" maxlength="90" placeholder="Ex. : Les pronostics du jour sont en ligne"></label>
    <label>Message<textarea id="mlB" rows="6" placeholder="Écris ton message ici."></textarea></label>
@@ -626,11 +626,12 @@ function chk(){if(!$("#ckMk"))return;
  $$("#ckRq [data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));mBind()}
 const mlInv=b=>SB.functions.invoke("mail",{body:b}).then(async r=>{if(r.data)return r.data;let m=(r.error&&r.error.message)||"Erreur";try{const j=await r.error.context.json();if(j&&j.error)m=j.error}catch(e){}return{error:m}});
 async function mlLoad(){mlPending();const c=await mlInv({a:"cfg_get"});$("#mkK").textContent=c.key?"(enregistrée "+c.end+")":"(pas encore enregistrée)";if(c.from)$("#mlF").value=c.from;if(c.name)$("#mlN").value=c.name;
- const n=await mlInv({a:"count"});MLN=n;$("#mlCnt").textContent=n.error?n.error:`Relance (sans abonnement en cours) — Pays francophones : ${n.fr} · Autres pays : ${n.other} · ${n.members} abonné(s) actif(s) exclu(s) automatiquement`}
+ const n=await mlInv({a:"count"});MLN=n;$("#mlCnt").textContent=n.error?n.error:`Relance (sans abonnement en cours) — Pays francophones : ${n.fr} · Anglais (non-francophones) : ${n.other} · ${n.members} abonné(s) actif(s) exclu(s) automatiquement`}
 let MLN={};
+$("#mlT").onchange=()=>{const b=$("#mlBt"),en=$("#mlT").value==="other";if(en&&b.value==="Voir les pronostics")b.value="See predictions";if(!en&&b.value==="See predictions")b.value="Voir les pronostics"};
 const mlBody=()=>({subject:$("#mlS").value.trim(),title:$("#mlH").value.trim(),body:$("#mlB").value,btn:$("#mlBt").value.trim(),link:$("#mlL").value.trim()});
 $("#mlSave").onclick=async()=>{const r=await mlInv({a:"cfg_set",key:$("#mlK").value.trim(),from:$("#mlF").value.trim(),name:$("#mlN").value.trim()});$("#mlK").value="";toast(r.ok?"Réglages enregistrés ✓":"Erreur : "+r.error);mlLoad()};
-$("#mlTest").onclick=async()=>{const B=mlBody();if(!B.subject)return toast("Écris l'objet de l'e-mail");if(!B.body.trim())return toast("Écris ton message");const to=$("#mlTo").value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to))return toast("Écris ton adresse e-mail pour le test");const r=await mlInv({a:"test",to,...B});toast(r.error?"Test non envoyé : "+r.error:"✅ Test envoyé seulement à "+r.to)};
+$("#mlTest").onclick=async()=>{const B=mlBody();if(!B.subject)return toast("Écris l'objet de l'e-mail");if(!B.body.trim())return toast("Écris ton message");const to=$("#mlTo").value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to))return toast("Écris ton adresse e-mail pour le test");const r=await mlInv({a:"test",to,target:$("#mlT").value,...B});toast(r.error?"Test non envoyé : "+r.error:"✅ Test envoyé seulement à "+r.to)};
 SB.auth.getSession().then(r=>{const e=r.data.session&&r.data.session.user.email;if(e&&!$("#mlTo").value)$("#mlTo").value=e});
 async function mlRun(B,tv,skip){const P2=$("#mlP"),G=$("#mlGo");G.disabled=true;P2.style.display="block";$("#mlPend").style.display="none";let sent=0,fail=0,tries=0,next=1,first=true;mlStop=false;$("#mlStop").style.display="block";
  while(next!==null){if(mlStop){P2.textContent="⛔ Envoi arrêté. Personne d'autre ne le recevra. Le bouton « Reprendre l'envoi » permet de continuer plus tard.";break}const r=await mlInv({a:"send",target:tv,first,skip:first?skip:0,...B});if(r.stopped){P2.textContent="⛔ Envoi arrêté. Personne d'autre ne le recevra.";break}if(r.error){if(++tries<4){P2.textContent="Connexion coupée, nouvel essai…";await new Promise(z=>setTimeout(z,5000));continue}P2.textContent="Arrêté : "+r.error+". Rien n'est perdu : rouvrez cette page, le bouton « Reprendre l'envoi » continuera là où ça s'est arrêté.";G.disabled=false;$("#mlStop").style.display="none";return}

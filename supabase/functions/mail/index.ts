@@ -18,8 +18,10 @@ function html(subject: string, title: string, body: string, btn: string, link: s
   return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;background:#0b0b0c;font-family:Arial,Helvetica,sans-serif"><table width="100%" cellpadding="0" cellspacing="0" style="background:#0b0b0c;padding:24px 12px"><tr><td align="center"><table width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#141416;border:1px solid #3a3222;border-radius:18px;padding:28px 24px"><tr><td style="text-align:center;color:#c9a84c;font-size:13px;letter-spacing:4px;font-weight:bold">OVOFA</td></tr><tr><td style="padding:18px 0 14px;color:#f1dc9c;font-size:22px;line-height:1.3;font-weight:bold;text-align:center">${esc(title || subject)}</td></tr><tr><td style="color:#f1ece2;font-size:16px;font-weight:bold;padding-bottom:10px">{{ params.hello }}</td></tr><tr><td style="color:#d9d4ca;font-size:15px;line-height:1.6">${txt}</td></tr><tr><td align="center" style="padding:24px 0 6px"><a href="${esc(link)}" style="display:inline-block;background:#c9a84c;color:#16130a;text-decoration:none;font-weight:bold;font-size:16px;padding:14px 30px;border-radius:12px">${esc(btn)}</a></td></tr><tr><td style="padding-top:18px;color:#6d675c;font-size:11px;text-align:center">ovofa.com</td></tr></table></td></tr></table></body></html>`;
 }
 
-type To = { email: string; prenom: string };
-const fill = (htm: string, x: To) => htm.replace(/\{\{ params\.hello \}\}/g, esc(x.prenom ? `Bonjour ${x.prenom},` : "Bonjour,")).replace(/\{\{ params\.prenom \}\}/g, esc(x.prenom));
+type To = { email: string; prenom: string; en?: boolean };
+// « Bonjour <pseudo>, » ou, pour le mode anglais, « Hello <pseudo>, »
+const hi = (x: To) => { const w = x.en ? "Hello" : "Bonjour"; return x.prenom ? `${w} ${x.prenom},` : `${w},`; };
+const fill = (htm: string, x: To) => htm.replace(/\{\{ params\.hello \}\}/g, esc(hi(x))).replace(/\{\{ params\.prenom \}\}/g, esc(x.prenom));
 
 // Clé SMTP (xsmtpsib-) : relais SMTP Brevo, port 465. Une adresse refusée n'arrête pas l'envoi des autres.
 async function smtp(c: Cfg, subject: string, htm: string, to: To[]) {
@@ -37,10 +39,9 @@ async function smtp(c: Cfg, subject: string, htm: string, to: To[]) {
 
 async function brevo(c: Cfg, subject: string, htm: string, to: To[]): Promise<{ ok: string[]; bad: string[] }> {
   if (c.key!.startsWith("xsmtpsib")) return smtp(c, subject, htm, to);
-  const hello = (x: To) => x.prenom ? `Bonjour ${x.prenom},` : "Bonjour,";
   const r = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST", headers: { "api-key": c.key!, "content-type": "application/json", accept: "application/json" },
-    body: JSON.stringify({ sender: { email: c.from, name: c.name || "OVOFA" }, subject, htmlContent: htm, messageVersions: to.map((x) => ({ to: [{ email: x.email }], params: { prenom: x.prenom || "", hello: hello(x) } })) }),
+    body: JSON.stringify({ sender: { email: c.from, name: c.name || "OVOFA" }, subject, htmlContent: htm, messageVersions: to.map((x) => ({ to: [{ email: x.email }], params: { prenom: x.prenom || "", hello: hi(x) } })) }),
   });
   if (!r.ok) throw new Error("Brevo " + r.status + " : " + (await r.text()).slice(0, 200));
   return { ok: to.map((x) => x.email), bad: [] };
@@ -84,7 +85,7 @@ Deno.serve(async (req) => {
     if (!c.key || !c.from) return out({ error: "Ajoute d'abord ta clé Brevo et l'adresse d'envoi (réglages en bas de cette page)." }, 400);
     const subject = String(b.subject ?? "").slice(0, 120), body = String(b.body ?? "").slice(0, 5000);
     const title = String(b.title ?? "").trim().slice(0, 90);
-    const btn = String(b.btn || "Ouvrir OVOFA").slice(0, 40), link = /^https:\/\//.test(String(b.link)) ? String(b.link) : "https://ovofa.com/";
+    const btn = String(b.btn || (b.target === "other" ? "Open OVOFA" : "Ouvrir OVOFA")).slice(0, 40), link = /^https:\/\//.test(String(b.link)) ? String(b.link) : "https://ovofa.com/";
     if (!subject || !body) return out({ error: "Objet et message obligatoires." }, 400);
     const htm = html(subject, title, body, btn, link);
     if (b.a === "test") {
@@ -92,7 +93,7 @@ Deno.serve(async (req) => {
       const to = String(b.to || user.email || "").trim().toLowerCase().slice(0, 160);
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)) return out({ error: "Adresse e-mail de test invalide." }, 400);
       const { data: pr } = await db.from("profiles").select("pseudo").eq("email", to).maybeSingle();
-      await brevo(c, subject, htm, [{ email: to, prenom: String(pr?.pseudo || "").trim().slice(0, 40) }]);
+      await brevo(c, subject, htm, [{ email: to, prenom: String(pr?.pseudo || "").trim().slice(0, 40), en: b.target === "other" }]);
       return out({ sent: 1, to });
     }
     if (b.a === "send") {
@@ -120,7 +121,7 @@ Deno.serve(async (req) => {
       const { data: lg } = await db.from("mail_log").select("email").eq("campaign_id", id).limit(50000);
       const seen = new Set((lg ?? []).map((x) => x.email));
       const todo = L.filter((p) => !seen.has(String(p.email).toLowerCase()));
-      const part = todo.slice(0, 20).map((p) => ({ email: p.email!, prenom: String(p.pseudo || "").trim().slice(0, 40) }));
+      const part = todo.slice(0, 20).map((p) => ({ email: p.email!, prenom: String(p.pseudo || "").trim().slice(0, 40), en: T === "other" }));
       const r = part.length ? await brevo(c, subject, htm, part) : { ok: [], bad: [] };
       const rows = [...r.ok.map((e) => ({ campaign_id: id, email: e.toLowerCase(), ok: true })), ...r.bad.map((e) => ({ campaign_id: id, email: e.toLowerCase(), ok: false }))];
       if (rows.length) await db.from("mail_log").upsert(rows, { ignoreDuplicates: true });
