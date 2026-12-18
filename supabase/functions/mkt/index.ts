@@ -76,7 +76,7 @@ Deno.serve(async (req) => {
       return out({ ok: true });
     }
     const a = body.a as string;
-    if (a === "on") { const c = await cfg(); return out({ on: !!c, rate: c?.rate, cur: c?.cur, via: (await spKey()) ? "sp" : "mk" }); }
+    if (a === "on") { const c = await cfg(); const k = await spKey(); return out({ on: !!c && !!k, rate: c?.rate, cur: c?.cur, via: "sp" }); }
     if (a === "tick") { // rattrapage : paniers en attente des dernières 48 h
       if (!env("COFFRE_CRON") || req.headers.get("x-cron") !== env("COFFRE_CRON")) return out({ error: "forbidden" }, 403);
       const c = await cfg();
@@ -93,19 +93,18 @@ Deno.serve(async (req) => {
 
     if (a === "checkout") {
       const c = await cfg(), spk = await spKey();
-      if (!c) return out({ error: "Paiement Mobile Money bientôt disponible." }, 503);
+      if (!c || !spk) return out({ error: "Paiement Mobile Money bientôt disponible." }, 503);
       const plan = String(body.plan), months = +body.months;
       if (!["essentiel", "elite"].includes(plan) || ![1, 3, 12].includes(months)) return out({ error: "Formule invalide." }, 400);
       const { data: usd } = await db.rpc("coffre_price", { p_plan: plan, p_months: months });
       const local = Math.ceil((+usd * c.rate) / (c.cur === "XOF" || c.cur === "XAF" ? 5 : 1)) * (c.cur === "XOF" || c.cur === "XAF" ? 5 : 1);
       const { data: pr } = await db.from("profiles").select("pseudo").eq("id", user.id).maybeSingle();
       const ps = String(pr?.pseudo || "Client").replace(/[^\p{L}\p{N} .'-]/gu, "").trim().slice(0, 40) || "Client";
-      const [fn, ...rest] = ps.split(/\s+/), ln = rest.join(" ") || fn;
       const { data: ord, error: oe } = await db.from("mk_orders").insert({ user_id: user.id, plan, months, amount_usd: usd, amount_local: local, currency: c.cur }).select("id").single();
       if (oe) return out({ error: "Commande impossible, réessaie." }, 500);
       // RÈGLE À VIE : l'agrégateur ne reçoit JAMAIS la vraie adresse e-mail du client (seul Supabase l'a).
       const mail = maskEmail(user.email ?? "", ord.id);
-      if (spk && !body.card) { // carte bancaire : Maketou (SasPay n'a que Mobile Money et crypto)
+      { // SasPay uniquement (Maketou n'est plus utilisé pour les nouveaux paiements)
         const r = await fetch(SP, { method: "POST", headers: { Authorization: `Bearer ${spk}`, "Content-Type": "application/json" }, body: JSON.stringify({
           amount: `${local}.00`, currency: c.cur, description: `OVOFA ${plan === "elite" ? "Elite" : "Essentiel"} · ${months} ${monthWord(String(body.lang ?? ""), months)}`,
           customer_email: mail, customer_name: ps, ...(/^[A-Z]{2}$/.test(String(body.country ?? "")) ? { country: String(body.country) } : {}), return_url: `${SITE}?paid=mk&o=${ord.id}`,
@@ -119,20 +118,6 @@ Deno.serve(async (req) => {
         await db.from("mk_orders").update({ cart_id: "sp:" + j.data.id, status: "waiting_payment" }).eq("id", ord.id);
         return out({ url: j.data.checkout_url, amount: local, cur: c.cur });
       }
-      const payload: Record<string, unknown> = {
-        // confidentialité : Maketou ne reçoit ni l'e-mail, ni le nom, ni le numéro du client
-        productDocumentId: c.product, email: mail, firstName: fn, lastName: ln,
-        redirectURL: `${SITE}?paid=mk&o=${ord.id}`, webhookUrl: HOOK, customerPrice: local,
-        meta: { userId: user.id, order: String(ord.id), plan, months: String(months) },
-      };
-      const r = await fetch(`${API}/checkout`, { method: "POST", headers: { Authorization: `Bearer ${c.key}`, "Content-Type": "application/json" }, body: JSON.stringify(payload) });
-      const j = await r.json().catch(() => ({}));
-      if (!r.ok || !j?.redirectUrl || !j?.cart?.id) {
-        await db.from("mk_orders").update({ status: "error" }).eq("id", ord.id);
-        return out({ error: "Le service de paiement ne répond pas. Réessaie dans un instant.", code: j?.code ?? r.status }, 502);
-      }
-      await db.from("mk_orders").update({ cart_id: j.cart.id, status: j.cart.status || "waiting_payment" }).eq("id", ord.id);
-      return out({ url: j.redirectUrl, amount: local, cur: c.cur });
     }
     if (a === "status") { // au retour du paiement : relit la dernière commande du joueur
       const c = await cfg();
@@ -170,12 +155,6 @@ Deno.serve(async (req) => {
       const { data: o } = await db.from("mk_orders").select("cart_id").eq("id", +body.id).maybeSingle();
       if (!o?.cart_id) return out({ status: "sans panier" });
       return out(await sync(c, o.cart_id));
-    }
-    if (a === "admin_via") { // choisir l'agrégateur : SasPay (sp) ou Maketou (mk)
-      const { data: cur } = await db.from("coffre_cfg").select("v").eq("k", "saspay").maybeSingle();
-      const v = cur?.v ?? {};
-      if (body.via === "sp" || body.via === "mk") { v.on = body.via === "sp"; await db.from("coffre_cfg").upsert({ k: "saspay", v }); }
-      return out({ via: v.key && v.on !== false ? "sp" : "mk", sp: !!v.key });
     }
     if (a === "admin_mk_orders") {
       const { data } = await db.from("mk_orders").select("id,user_id,plan,months,amount_usd,amount_local,currency,status,created_at,paid_at").order("id", { ascending: false }).limit(300);

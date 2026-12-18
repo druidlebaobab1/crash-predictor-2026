@@ -440,7 +440,7 @@ body.onhome .fab{display:none!important}
 .fml{display:flex;flex-direction:column;gap:10px}.fmg{font-size:12px;font-weight:800;color:var(--mu);display:flex;align-items:center;gap:8px;margin-top:6px}.fmg img{width:18px;height:18px;object-fit:contain}
 .fm{background:var(--p2);border:1px solid var(--ln);border-radius:16px;padding:12px}.fmt{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--mu);font-weight:700}
 .fmv{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;margin:10px 0}.fmv .tm{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;font-size:13px;font-weight:800;line-height:1.2}.fmv .tm img{width:34px;height:34px;object-fit:contain}
-.fmv .sc{font-size:22px;font-weight:900;min-width:56px;text-align:center}.fmv .sc small{display:block;font-size:10.5px;color:var(--mu);font-weight:700}.pvcd{display:block;margin:8px auto 0;background:none;border:0;color:var(--mu);font-size:13px;text-decoration:underline;padding:6px}.fmv .sc small.xt{font-size:10px;color:var(--g1);font-weight:700;line-height:1.25;margin-top:3px;white-space:nowrap}
+.fmv .sc{font-size:22px;font-weight:900;min-width:56px;text-align:center}.fmv .sc small{display:block;font-size:10.5px;color:var(--mu);font-weight:700}.fmv .sc small.xt{font-size:10px;color:var(--g1);font-weight:700;line-height:1.25;margin-top:3px;white-space:nowrap}
 .fp3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.fp3 div{background:#0b0b0d;border:1px solid var(--ln);border-radius:10px;padding:6px;text-align:center}.fp3 span{display:block;font-size:10.5px;color:var(--mu);font-weight:700}.fp3 b{font-size:15px}.fp3 i{display:block;height:3px;border-radius:2px;background:var(--ln2);margin-top:5px;overflow:hidden}.fp3 i:after{content:"";display:block;height:100%;width:var(--w);background:var(--g1)}
 .ftip{margin-top:8px;border-radius:12px;padding:10px;background:linear-gradient(135deg,rgba(47,208,138,.1),rgba(0,0,0,0));border:1px solid rgba(47,208,138,.35);font-size:13px}.ftip b{display:block;font-size:14px}.ftip .r{display:flex;justify-content:space-between;align-items:center;gap:8px}.ftip .od{font-size:18px;font-weight:900;color:var(--ok)}.ftip .scs{margin-top:6px;color:var(--mu);font-size:12px}.ftip .scs em{font-style:normal;color:var(--tx);font-weight:800;background:#0b0b0d;border:1px solid var(--ln2);border-radius:6px;padding:2px 6px;margin-left:4px}
 .fsx{display:flex;align-items:center;gap:10px;margin-top:8px;padding-top:8px;border-top:1px dashed rgba(255,255,255,.12)}.fsx>div:first-child{background:#0b0b0d;border:1px solid var(--ln2);border-radius:10px;padding:5px 10px;text-align:center}.fsx span{display:block;font-size:9.5px;font-weight:800;letter-spacing:.8px;color:var(--mu)}.fsx b{font-size:20px;font-weight:900}.fsx .scs{margin-top:0}.fsx .scs em{white-space:nowrap}
@@ -1705,7 +1705,7 @@ function renderVis(){const B=$("#visM");if(!B)return;const now=Date.now();
  B.innerHTML=L.map(m=>{const p=m.pred,d=new Date(m.kickoff),td=m.day===T,tm=(td?"Aujourd'hui ":"Demain ")+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
   return `<div class="vm" data-pay><div class="l"><img src="${esc(m.flag||m.league_logo||"")}" alt="">${esc(m.league)}<em>${tm}</em></div><div class="t"><div><img src="${esc(m.home_logo||"")}" alt="" loading="lazy"><span>${esc(m.home)}</span></div><i>VS</i><div><img src="${esc(m.away_logo||"")}" alt="" loading="lazy"><span>${esc(m.away)}</span></div></div><div class="fp3"><div><span>1</span><b>${p.ph}%</b><i style="--w:${p.ph}%"></i></div><div><span>X</span><b>${p.pd}%</b><i style="--w:${p.pd}%"></i></div><div><span>2</span><b>${p.pa}%</b><i style="--w:${p.pa}%"></i></div></div><div class="k"><div><small>SCORE EXACT ET CONSEIL</small><b>2 - 1 · 1X</b></div><svg><use href="#i-lock"/></svg></div></div>`}).join("")||`<div class="empty" style="width:100%">Les matchs du jour arrivent.</div>`;
  B.querySelectorAll("[data-pay]").forEach(x=>x.onclick=()=>openPay());}
-function renderVisPay(){const e=$("#visPay");if(!e)return;const k=["orange","mtn","wave","moov","celtiis","togocel","airtel","mpesa","free","flooz","visa","mc","usdt","usdc","btc","eth","bnb","sol","trx","ton"];e.innerHTML=k.map(x=>`<img src="img/pm/${x==="mc"?"mc.svg":x+".png"}" alt="${x}">`).join("")}
+function renderVisPay(){const e=$("#visPay");if(!e)return;const k=["orange","mtn","wave","moov","celtiis","togocel","airtel","mpesa","free","flooz","usdt","usdc","btc","eth","bnb","sol","trx","ton"];e.innerHTML=k.map(x=>`<img src="img/pm/${x==="mc"?"mc.svg":x+".png"}" alt="${x}">`).join("")}
 setTimeout(renderVisPay,0);
 
 setTimeout(()=>{try{$("#nG").textContent=GAMES.length;$("#nL").textContent=LOTS.reduce((a,g)=>a+g[1].length,0);$("#nK").textContent=MK.length}catch(e){}},0);setTimeout(loadFoot,700);setInterval(()=>{if($("#v-paris").classList.contains("act"))loadFoot()},120000);
@@ -1778,10 +1778,10 @@ function renderPay(){
  const one=true;["#payTab","#payM"].forEach(x=>$(x).style.display="none");$(".psheet .sum").style.display="none";
  payOneDraw(t,full);
  if(!$("#payCr")){const c=document.createElement("button");c.id="payCr";c.className="pcr";$("#payMore").after(c);c.onclick=()=>{pTab=pTab==="crypto"?"mobile":"crypto";renderPay()}}
- $("#payCr").style.display="none";$("#payCr").textContent=pTab==="crypto"?"← Payer par Mobile Money ou carte":"Payer en crypto · USDT, USDC, BNB…";
+ $("#payCr").style.display="none";$("#payCr").textContent=pTab==="crypto"?"← Payer par Mobile Money":"Payer en crypto · USDT, USDC, BNB…";
  if(one)return;
  $("#payTab").querySelectorAll("button").forEach(b=>{b.classList.toggle("on",b.dataset.t===pTab);b.onclick=()=>{pTab=b.dataset.t;pAll=false;renderPay()}});
- const hasV=Object.keys(VAULT).length,av=k=>k==="crypto"?PMX.crypto:MKON&&k==="mobile"?MKM.map(i=>PMX.mobile.find(m=>m[0]===i)).filter(Boolean):MKON&&k==="card"?PMX.card:hasV?PMX[k].filter(m=>VAULT[m[0]]):PMX[k];
+ const hasV=Object.keys(VAULT).length,av=k=>k==="crypto"?PMX.crypto:MKON&&k==="mobile"?MKM.map(i=>PMX.mobile.find(m=>m[0]===i)).filter(Boolean):MKON&&k==="card"?[]:hasV?PMX[k].filter(m=>VAULT[m[0]]):PMX[k];
  $("#payTab").querySelectorAll("button").forEach(b=>b.style.display=av(b.dataset.t).length?"":"none");
  if(!av(pTab).length){const f=["crypto","mobile","card"].find(k=>av(k).length);if(f&&f!==pTab){pTab=f;return renderPay()}}
  const L=av(pTab),N=L.length;
@@ -1807,16 +1807,16 @@ const LOCK='<svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10"
 function payOneDraw(t,full){$("#payMore").style.display="none";const o=$("#payOne"),P=PLANS[pPlan],nm=P.n[0]+P.n.slice(1).toLowerCase();
  const sv=nm+" · "+pDur+" mois"+(full>t?" · tu économises "+(full-t)+" $":"")+" · sans renouvellement";
  const lg=a=>a.map(x=>`<img src="img/pm/${x}.${x==="mc"?"svg":"png"}" alt="">`).join("");
- const MM=["wave","orange","mtn","moov","free","airtel","celtiis","mpesa","togocel","flooz","visa","mc"],CR=["usdt","btc","eth","usdc","bnb","sol","trx","ton","xrp","ltc","doge","ada","avax","link","dot","pol"];
- o.innerHTML=`<div class="pv3">`+(MKON?`<button id="pvMm" class="pv3k on"><span class="pv3g m">${lg(MM)}</span><b>Mobile Money</b><small>et carte bancaire</small></button>`:"")+
+ const MM=["wave","orange","mtn","moov","free","airtel","celtiis","mpesa","togocel","flooz"],CR=["usdt","btc","eth","usdc","bnb","sol","trx","ton","xrp","ltc","doge","ada","avax","link","dot","pol"];
+ o.innerHTML=`<div class="pv3">`+(MKON?`<button id="pvMm" class="pv3k on"><span class="pv3g m">${lg(MM)}</span><b>Mobile Money</b><small>Wave, Orange, MTN, Moov…</small></button>`:"")+
   `<button id="pvAll" class="pv3k${MKON?"":" on"}"><span class="pv3g r">${lg(CR)}</span><b>Crypto</b><small>${PMX.crypto.length} monnaies</small></button></div>`+
-  (MKON?`<button class="pv3b" id="payGo">${LOCK}<span>Payer ${t} $${cfaZ()?` · ${fcfa(t)}`:""}</span></button>`+(MKVIA==="sp"?`<button class="pvcd" id="payCard"><span>Payer par carte bancaire</span> (Visa, Mastercard) ›</button>`:""):"");
- const g=o.querySelector("#payGo"),gc=o.querySelector("#payCard");if(gc)gc.onclick=()=>payMkGo(true);if(g){g.onclick=payMkGo;o.querySelector("#pvMm").onclick=payMkGo}
+  (MKON?`<button class="pv3b" id="payGo">${LOCK}<span>Payer ${t} $${cfaZ()?` · ${fcfa(t)}`:""}</span></button>`:"");
+ const g=o.querySelector("#payGo");if(g){g.onclick=payMkGo;o.querySelector("#pvMm").onclick=payMkGo}
  o.querySelector("#pvAll").onclick=()=>cryptoPick();}
-async function payMkGo(cd){cd=cd===true;const b=$("#payGo"),t=price(pPlan,pDur),b0=b.innerHTML;
+async function payMkGo(){const b=$("#payGo"),t=price(pPlan,pDur),b0=b.innerHTML;
  const {data:{user}}=await SB.auth.getUser();if(!user){$("#m-pay").classList.remove("open");return openAuth("up",true)}
  b.disabled=true;b.innerHTML='<span class="gen" style="margin:0;transform:scale(.6)"><i></i><i></i><i></i></span>';
- const r=await mkInv({a:"checkout",lang:document.documentElement.lang,country:payCountry(),card:cd||pTab==="card",plan:pPlan,months:pDur});
+ const r=await mkInv({a:"checkout",lang:document.documentElement.lang,country:payCountry(),plan:pPlan,months:pDur});
  if(r&&r.url){st.s("mkpend",Date.now());location.href=r.url;return}
  b.disabled=false;b.innerHTML=b0;toast((r&&r.error)||"Erreur, réessaie.")}
 async function payMk(id){
@@ -1831,7 +1831,7 @@ async function payMk(id){
  <button class="btn" id="mkGo">Payer ${AM}</button><p class="mu" id="mkEr" style="font-size:12.5px;text-align:center;margin:0"></p>`;
  S2.querySelector("[data-close]").onclick=()=>$("#m-pay").classList.remove("open");
  $("#mkGo").onclick=async()=>{const b=$("#mkGo");b.disabled=true;b.textContent="Ouverture du paiement…";$("#mkEr").textContent="";
-  const r=await mkInv({a:"checkout",lang:document.documentElement.lang,country:payCountry(),card:pTab==="card",plan:pPlan,months:pDur,});
+  const r=await mkInv({a:"checkout",lang:document.documentElement.lang,country:payCountry(),plan:pPlan,months:pDur,});
   if(r&&r.url){st.s("mkpend",Date.now());location.href=r.url;return}
   b.disabled=false;b.textContent=`Payer ${AM}`;$("#mkEr").innerHTML=`<b style="color:var(--hi)">${esc((r&&r.error)||"Erreur, réessaie.")}</b>`};
 }
