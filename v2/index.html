@@ -1807,7 +1807,7 @@ const LOCK='<svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10"
 function payOneDraw(t,full){$("#payMore").style.display="none";const o=$("#payOne"),P=PLANS[pPlan],nm=P.n[0]+P.n.slice(1).toLowerCase();
  const sv=nm+" · "+pDur+" mois"+(full>t?" · tu économises "+(full-t)+" $":"")+" · sans renouvellement";
  const lg=a=>a.map(x=>`<img src="img/pm/${x}.${x==="mc"?"svg":"png"}" alt="">`).join("");
- const MM=["wave","orange","mtn","moov","airtel","mpesa","opay","palmpay","moniepoint","telecelgh","atmoney","mixx","free","celtiis","flooz","djamo","visa","mc"],CR=["usdt","btc","eth","usdc","bnb","sol","trx","ton","xrp","ltc","doge","ada","avax","link","dot","pol"];
+ const MM=["wave","orange","mtn","moov","airtel","mpesa","opay","palmpay","moniepoint","telecelgh","atmoney","mixx","free","celtiis","flooz","djamo","tmoney","afrimoney","mobicash","wizall","telecelbf","coris","visa","mc"],CR=["usdt","btc","eth","usdc","bnb","sol","trx","ton","xrp","ltc","doge","ada","avax","link","dot","pol"];
  o.innerHTML=`<div class="pv3">`+(MKON?`<button id="pvMm" class="pv3k on"><span class="pv3g m">${lg(MM)}</span><b>Mobile Money</b><small>Wave, Orange, MTN, Moov…</small></button>`:"")+
   `<button id="pvAll" class="pv3k${MKON?"":" on"}"><span class="pv3g r">${lg(CR)}</span><b>Crypto</b><small>${PMX.crypto.length} monnaies</small></button></div>`+
   (MKON?`<button class="pv3b" id="payGo">${LOCK}<span>Payer ${t} $${cfaZ()?` · ${fcfa(t)}`:""}</span></button>`:"");
