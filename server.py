@@ -175,7 +175,7 @@ class Handler(SimpleHTTPRequestHandler):
 def maketou_api_key():
     return os.environ.get(
         "MAKETOU_API_KEY",
-        "msk_34a43139cb75fcfd894088d0e618f14fda606ab398769436fb31c342842a8f37",
+        "",
     ).strip()
 
 

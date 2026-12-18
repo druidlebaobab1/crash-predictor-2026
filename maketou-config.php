@@ -4,7 +4,7 @@ if (basename((string) ($_SERVER["SCRIPT_FILENAME"] ?? "")) === "maketou-config.p
     exit;
 }
 
-define("MAKETOU_API_KEY", "msk_34a43139cb75fcfd894088d0e618f14fda606ab398769436fb31c342842a8f37");
+define("MAKETOU_API_KEY", getenv("MAKETOU_API_KEY") ?: "");
 define("MAKETOU_PRODUCT_ID", "9f5842bc-8ece-4012-8f24-81761d32a4b8");
 define("MAKETOU_API_BASE", "https://api.maketou.net");
 define("MAKETOU_SUCCESS_URL", "https://crashpredictor.fr/?payment=success&status=approved");
