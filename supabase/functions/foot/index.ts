@@ -95,6 +95,20 @@ function readOdds(bk: any) {
   return o;
 }
 
+// Paris réglés sur le temps réglementaire : un match fini affiche le score à 90 min,
+// la prolongation et les tirs au but sont ajoutés à part (sinon « 2-4 » avec un score exact « 1-1 » validé paraît faux).
+function xtra(f: any): string | null { // code court, affiché et traduit par le site
+  const st = f.fixture.status.short, e = f.score?.extratime, p = f.score?.penalty, g = f.goals;
+  if (st === "AET") return `aet:${g.home}-${g.away}`;
+  if (st === "PEN") return `pen:${e?.home || e?.away ? `${g.home}-${g.away}` : ""}:${p?.home ?? "?"}-${p?.away ?? "?"}`;
+  return null;
+}
+function fin(f: any) {
+  const ft = f.score?.fulltime;
+  if (DONE.has(f.fixture.status.short) && ft?.home != null && ft?.away != null) return { gh: ft.home, ga: ft.away, xt: xtra(f) };
+  return { gh: f.goals.home, ga: f.goals.away };
+}
+
 // ---------- récupération ----------
 async function fetchDay(day: string) {
   const fx = (await api(`fixtures?date=${day}&timezone=UTC`)).response ?? [];
@@ -103,7 +117,7 @@ async function fetchDay(day: string) {
   const rows = mine.map((f: any) => ({
     id: f.fixture.id, day, kickoff: f.fixture.date, league_id: f.league.id, league: f.league.name, country: f.league.country,
     flag: f.league.flag, league_logo: f.league.logo, home: f.teams.home.name, away: f.teams.away.name,
-    home_logo: f.teams.home.logo, away_logo: f.teams.away.logo, status: f.fixture.status.short, gh: f.goals.home, ga: f.goals.away, updated_at: new Date().toISOString(),
+    home_logo: f.teams.home.logo, away_logo: f.teams.away.logo, status: f.fixture.status.short, ...fin(f), updated_at: new Date().toISOString(),
   }));
   await db.from("foot_matches").upsert(rows);
   // cotes par championnat (Bet365 = 8, sinon 1er bookmaker)
@@ -136,7 +150,9 @@ async function fetchDay(day: string) {
 
 async function results() {
   const since = ymd(new Date(Date.now() - 2 * 864e5));
-  const { data } = await db.from("foot_matches").select("id,status,tip").eq("sport", "foot").gte("day", since).lt("kickoff", new Date(Date.now() - 5 * 60e3).toISOString()).not("status", "in", "(FT,AET,PEN,PST,CANC,ABD,AWD,WO)");
+  const { data } = await db.from("foot_matches").select("id,status,tip").eq("sport", "foot").gte("day", since).lt("kickoff", new Date(Date.now() - 5 * 60e3).toISOString()).not("status", "in", "(PST,CANC,ABD,AWD,WO)")
+    // pas encore réglé, ou fini depuis peu : on relit (le score final peut être corrigé après coup)
+    .or(`and(result.is.null,tip.not.is.null),status.not.in.(FT,AET,PEN),kickoff.gt.${new Date(Date.now() - 8 * 3600e3).toISOString()}`);
   const ids = (data ?? []).map((m: any) => m.id);
   const tips = new Map((data ?? []).map((m: any) => [m.id, m.tip]));
   let n = 0;
@@ -148,7 +164,7 @@ async function results() {
       if (DONE.has(st) && gh != null && ga != null) {
         // score à la fin du temps réglementaire pour les paris
         const ft = f.score?.fulltime; const h = ft?.home ?? gh, a = ft?.away ?? ga;
-        up.gh = h; up.ga = a;
+        up.gh = h; up.ga = a; up.xt = xtra(f);
         const t: any = tips.get(f.fixture.id);
         if (t?.code) up.result = won(t.code, h, a) ? "w" : "l";
         if (t?.scores?.length) up.score_hit = t.scores[0][0] === `${h}-${a}`;
