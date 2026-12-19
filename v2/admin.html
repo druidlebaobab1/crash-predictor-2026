@@ -486,7 +486,9 @@ const sumP=a=>a.reduce((x,p)=>x+toUsd(p),0);
 const isPrem=m=>m.s==="paid"||m.s==="elite";
 const tag=m=>`<span class="tag ${STAT[m.s][1]}">${STAT[m.s][0]}</span>`;
 const mRow=m=>`<div class="row" data-u="${m.id}">${avatar(m,"sm")}<div class="nm"><b>${m.on?'<i class="on-dot"></i>':""}${esc(m.n)}</b><small>${esc(m.cn)} · ${ago(m.j)}</small></div>${tag(m)}</div>`;
-const sel=async(t,full,lite)=>{let r=await SB.from(t).select(full).order("created_at",{ascending:false}).limit(10000);if(r.error&&lite){r=await SB.from(t).select(lite).order("created_at",{ascending:false}).limit(10000);hasNew=false}return r};
+// Supabase renvoie 1000 lignes au plus par appel : on lit par pages de 1000 jusqu'au bout.
+const selAll=async(t,cols)=>{let all=[];for(let i=0;i<100;i++){const r=await SB.from(t).select(cols).order("created_at",{ascending:false}).range(i*1000,i*1000+999);if(r.error)return r;all=all.concat(r.data||[]);if(!r.data||r.data.length<1000)break}return {data:all,error:null}};
+const sel=async(t,full,lite)=>{let r=await selAll(t,full);if(r.error&&lite){r=await selAll(t,lite);hasNew=false}return r};
 async function load(){
  const r=await sel("profiles","id,email,pseudo,country,premium_until,created_at,last_seen,avatar_url,plan,pub_id,lang","id,email,pseudo,country,premium_until,created_at,last_seen");
  if(r.error){toast("Erreur de chargement des membres");return}
