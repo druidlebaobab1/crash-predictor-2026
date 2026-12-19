@@ -479,7 +479,7 @@ const SB=supabase.createClient("https://femfenzmuboggbxvdbvm.supabase.co","sb_pu
 const CN=(()=>{try{const d=new Intl.DisplayNames(["fr"],{type:"region"});return c=>{try{return c?d.of(c):"Pays inconnu"}catch(e){return c}}}catch(e){return c=>c||"Pays inconnu"}})();
 const hue=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))%360;return h};
 const avatar=(m,cls="")=>{m=m||{};const h=hue(m.e||m.n||"x");return m.ph?`<span class="av ${cls}" style="background-image:url('${esc(m.ph)}')"><span class="f">${flag(m.c)}</span></span>`:`<span class="av ${cls}" style="background:linear-gradient(135deg,hsl(${h} 55% 45%),hsl(${(h+40)%360} 55% 28%))">${esc((m.n||"?").trim().charAt(0).toUpperCase())}<span class="f">${flag(m.c)}</span></span>`};
-let M=[],P=[],RQ=[],VA={},MS=[],TR=[],ME="",LV={v:0},hasNew=true;
+let NT=0,M=[],P=[],RQ=[],VA={},MS=[],TR=[],ME="",LV={v:0},hasNew=true;
 const usd2=n=>(Math.round(n*100)/100).toLocaleString("fr-FR")+" $";
 const toUsd=p=>p.cur==="USD"?p.a:p.cur==="EUR"?p.a*1.08:p.a/600;
 const sumP=a=>a.reduce((x,p)=>x+toUsd(p),0);
@@ -492,6 +492,8 @@ const sel=async(t,full,lite)=>{let r=await selAll(t,full);if(r.error&&lite){r=aw
 async function load(){
  const r=await sel("profiles","id,email,pseudo,country,premium_until,created_at,last_seen,avatar_url,plan,pub_id,lang","id,email,pseudo,country,premium_until,created_at,last_seen");
  if(r.error){toast("Erreur de chargement des membres");return}
+ // Total exact compté par le serveur, sans limite de nombre.
+ {const ct=await SB.from("profiles").select("id",{count:"exact",head:true});NT=ct.count??r.data.length}
  const t=Date.now();M=r.data.map(x=>{const e=x.premium_until?Date.parse(x.premium_until):0;return {id:x.id,n:x.pseudo||(x.email||"").split("@")[0],e:x.email||"",c:x.country||"",cn:CN(x.country),s:e>t?(x.plan==="elite"?"elite":"paid"):e?"exp":"free",j:Date.parse(x.created_at),x:e,on:t-Date.parse(x.last_seen)<3e4,ph:x.avatar_url||"",pid:x.pub_id||"",lg:x.lang||"",pl:x.plan||""}});
  const r2=await sel("payments","user_id,email,amount,currency,method,plan,created_at","user_id,email,amount,currency,method,created_at");
  P=(r2.data||[]).map(p=>({u:p.user_id,e:p.email,a:+p.amount,cur:p.currency,m:p.method||"Autre",pl:p.plan||"essentiel",t:Date.parse(p.created_at)}));
@@ -534,7 +536,7 @@ function dash(){if(!dash._s||Date.now()-dash._s>6e4){dash._s=Date.now();sbLoad()
   K("Panier moyen",PP.length?usd2(sumP(PP)/PP.length):"—","par paiement","var(--bl)"),
   K("Taux de conversion",M.length?Math.round(payers/M.length*100)+" %":"—","des inscrits ont déjà payé","var(--vi)"),
   K("Membres gratuits",M.filter(m=>m.s==="free").length,"jamais abonnés","#555"),
-  K("Total des membres",M.length,"tous statuts confondus","var(--vi)"),
+  K("Total des membres",NT,"tous statuts confondus","var(--vi)"),
   K("Expirent sous 3 jours",soon.length,"à relancer","var(--am)"),
   K("Abonnements expirés",M.filter(m=>m.s==="exp").length,"à faire revenir","var(--ko)"),
   K("Demandes en attente",RQ.length,RQ.length?"à valider dans Paiements":"rien à valider","var(--am)"),
@@ -595,14 +597,14 @@ function ntOpen(id){const m=M.find(x=>x.id===id);if(!m)return;
 const CN2=(l,n,f,cls)=>`<button class="cn" data-mf2="${f}"><span>${l}</span><b class="${cls||(n?"":"z")}">${n}</b></button>`;
 function homeDraw(){
  const t0=d0f(),c=f=>M.filter((MF.find(x=>x[0]===f)||MF[0])[2]).length,act=M.filter(m=>isPrem(m)&&m.id!==ME&&!/@ovofa\.com$/i.test(m.e||"")),un=new Set(MS.filter(x=>!x.ad&&!x.r).map(x=>x.u)).size;
- $("#tcnt").textContent=M.length+" inscrits (total)";
+ $("#tcnt").textContent=NT+" inscrits (total)";
  const vT=trSum(t0,Infinity,"visitors"),vY=trSum(t0-D,t0,"visitors");
  $("#wTr").textContent=vT;$("#wCt").textContent=new Set(M.map(m=>m.c).filter(Boolean)).size;$("#wAb").textContent=act.length;
- $("#mbM").textContent=M.length;$("#mbMsg").textContent=un||"";
+ $("#mbM").textContent=NT;$("#mbMsg").textContent=un||"";
  const PT=P.filter(p=>p.t>=t0),PY=P.filter(p=>p.t>=t0-D&&p.t<t0),dd=(a,b)=>a===b?"=":a>b?`<span class="up">▲ +${Math.round((a-b)*100)/100}</span>`:`<span class="dn">▼ ${Math.round((a-b)*100)/100}</span>`;
  const S2=(l,a,b,f)=>`<div class="s2"><small>${l}</small><b>${f?f(a):a}</b><em>Hier : ${f?f(b):b} · ${dd(a,b)}</em></div>`;
  $("#st2").innerHTML=S2("🆕 Inscriptions aujourd'hui",c("today"),c("yest"))+S2("💳 Paiements aujourd'hui",PT.length,PY.length)+S2("💰 Argent encaissé",sumP(PT),sumP(PY),usd2)+S2("👀 Visiteurs aujourd'hui",vT,vY);
- $("#cA").innerHTML=CN2("Inscriptions du jour",c("today"),"today")+CN2("Inscriptions d'hier",c("yest"),"yest")+CN2("Total des inscrits",M.length,"all")+CN2("En ligne maintenant",c("on"),"on")+CN2("Joueurs en français",c("fr"),"fr")+CN2("Autres langues",c("other"),"other")+CN2("Jamais abonnés",c("free"),"free")+CN2("Abonnés en ligne",M.filter(m=>m.on&&isPrem(m)).length,"prem");
+ $("#cA").innerHTML=CN2("Inscriptions du jour",c("today"),"today")+CN2("Inscriptions d'hier",c("yest"),"yest")+CN2("Total des inscrits",NT,"all")+CN2("En ligne maintenant",c("on"),"on")+CN2("Joueurs en français",c("fr"),"fr")+CN2("Autres langues",c("other"),"other")+CN2("Jamais abonnés",c("free"),"free")+CN2("Abonnés en ligne",M.filter(m=>m.on&&isPrem(m)).length,"prem");
  $("#cB").innerHTML=CN2("Abonnés actifs",act.length,"prem")+CN2("Élite",c("elite"),"elite")+CN2("Essentiel",c("ess"),"ess")+CN2("Expirent sous 3 jours",c("soon"),"soon",c("soon")?"r":"z")+CN2("Abonnements expirés",c("exp"),"exp")+CN2("Abonnés français",act.filter(isFr).length,"prem");
  $("#totA").textContent="Revenu mensuel des abonnés : "+usd2(act.reduce((n,m)=>n+(m.s==="elite"?10:5),0));
  const P7=P.filter(p=>p.t>=t0-6*D),CC=(l,n,cls)=>`<button class="cn" data-go="pays"><span>${l}</span><b class="${cls||(n?"":"z")}">${n}</b></button>`;
