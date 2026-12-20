@@ -2023,7 +2023,7 @@ function L(){var l=String(document.documentElement.lang||localStorage.getItem("o
 function ago(t,w){return "✔ "+w[1]}
 var R=[],k=0,el;
 function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function show(){if(!R.length||!el)return;var r=R[k++%R.length],w=L();el.classList.add("h");setTimeout(function(){var g=ago(r.t,w);el.innerHTML="<i><b>"+esc(r.n)+"</b>"+(g?" <em>· "+g+"</em>":"")+"</i><i>"+w[0]+"</i>";var f=11;el.style.fontSize=f+"px";while(f>6.5&&[].some.call(el.children,function(c){return c.scrollWidth>c.clientWidth+1})){f-=.5;el.style.fontSize=f+"px"}el.classList.remove("h")},350)}
+function show(){if(!R.length||!el)return;var r=R[k++%R.length],w=L();el.classList.add("h");setTimeout(function(){var g=ago(r.t,w);el.innerHTML="<i><b>"+esc(r.n)+"</b>"+(g?" <em>"+g+"</em>":"")+"</i><i>"+w[0]+"</i>";var f=11;el.style.fontSize=f+"px";while(f>6.5&&[].some.call(el.children,function(c){return c.scrollWidth>c.clientWidth+1})){f-=.5;el.style.fontSize=f+"px"}el.classList.remove("h")},350)}
 function load(){try{fetch(SBU+"/rest/v1/rpc/recent_unlocks",{method:"POST",headers:{apikey:SBK,"Content-Type":"application/json"},body:"{}"}).then(function(r){return r.json()}).then(function(d){if(Array.isArray(d)&&d.length){R=d.filter(function(x){return x.n});if(R.length&&!el.innerHTML)show()}}).catch(function(){})}catch(e){}}
 var SBU,SBK;
 document.addEventListener("DOMContentLoaded",function(){el=document.getElementById("unl");SBU="https://femfenzmuboggbxvdbvm.supabase.co";SBK="sb_publishable_lJVw2blPJNhAk7vdlgtDiw_gcMgKA4s";load();setInterval(show,2200);setInterval(load,60000)})})();</script></body>
