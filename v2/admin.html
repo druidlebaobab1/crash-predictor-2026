@@ -203,6 +203,7 @@ main{padding:14px 12px 40px!important;max-width:980px;margin:0 auto;width:100%}
 main{padding-top:calc(14px + var(--sat))!important;padding-bottom:calc(40px + var(--sab))!important}
 .top{margin-top:calc(-14px - var(--sat))!important}
 .sbh{display:flex;align-items:center;justify-content:space-between;gap:8px}.sbh h3{margin:0}.sbr{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.sbr:first-child{border-top:0}.sbr .nm{flex:1;min-width:0}.sbr .nm b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sbr .nm small{display:block;color:var(--mu,#8a8577);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sbr .rt{text-align:right;font-size:12px;white-space:nowrap}.sbr .rt b{display:block;font-size:13.5px}.pl{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:6px;margin-left:6px;vertical-align:middle}.pl.e{background:#3a2f12;color:#f1dc9c}.pl.s{background:#1d2a3a;color:#9cc7f1}#sbTabs .on{background:#c9a84c;color:#16130a}
+.vjt{width:100%;border-collapse:collapse;font-size:12.5px;background:#0c0c0e;border:1px solid var(--line);border-radius:14px;overflow:hidden}.vjt th,.vjt td{padding:8px 6px;text-align:center;border-bottom:1px solid var(--line)}.vjt th{color:var(--mu);font-weight:800;font-size:11px}.vjt td:first-child,.vjt th:first-child{text-align:left;font-weight:800}.vjt small{display:block;color:var(--mu);font-size:10.5px;font-weight:600}.vjt b{font-size:14px}.vjb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.vjl{margin-top:8px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:#0c0c0e;font-size:12.5px}.vjl h4{margin:0 0 6px;font-size:13px}.vjl div{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.05)}.vjl div:last-child{border:0}.vjl span{color:var(--mu)}
 </style>
 <script>/* heure de Côte d'Ivoire (Abidjan, UTC+0) pour tout l'admin, quel que soit le fuseau du téléphone */(function(){["toLocaleString","toLocaleDateString","toLocaleTimeString"].forEach(function(f){var g=Date.prototype[f];Date.prototype[f]=function(l,o){o=Object.assign({},o||{});if(!o.timeZone)o.timeZone="Africa/Abidjan";return g.call(this,l,o)}})})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -278,6 +279,7 @@ main{padding-top:calc(14px + var(--sat))!important;padding-bottom:calc(40px + va
    <label class="prf">Fin du compte à rebours (heure d'Abidjan)<input id="prU" type="datetime-local"></label>
    <div class="prs" id="prS"></div>
    <div class="prb"><button id="prSave">Enregistrer</button><button id="prStop" class="dk">Arrêter le compte à rebours</button></div></div>
+  <div class="sh2"><i style="background:#b8902f">📊</i>VENTES PAR JOUR</div><div id="vj"></div>
   <div class="sh2"><i style="background:#2563eb">👤</i>A · INSCRIPTIONS</div><div class="cnts" id="cA"></div>
   <div class="sh2"><i style="background:#16a34a">👑</i>B · ABONNEMENTS</div><div class="cnts" id="cB"></div><div class="totb" id="totA"></div>
   <div class="sh2"><i style="background:#ea580c">💳</i>C · PAIEMENTS & ARGENT</div><div class="cnts" id="cC"></div><div class="totb" id="totC" style="background:linear-gradient(90deg,#ea580c,#f97316);color:#fff"></div>
@@ -604,6 +606,18 @@ function homeDraw(){
  const PT=P.filter(p=>p.t>=t0),PY=P.filter(p=>p.t>=t0-D&&p.t<t0),dd=(a,b)=>a===b?"=":a>b?`<span class="up">▲ +${Math.round((a-b)*100)/100}</span>`:`<span class="dn">▼ ${Math.round((a-b)*100)/100}</span>`;
  const S2=(l,a,b,f)=>`<div class="s2"><small>${l}</small><b>${f?f(a):a}</b><em>Hier : ${f?f(b):b} · ${dd(a,b)}</em></div>`;
  $("#st2").innerHTML=S2("🆕 Inscriptions aujourd'hui",c("today"),c("yest"))+S2("💳 Paiements aujourd'hui",PT.length,PY.length)+S2("💰 Argent encaissé",sumP(PT),sumP(PY),usd2)+S2("👀 Visiteurs aujourd'hui",vT,vY);
+ // Ventes par jour : inscriptions, ventes Essentiel / Élite, montants et revenu par inscrit (aujourd'hui, hier, avant-hier)
+ {const U2=x=>Math.round(x*100)/100+" $",Mi={};M.forEach(m=>Mi[m.id]=m);
+  const row=(l,a,b)=>{const ins=M.filter(m=>m.j>=a&&m.j<b).length,pp=P.filter(p=>p.t>=a&&p.t<b),pe=pp.filter(p=>p.pl!=="elite"),pl=pp.filter(p=>p.pl==="elite"),tot=sumP(pp);
+   return `<tr><td>${l}</td><td><b>${ins}</b></td><td><b>${pp.length}</b><small>${pe.length} Ess. · ${pl.length} Élite</small></td><td><b>${U2(tot)}</b><small>${U2(sumP(pe))} · ${U2(sumP(pl))}</small></td><td><b>${ins?U2(tot/ins):"—"}</b></td></tr>`};
+  // montées en gamme : un paiement Essentiel puis, plus tard, un paiement Élite
+  const byU={};P.slice().sort((x,y)=>x.t-y.t).forEach(p=>{(byU[p.u]=byU[p.u]||[]).push(p)});
+  const up=[],rn=[],rc={};Object.entries(byU).forEach(([u,a])=>{const m=Mi[u]||{n:"?",cn:"?"};const iE=a.findIndex(p=>p.pl!=="elite");if(iE>=0&&a.slice(iE+1).some(p=>p.pl==="elite"))up.push(m);if(a.length>1){rn.push([m,a.length]);rc[m.cn]=(rc[m.cn]||0)+1}});
+  const L=(t,arr,f)=>`<div class="vjl"><h4>${t}</h4>${arr.length?arr.slice(0,30).map(f).join(""):'<div><span>Aucun pour le moment</span></div>'}</div>`;
+  $("#vj").innerHTML=`<table class="vjt"><tr><th>Jour</th><th>Inscrits</th><th>Ventes</th><th>Encaissé<small>Ess. · Élite</small></th><th>Revenu par inscrit</th></tr>${row("Aujourd'hui",t0,Infinity)}${row("Hier",t0-D,t0)}${row("Avant-hier",t0-2*D,t0-D)}</table>`
+   +L("⬆️ Passés d'Essentiel à Élite ("+up.length+")",up,m=>`<div><b>${esc(m.n)}</b><span>${esc(m.cn)}</span></div>`)
+   +L("🔁 Ont payé plusieurs fois / renouvelé ("+rn.length+")",rn,([m,n])=>`<div><b>${esc(m.n)}</b><span>${esc(m.cn)} · ${n} paiements</span></div>`)
+   +L("🌍 Renouvellements par pays",Object.entries(rc).sort((x,y)=>y[1]-x[1]),([c,n])=>`<div><b>${esc(c)}</b><span>${n}</span></div>`)}
  $("#cA").innerHTML=CN2("Inscriptions du jour",c("today"),"today")+CN2("Inscriptions d'hier",c("yest"),"yest")+CN2("Total des inscrits",NT,"all")+CN2("En ligne maintenant",c("on"),"on")+CN2("Joueurs en français",c("fr"),"fr")+CN2("Autres langues",c("other"),"other")+CN2("Jamais abonnés",c("free"),"free")+CN2("Abonnés en ligne",M.filter(m=>m.on&&isPrem(m)).length,"prem");
  $("#cB").innerHTML=CN2("Abonnés actifs",act.length,"prem")+CN2("Élite",c("elite"),"elite")+CN2("Essentiel",c("ess"),"ess")+CN2("Expirent sous 3 jours",c("soon"),"soon",c("soon")?"r":"z")+CN2("Abonnements expirés",c("exp"),"exp")+CN2("Abonnés français",act.filter(isFr).length,"prem");
  $("#totA").textContent="Revenu mensuel des abonnés : "+usd2(act.reduce((n,m)=>n+(m.s==="elite"?10:5),0));
