@@ -47,6 +47,16 @@ async function brevo(c: Cfg, subject: string, htm: string, to: To[]): Promise<{ 
   return { ok: to.map((x) => x.email), bad: [] };
 }
 
+async function allProfiles(db: any, cols: string) {
+  const out: any[] = [];
+  for (let i = 0; i < 200; i++) {
+    const { data, error } = await db.from("profiles").select(cols).not("email", "is", null).order("created_at").range(i * 1000, i * 1000 + 999);
+    if (error) throw error;
+    out.push(...(data ?? []));
+    if (!data || data.length < 1000) break;
+  }
+  return out;
+}
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   try {
@@ -68,7 +78,7 @@ Deno.serve(async (req) => {
     }
     if (b.a === "count") {
       const now = Date.now();
-      const { data } = await db.from("profiles").select("country,lang,premium_until").not("email", "is", null).limit(20000);
+      const data = await allProfiles(db, "country,lang,premium_until");
       const all = data ?? [], act = (p: { premium_until: string | null }) => !!p.premium_until && Date.parse(p.premium_until) > now;
       const free = all.filter((p) => !act(p)), isFr = (p: { lang: string | null; country: string | null }) => p.lang ? p.lang === "fr" : FR.has(String(p.country || "").toUpperCase());
       const fr = free.filter(isFr).length;
@@ -101,7 +111,7 @@ Deno.serve(async (req) => {
       // le même e-mail renvoyé dans les 6 h reprend là où il s'est arrêté, personne ne le reçoit deux fois.
       const T = String(b.target ?? "all"), now = Date.now();
       const h = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode([T, subject, title, body, btn, link].join("\u0001"))))).map((x) => x.toString(16).padStart(2, "0")).join("");
-      const { data } = await db.from("profiles").select("email,pseudo,country,lang,premium_until").not("email", "is", null).order("created_at").limit(20000);
+      const data = await allProfiles(db, "email,pseudo,country,lang,premium_until");
       const L = (data ?? []).filter((p) => {
         const fr = p.lang ? p.lang === "fr" : FR.has(String(p.country || "").toUpperCase()), act = p.premium_until && Date.parse(p.premium_until) > now;
         // Relance : jamais aux abonnés qui ont un abonnement en cours.
