@@ -140,7 +140,7 @@ Deno.serve(async (req) => {
         if (body.product) n.product = String(body.product).trim();
         if (body.rate) n.rate = +body.rate;
         if (body.cur) n.cur = String(body.cur).trim().toUpperCase().slice(0, 3);
-        if (n.key) { // clé valide ? un panier inexistant répond 404 avec une bonne clé, 401 sinon
+        if (body.key && n.key) { // clé valide ? un panier inexistant répond 404 avec une bonne clé, 401 sinon
           const r = await fetch(`${API}/00000000-0000-0000-0000-000000000000`, { headers: { Authorization: `Bearer ${n.key}` } });
           if (r.status === 401 || r.status === 403) return out({ error: "Clé API refusée par Maketou." });
         }

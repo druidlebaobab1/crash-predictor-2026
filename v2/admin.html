@@ -277,6 +277,7 @@ main{padding-top:calc(14px + var(--sat))!important;padding-bottom:calc(40px + va
   <div class="card prc" id="prc"><h3>💲 PRIX DU SITE</h3>
    <div class="prg"><label>Essentiel actuel $<input id="prE" type="text" inputmode="decimal" autocomplete="off"></label><label>Élite actuel $<input id="prL" type="text" inputmode="decimal" autocomplete="off"></label>
    <label>Essentiel ensuite $<input id="prNE" type="text" inputmode="decimal" autocomplete="off"></label><label>Élite ensuite $<input id="prNL" type="text" inputmode="decimal" autocomplete="off"></label></div>
+   <label class="prf">Taux : 1 $ = combien de FCFA (ex. 600)<input id="prR" type="text" inputmode="decimal" autocomplete="off"></label>
    <label class="prf">Fin du compte à rebours (heure d'Abidjan)<input id="prU" type="datetime-local"></label>
    <div class="prs" id="prS"></div>
    <div class="prb"><button id="prSave">Enregistrer</button><button id="prStop" class="dk">Arrêter le compte à rebours</button></div></div>
@@ -920,9 +921,9 @@ start();
 (function(){function sb(){return window.SB||(typeof SB!=="undefined"?SB:null)}
 function iso(d){return d?new Date(d).toISOString().slice(0,16):""}
 async function load(){const c=sb();if(!c)return setTimeout(load,1500);const r=await c.rpc("admin_price_get");const d=r.data;if(!d)return setTimeout(load,4000);
- prE.value=d.cur_e;prL.value=d.cur_l;prNE.value=d.next_e||"";prNL.value=d.next_l||"";prU.value=iso(d.until);show(d)}
+ SB.functions.invoke("mkt",{body:{a:"admin_mk"}}).then(r=>r.data).then(x=>{if(x&&x.rate){prR.value=x.rate;prR.dataset.v=x.rate}});prE.value=d.cur_e;prL.value=d.cur_l;prNE.value=d.next_e||"";prNL.value=d.next_l||"";prU.value=iso(d.until);show(d)}
 function show(d){const u=d.until?Date.parse(d.until):0;prS.textContent=u&&u>Date.now()?"Compte à rebours affiché jusqu'au "+new Date(u).toLocaleString("fr-FR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})+". Les prix ne changent jamais tout seuls.":"Pas de compte à rebours : prix fixes "+d.cur_e+" $ / "+d.cur_l+" $."}
-async function save(stop){const c=sb();const u=stop||!prU.value?null:new Date(prU.value+":00Z").toISOString();
+async function save(stop){const c=sb();{const rr=+String(prR.value||"").trim().replace(",",".");if(rr&&rr!==+prR.dataset.v){if(rr<300||rr>1000)return alert("Taux invalide (entre 300 et 1000).");const x=(await SB.functions.invoke("mkt",{body:{a:"admin_mk",rate:rr}})).data;if(!x||x.error)return alert((x&&x.error)||"Taux non enregistré.");prR.dataset.v=rr}}const u=stop||!prU.value?null:new Date(prU.value+":00Z").toISOString();
  const N=v=>+String(v||"").trim().replace(",",".");const ne=stop?null:(N(prNE.value)||null),nl=stop?null:(N(prNL.value)||null);
  if(u&&(!ne||!nl))return alert("Indiquez les prix qui s'appliqueront après le compte à rebours.");
  const r=await c.rpc("admin_price_set",{p_e:N(prE.value),p_l:N(prL.value),p_ne:ne,p_nl:nl,p_until:u});if(r.error)return alert(r.error.message);load();alert(stop?"Compte à rebours arrêté. Prix fixes.":"Prix enregistrés.")}
