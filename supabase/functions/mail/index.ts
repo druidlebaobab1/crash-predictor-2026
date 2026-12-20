@@ -61,6 +61,24 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   try {
     const b = await req.json().catch(() => ({}));
+    // Relance auto : paiement commencé mais pas terminé → 1 seul mail, 45 min après (jamais aux abonnés, jamais 2 fois)
+    if (b.a === "recover") {
+      if (req.headers.get("x-cron") !== Deno.env.get("COFFRE_CRON")) return out({ error: "cron" }, 401);
+      const c = await cfg(); if (!c.key || !c.from) return out({ sent: 0, why: "cfg" });
+      if (b.to) { const t = b.to === "self" ? c.from! : String(b.to); const r = await brevo(c, "Votre accès OVOFA vous attend ⏳", html("Votre accès OVOFA vous attend ⏳", "Votre accès vous attend ⏳", "Vous avez commencé à débloquer votre accès OVOFA, mais le paiement ne s'est pas terminé.\n\nPas d'inquiétude : votre place est toujours là.\n\nMobile Money, carte ou crypto : ça prend moins d'une minute.", "Terminer mon accès", "https://ovofa.com/?pay=1"), [{ email: t, prenom: "" }]); return out({ test: r.ok.length }); }
+      const { data: R } = await db.rpc("recover_list");
+      const now = Date.now(), L = ((R ?? []) as any[]).filter((r) => r.email && !r.mail_at && now - Date.parse(r.t0) >= 45 * 60e3 && now - Date.parse(r.t0) < 24 * 3600e3).slice(0, 150);
+      const FRL: To[] = [], ENL: To[] = [];
+      for (const r of L) {
+        const fr = r.lang ? r.lang === "fr" : FR.has(String(r.country || "").toUpperCase());
+        (fr ? FRL : ENL).push({ email: r.email, prenom: String(r.pseudo || "").trim().slice(0, 40), en: !fr });
+      }
+      if (L.length) await db.from("recover_log").upsert(L.map((r) => ({ user_id: r.user_id, mail_at: new Date().toISOString() })));
+      let sent = 0;
+      if (FRL.length) try { sent += (await brevo(c, "Votre accès OVOFA vous attend ⏳", html("Votre accès OVOFA vous attend ⏳", "Votre accès vous attend ⏳", "Vous avez commencé à débloquer votre accès OVOFA, mais le paiement ne s'est pas terminé.\n\nPas d'inquiétude : votre place est toujours là.\n\nMobile Money, carte ou crypto : ça prend moins d'une minute.", "Terminer mon accès", "https://ovofa.com/?pay=1"), FRL)).ok.length; } catch (_) { /* refus : pas de nouvel essai */ }
+      if (ENL.length) try { sent += (await brevo(c, "Your OVOFA access is waiting ⏳", html("Your OVOFA access is waiting ⏳", "Your access is waiting ⏳", "You started unlocking your OVOFA access, but the payment wasn't completed.\n\nNo worries: your spot is still here.\n\nMobile Money, card or crypto: it takes less than a minute.", "Complete my access", "https://ovofa.com/?pay=1"), ENL)).ok.length; } catch (_) { /* refus : pas de nouvel essai */ }
+      return out({ sent, waiting: ((R ?? []) as any[]).length });
+    }
     const jwt = (req.headers.get("authorization") ?? "").replace(/^Bearer /, "");
     const { data: { user } } = await db.auth.getUser(jwt);
     if (!user) return out({ error: "auth" }, 401);

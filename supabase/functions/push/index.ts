@@ -16,6 +16,18 @@ const lg = (l: string | null) => { const c = (l || "fr").slice(0, 2).toLowerCase
 
 // ---------- modèles de messages (10 langues) ----------
 const M = {
+  recover: (): Msg => ({
+    fr: ["🔓 Votre accès OVOFA vous attend", "Débloquez tous les signaux en moins d'une minute 👉"],
+    en: ["🔓 Your OVOFA access is waiting", "Unlock all signals in under a minute 👉"],
+    es: ["🔓 Tu acceso OVOFA te espera", "Desbloquea todas las señales en menos de un minuto 👉"],
+    pt: ["🔓 Seu acesso OVOFA está à espera", "Desbloqueie todos os sinais em menos de um minuto 👉"],
+    de: ["🔓 Dein OVOFA-Zugang wartet", "Alle Signale in unter einer Minute freischalten 👉"],
+    it: ["🔓 Il tuo accesso OVOFA ti aspetta", "Sblocca tutti i segnali in meno di un minuto 👉"],
+    ru: ["🔓 Ваш доступ OVOFA ждёт", "Откройте все сигналы меньше чем за минуту 👉"],
+    tr: ["🔓 OVOFA erişimin seni bekliyor", "Tüm sinyalleri bir dakikadan kısa sürede aç 👉"],
+    zh: ["🔓 您的 OVOFA 访问权限在等您", "不到一分钟解锁全部信号 👉"],
+    hi: ["🔓 आपका OVOFA एक्सेस इंतज़ार कर रहा है", "एक मिनट से कम में सभी सिग्नल अनलॉक करें 👉"],
+  }),
   score2: (list: string): Msg => ({
     fr: ["Scores exacts validés ✓", `${list}. Nos scores exacts sont tombés pile.`],
     en: ["Exact scores confirmed ✓", `${list}. Our exact scores were spot on.`],
@@ -135,7 +147,8 @@ async function vapid() {
   webpush.setVapidDetails("https://ovofa.com", v.pub, v.priv); READY = true; return true;
 }
 async function subs(): Promise<Sub[]> {
-  const { data } = await db.from("push_subs").select("endpoint,p256dh,auth,user_id,lang,dev,app,cnt,cnt_day").lt("fails", 5).limit(20000);
+  const data: any[] = [];
+  for (let i = 0; i < 200; i++) { const { data: d } = await db.from("push_subs").select("endpoint,p256dh,auth,user_id,lang,dev,app,cnt,cnt_day").lt("fails", 5).order("created_at").range(i * 1000, i * 1000 + 999); data.push(...(d ?? [])); if (!d || d.length < 1000) break; }
   // une seule voie par personne : si elle a l'application avec les alertes, on ne passe plus par Chrome
   const A = (data ?? []) as Sub[];
   const hasApp = new Set(A.filter((s) => s.app).flatMap((s) => [s.user_id, s.dev].filter(Boolean) as string[]));
@@ -152,7 +165,7 @@ async function subs(): Promise<Sub[]> {
 async function send(kind: string, msg: Msg, url: string, filter: (s: Sub) => boolean, S?: Sub[]) {
   if (!(await vapid())) return 0;
   const today = new Date().toISOString().slice(0, 10);
-  const L = (S ?? await subs()).filter(filter).filter((s) => kind === "admin" || kind === "welcome" || used(s) < CAP(s));
+  const L = (S ?? await subs()).filter(filter).filter((s) => kind === "admin" || kind === "welcome" || kind === "recover" || used(s) < CAP(s));
   let ok = 0;
   for (let i = 0; i < L.length; i += 50) {
     await Promise.all(L.slice(i, i + 50).map(async (s) => {
@@ -191,6 +204,27 @@ async function tick() {
     if (big) r.win = await send("win", M.win(big.tip.label, (+big.tip.odd).toFixed(2), `${big.home} ${big.gh}-${big.ga} ${big.away}`), `/?go=paris&t=w&m=${big.id}`, (s) => !s.member, await getS());
   }
   if (w.length && (h >= 7 && h <= 23 || w.some((m) => Date.now() - Date.parse(m.updated_at) >= 3 * 3600e3))) await db.from("foot_matches").update({ pushed: true }).in("id", w.filter((m) => h >= 7 && h <= 23 || Date.now() - Date.parse(m.updated_at) >= 3 * 3600e3).map((m) => m.id));
+
+  // 1b) RELANCE : chaque non-abonné reçoit 3 notifications en tout (une à 10 h, 14 h et 19 h, heure de son pays), puis plus jamais
+  try {
+    const TZ: Record<string, number> = { BJ: 1, NG: 1, CM: 1, GA: 1, CG: 1, CD: 1, TD: 1, NE: 1, CF: 1, GQ: 1, AO: 1, MA: 1, TN: 1, DZ: 1, FR: 1, BE: 1, CH: 1, DE: 1, IT: 1, ES: 1, ZA: 2, RW: 2, BI: 2, ZM: 2, MW: 2, MZ: 2, ZW: 2, EG: 2, KE: 3, TZ: 3, UG: 3, ET: 3, MG: 3, KM: 3, DJ: 3 };
+    const all = await getS(), ids = [...new Set(all.map((s) => s.user_id).filter(Boolean))] as string[], cc: Record<string, string> = {};
+    for (let i = 0; i < ids.length; i += 500) { const { data: p } = await db.from("profiles").select("id,country").in("id", ids.slice(i, i + 500)); (p ?? []).forEach((x: any) => cc[x.id] = String(x.country || "").toUpperCase()); }
+    const rec: Record<string, any> = {};
+    for (let i = 0; i < 200; i++) { const { data: RS } = await db.from("push_subs").select("endpoint,rec_n,rec_key").lt("rec_n", 3).order("created_at").range(i * 1000, i * 1000 + 999); (RS ?? []).forEach((x: any) => rec[x.endpoint] = x); if (!RS || RS.length < 1000) break; }
+    const now2 = new Date(), L: Sub[] = [], keys: Record<string, string> = {};
+    for (const s of all) {
+      const q = rec[s.endpoint]; if (!q || s.member) continue;
+      const lt = new Date(now2.getTime() + (TZ[cc[s.user_id ?? ""] ?? ""] ?? 0) * 3600e3), lh = lt.getUTCHours();
+      const slot = lh === 10 ? "a" : lh === 14 ? "b" : lh === 19 ? "c" : ""; if (!slot) continue;
+      const key = lt.toISOString().slice(0, 10) + slot; if (q.rec_key === key) continue;
+      L.push(s); keys[s.endpoint] = key;
+    }
+    if (L.length) {
+      r.recover = await send("recover", M.recover(), "/?pay=1", () => true, L);
+      for (const s of L) await db.from("push_subs").update({ rec_n: (rec[s.endpoint].rec_n ?? 0) + 1, rec_key: keys[s.endpoint] }).eq("endpoint", s.endpoint);
+    }
+  } catch (_) { /* la relance ne doit jamais bloquer le reste */ }
 
   // 2) programme du jour (heure d'Abidjan = UTC)
   const once = async (key: string, hour: number, fn: () => Promise<number | undefined>) => { if (h >= hour && st[key] !== today) { r[key] = await fn(); st[key] = today; } };
