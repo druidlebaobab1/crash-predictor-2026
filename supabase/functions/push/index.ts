@@ -258,6 +258,7 @@ Deno.serve(async (req) => {
       const t = String(b.title ?? "").slice(0, 80), x = String(b.body ?? "").slice(0, 220);
       if (!t || !x) return out({ error: "texte" }, 400);
       const msg: Msg = {}; LANGS.forEach((l) => msg[l] = [t, x]);
+      if (b.target === "me") return out({ sent: await send("admin", msg, String(b.url ?? "/"), (s) => s.user_id === user.id) });
       const T = String(b.target ?? "all"), FRL = (s: Sub) => (s.lang || "fr") === "fr", tg = T === "free_fr" ? (s: Sub) => !s.member && FRL(s) : T === "free_other" ? (s: Sub) => !s.member && !FRL(s) : T === "free" ? (s: Sub) => !s.member : T === "members" ? (s: Sub) => !!s.member : T === "fr" ? (s: Sub) => (s.lang || "fr") === "fr" : T === "other" ? (s: Sub) => (s.lang || "fr") !== "fr" : T.startsWith("u:") ? (s: Sub) => s.user_id === T.slice(2) : () => true;
       return out({ sent: await send("admin", msg, String(b.url ?? "/"), tg) });
     }
