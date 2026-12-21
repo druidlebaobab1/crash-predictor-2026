@@ -629,7 +629,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulati
 .cpban,.trban{align-items:center}.cpban>div{flex:1;min-width:0}.cpban b#fmHead{font-size:19px}
 .cpodd{display:flex;flex-direction:column;align-items:center;gap:1px;color:var(--tx);align-self:flex-start;margin-top:-4px;max-width:122px}
 .cpodd small{line-height:1.2;text-align:center}.cpodd em{font-style:normal;font-size:9.5px;color:var(--g1);font-weight:700}.cpodd:active{transform:scale(.97)}
-.seg4{display:flex!important}.seg4>button{flex:1 1 auto;white-space:nowrap;padding-left:6px;padding-right:6px;min-width:0}.seg4>button[data-d="s"]{flex-grow:1.6}
+.seg4{display:flex!important;margin-top:6px;padding:3px!important}.seg4>button{min-height:36px!important;height:36px}.seg4>button{flex:1 1 auto;white-space:nowrap;padding-left:6px;padding-right:6px;min-width:0}.seg4>button[data-d="s"]{flex-grow:1.6}
 .fmg.dt{text-transform:capitalize;color:var(--g1);font-weight:800}
 .fsx .hit{padding-bottom:20px!important}.fsx .hit i{top:auto!important;right:auto!important;bottom:5px;left:50%;transform:translateX(-50%);width:14px!important;height:14px!important;font-size:8.5px!important}
 .lban{background:radial-gradient(90% 120% at 50% 0,rgba(201,168,76,.22),rgba(0,0,0,.9) 70%)!important;flex-direction:column;align-items:center!important;justify-content:center!important;gap:10px;min-height:128px}
@@ -823,7 +823,7 @@ nav button{font-size:10px!important}
 .lvr.gl{animation:lvgl 2s 3}@keyframes lvgl{50%{background:rgba(47,208,138,.14)}}
 .lvsk{height:110px;border-radius:16px;margin-bottom:10px;background:linear-gradient(90deg,#111113,#1a1a1d,#111113);background-size:200% 100%;animation:lvsk 1.2s infinite}@keyframes lvsk{to{background-position:-200% 0}}
 .lvemp{text-align:center;color:#8d8d95;padding:34px 10px;font-weight:600}
-#m-live .sheet{position:relative;overflow:auto;padding-top:calc(8px + var(--sat))}#m-live .lvcl{position:absolute;top:calc(var(--sat) + 20px);left:26px;z-index:3;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;display:grid;place-items:center;padding:0}
+#m-live .sheet{position:relative;overflow:auto;padding-top:calc(8px + var(--sat))}#m-live .lmst{position:absolute;top:calc(var(--sat) + 20px);right:26px;z-index:3;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#8d8d95;display:grid;place-items:center;padding:0}#m-live .lmst.on{color:#f1dc9c;border-color:rgba(201,168,76,.6)}#m-live .lmst svg{width:16px;height:16px}#m-live .lvcl{position:absolute;top:calc(var(--sat) + 20px);left:26px;z-index:3;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;display:grid;place-items:center;padding:0}
 .lmh{margin:0 0 10px;padding:12px 10px 14px;border-radius:18px;border:1px solid rgba(201,168,76,.3);background:radial-gradient(120% 120% at 50% 0,rgba(201,168,76,.12),transparent 60%),#111113;text-align:center}
 .lmh .lg{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:#c9a84c;font-weight:800;margin:4px 40px 4px}.lmh .lg img{width:16px;height:16px;object-fit:contain;background:#fff;border-radius:4px;padding:1px}
 .lmh .dt{font-size:12px;color:#8d8d95;font-weight:600;margin-bottom:10px}
@@ -851,7 +851,6 @@ nav button{font-size:10px!important}
 .rt{min-width:34px;height:24px;padding:0 6px;border-radius:7px;display:grid;place-items:center;font-weight:900;font-size:12.5px;background:#2a2a2f;color:#fff}.rt.hi,.lmbest .rt{background:linear-gradient(180deg,#f1dc9c,#c9a84c);color:#141006}.rt.lo{background:#5a2a2e}
 
 /* signature du site sur les écrans qu'on filme ou capture */
-#v-casino,#v-paris,#v-trading,#v-lotto,#v-results{position:relative}
 #v-casino:after,#v-paris:after,#v-trading:after,#v-lotto:after,#v-results:after,#m-game .sheet:after,#m-mkt .sheet:after{content:"ovofa.com";display:block;text-align:center;margin:14px 0 4px;font-size:12px;font-weight:800;letter-spacing:.8px;color:#c9a84c;opacity:.75;pointer-events:none}
 
 #m-allsc .asw{position:absolute;top:calc(var(--sat) + 13px);left:18px;font-size:13px;font-weight:800;letter-spacing:.6px;color:#c9a84c;opacity:.9}
@@ -1442,7 +1441,7 @@ setTimeout(()=>loadMe(),0);
 (function(){const LT=new Set(["1H","HT","2H","ET","BT","P","SUSP","INT","LIVE"]),DN=new Set(["FT","AET","PEN","AWD","WO"]);
 const TOP=[2,3,848,1,4,9,6,39,140,135,78,61,94,88,144,203,307,233,200,288,29,12,40,141,136,79,62,71,253,262,128,197,179,207,218,235,119,113,103];
 const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem("lv_"+k))||d}catch(e){return d}},SS=(k,v)=>localStorage.setItem("lv_"+k,JSON.stringify(v));
-let off=0,flt="all",DATA=[],tmr=0,FT=LS("ft",[]),FL=LS("fl",[]),BL=LS("bl",{});
+let off=0,flt="all",DATA=[],tmr=0,FT=LS("ft",[]),FM2=LS("fm",[]),FL=LS("fl",[]),BL=LS("bl",{});
 const E=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const LG=()=>document.documentElement.lang||"fr";
 const ST='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>',STo='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>';
@@ -1457,7 +1456,7 @@ const stS=m=>LT.has(m.st)?(m.st==="HT"?"MT":m.st==="P"?"TAB":(m.mn??"")+(m.ex?"+
 const call=async b=>{const r=await fetch(SB_URL+"/functions/v1/live",{method:"POST",headers:{"Content-Type":"application/json",apikey:SB_KEY},body:JSON.stringify(b)});return r.json()};
 const dayLab=o=>o===0?"Aujourd'hui":o===-1?"Hier":o===1?"Demain":new Date(Date.now()+o*864e5).toLocaleDateString(LG(),{weekday:"short",day:"numeric",month:"short"});
 async function load(){try{const j=await call({a:"day",off});if(j.m){alerts(j.m);DATA=j.m;draw()}}catch(e){}}
-const fav=m=>FT.includes(m.h.id)||FT.includes(m.a.id)||FL.includes(m.lg.id)||BL[m.id];
+const fav=m=>FM2.includes(m.id)||FT.includes(m.h.id)||FT.includes(m.a.id)||FL.includes(m.lg.id)||BL[m.id];
 function draw(){const n=DATA.filter(m=>LT.has(m.st)).length;const N=document.getElementById("lvN");if(N)N.textContent=n||"";
  document.getElementById("lvDl").innerHTML=`${dayLab(off)}<small>${new Date(Date.now()+off*864e5).toLocaleDateString(LG(),{day:"2-digit",month:"2-digit"})}</small>`;
  let L=DATA.filter(m=>flt==="all"||(flt==="live"?LT.has(m.st):flt==="done"?DN.has(m.st):flt==="fav"?fav(m):!LT.has(m.st)&&!DN.has(m.st)));
@@ -1505,9 +1504,10 @@ function drawM(m,lite){const lv=LT.has(m.st),dn=DN.has(m.st),hs=m.gh!=null,sh=id
    body=(F1!=="…"&&F2!=="…"&&Array.isArray(F1)&&Array.isArray(F2)?`<div class="lmsec"><span>Forme récente</span></div><div class="lmfr"><span>${logo(m.h.l,m.h.n)}${E(m.h.n)}</span>${fm(m.h.id,F1)}</div><div class="lmfr"><span>${logo(m.a.l,m.a.n)}${E(m.a.n)}</span>${fm(m.a.id,F2)}</div>`:'<div class="lvsk"></div>')
    +(H==="…"?"":`<div class="lmsec"><span>Face-à-face</span></div>`+((H||[]).length?H.map(x=>`<div class="lmh2"><span class="d">${new Date(x.t).toLocaleDateString(LG(),{day:"2-digit",month:"2-digit",year:"2-digit"})}</span><span class="t"><span>${logo(x.h.l,x.h.n)}${E(x.h.n)}</span><span>${logo(x.a.l,x.a.n)}${E(x.a.n)}</span></span><span class="s"><span>${x.gh??"-"}</span><span>${x.ga??"-"}</span></span></div>`).join(""):`<div class="lvemp">Pas encore de confrontation.</div>`))}}
  const st=lv?(m.st==="HT"?"Mi-temps":stS(m)):dn?"Terminé":["PST","CANC","ABD"].includes(m.st)?"Reporté":hm(m.t);
- document.getElementById("lvM").innerHTML=`<div class="lmh"><div class="lg">${m.lg.l?`<img src="${E(m.lg.l)}" alt="" onerror="this.remove()">`:""}${E(m.lg.n)} · ${E(cty(m.lg))}</div><div class="dt">${new Date(m.t).toLocaleDateString(LG(),{weekday:"long",day:"numeric",month:"long"})}</div><div class="lmt"><div>${logo(m.h.l,m.h.n)}${E(m.h.n)}<button class="fs${sh(m.h.id)?" on":""}" data-ft="${m.h.id}">${sh(m.h.id)?ST:STo}<span>${sh(m.h.id)?"Suivie":"Suivre"}</span></button></div><div class="sc">${hs?m.gh+" - "+m.ga:"–"}<small class="${lv?"lvx":""}">${st}</small>${m.ht&&m.ht.home!=null&&(dn||m.st==="2H")?`<em>MT ${m.ht.home}-${m.ht.away}</em>`:""}${m.pen&&m.pen.home!=null?`<em>TAB ${m.pen.home}-${m.pen.away}</em>`:""}</div><div>${logo(m.a.l,m.a.n)}${E(m.a.n)}<button class="fs${sh(m.a.id)?" on":""}" data-ft="${m.a.id}">${sh(m.a.id)?ST:STo}<span>${sh(m.a.id)?"Suivie":"Suivre"}</span></button></div></div>${dn?"":`<button class="lmbl${BL[m.id]?" on":""}" data-mb>${BL[m.id]?BEf:BE}<span>${BL[m.id]?"Alerte activée":"M'alerter des buts"}</span></button>`}</div>
+ document.getElementById("lvM").innerHTML=`<div class="lmh"><button class="lmst${FM2.includes(m.id)?" on":""}" data-fm aria-label="Favori">${FM2.includes(m.id)?ST:STo}</button><div class="lg">${m.lg.l?`<img src="${E(m.lg.l)}" alt="" onerror="this.remove()">`:""}${E(m.lg.n)} · ${E(cty(m.lg))}</div><div class="dt">${new Date(m.t).toLocaleDateString(LG(),{weekday:"long",day:"numeric",month:"long"})}</div><div class="lmt"><div>${logo(m.h.l,m.h.n)}${E(m.h.n)}</div><div class="sc">${hs?m.gh+" - "+m.ga:"–"}<small class="${lv?"lvx":""}">${st}</small>${m.ht&&m.ht.home!=null&&(dn||m.st==="2H")?`<em>MT ${m.ht.home}-${m.ht.away}</em>`:""}${m.pen&&m.pen.home!=null?`<em>TAB ${m.pen.home}-${m.pen.away}</em>`:""}</div><div>${logo(m.a.l,m.a.n)}${E(m.a.n)}</div></div>${dn?"":`<button class="lmbl${BL[m.id]?" on":""}" data-mb>${BL[m.id]?BEf:BE}<span>${BL[m.id]?"Alerte activée":"M'alerter des buts"}</span></button>`}</div>
  <div class="lmtab">${[["ev","Résumé"],["st","Statistiques"],["lu","Compositions"],["pl","Joueurs"],["tb","Classement"],["h2h","Face-à-face"],["inj","Absents"]].map(x=>`<button data-t="${x[0]}" class="${mTab===x[0]?"on":""}">${x[1]}</button>`).join("")}</div>${lite?'<div class="lvsk"></div>':body}`;
  const R=document.getElementById("lvM");R.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{mTab=b.dataset.t;drawM(CUR)});
+ const fb=R.querySelector("[data-fm]");if(fb)fb.onclick=()=>{const id=CUR.id;FM2=FM2.includes(id)?FM2.filter(x=>x!==id):[...FM2,id];SS("fm",FM2);toast(FM2.includes(id)?"★ Match ajouté à vos favoris":"Match retiré des favoris");drawM(CUR)};
  R.querySelectorAll("[data-ft]").forEach(b=>b.onclick=()=>{const id=+b.dataset.ft;FT=FT.includes(id)?FT.filter(x=>x!==id):[...FT,id];SS("ft",FT);toast(FT.includes(id)?"★ Équipe ajoutée à vos favoris":"Équipe retirée des favoris");drawM(CUR)});
  const mb=R.querySelector("[data-mb]");if(mb)mb.onclick=()=>{bell(m.id);drawM(CUR);draw()}}
 document.getElementById("lvCal").onchange=e=>{const v=e.target.value;if(!v)return;const t0=new Date();t0.setHours(0,0,0,0);const o=Math.round((new Date(v+"T00:00")-t0)/864e5);if(o<-60||o>30)return toast("Choisissez une date entre -60 et +30 jours");off=o;go2()};document.getElementById("lvPv").onclick=()=>{if(off>-60){off--;go2()}};document.getElementById("lvNx").onclick=()=>{if(off<30){off++;go2()}};
