@@ -7,7 +7,7 @@ AS $function$
 declare
   b text := lower(coalesce(new.body,''));
   r text; k text; en boolean; pl text; p json; e numeric; l numeric; ef int; lf int; nm text;
-  v text[]; x text; pu timestamptz; mem boolean; yw int; yn int; ys int; pct int;
+  v text[]; x text; pu timestamptz; mem boolean;
 begin
   if new.from_admin then return new; end if;
   select lang, pseudo into pl, nm from profiles where id = new.user_id;
@@ -32,6 +32,11 @@ begin
     when b ~ '(score|match|coupon|pari|paris|foot|sport|pronos|pr[ée]di|analys|aujourd|demain|basket|bet|tip|today|tomorrow|football|odds)' then 'foot'
     when b ~ '(loto|loterie|euromillion|keno|powerball|num[ée]ro|lottery|lotto)' then 'loto'
     when b ~ '(trading|btc|bitcoin|forex|gold|xau|eth|crypto signal)' then 'trading'
+    when b ~ '(merci|thank|thx|cool|super|top|g[ée]nial|parfait)' and length(b) < 40 then 'thanks'
+    when b ~ '(h[ée]sit|peur|doute|pas s[ûu]r|je sais pas|r[ée]fl[ée]chi|plus tard|pas d.argent|pas les moyens|cher|trop cher|afraid|doubt|not sure|later|expensive|no money)' then 'doubt'
+    when b ~ '(d[ée]butant|jamais jou[ée]|comment jouer|aide|aidez|help|beginner|never played|how to play)' then 'help'
+    when b ~ '(quand|heure|[àa] quelle heure|chaque jour|tous les jours|when|what time|every day|daily)' then 'when'
+    when b ~ '^\W*(ok|oui|d.accord|dac|okay|yes|yeah|ça marche|ca marche)\W*$' then 'ok'
     when b ~ '^\W*(salut|bonjour|bonsoir|cc|coucou|slt|bjr|hello|hi|hey|yo|good (morning|evening))\W*$' then 'hello'
     else null end;
 
@@ -40,23 +45,23 @@ begin
 
   select premium_until into pu from profiles where id = new.user_id;
   mem := pu is not null and pu > now();
-  select count(*) filter (where result = 'w'), count(*) filter (where result is not null), count(*) filter (where score_hit)
-    into yw, yn, ys from foot_matches where day = current_date - 1;
-  if coalesce(yn,0) < 5 then
-    select count(*) filter (where result = 'w'), count(*) filter (where result is not null), count(*) filter (where score_hit)
-      into yw, yn, ys from foot_matches where day >= current_date - 7;
-  end if;
-  pct := case when yn > 0 then round(100.0 * yw / yn) else 0 end;
-
   if mem and k in ('price','pay') then k := 'member'; end if;
 
   if en then v := case k
+    when 'thanks' then array['You''re welcome 😊 We''re here for you.','With pleasure 🙌 Good luck!','Anytime 💪 Enjoy OVOFA!']
+    when 'doubt' then array['I understand 😊 Start with one month to see for yourself, it''s simple and fast.','Take your time 🙏 When you''re ready, everything opens in one minute in « Pricing ».','No stress 😊 Many members started just like you, and today they play every day with us 💪']
+    when 'help' then array['No problem, we''ll guide you 🙌 Once a member, everything is explained in each section.','It''s very simple: you open a section, you get your signal, you play. That''s it ✅','Ask me anything, I''m here to help 😊']
+    when 'when' then array['Signals and predictions are updated every day, morning to night 🔥','Every day, new matches and signals are ready for you ⚽','All day long: open OVOFA when you want, everything is up to date ✅']
+    when 'ok' then array['Perfect 👍 Tap « Pricing » when you''re ready.','Great 😊 We''re here if you need anything.','Super 💪 See you on OVOFA!']
     when 'hello' then array['Hello' || coalesce(' ' || nm, '') || ' 👋 Welcome to OVOFA! Ask me anything about the subscription, football predictions, casino signals or the lottery.',
                             'Hi' || coalesce(' ' || nm, '') || ' 😊 Happy to see you on OVOFA. What would you like to know?']
     when 'what' then array['OVOFA gives you every day: football predictions with odds and exact scores, casino signals (Aviator, crash games…), lottery numbers for 20+ countries and trading signals (crypto, forex, gold). 🔥',
                            'Every day on OVOFA: the best football picks, exact scores, casino signals, lottery numbers and trading signals, all in one place. 💪']
-    when 'trust' then array['Yes, OVOFA is serious 💪 Recently: ' || yw || ' winning predictions out of ' || yn || ' (' || pct || ' %) and ' || ys || ' exact scores confirmed. Every result is published day by day in the Results section, so you can check for yourself. ✅',
-                            'Our results speak for themselves: ' || pct || ' % of predictions won recently, with ' || ys || ' exact scores hit. Everything is public in the Results section. Join the members and see it live 🔥']
+    when 'trust' then array['Yes, OVOFA is serious 💪 Members use it every day and it works. You can join with peace of mind ✅',
+      'You can trust us 🤝 Our team works every day to give you the best picks. Everything is ready for you.',
+      'OVOFA is real and serious ✅ Thousands of players follow us. Join and see for yourself 🔥',
+      'Don''t worry 😊 Everything works well: once you''re a member, you get your signals right away.',
+      'Many players win with 2 or 3 of our matches a day. That''s how you grow, step by step 💪']
     when 'price' then array['Essential: ' || e || ' $ per month. Elite: ' || l || ' $ per month (football + basketball, hockey, handball, volleyball, rugby, win alerts, priority support). 3 months = −10 %, 12 months = −25 %. Tap « Pricing » to choose. 🔓',
                             'Access starts at ' || e || ' $ per month, and Elite is ' || l || ' $ with every sport. Save 25 % with 12 months. Tap « Pricing »! 👉']
     when 'pay' then array['To subscribe: tap « Pricing », choose your plan and duration, then Mobile Money or crypto. Your access opens by itself within a few minutes. 🔓',
@@ -71,18 +76,28 @@ begin
     when 'fifa' then array['We cover real matches only, not virtual football (FIFA, e-football). ⚽']
     when 'casino' then array['Open a game, then tap « Get my position ». Bet the advised amount and cash out at the target. 🎰',
                              'The casino signals are in the Casino section: pick your game and get your position in one tap. 🔥']
-    when 'foot' then array['The predictions of the day are in the Bets section: our advice, the odds and the exact score for each match. ⚽',
-                           'Today''s matches are ready in Bets, with odds and exact scores. Yesterday: ' || yw || ' winning predictions. 🔥']
+    when 'foot' then array['Today''s predictions are in Bets: our advice, odds and exact score for each match ⚽',
+      'Today''s matches are ready in Bets 🔥 Pick 2 or 3 and play calmly.',
+      'New football picks every day in Bets, for the biggest leagues ⚽💪']
     when 'loto' then array['The numbers of the day update automatically in the Lottery section, for 20+ countries. 🎟️']
     when 'trading' then array['Trading signals (crypto, forex, gold) update live in the Trading section. 📈']
     end;
   else v := case k
+    when 'thanks' then array['Avec plaisir 😊 On est là pour toi.','De rien 🙌 Bonne chance !','Toujours là pour toi 💪 Profite bien d''OVOFA !']
+    when 'doubt' then array['Je comprends 😊 Commence avec un mois pour voir par toi-même, c''est simple et rapide.','Prends ton temps 🙏 Quand tu es prêt, tout s''ouvre en une minute dans « Tarifs ».','Pas de stress 😊 Beaucoup de membres ont commencé comme toi, et aujourd''hui ils jouent chaque jour avec nous 💪']
+    when 'help' then array['Pas de souci, on te guide 🙌 Une fois membre, tout est expliqué dans chaque rubrique.','C''est très simple : tu ouvres une rubrique, tu reçois ton signal, tu joues. C''est tout ✅','Pose-moi toutes tes questions, je suis là pour t''aider 😊']
+    when 'when' then array['Les signaux et pronostics sont mis à jour chaque jour, du matin au soir 🔥','Chaque jour, de nouveaux matchs et signaux t''attendent ⚽','Toute la journée : ouvre OVOFA quand tu veux, tout est à jour ✅']
+    when 'ok' then array['Parfait 👍 Touche « Tarifs » quand tu es prêt.','Super 😊 On est là si tu as besoin.','Top 💪 À tout de suite sur OVOFA !']
     when 'hello' then array['Bonjour' || coalesce(' ' || nm, '') || ' 👋 Bienvenue sur OVOFA ! Pose-moi ta question sur l''abonnement, les pronostics foot, les signaux casino ou la loterie.',
                             'Salut' || coalesce(' ' || nm, '') || ' 😊 Content de te voir sur OVOFA. Qu''est-ce que tu veux savoir ?']
     when 'what' then array['OVOFA te donne chaque jour : des pronostics foot avec cotes et scores exacts, des signaux casino (Aviator, crash…), les numéros de loterie de plus de 20 pays et des signaux de trading (crypto, forex, or). 🔥',
                            'Chaque jour sur OVOFA : les meilleurs pronostics foot, les scores exacts, les signaux casino, la loterie et le trading, tout au même endroit. 💪']
-    when 'trust' then array['Oui, OVOFA est sérieux 💪 Ces derniers jours : ' || yw || ' pronostics gagnants sur ' || yn || ' (' || pct || ' %) et ' || ys || ' scores exacts validés. Tous nos résultats sont publiés jour après jour dans la rubrique Résultats : tu peux vérifier toi-même. ✅',
-                            'Nos résultats parlent pour nous : ' || pct || ' % de pronostics gagnants ces derniers jours, avec ' || ys || ' scores exacts trouvés. Tout est public dans Résultats. Rejoins les membres et vois-le en direct 🔥']
+    when 'trust' then array['Oui, OVOFA est sérieux 💪 Nos membres l''utilisent chaque jour et ça marche. Tu peux y aller tranquille ✅',
+      'Tu peux nous faire confiance 🤝 Notre équipe travaille chaque jour pour te donner les meilleurs choix. Tout est prêt pour toi.',
+      'OVOFA est réel et sérieux ✅ Des milliers de joueurs nous suivent. Rejoins-nous et vois par toi-même 🔥',
+      'Pas d''inquiétude 😊 Tout fonctionne bien : dès que tu es membre, tu reçois tes signaux tout de suite.',
+      'Beaucoup de joueurs gagnent avec 2 ou 3 de nos matchs par jour. C''est comme ça qu''on avance, petit à petit 💪',
+      'On est là pour toi tous les jours 🙌 Tu poses ta question, on te répond. Tout va bien se passer ✅']
     when 'price' then array['Essentiel : ' || e || ' $ par mois (≈ ' || ef || ' FCFA). Élite : ' || l || ' $ par mois (≈ ' || lf || ' FCFA), avec foot et basket, hockey, handball, volley, rugby, alertes de gains et support prioritaire. 3 mois = −10 %, 12 mois = −25 %. Touche « Tarifs » pour choisir. 🔓',
                             'L''accès commence à ' || ef || ' FCFA par mois, et l''Élite à ' || lf || ' FCFA avec tous les sports. Avec 12 mois, tu économises 25 %. Touche « Tarifs » ! 👉']
     when 'pay' then array['Pour t''abonner : touche « Tarifs », choisis ta formule et ta durée, puis Mobile Money (Wave, Orange, MTN, Moov…) ou crypto. Ton accès s''ouvre tout seul en quelques minutes. 🔓',
@@ -97,8 +112,9 @@ begin
     when 'fifa' then array['Nous couvrons uniquement les vrais matchs, pas le foot virtuel (FIFA, e-football). ⚽']
     when 'casino' then array['Ouvre un jeu puis touche « Obtenir ma position ». Mise le montant conseillé et encaisse à l''objectif. 🎰',
                              'Les signaux casino sont dans la rubrique Casino : choisis ton jeu et reçois ta position en un clic. 🔥']
-    when 'foot' then array['Les pronostics du jour sont dans la rubrique Paris : notre conseil, la cote et le score exact pour chaque match. ⚽',
-                           'Les matchs du jour sont prêts dans Paris, avec cotes et scores exacts. Hier : ' || yw || ' pronostics gagnants. 🔥']
+    when 'foot' then array['Les pronostics du jour sont dans la rubrique Paris : notre conseil, la cote et le score exact pour chaque match ⚽',
+      'Les matchs du jour sont prêts dans Paris 🔥 Prends-en 2 ou 3 et joue tranquille.',
+      'Chaque jour, de nouveaux pronostics foot dans Paris, sur les plus grands championnats ⚽💪']
     when 'loto' then array['Les numéros du jour se mettent à jour automatiquement dans la rubrique Loterie, pour plus de 20 pays. 🎟️']
     when 'trading' then array['Les signaux de trading (crypto, forex, or) se mettent à jour en direct dans la rubrique Trading. 📈']
     end;
