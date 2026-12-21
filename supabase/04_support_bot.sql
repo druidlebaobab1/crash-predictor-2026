@@ -1,9 +1,13 @@
--- Réponse automatique du support (instantanée, sans serveur), en français ou en anglais.
--- Langue : profil du membre (lang) sinon mots du message. Réponses honnêtes : jamais de gain promis.
-create or replace function public.auto_reply() returns trigger language plpgsql security definer set search_path=public as $$
+CREATE OR REPLACE FUNCTION public.auto_reply()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
 declare
   b text := lower(coalesce(new.body,''));
-  r text; k text; en boolean; pl text; p json; e int; l int; ef int; lf int; nm text;
+  r text; k text; en boolean; pl text; p json; e numeric; l numeric; ef int; lf int; nm text;
+  v text[]; x text; pu timestamptz; mem boolean; yw int; yn int; ys int; pct int;
 begin
   if new.from_admin then return new; end if;
   select lang, pseudo into pl, nm from profiles where id = new.user_id;
@@ -12,7 +16,7 @@ begin
          and b !~ '\m(le|la|les|est|vous|je|tu|pour|comment|pourquoi|quoi|bonjour|salut)\M' then true
     when b ~ '\m(le|la|les|est|vous|je|tu|pour|comment|pourquoi|quoi|bonjour|salut|bonsoir|merci)\M' then false
     else coalesce(pl,'fr') <> 'fr' end;
-  p := price_now(); e := coalesce((p->>'e')::int,8); l := coalesce((p->>'l')::int,15);
+  p := price_now(); e := coalesce((p->>'e')::numeric,8); l := coalesce((p->>'l')::numeric,15);
   ef := ceil(e*600/5.0)*5; lf := ceil(l*600/5.0)*5;
 
   k := case
@@ -31,47 +35,82 @@ begin
     when b ~ '^\W*(salut|bonjour|bonsoir|cc|coucou|slt|bjr|hello|hi|hey|yo|good (morning|evening))\W*$' then 'hello'
     else null end;
 
-  if k is null then
-    -- question inconnue : un seul message d'attente toutes les 10 minutes
-    if exists (select 1 from messages where user_id = new.user_id and from_admin and created_at > now() - interval '10 minutes') then return new; end if;
-    k := 'wait';
+  -- question inconnue : pas de réponse automatique, l'admin répond lui-même
+  if k is null then return new; end if;
+
+  select premium_until into pu from profiles where id = new.user_id;
+  mem := pu is not null and pu > now();
+  select count(*) filter (where result = 'w'), count(*) filter (where result is not null), count(*) filter (where score_hit)
+    into yw, yn, ys from foot_matches where day = current_date - 1;
+  if coalesce(yn,0) < 5 then
+    select count(*) filter (where result = 'w'), count(*) filter (where result is not null), count(*) filter (where score_hit)
+      into yw, yn, ys from foot_matches where day >= current_date - 7;
+  end if;
+  pct := case when yn > 0 then round(100.0 * yw / yn) else 0 end;
+
+  if mem and k in ('price','pay') then k := 'member'; end if;
+
+  if en then v := case k
+    when 'hello' then array['Hello' || coalesce(' ' || nm, '') || ' 👋 Welcome to OVOFA! Ask me anything about the subscription, football predictions, casino signals or the lottery.',
+                            'Hi' || coalesce(' ' || nm, '') || ' 😊 Happy to see you on OVOFA. What would you like to know?']
+    when 'what' then array['OVOFA gives you every day: football predictions with odds and exact scores, casino signals (Aviator, crash games…), lottery numbers for 20+ countries and trading signals (crypto, forex, gold). 🔥',
+                           'Every day on OVOFA: the best football picks, exact scores, casino signals, lottery numbers and trading signals, all in one place. 💪']
+    when 'trust' then array['Yes, OVOFA is serious 💪 Recently: ' || yw || ' winning predictions out of ' || yn || ' (' || pct || ' %) and ' || ys || ' exact scores confirmed. Every result is published day by day in the Results section, so you can check for yourself. ✅',
+                            'Our results speak for themselves: ' || pct || ' % of predictions won recently, with ' || ys || ' exact scores hit. Everything is public in the Results section. Join the members and see it live 🔥']
+    when 'price' then array['Essential: ' || e || ' $ per month. Elite: ' || l || ' $ per month (football + basketball, hockey, handball, volleyball, rugby, win alerts, priority support). 3 months = −10 %, 12 months = −25 %. Tap « Pricing » to choose. 🔓',
+                            'Access starts at ' || e || ' $ per month, and Elite is ' || l || ' $ with every sport. Save 25 % with 12 months. Tap « Pricing »! 👉']
+    when 'pay' then array['To subscribe: tap « Pricing », choose your plan and duration, then Mobile Money or crypto. Your access opens by itself within a few minutes. 🔓',
+                          'Easy: « Pricing » → your plan → Mobile Money or crypto. It takes less than a minute and everything unlocks automatically. 👉']
+    when 'member' then array['Your subscription is active ✅ Everything is unlocked: Bets, Casino, Lottery and Trading. Enjoy! 🔥',
+                             'You are a member ✅ All signals and predictions are open for you. Good luck today! 💪']
+    when 'paid' then array['If you paid through the OVOFA payment page, your access opens by itself within a few minutes: close the site and open it again. Still locked? Send the payment reference or a screenshot here and we check it right away.',
+                           'Thanks! Send us the payment reference or a screenshot here and we check it right away. ✅']
+    when 'login' then array['Your sign-up code arrives by e-mail within a minute; also check your spam folder. Once logged in, you stay logged in on your phone.',
+                            'Check your e-mail (and the spam folder): the code arrives in under a minute. 📩']
+    when 'app' then array['No download needed: open ovofa.com in your browser, then add it to your home screen. It opens like an app. 📲']
+    when 'fifa' then array['We cover real matches only, not virtual football (FIFA, e-football). ⚽']
+    when 'casino' then array['Open a game, then tap « Get my position ». Bet the advised amount and cash out at the target. 🎰',
+                             'The casino signals are in the Casino section: pick your game and get your position in one tap. 🔥']
+    when 'foot' then array['The predictions of the day are in the Bets section: our advice, the odds and the exact score for each match. ⚽',
+                           'Today''s matches are ready in Bets, with odds and exact scores. Yesterday: ' || yw || ' winning predictions. 🔥']
+    when 'loto' then array['The numbers of the day update automatically in the Lottery section, for 20+ countries. 🎟️']
+    when 'trading' then array['Trading signals (crypto, forex, gold) update live in the Trading section. 📈']
+    end;
+  else v := case k
+    when 'hello' then array['Bonjour' || coalesce(' ' || nm, '') || ' 👋 Bienvenue sur OVOFA ! Pose-moi ta question sur l''abonnement, les pronostics foot, les signaux casino ou la loterie.',
+                            'Salut' || coalesce(' ' || nm, '') || ' 😊 Content de te voir sur OVOFA. Qu''est-ce que tu veux savoir ?']
+    when 'what' then array['OVOFA te donne chaque jour : des pronostics foot avec cotes et scores exacts, des signaux casino (Aviator, crash…), les numéros de loterie de plus de 20 pays et des signaux de trading (crypto, forex, or). 🔥',
+                           'Chaque jour sur OVOFA : les meilleurs pronostics foot, les scores exacts, les signaux casino, la loterie et le trading, tout au même endroit. 💪']
+    when 'trust' then array['Oui, OVOFA est sérieux 💪 Ces derniers jours : ' || yw || ' pronostics gagnants sur ' || yn || ' (' || pct || ' %) et ' || ys || ' scores exacts validés. Tous nos résultats sont publiés jour après jour dans la rubrique Résultats : tu peux vérifier toi-même. ✅',
+                            'Nos résultats parlent pour nous : ' || pct || ' % de pronostics gagnants ces derniers jours, avec ' || ys || ' scores exacts trouvés. Tout est public dans Résultats. Rejoins les membres et vois-le en direct 🔥']
+    when 'price' then array['Essentiel : ' || e || ' $ par mois (≈ ' || ef || ' FCFA). Élite : ' || l || ' $ par mois (≈ ' || lf || ' FCFA), avec foot et basket, hockey, handball, volley, rugby, alertes de gains et support prioritaire. 3 mois = −10 %, 12 mois = −25 %. Touche « Tarifs » pour choisir. 🔓',
+                            'L''accès commence à ' || ef || ' FCFA par mois, et l''Élite à ' || lf || ' FCFA avec tous les sports. Avec 12 mois, tu économises 25 %. Touche « Tarifs » ! 👉']
+    when 'pay' then array['Pour t''abonner : touche « Tarifs », choisis ta formule et ta durée, puis Mobile Money (Wave, Orange, MTN, Moov…) ou crypto. Ton accès s''ouvre tout seul en quelques minutes. 🔓',
+                          'C''est simple : « Tarifs » → ta formule → Mobile Money ou crypto. Ça prend moins d''une minute et tout se débloque automatiquement. 👉']
+    when 'member' then array['Ton abonnement est actif ✅ Tout est débloqué : Paris, Casino, Loterie et Trading. Bonne chance ! 🔥',
+                             'Tu es membre ✅ Tous les signaux et pronostics sont ouverts pour toi. Bonne journée de jeu ! 💪']
+    when 'paid' then array['Si tu as payé sur la page de paiement OVOFA, ton accès s''ouvre tout seul en quelques minutes : ferme le site puis rouvre-le. Toujours bloqué ? Envoie ici la référence du paiement ou une capture, on vérifie tout de suite.',
+                           'Merci ! Envoie-nous ici la référence du paiement ou une capture, on vérifie tout de suite. ✅']
+    when 'login' then array['Le code d''inscription arrive par e-mail en moins d''une minute ; regarde aussi dans les spams. Une fois connecté, tu restes connecté sur ton téléphone.',
+                            'Regarde tes e-mails (et les spams) : le code arrive en moins d''une minute. 📩']
+    when 'app' then array['Pas besoin de télécharger : ouvre ovofa.com dans ton navigateur, puis ajoute-le à ton écran d''accueil. Il s''ouvre comme une application. 📲']
+    when 'fifa' then array['Nous couvrons uniquement les vrais matchs, pas le foot virtuel (FIFA, e-football). ⚽']
+    when 'casino' then array['Ouvre un jeu puis touche « Obtenir ma position ». Mise le montant conseillé et encaisse à l''objectif. 🎰',
+                             'Les signaux casino sont dans la rubrique Casino : choisis ton jeu et reçois ta position en un clic. 🔥']
+    when 'foot' then array['Les pronostics du jour sont dans la rubrique Paris : notre conseil, la cote et le score exact pour chaque match. ⚽',
+                           'Les matchs du jour sont prêts dans Paris, avec cotes et scores exacts. Hier : ' || yw || ' pronostics gagnants. 🔥']
+    when 'loto' then array['Les numéros du jour se mettent à jour automatiquement dans la rubrique Loterie, pour plus de 20 pays. 🎟️']
+    when 'trading' then array['Les signaux de trading (crypto, forex, or) se mettent à jour en direct dans la rubrique Trading. 📈']
+    end;
   end if;
 
-  if en then r := case k
-    when 'hello' then 'Hello' || coalesce(' ' || nm, '') || ' 👋 Welcome to OVOFA. How can I help you? You can ask about the subscription, the football predictions, the casino signals or the lottery.'
-    when 'what' then 'OVOFA gives you every day: football predictions with odds and exact scores, signals for casino games (Aviator, crash games…), lottery numbers and trading signals (crypto, forex, gold). All past results, won and lost, are in the Results section.'
-    when 'trust' then 'Honest answer: no prediction is 100 % sure, nobody can guarantee a win, and you can lose. What we do: we publish every result, won and lost, in the Results section, so you can check our record before subscribing. Only bet what you can afford to lose.'
-    when 'price' then 'Essential: ' || e || ' $ per month. Elite: ' || l || ' $ per month (football + basketball, hockey, handball, volleyball, rugby, win alerts, priority support). 3 months = −10 %, 12 months = −25 %. Tap « Pricing » to choose.'
-    when 'pay' then 'To subscribe: tap « Pricing », choose your plan and duration, then Mobile Money or crypto. Pay on the secure page; you come back to OVOFA and your access opens by itself within a few minutes.'
-    when 'paid' then 'If you paid through the OVOFA payment page, your access opens by itself within a few minutes: close the site and open it again. Still locked after 10 minutes? Send here the payment reference or a screenshot, and an advisor activates it for you.'
-    when 'login' then 'Your sign-up code is sent by e-mail within a minute; also check your spam folder. It is valid for 10 minutes. Once logged in, you stay logged in on your phone.'
-    when 'app' then 'No download needed: open ovofa.com in your browser, then add it to your home screen. It then opens like an app.'
-    when 'fifa' then 'We do not cover virtual football (FIFA, e-football). OVOFA covers real matches only.'
-    when 'casino' then 'Open a game, then tap « Get my position ». Bet the advised amount, cash out at the target, then take a break. Signals are a help, not a guarantee.'
-    when 'foot' then 'The predictions of the day are in the Bets section: our advice, the odds and the exact score for each match, with yesterday''s results.'
-    when 'loto' then 'The numbers of the day update automatically every day in the Lottery section, country by country.'
-    when 'trading' then 'Trading signals (crypto, forex, gold) update live in the Trading section.'
-    else 'Thanks for your message' || coalesce(', ' || nm, '') || '. An OVOFA advisor will answer you here very soon.' end;
-  else r := case k
-    when 'hello' then 'Bonjour' || coalesce(' ' || nm, '') || ' 👋 Bienvenue sur OVOFA. Comment puis-je t''aider ? Tu peux me poser une question sur l''abonnement, les pronostics foot, les signaux casino ou la loterie.'
-    when 'what' then 'OVOFA te donne chaque jour : des pronostics foot avec cotes et scores exacts, des signaux pour les jeux casino (Aviator, crash…), les numéros de loterie et des signaux de trading (crypto, forex, or). Tous les résultats passés, gagnés comme perdus, sont dans la rubrique Résultats.'
-    when 'trust' then 'Réponse honnête : aucun pronostic n''est sûr à 100 %, personne ne peut garantir un gain, et on peut perdre. Ce que nous faisons : nous publions tous nos résultats, gagnés et perdus, dans la rubrique Résultats, pour que tu vérifies avant de t''abonner. Ne mise que ce que tu peux te permettre de perdre.'
-    when 'price' then 'Essentiel : ' || e || ' $ par mois (≈ ' || ef || ' FCFA). Élite : ' || l || ' $ par mois (≈ ' || lf || ' FCFA), avec foot et basket, hockey, handball, volley, rugby, alertes de gains et support prioritaire. 3 mois = −10 %, 12 mois = −25 %. Touche « Tarifs » pour choisir.'
-    when 'pay' then 'Pour t''abonner : touche « Tarifs », choisis ta formule et ta durée, puis Mobile Money (Wave, Orange, MTN, Moov…) ou crypto. Tu paies sur la page sécurisée, tu reviens sur OVOFA et ton accès s''ouvre tout seul en quelques minutes.'
-    when 'paid' then 'Si tu as payé sur la page de paiement OVOFA, ton accès s''ouvre tout seul en quelques minutes : ferme le site puis rouvre-le. Toujours bloqué après 10 minutes ? Envoie ici la référence du paiement ou une capture, et un conseiller l''active pour toi.'
-    when 'login' then 'Le code d''inscription arrive par e-mail en moins d''une minute ; regarde aussi dans les spams. Il est valable 10 minutes. Une fois connecté, tu restes connecté sur ton téléphone.'
-    when 'app' then 'Pas besoin de télécharger : ouvre ovofa.com dans ton navigateur, puis ajoute-le à ton écran d''accueil. Il s''ouvre ensuite comme une application.'
-    when 'fifa' then 'Nous ne couvrons pas le foot virtuel (FIFA, e-football). OVOFA couvre uniquement les vrais matchs.'
-    when 'casino' then 'Ouvre un jeu puis touche « Obtenir ma position ». Mise le montant conseillé, encaisse à l''objectif, puis fais une pause. Les signaux sont une aide, pas une garantie.'
-    when 'foot' then 'Les pronostics du jour sont dans la rubrique Paris : notre conseil, la cote et le score exact pour chaque match, avec les résultats de la veille.'
-    when 'loto' then 'Les numéros du jour se mettent à jour automatiquement chaque jour dans la rubrique Loterie, pays par pays.'
-    when 'trading' then 'Les signaux de trading (crypto, forex, or) se mettent à jour en direct dans la rubrique Trading.'
-    else 'Merci pour ton message' || coalesce(', ' || nm, '') || '. Un conseiller OVOFA te répond ici très vite.' end;
-  end if;
-  -- pas deux fois la même réponse en 3 minutes
-  if exists (select 1 from messages where user_id = new.user_id and from_admin and body = r and created_at > now() - interval '3 minutes') then return new; end if;
+  -- jamais deux fois la même réponse à la même personne : on prend la première variante pas encore envoyée
+  r := null;
+  foreach x in array coalesce(v, array[]::text[]) loop
+    if not exists (select 1 from messages where user_id = new.user_id and from_admin and body = x) then r := x; exit; end if;
+  end loop;
+  if r is null then return new; end if;
   insert into messages(user_id, from_admin, body) values (new.user_id, true, r);
   return new;
-end $$;
-drop trigger if exists support_auto_reply on public.messages;
-create trigger support_auto_reply after insert on public.messages for each row execute function public.auto_reply();
+end $function$
+

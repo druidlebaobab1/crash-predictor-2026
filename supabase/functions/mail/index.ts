@@ -85,6 +85,17 @@ Deno.serve(async (req) => {
     const { data: adm } = await db.from("admins").select("id").eq("id", user.id).maybeSingle();
     if (!adm) return out({ error: "admin" }, 403);
     const c = await cfg();
+    // Réponse de l'admin dans la messagerie : le membre reçoit aussi un mail
+    if (b.a === "reply") {
+      const { data: pr } = await db.from("profiles").select("email,pseudo,lang,country").eq("id", String(b.uid ?? "")).maybeSingle();
+      if (!pr?.email || !c.key || !c.from) return out({ sent: 0 });
+      const fr = pr.lang ? pr.lang === "fr" : FR.has(String(pr.country || "").toUpperCase());
+      const txt = String(b.body ?? "").slice(0, 1500);
+      const htm = fr ? html("Nouveau message d'OVOFA", "Vous avez une réponse 💬", txt, "Ouvrir OVOFA", "https://ovofa.com/")
+                     : html("New message from OVOFA", "You have a reply 💬", txt, "Open OVOFA", "https://ovofa.com/");
+      try { await brevo(c, fr ? "Nouveau message d'OVOFA 💬" : "New message from OVOFA 💬", htm, [{ email: pr.email, prenom: String(pr.pseudo || "").trim().slice(0, 40), en: !fr }]); return out({ sent: 1 }); }
+      catch (_) { return out({ sent: 0 }); }
+    }
     if (b.a === "cfg_get") return out({ key: !!c.key, end: c.key ? "…" + c.key.slice(-4) : "", from: c.from ?? "", name: c.name ?? "OVOFA" });
     if (b.a === "cfg_set") {
       const n: Cfg = { ...c };

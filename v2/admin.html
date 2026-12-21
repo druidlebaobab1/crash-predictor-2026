@@ -749,7 +749,7 @@ $("#mq").oninput=msgs;
 async function openThr(keep){const T=MS.filter(x=>x.u===cur),m=M.find(x=>x.id===cur)||{n:"Membre",e:"",c:"",s:"free",cn:""};
  $("#reader").innerHTML=`<div class="row" style="border:0" data-u="${cur}">${avatar(m)}<div class="nm"><b>${esc(m.n)}</b><small>${esc(m.e)} · ${esc(m.cn||"")} · ${m.s?STAT[m.s][0]:""}</small></div></div><div class="thr" id="thr">${T.map(x=>`<div class="${x.ad?"a":"u"}">${esc(x.b)}<small>${fdt(x.t)}</small></div>`).join("")}</div><form class="form" id="rep" style="grid-template-columns:1fr"><textarea rows="3" required placeholder="Écris ta réponse"></textarea><button class="btn">Envoyer la réponse</button></form>`;
  $("#thr").scrollTop=1e6;
- $("#rep").onsubmit=async e=>{e.preventDefault();const t=e.target.querySelector("textarea").value.trim();if(!t)return;const {error}=await SB.from("messages").insert({user_id:cur,from_admin:true,body:t});if(error)return toast("Échec : "+error.message);await loadMsgs();msgs()};
+ $("#rep").onsubmit=async e=>{e.preventDefault();const t=e.target.querySelector("textarea").value.trim();if(!t)return;const {error}=await SB.from("messages").insert({user_id:cur,from_admin:true,body:t});if(error)return toast("Échec : "+error.message);try{SB.functions.invoke("mail",{body:{a:"reply",uid:cur,body:t}})}catch(e){}await loadMsgs();msgs()};
  const un=T.filter(x=>!x.ad&&!x.r).map(x=>x.id);if(un.length){await SB.from("messages").update({read:true}).in("id",un);un.forEach(id=>{const x=MS.find(y=>y.id===id);if(x)x.r=true});if(!keep)msgs()}}
 let trD=1;
 function traf(){
