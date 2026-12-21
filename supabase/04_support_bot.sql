@@ -7,7 +7,7 @@ AS $function$
 declare
   b text := lower(coalesce(new.body,''));
   r text; k text; en boolean; pl text; p json; e numeric; l numeric; ef int; lf int; nm text;
-  v text[]; x text; pu timestamptz; mem boolean;
+  v text[]; g text[]; x text; st int; n int; pu timestamptz; mem boolean;
 begin
   if new.from_admin then return new; end if;
   select lang, pseudo into pl, nm from profiles where id = new.user_id;
@@ -40,8 +40,6 @@ begin
     when b ~ '^\W*(salut|bonjour|bonsoir|cc|coucou|slt|bjr|hello|hi|hey|yo|good (morning|evening))\W*$' then 'hello'
     else null end;
 
-  -- question inconnue : pas de réponse automatique, l'admin répond lui-même
-  if k is null then return new; end if;
 
   select premium_until into pu from profiles where id = new.user_id;
   mem := pu is not null and pu > now();
@@ -119,6 +117,76 @@ begin
     when 'trading' then array['Les signaux de trading (crypto, forex, or) se mettent à jour en direct dans la rubrique Trading. 📈']
     end;
   end if;
+
+  -- réservoir de réponses générales : le bot répond tant que la personne écrit, sans jamais se répéter
+  g := case when mem and en then array['Enjoy your signals today 🔥',
+    'We''re here if you need anything 😊',
+    'New predictions are waiting in Bets ⚽',
+    'Good luck with today''s matches 💪',
+    'Thanks for being with us 🙌 You''re part of the OVOFA family.',
+    'Have a look at Casino and Lottery too 🎰🎟️',
+    'Play calmly and enjoy 👍',
+    'We prepare the best for our members every day ✅']
+            when mem then array['Profite bien de tes signaux aujourd''hui 🔥',
+    'On est là si tu as besoin de quoi que ce soit 😊',
+    'Les nouveaux pronostics t''attendent dans Paris ⚽',
+    'Bonne chance pour tes matchs du jour 💪',
+    'Merci d''être avec nous 🙌 Tu fais partie de la famille OVOFA.',
+    'Pense à jeter un œil au Casino et à la Loterie aussi 🎰🎟️',
+    'Joue tranquille et profite 👍',
+    'On prépare chaque jour le meilleur pour nos membres ✅']
+            when en then array['I totally understand 😊 At OVOFA, we''re here to support you every day.',
+    'Good question 👍 The easiest is to try: everything opens in one minute in « Pricing ».',
+    'You''re in the right place 🙌 Our members get their signals every day, hassle-free.',
+    'Happy to help 😊 What interests you most: football, casino or lottery?',
+    'Everything here is made to keep it simple ✅ You open, you choose, you play.',
+    'Many players started just like you, and today they''re with us every day 💪',
+    'Our team prepares everything for you every morning ☀️ You just enjoy it.',
+    'You''ll see, it''s very easy to use 😊 Everything is clear and sorted by section.',
+    'With OVOFA, you''re not alone choosing your matches 🤝 We do it with you.',
+    'The best time to start is today 🔥 Today''s matches are already ready.',
+    'We''re serious and we work hard for our members 💪 You can be at ease.',
+    'I''m here for you 😊 Feel free to ask anything else.',
+    'Small tip: play calmly, 2 or 3 matches a day, that''s how you move forward 👍',
+    'Everything is on ovofa.com, no app needed 📲 Add it to your home screen.',
+    'Your access activates by itself right after payment ✅ No need to wait for anyone.',
+    'You can pay with Mobile Money or crypto, as you prefer 👌',
+    'The OVOFA community grows every day 🌍 We''d be glad to have you with us.',
+    'Once a member, you get everything: Bets, Casino, Lottery and Trading 🔓',
+    'We do our best so you have a great day of play 🙌',
+    'Noted 👍 When you''re ready, tap « Pricing » and everything unlocks.',
+    'Thanks for your trust 😊 We''re glad to have you with us soon.',
+    'Nothing complicated, promise 😄 You''re in within a minute.',
+    'We always answer, any time ⏰ Write to us whenever you want.']
+            else array['Je comprends tout à fait 😊 Chez OVOFA, on est là pour t''accompagner chaque jour.',
+    'Bonne question 👍 Le plus simple, c''est d''essayer : tout s''ouvre en une minute dans « Tarifs ».',
+    'Tu es au bon endroit 🙌 Nos membres reçoivent leurs signaux chaque jour, sans se casser la tête.',
+    'On te répond avec plaisir 😊 Dis-moi ce qui t''intéresse le plus : le foot, le casino ou la loterie ?',
+    'Ici, tout est fait pour te simplifier la vie ✅ Tu ouvres, tu choisis, tu joues.',
+    'Beaucoup de joueurs ont commencé exactement comme toi, et aujourd''hui ils sont avec nous chaque jour 💪',
+    'Notre équipe prépare tout pour toi chaque matin ☀️ Il te reste juste à en profiter.',
+    'Tu vas voir, c''est très facile à utiliser 😊 Tout est clair et rangé par rubrique.',
+    'Avec OVOFA, tu n''es plus seul pour choisir tes matchs 🤝 On le fait avec toi.',
+    'Le meilleur moment pour commencer, c''est aujourd''hui 🔥 Les matchs du jour sont déjà prêts.',
+    'On est sérieux et on travaille dur pour nos membres 💪 Tu peux être tranquille.',
+    'Je suis là pour toi 😊 N''hésite pas si tu as d''autres questions.',
+    'Petit conseil : joue tranquille, 2 ou 3 matchs par jour, c''est comme ça qu''on avance 👍',
+    'Tout se passe sur ovofa.com, pas besoin d''application 📲 Ajoute-le à ton écran d''accueil.',
+    'Ton accès s''active tout seul juste après le paiement ✅ Pas besoin d''attendre quelqu''un.',
+    'Tu peux payer par Mobile Money (Wave, Orange, MTN, Moov…) ou en crypto, comme tu préfères 👌',
+    'La communauté OVOFA grandit chaque jour 🌍 On serait content de t''avoir avec nous.',
+    'Une fois membre, tu as tout : Paris, Casino, Loterie et Trading 🔓',
+    'On fait de notre mieux pour que tu passes une super journée de jeu 🙌',
+    'C''est noté 👍 Quand tu es prêt, touche « Tarifs » et tout se débloque.',
+    'Merci pour ta confiance 😊 On est content de te compter parmi nous bientôt.',
+    'Rien de compliqué, promis 😄 En une minute tu es dedans.',
+    'On répond toujours, à toute heure ⏰ Écris-nous quand tu veux.'] end;
+  if mem then g := g || case when en then array['I''m here for you 😊 Feel free to ask anything else.',
+    'We do our best so you have a great day of play 🙌'] else array['Je suis là pour toi 😊 N''hésite pas si tu as d''autres questions.',
+    'On fait de notre mieux pour que tu passes une super journée de jeu 🙌'] end; end if;
+  n := array_length(g,1); st := floor(random()*n)::int;
+  v := coalesce(v, array[]::text[]);
+  for i in 1..n loop v := v || g[1 + ((st + i) % n)]; end loop;
 
   -- jamais deux fois la même réponse à la même personne : on prend la première variante pas encore envoyée
   r := null;
