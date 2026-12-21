@@ -324,7 +324,8 @@ main{padding-top:calc(14px + var(--sat))!important;padding-bottom:calc(40px + va
 
  <section class="view" id="v-ctry">
   <div class="chips" id="ctPer"></div>
-  <div class="card tbl"><table><thead><tr><th>#</th><th>Pays</th><th>Inscrits</th><th>Abonnés</th><th>Payeurs</th><th>Taux d'achat</th><th>Total payé</th></tr></thead><tbody id="ctBody"></tbody></table></div>
+  <p class="mu" style="font-size:12px;margin:0 0 10px"><b>Inscrits et payés</b> : inscrits sur la période et qui ont payé sur la même période. <b>Total payés</b> : tous ceux qui ont payé sur la période, anciens inscrits compris.</p>
+  <div class="card tbl"><table><thead><tr><th>#</th><th>Pays</th><th>Inscrits</th><th>Inscrits et payés</th><th>Total payés</th><th>Taux d'achat</th><th>Argent reçu</th></tr></thead><tbody id="ctBody"></tbody></table></div>
  </section>
  <section class="view" id="v-chk">
   <div class="card"><h3>Paiements Mobile Money / carte</h3><p class="mu" style="font-size:12.5px;margin:4px 0 10px">Un joueur dit avoir payé mais son accès n'est pas actif ? Touche « Revérifier » : on relit le paiement chez Maketou et l'accès s'active tout seul s'il est payé. Sinon « Activer » le fait à la main.</p><div id="ckMk"></div></div>
@@ -649,10 +650,15 @@ function homeDraw(){
  $("#vbN").textContent=CHK.n;$("#vbR").textContent=RQ.length;$("#mbChk").textContent=(CHK.n+RQ.length)||"";
  bindHome()}
 function bindHome(){$$("[data-mf2]").forEach(b=>b.onclick=()=>{mf=b.dataset.mf2;$("#q").value="";go("members");members()});$$("#home [data-go],#cC [data-go],#cD [data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go))}
-let ctD="all";function ctry(){const D=864e5,t0=d0f(),R={t:[t0,1/0],y:[t0-D,t0],y2:[t0-2*D,t0-D],w:[t0-6*D,1/0],m:[t0-29*D,1/0],all:[0,1/0]}[ctD],inR=t=>t>=R[0]&&t<R[1];
- $("#ctPer").innerHTML=[["t","Aujourd'hui"],["y","Hier"],["y2","Avant-hier"],["w","7 jours"],["m","30 jours"],["all","Tout"]].map(x=>`<button class="chip ${x[0]===ctD?"on":""}" data-c="${x[0]}">${x[1]}</button>`).join("");$$("#ctPer [data-c]").forEach(b=>b.onclick=()=>{ctD=b.dataset.c;ctry()});
- const C={};M.filter(m=>inR(m.j)).forEach(m=>{const k=m.c||"";const o=C[k]=C[k]||{n:0,a:0,u:new Set(),t:0};o.n++;if(isPrem(m))o.a++});P.filter(p=>inR(p.t)).forEach(p=>{const m=M.find(x=>x.id===p.u);const k=m?m.c||"":"";const o=C[k]=C[k]||{n:0,a:0,u:new Set(),t:0};o.u.add(p.u);o.t+=toUsd(p)});
- $("#ctBody").innerHTML=Object.entries(C).sort((x,y)=>y[1].t-x[1].t||y[1].n-x[1].n).map(([c,o],i)=>`<tr><td>${i+1}</td><td>${flag(c)} <b>${esc(CN(c))}</b></td><td>${o.n}</td><td>${o.a}</td><td>${o.u.size}</td><td>${o.n?Math.round(o.u.size/o.n*1000)/10+" %":"—"}</td><td><b>${usd2(o.t)}</b></td></tr>`).join("")||'<tr><td colspan="7" class="mu">Pas encore de données.</td></tr>'}
+let ctD="d0";function ctry(){const D=864e5,t0=d0f();let R;if(ctD==="all")R=[0,1/0];else if(ctD==="m")R=[t0-29*D,1/0];else if(ctD==="w")R=[t0-6*D,1/0];else if(ctD[0]==="d"){const k=+ctD.slice(1);R=[t0-k*D,t0-(k-1)*D]}else{const x=Date.parse(ctD+"T00:00:00Z");R=[x,x+D]}const inR=t=>t>=R[0]&&t<R[1];
+ const dl=k=>k===0?"Aujourd'hui":k===1?"Hier":new Date(t0-k*D).toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"});
+ const B=[...[0,1,2,3,4,5,6].map(k=>["d"+k,dl(k)]),["w","7 jours"],["m","30 jours"],["all","Tout"]];
+ $("#ctPer").innerHTML=B.map(x=>`<button class="chip ${x[0]===ctD?"on":""}" data-c="${x[0]}">${x[1]}</button>`).join("")+`<input type="date" id="ctDate" value="${/^\d{4}-/.test(ctD)?ctD:""}" style="font-size:16px;height:38px;border-radius:19px;padding:0 12px;background:#141416;color:#fff;border:1px solid rgba(255,255,255,.15)">`;
+ $$("#ctPer [data-c]").forEach(b=>b.onclick=()=>{ctD=b.dataset.c;ctry()});$("#ctDate").onchange=e=>{if(e.target.value){ctD=e.target.value;ctry()}};
+ const C={},o0=()=>({n:0,np:0,u:new Set(),t:0}),PU={};P.filter(p=>inR(p.t)).forEach(p=>PU[p.u]=1);
+ M.filter(m=>inR(m.j)).forEach(m=>{const k=m.c||"";const o=C[k]=C[k]||o0();o.n++;if(PU[m.id])o.np++});
+ P.filter(p=>inR(p.t)).forEach(p=>{const m=M.find(x=>x.id===p.u);const k=m?m.c||"":"";const o=C[k]=C[k]||o0();o.u.add(p.u);o.t+=toUsd(p)});
+ $("#ctBody").innerHTML=Object.entries(C).sort((x,y)=>y[1].t-x[1].t||y[1].n-x[1].n).map(([c,o],i)=>`<tr><td>${i+1}</td><td>${flag(c)} <b>${esc(CN(c))}</b></td><td>${o.n}</td><td>${o.np}</td><td>${o.u.size}</td><td>${o.n?Math.round(o.u.size/o.n*1000)/10+" %":"—"}</td><td><b>${usd2(o.t)}</b></td></tr>`).join("")||'<tr><td colspan="7" class="mu">Pas encore de données.</td></tr>'}
 let CHK={n:0,o:[]};
 async function chkLoad(){const r=await mkInv({a:"admin_mk_orders"});const O=(r&&r.orders)||[];CHK.o=O.filter(o=>o.status!=="completed"&&Date.now()-Date.parse(o.created_at)<7*D);CHK.n=CHK.o.length;chk();homeDraw()}
 function chk(){if(!$("#ckMk"))return;
