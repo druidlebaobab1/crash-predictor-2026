@@ -7,15 +7,15 @@ AS $function$
 declare
   b text := lower(coalesce(new.body,''));
   r text; k text; en boolean; pl text; p json; e numeric; l numeric; ef int; lf int; nm text;
-  v text[]; g text[]; x text; st int; n int; pu timestamptz; mem boolean;
+  v text[]; g text[]; ne int; nf int; x text; st int; n int; pu timestamptz; mem boolean;
 begin
   if new.from_admin then return new; end if;
   select lang, pseudo into pl, nm from profiles where id = new.user_id;
-  en := case
-    when b ~ '\m(hello|hi|hey|how|what|why|when|where|can|does|is it|are you|please|thanks|thank|price|pay|paid|payment|subscribe|subscription|reliable|real|proof|win|lose|today|tomorrow|account|login|download|app)\M'
-         and b !~ '\m(le|la|les|est|vous|je|tu|pour|comment|pourquoi|quoi|bonjour|salut)\M' then true
-    when b ~ '\m(le|la|les|est|vous|je|tu|pour|comment|pourquoi|quoi|bonjour|salut|bonsoir|merci)\M' then false
-    else coalesce(pl,'fr') <> 'fr' end;
+  -- langue : celle dans laquelle la personne écrit (on compte les mots anglais et français)
+  ne := (select count(*) from regexp_matches(b, '\m(i|you|the|is|are|am|my|me|it|what|how|why|when|where|can|do|does|this|that|have|has|not|and|to|for|with|please|thanks|thank|hello|hi|hey|price|pay|paid|money|win|work|works|real|good|ok|yes|want|need|help|sir|bro)\M', 'g'));
+  nf := (select count(*) from regexp_matches(b, '\m(je|j|tu|vous|il|on|le|la|les|un|une|des|est|c|ça|ca|sa|pas|pour|avec|comment|pourquoi|quoi|quand|combien|bonjour|bonsoir|salut|merci|oui|non|mon|ma|mes|moi|svp|stp|payer|gagner|vrai|fiable|aide|veux|peux|frère)\M', 'g'));
+  en := case when ne > nf then true when nf > ne then false
+    else coalesce((select bool_or(m.body ~* '\m(the|you|is|what|how|hello|thanks)\M') from (select body from messages where user_id = new.user_id and not from_admin and id <> new.id order by created_at desc limit 3) m), coalesce(pl,'fr') <> 'fr') end;
   p := price_now(); e := coalesce((p->>'e')::numeric,8); l := coalesce((p->>'l')::numeric,15);
   ef := ceil(e*600/5.0)*5; lf := ceil(l*600/5.0)*5;
 
@@ -125,7 +125,7 @@ begin
     'Good luck with today''s matches 💪',
     'Thanks for being with us 🙌 You''re part of the OVOFA family.',
     'Have a look at Casino and Lottery too 🎰🎟️',
-    'Play calmly and enjoy 👍',
+    'Play calmly and enjoy 👍','You can extend your subscription anytime from your profile, nothing lost 😉','Glad to have you with us 😊 Have a great day!','You''re making the right choices 💪 Keep it up.','We think of you every morning while preparing the signals ☀️',
     'We prepare the best for our members every day ✅']
             when mem then array['Profite bien de tes signaux aujourd''hui 🔥',
     'On est là si tu as besoin de quoi que ce soit 😊',
@@ -133,7 +133,7 @@ begin
     'Bonne chance pour tes matchs du jour 💪',
     'Merci d''être avec nous 🙌 Tu fais partie de la famille OVOFA.',
     'Pense à jeter un œil au Casino et à la Loterie aussi 🎰🎟️',
-    'Joue tranquille et profite 👍',
+    'Joue tranquille et profite 👍','Tu peux prolonger ton abonnement quand tu veux depuis ton profil, sans rien perdre 😉','Content de t''avoir avec nous 😊 Belle journée !','Tu fais les bons choix 💪 Continue comme ça.','On pense à toi chaque matin en préparant les signaux ☀️',
     'On prépare chaque jour le meilleur pour nos membres ✅']
             when en then array['I totally understand 😊 At OVOFA, we''re here to support you every day.',
     'Good question 👍 The easiest is to try: everything opens in one minute in « Pricing ».',
