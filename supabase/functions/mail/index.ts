@@ -167,7 +167,7 @@ Deno.serve(async (req) => {
       const { data: lg } = await db.from("mail_log").select("email").eq("campaign_id", id).limit(50000);
       const seen = new Set((lg ?? []).map((x) => x.email));
       const todo = L.filter((p) => !seen.has(String(p.email).toLowerCase()));
-      const part = todo.slice(0, 20).map((p) => ({ email: p.email!, prenom: String(p.pseudo || "").trim().slice(0, 40), en: T === "other" }));
+      const part = todo.slice(0, 100).map((p) => ({ email: p.email!, prenom: String(p.pseudo || "").trim().slice(0, 40), en: T === "other" }));
       const r = part.length ? await brevo(c, subject, htm, part) : { ok: [], bad: [] };
       const rows = [...r.ok.map((e) => ({ campaign_id: id, email: e.toLowerCase(), ok: true })), ...r.bad.map((e) => ({ campaign_id: id, email: e.toLowerCase(), ok: false }))];
       if (rows.length) await db.from("mail_log").upsert(rows, { ignoreDuplicates: true });
