@@ -77,28 +77,28 @@ const M = {
     hi: [we ? "फ़ुटबॉल का बड़ा वीकेंड ⚽" : "आज के प्रेडिक्शन तैयार ⚽", `आज ${n} मैच विश्लेषित: हमारी टिप और सटीक स्कोर तैयार हैं।`],
   }),
   promo: (sc: number): Msg => ({
-    fr: ["Tes signaux t'attendent 🔓", `${sc >= 2 ? sc + " scores exacts validés aujourd'hui. " : ""}Débloque casino, foot, loterie et trading dès 10 $.`],
-    en: ["Your signals are waiting 🔓", `${sc >= 2 ? sc + " exact scores confirmed today. " : ""}Unlock casino, football, lottery and trading from $10.`],
-    es: ["Tus señales te esperan 🔓", `${sc >= 2 ? sc + " marcadores exactos acertados hoy. " : ""}Desbloquea casino, fútbol, lotería y trading desde 10 $.`],
-    pt: ["Seus sinais esperam por você 🔓", `${sc >= 2 ? sc + " placares exatos confirmados hoje. " : ""}Desbloqueie cassino, futebol, loteria e trading a partir de 10 $.`],
-    de: ["Deine Signale warten 🔓", `${sc >= 2 ? sc + " exakte Ergebnisse heute getroffen. " : ""}Casino, Fußball, Lotto und Trading ab 10 $ freischalten.`],
-    it: ["I tuoi segnali ti aspettano 🔓", `${sc >= 2 ? sc + " risultati esatti centrati oggi. " : ""}Sblocca casino, calcio, lotteria e trading da 10 $.`],
-    ru: ["Твои сигналы ждут 🔓", `${sc >= 2 ? "Сегодня угадано точных счетов: " + sc + ". " : ""}Открой казино, футбол, лотерею и трейдинг от 10 $.`],
-    tr: ["Sinyallerin seni bekliyor 🔓", `${sc >= 2 ? "Bugün " + sc + " kesin skor tuttu. " : ""}Casino, futbol, piyango ve trading 10 $'dan başlayan fiyatlarla.`],
-    zh: ["你的信号在等你 🔓", `${sc >= 2 ? "今日已命中 " + sc + " 个准确比分。" : ""}10 美元起解锁赌场、足球、彩票和交易信号。`],
-    hi: ["आपके सिग्नल इंतज़ार में 🔓", `${sc >= 2 ? "आज " + sc + " सटीक स्कोर सही। " : ""}कैसीनो, फ़ुटबॉल, लॉटरी और ट्रेडिंग 10 $ से अनलॉक करें।`],
+    fr: ["Tes signaux t'attendent 🔓", `${sc >= 2 ? sc + " scores exacts validés aujourd'hui. " : ""}Débloque casino, foot, loterie et trading dès maintenant.`],
+    en: ["Your signals are waiting 🔓", `${sc >= 2 ? sc + " exact scores confirmed today. " : ""}Unlock casino, football, lottery and trading now.`],
+    es: ["Tus señales te esperan 🔓", `${sc >= 2 ? sc + " marcadores exactos acertados hoy. " : ""}Desbloquea casino, fútbol, lotería y trading ahora.`],
+    pt: ["Seus sinais esperam por você 🔓", `${sc >= 2 ? sc + " placares exatos confirmados hoje. " : ""}Desbloqueie cassino, futebol, loteria e trading agora.`],
+    de: ["Deine Signale warten 🔓", `${sc >= 2 ? sc + " exakte Ergebnisse heute getroffen. " : ""}Casino, Fußball, Lotto und Trading jetzt freischalten.`],
+    it: ["I tuoi segnali ti aspettano 🔓", `${sc >= 2 ? sc + " risultati esatti centrati oggi. " : ""}Sblocca casino, calcio, lotteria e trading ora.`],
+    ru: ["Твои сигналы ждут 🔓", `${sc >= 2 ? "Сегодня угадано точных счетов: " + sc + ". " : ""}Открой казино, футбол, лотерею и трейдинг прямо сейчас.`],
+    tr: ["Sinyallerin seni bekliyor 🔓", `${sc >= 2 ? "Bugün " + sc + " kesin skor tuttu. " : ""}Casino, futbol, piyango ve trading hemen aç.`],
+    zh: ["你的信号在等你 🔓", `${sc >= 2 ? "今日已命中 " + sc + " 个准确比分。" : ""}立即解锁赌场、足球、彩票和交易信号。`],
+    hi: ["आपके सिग्नल इंतज़ार में 🔓", `${sc >= 2 ? "आज " + sc + " सटीक स्कोर सही। " : ""}कैसीनो, फ़ुटबॉल, लॉटरी और ट्रेडिंग अभी अनलॉक करें।`],
   }),
   casino: (g: string, x: string): Msg => ({
-    fr: [`${g} : signal x${x} 🚀`, `Les cotes montent sur ${g} en ce moment. Ouvre l'app pour voir le bon moment.`],
-    en: [`${g}: signal x${x} 🚀`, `Odds are climbing on ${g} right now. Open the app to see the right moment.`],
-    es: [`${g}: señal x${x} 🚀`, `Las cuotas suben en ${g} ahora mismo. Abre la app para ver el momento justo.`],
-    pt: [`${g}: sinal x${x} 🚀`, `As odds estão subindo no ${g} agora. Abra o app para ver o momento certo.`],
-    de: [`${g}: Signal x${x} 🚀`, `Die Quoten steigen gerade bei ${g}. Öffne die App für den richtigen Moment.`],
-    it: [`${g}: segnale x${x} 🚀`, `Le quote salgono su ${g} adesso. Apri l'app per il momento giusto.`],
-    ru: [`${g}: сигнал x${x} 🚀`, `Коэффициенты в ${g} сейчас растут. Открой приложение, чтобы поймать момент.`],
-    tr: [`${g}: sinyal x${x} 🚀`, `${g} oranları şu an yükseliyor. Doğru anı görmek için uygulamayı aç.`],
-    zh: [`${g}：信号 x${x} 🚀`, `${g} 赔率正在上升。打开应用查看最佳时机。`],
-    hi: [`${g}: सिग्नल x${x} 🚀`, `${g} पर अभी ऑड्स बढ़ रहे हैं। सही समय देखने के लिए ऐप खोलें।`],
+    fr: [`${g} : signal 🚀`, `Les cotes montent sur ${g} en ce moment. Ouvre l'app pour voir le bon moment.`],
+    en: [`${g}: signal 🚀`, `Odds are climbing on ${g} right now. Open the app to see the right moment.`],
+    es: [`${g}: señal 🚀`, `Las cuotas suben en ${g} ahora mismo. Abre la app para ver el momento justo.`],
+    pt: [`${g}: sinal 🚀`, `As odds estão subindo no ${g} agora. Abra o app para ver o momento certo.`],
+    de: [`${g}: Signal 🚀`, `Die Quoten steigen gerade bei ${g}. Öffne die App für den richtigen Moment.`],
+    it: [`${g}: segnale 🚀`, `Le quote salgono su ${g} adesso. Apri l'app per il momento giusto.`],
+    ru: [`${g}: сигнал 🚀`, `Коэффициенты в ${g} сейчас растут. Открой приложение, чтобы поймать момент.`],
+    tr: [`${g}: sinyal 🚀`, `${g} oranları şu an yükseliyor. Doğru anı görmek için uygulamayı aç.`],
+    zh: [`${g}：信号 🚀`, `${g} 赔率正在上升。打开应用查看最佳时机。`],
+    hi: [`${g}: सिग्नल 🚀`, `${g} पर अभी ऑड्स बढ़ रहे हैं। सही समय देखने के लिए ऐप खोलें।`],
   }),
   trading: (): Msg => ({
     fr: ["Signaux trading à jour 📈", "Bitcoin, or, EUR/USD… achat ou vente : notre avis du jour est prêt."],
@@ -193,17 +193,21 @@ async function tick() {
   const st: any = C?.v ?? {}, now = new Date(), h = now.getUTCHours(), today = ymd(now), dow = now.getUTCDay(), we = dow === 0 || dow === 6;
   let S: Sub[] | null = null; const getS = async () => S ??= await subs();
 
-  // 1) À L'INSTANT : scores exacts validés et grosses cotes (2.00 et plus) gagnées
+  // fuseau de chaque personne (pays du profil ; sinon heure de Côte d'Ivoire = UTC)
+  const TZ: Record<string, number> = { BJ: 1, NG: 1, CM: 1, GA: 1, CG: 1, CD: 1, TD: 1, NE: 1, CF: 1, GQ: 1, AO: 1, MA: 1, TN: 1, DZ: 1, FR: 1, BE: 1, CH: 1, DE: 1, IT: 1, ES: 1, ZA: 2, RW: 2, BI: 2, ZM: 2, MW: 2, MZ: 2, ZW: 2, EG: 2, KE: 3, TZ: 3, UG: 3, ET: 3, MG: 3, KM: 3, DJ: 3 };
+  const all0 = await getS(), cc: Record<string, string> = {};
+  { const ids0 = [...new Set(all0.map((s) => s.user_id).filter(Boolean))] as string[];
+    for (let i = 0; i < ids0.length; i += 500) { const { data: p } = await db.from("profiles").select("id,country").in("id", ids0.slice(i, i + 500)); (p ?? []).forEach((x: any) => cc[x.id] = String(x.country || "").toUpperCase()); } }
+  const offOf = (s: Sub) => TZ[cc[s.user_id ?? ""] ?? ""] ?? 0;
+  const lt = (o: number) => new Date(Date.now() + o * 3600e3);
+  const awake = (s: Sub) => { const hh = lt(offOf(s)).getUTCHours(); return hh >= 10 && hh < 22; };
+
+  // 1) À L'INSTANT : uniquement les scores exacts validés, envoyés à ceux pour qui il est entre 10 h et 22 h
   const { data: W } = await db.from("foot_matches").select("id,home,away,gh,ga,tip,score_hit,updated_at").eq("result", "w").eq("pushed", false).limit(300);
-  const w = (W ?? []) as any[], fresh = w.filter((m) => Date.now() - Date.parse(m.updated_at) < 3 * 3600e3);
-  if (fresh.length && h >= 7 && h <= 23) {
-    const hits = fresh.filter((m) => m.score_hit);
-    if (hits.length === 1) { const m = hits[0]; r.score = await send("score", M.score(`${m.home} – ${m.away}`, `${m.gh}-${m.ga}`), `/?go=paris&t=s&m=${m.id}`, () => true, await getS()); }
-    else if (hits.length > 1) r.score = await send("score", M.score2(hits.slice(0, 3).map((m) => `${m.home} ${m.gh}-${m.ga} ${m.away}`).join(" · ")), `/?go=paris&t=s&m=${hits[0].id}`, () => true, await getS());
-    const big = fresh.filter((m) => !m.score_hit && +m.tip?.odd >= 2).sort((a, b) => +b.tip.odd - +a.tip.odd)[0];
-    if (big) r.win = await send("win", M.win(big.tip.label, (+big.tip.odd).toFixed(2), `${big.home} ${big.gh}-${big.ga} ${big.away}`), `/?go=paris&t=w&m=${big.id}`, (s) => !s.member, await getS());
-  }
-  if (w.length && (h >= 7 && h <= 23 || w.some((m) => Date.now() - Date.parse(m.updated_at) >= 3 * 3600e3))) await db.from("foot_matches").update({ pushed: true }).in("id", w.filter((m) => h >= 7 && h <= 23 || Date.now() - Date.parse(m.updated_at) >= 3 * 3600e3).map((m) => m.id));
+  const w = (W ?? []) as any[], hits = w.filter((m) => m.score_hit && Date.now() - Date.parse(m.updated_at) < 3 * 3600e3);
+  if (hits.length === 1) { const m = hits[0]; r.score = await send("score", M.score(`${m.home} – ${m.away}`, `${m.gh}-${m.ga}`), `/?go=paris&t=s&m=${m.id}`, awake, all0); }
+  else if (hits.length > 1) r.score = await send("score", M.score2(hits.slice(0, 3).map((m) => `${m.home} ${m.gh}-${m.ga} ${m.away}`).join(" · ")), `/?go=paris&t=s&m=${hits[0].id}`, awake, all0);
+  if (w.length) await db.from("foot_matches").update({ pushed: true }).in("id", w.map((m) => m.id));
 
   // 1b) RELANCE : chaque non-abonné reçoit 3 notifications en tout (une à 10 h, 14 h et 19 h, heure de son pays), puis plus jamais
   try {
@@ -226,26 +230,38 @@ async function tick() {
     }
   } catch (_) { /* la relance ne doit jamais bloquer le reste */ }
 
-  // 2) programme du jour (heure d'Abidjan = UTC)
-  const once = async (key: string, hour: number, fn: () => Promise<number | undefined>) => { if (h >= hour && st[key] !== today) { r[key] = await fn(); st[key] = today; } };
-  await once("daily", 9, async () => { const { count } = await db.from("foot_matches").select("id", { count: "exact", head: true }).eq("day", today); return count ? send("daily", M.daily(count, we), "/?go=paris", () => true, await getS()) : 0; });
-  await once("lotto", 12, async () => send("lotto", M.lotto(), "/?go=lotto", (s) => !s.member, await getS()));
-  const CG = ["Aviator", "Lucky Jet", "Crash", "JetX"], cx = () => (3.5 + Math.random() * 5.4).toFixed(2), pick = () => CG[Math.floor(Math.random() * CG.length)];
-  await once("casino", 14, async () => send("casino", M.casino(pick(), cx()), "/?go=casino", (s) => !s.member, await getS()));
-  await once("trading", 16, async () => now.getUTCDate() % 2 ? send("trading", M.trading(), "/?go=trading", (s) => !s.member, await getS()) : 0);
-  await once("casino2", 21, async () => send("casino", M.casino(pick(), cx()), "/?go=casino", (s) => !s.member, await getS()));
-  await once("promo", 18, async () => { const { count } = await db.from("foot_matches").select("id", { count: "exact", head: true }).eq("score_hit", true).eq("day", today); return send("promo", M.promo(count ?? 0), "/?pay=1", (s) => !s.member, await getS()); });
-  await once("evening", 19, async () => { const { count } = await db.from("foot_matches").select("id", { count: "exact", head: true }).eq("day", today).gte("kickoff", new Date().toISOString()); return (count ?? 0) >= 5 ? send("evening", M.evening(count!), "/?go=paris", (s) => !s.member, await getS()) : 0; });
-  // 3) RAPPELS pour les non-abonnés : un par heure de 7 h à 23 h (UTC), messages positifs, sans chiffres ; la limite du jour (15, ou 20 le week-end) s'applique
+
+  // 2) PROGRAMME DU JOUR, à l'heure de chaque pays, de 10 h à 22 h :
+  // non-abonnés 15 par jour (20 le week-end) ; abonnés : seulement les pronostics du matin et les scores validés (3 max)
   const BF = [["Les pronostics du jour sont prêts ⚽","Notre conseil et le score exact t'attendent sur OVOFA."],["Nouveaux signaux casino 🎰","Les signaux du moment sont en ligne. Viens voir !"],["Ce soir, gros matchs 🔥","Découvre nos pronostics avant le coup d'envoi."],["Ton accès VIP t'attend 👑","Débloque les scores exacts et tous les signaux dès maintenant."],["Les gagnants sont sur OVOFA 🏆","Rejoins les membres qui suivent nos pronostics chaque jour."],["Nouveaux numéros de loterie 🎱","Les numéros du jour sont disponibles pour ton pays."],["Signal trading du jour 📈","Crypto, or et forex : nos signaux sont en ligne."],["Score exact du jour ⚽","Notre score exact est prêt. Ne le rate pas !"],["Ça bouge en direct 📡","Suis les matchs en direct et nos pronostics sur OVOFA."],["Ne parie plus au hasard 🎯","Nos analyses du jour sont prêtes pour toi."],["Les membres VIP sont déjà prêts 💎","Rejoins-les et débloque tous les pronostics."],["Le week-end du foot commence ⚽","Les meilleurs matchs et nos pronostics t'attendent."]];
   const BE = [["Today's predictions are ready ⚽","Our tip and the exact score are waiting for you on OVOFA."],["New casino signals 🎰","The latest signals are live. Come and see!"],["Big matches tonight 🔥","Check our predictions before kick-off."],["Your VIP access is waiting 👑","Unlock exact scores and all signals now."],["Winners are on OVOFA 🏆","Join the members who follow our predictions every day."],["New lottery numbers 🎱","Today's numbers are ready for your country."],["Today's trading signal 📈","Crypto, gold and forex: our signals are live."],["Today's exact score ⚽","Our exact score is ready. Don't miss it!"],["Live action now 📡","Follow live matches and our predictions on OVOFA."],["Stop betting on luck 🎯","Today's analysis is ready for you."],["VIP members are ready 💎","Join them and unlock every prediction."],["Football weekend is here ⚽","The best matches and our predictions are waiting."]];
   const BU = ["/?go=paris","/?go=casino","/?go=paris","/?pay=1","/?go=paris","/?go=lotto","/?go=trading","/?go=paris","/?go=live","/?go=paris","/?pay=1","/?go=paris"];
-  const BH = we ? [7, 8, 10, 11, 13, 15, 17, 20, 22, 23] : [7, 8, 10, 11, 13, 15, 17, 20];
-  if (BH.includes(h) && st.boost !== today + "_" + h) {
-    const pool = BF.map((_, i) => i).filter((i) => i !== 11 || we), i = pool[(h + now.getUTCDate()) % pool.length];
-    const msg: Msg = {}; LANGS.forEach((l) => msg[l] = (l === "fr" ? BF : BE)[i] as [string, string]);
-    r.boost = await send("boost", msg, BU[i], (s) => !s.member, await getS()); st.boost = today + "_" + h;
+  const CG = ["Aviator", "Lucky Jet", "Crash", "JetX"], pick = () => CG[Math.floor(Math.random() * CG.length)];
+  const { count: nDay } = await db.from("foot_matches").select("id", { count: "exact", head: true }).eq("day", today);
+  const { count: nEve } = await db.from("foot_matches").select("id", { count: "exact", head: true }).eq("day", today).gte("kickoff", new Date().toISOString());
+  const base: [string, string][] = [["10:00","daily"],["11:00","b"],["12:00","lotto"],["13:00","b"],["14:00","casino"],["15:00","b"],["16:00","trading"],["16:30","b"],["17:00","b"],["18:00","promo"],["19:00","evening"],["20:00","b"],["20:30","b"],["21:00","casino"],["21:30","b"]];
+  const wk: [string, string][] = [["11:30","b"],["13:30","b"],["15:30","b"],["17:30","b"],["19:30","b"]];
+  const groups: Record<number, Sub[]> = {}; for (const s of all0) (groups[offOf(s)] ??= []).push(s);
+  for (const k of Object.keys(st)) if (k.startsWith("p_") && !k.includes(today) && !k.includes(ymd(new Date(Date.now() - 864e5))) && !k.includes(ymd(new Date(Date.now() + 864e5)))) delete st[k];
+  for (const o of Object.keys(groups).map(Number)) {
+    const L0 = groups[o], t = lt(o), ld = ymd(t), mins = t.getUTCHours() * 60 + t.getUTCMinutes(), wd = t.getUTCDay(), wkd = wd === 0 || wd === 6;
+    const plan = (wkd ? [...base, ...wk] : base).sort((a, b) => a[0].localeCompare(b[0]));
+    let bi = 0;
+    for (const [hm, kind] of plan) {
+      const sm = +hm.slice(0, 2) * 60 + +hm.slice(3); const myB = kind === "b" ? bi++ : -1;
+      if (mins < sm || mins >= sm + 30) continue;
+      const key = `p_${ld}_${o}_${hm}`; if (st[key]) continue; st[key] = 1;
+      const nm = (s: Sub) => !s.member;
+      if (kind === "daily") { if (nDay) r[key] = await send("daily", M.daily(nDay, wkd), "/?go=paris", () => true, L0); }
+      else if (kind === "lotto") r[key] = await send("lotto", M.lotto(), "/?go=lotto", nm, L0);
+      else if (kind === "casino") r[key] = await send("casino", M.casino(pick(), ""), "/?go=casino", nm, L0);
+      else if (kind === "trading") r[key] = await send("trading", M.trading(), "/?go=trading", nm, L0);
+      else if (kind === "promo") r[key] = await send("promo", M.promo(0), "/?pay=1", nm, L0);
+      else if (kind === "evening") { if ((nEve ?? 0) >= 5) r[key] = await send("evening", M.evening(nEve!), "/?go=paris", nm, L0); else { const i = 2; const msg: Msg = {}; LANGS.forEach((l) => msg[l] = (l === "fr" ? BF : BE)[i] as [string, string]); r[key] = await send("boost", msg, BU[i], nm, L0); } }
+      else { const pool = BF.map((_, i) => i).filter((i) => i !== 11 || wkd), i = pool[(myB + t.getUTCDate()) % pool.length]; const msg: Msg = {}; LANGS.forEach((l) => msg[l] = (l === "fr" ? BF : BE)[i] as [string, string]); r[key] = await send("boost", msg, BU[i], nm, L0); }
+    }
   }
+
   await db.from("coffre_cfg").upsert({ k: "push_last", v: st });
   return r;
 }
