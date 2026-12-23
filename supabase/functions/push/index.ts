@@ -8,7 +8,7 @@ const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers
 const out = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { ...CORS, "Content-Type": "application/json" } });
 
 type Sub = { endpoint: string; p256dh: string; auth: string; user_id: string | null; lang: string | null; member?: boolean; app?: boolean; dev?: string | null; cnt?: number; cnt_day?: string | null };
-const CAP = (s: Sub) => s.member ? 3 : 10; // abonnés : quelques alertes ; sans abonnement : jusqu'à 10 par jour
+const CAP = (s: Sub) => { const d = new Date().getUTCDay(); return s.member ? 3 : (d === 0 || d === 6 ? 20 : 15); }; // abonnés : 3 par jour ; sans abonnement : 15 par jour, 20 le week-end
 const used = (s: Sub) => s.cnt_day === new Date().toISOString().slice(0, 10) ? (s.cnt ?? 0) : 0;
 type Msg = Record<string, [string, string]>; // lang -> [titre, texte]
 const LANGS = ["fr", "en", "es", "pt", "de", "it", "ru", "tr", "zh", "hi"];
@@ -236,6 +236,15 @@ async function tick() {
   await once("casino2", 21, async () => send("casino", M.casino(pick(), cx()), "/?go=casino", (s) => !s.member, await getS()));
   await once("promo", 18, async () => { const { count } = await db.from("foot_matches").select("id", { count: "exact", head: true }).eq("score_hit", true).eq("day", today); return send("promo", M.promo(count ?? 0), "/?pay=1", (s) => !s.member, await getS()); });
   await once("evening", 19, async () => { const { count } = await db.from("foot_matches").select("id", { count: "exact", head: true }).eq("day", today).gte("kickoff", new Date().toISOString()); return (count ?? 0) >= 5 ? send("evening", M.evening(count!), "/?go=paris", (s) => !s.member, await getS()) : 0; });
+  // 3) RAPPELS pour les non-abonnés : un par heure de 7 h à 23 h (UTC), messages positifs, sans chiffres ; la limite du jour (15, ou 20 le week-end) s'applique
+  const BF = [["Les pronostics du jour sont prêts ⚽","Notre conseil et le score exact t'attendent sur OVOFA."],["Nouveaux signaux casino 🎰","Les signaux du moment sont en ligne. Viens voir !"],["Ce soir, gros matchs 🔥","Découvre nos pronostics avant le coup d'envoi."],["Ton accès VIP t'attend 👑","Débloque les scores exacts et tous les signaux dès maintenant."],["Les gagnants sont sur OVOFA 🏆","Rejoins les membres qui suivent nos pronostics chaque jour."],["Nouveaux numéros de loterie 🎱","Les numéros du jour sont disponibles pour ton pays."],["Signal trading du jour 📈","Crypto, or et forex : nos signaux sont en ligne."],["Score exact du jour ⚽","Notre score exact est prêt. Ne le rate pas !"],["Ça bouge en direct 📡","Suis les matchs en direct et nos pronostics sur OVOFA."],["Ne parie plus au hasard 🎯","Nos analyses du jour sont prêtes pour toi."],["Les membres VIP sont déjà prêts 💎","Rejoins-les et débloque tous les pronostics."],["Le week-end du foot commence ⚽","Les meilleurs matchs et nos pronostics t'attendent."]];
+  const BE = [["Today's predictions are ready ⚽","Our tip and the exact score are waiting for you on OVOFA."],["New casino signals 🎰","The latest signals are live. Come and see!"],["Big matches tonight 🔥","Check our predictions before kick-off."],["Your VIP access is waiting 👑","Unlock exact scores and all signals now."],["Winners are on OVOFA 🏆","Join the members who follow our predictions every day."],["New lottery numbers 🎱","Today's numbers are ready for your country."],["Today's trading signal 📈","Crypto, gold and forex: our signals are live."],["Today's exact score ⚽","Our exact score is ready. Don't miss it!"],["Live action now 📡","Follow live matches and our predictions on OVOFA."],["Stop betting on luck 🎯","Today's analysis is ready for you."],["VIP members are ready 💎","Join them and unlock every prediction."],["Football weekend is here ⚽","The best matches and our predictions are waiting."]];
+  const BU = ["/?go=paris","/?go=casino","/?go=paris","/?pay=1","/?go=paris","/?go=lotto","/?go=trading","/?go=paris","/?go=live","/?go=paris","/?pay=1","/?go=paris"];
+  if (h >= 7 && h <= 23 && st.boost !== today + "_" + h) {
+    const pool = BF.map((_, i) => i).filter((i) => i !== 11 || we), i = pool[(h + now.getUTCDate()) % pool.length];
+    const msg: Msg = {}; LANGS.forEach((l) => msg[l] = (l === "fr" ? BF : BE)[i] as [string, string]);
+    r.boost = await send("boost", msg, BU[i], (s) => !s.member, await getS()); st.boost = today + "_" + h;
+  }
   await db.from("coffre_cfg").upsert({ k: "push_last", v: st });
   return r;
 }
