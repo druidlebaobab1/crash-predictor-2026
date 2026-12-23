@@ -18,6 +18,11 @@ function html(subject: string, title: string, body: string, btn: string, link: s
   return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;background:#0b0b0c;font-family:Arial,Helvetica,sans-serif"><table width="100%" cellpadding="0" cellspacing="0" style="background:#0b0b0c;padding:24px 12px"><tr><td align="center"><table width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#141416;border:1px solid #3a3222;border-radius:18px;padding:28px 24px"><tr><td style="text-align:center;color:#c9a84c;font-size:13px;letter-spacing:4px;font-weight:bold">OVOFA</td></tr><tr><td style="padding:18px 0 14px;color:#f1dc9c;font-size:22px;line-height:1.3;font-weight:bold;text-align:center">${esc(title || subject)}</td></tr><tr><td style="color:#f1ece2;font-size:16px;font-weight:bold;padding-bottom:10px">{{ params.hello }}</td></tr><tr><td style="color:#d9d4ca;font-size:15px;line-height:1.6">${txt}</td></tr><tr><td align="center" style="padding:24px 0 6px"><a href="${esc(link)}" style="display:inline-block;background:#c9a84c;color:#16130a;text-decoration:none;font-weight:bold;font-size:16px;padding:14px 30px;border-radius:12px">${esc(btn)}</a></td></tr><tr><td style="padding-top:18px;color:#6d675c;font-size:11px;text-align:center">ovofa.com</td></tr></table></td></tr></table></body></html>`;
 }
 
+function plain(body: string, btn: string, link: string) {
+  const txt = esc(body.replace(/\{prenom\}/gi, "{{P}}")).replace(/\{\{P\}\}/g, "{{ params.prenom }}").trim().replace(/\n/g, "<br>");
+  return `<!doctype html><html><head><meta charset="utf-8"></head><body><div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#202124">{{ params.hello }}<br><br>${txt}${btn ? `<br><br>${esc(btn)} : <a href="${esc(link)}">${esc(link.replace(/^https:\/\//, "").replace(/\/$/, ""))}</a>` : ""}<br><br>OVOFA</div></body></html>`;
+}
+
 type To = { email: string; prenom: string; en?: boolean };
 // « Bonjour <pseudo>, » ou, pour le mode anglais, « Hello <pseudo>, »
 const hi = (x: To) => { const w = x.en ? "Hello" : "Bonjour"; return x.prenom ? `${w} ${x.prenom},` : `${w},`; };
@@ -126,7 +131,8 @@ Deno.serve(async (req) => {
     const title = String(b.title ?? "").trim().slice(0, 90);
     const btn = String(b.btn || (b.target === "other" ? "Open OVOFA" : "Ouvrir OVOFA")).slice(0, 40), link = /^https:\/\//.test(String(b.link)) ? String(b.link) : "https://ovofa.com/";
     if (!subject || !body) return out({ error: "Objet et message obligatoires." }, 400);
-    const htm = html(subject, title, body, btn, link);
+    const simple = b.style === "simple";
+    const htm = simple ? plain(body, String(b.btn ?? "").slice(0, 40), link) : html(subject, title, body, btn, link);
     if (b.a === "test") {
       // Test : une seule adresse, celle écrite par l'admin (sinon la sienne). Jamais la liste.
       const to = String(b.to || user.email || "").trim().toLowerCase().slice(0, 160);
@@ -139,7 +145,7 @@ Deno.serve(async (req) => {
       // Chaque envoi est enregistré (mail_campaigns) avec les adresses déjà servies (mail_log) :
       // le même e-mail renvoyé dans les 6 h reprend là où il s'est arrêté, personne ne le reçoit deux fois.
       const T = String(b.target ?? "all"), now = Date.now();
-      const h = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode([T, subject, title, body, btn, link].join("\u0001"))))).map((x) => x.toString(16).padStart(2, "0")).join("");
+      const h = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode([T, subject, title, body, btn, link, simple ? "s" : ""].join("\u0001"))))).map((x) => x.toString(16).padStart(2, "0")).join("");
       const data = await allProfiles(db, "email,pseudo,country,lang,premium_until");
       const L = (data ?? []).filter((p) => {
         const fr = p.lang ? p.lang === "fr" : FR.has(String(p.country || "").toUpperCase()), act = p.premium_until && Date.parse(p.premium_until) > now;
