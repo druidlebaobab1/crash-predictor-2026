@@ -789,7 +789,7 @@ html,body{background:#000!important;height:100%;height:100dvh;margin:0}
 .ftip .od.ok{display:flex;flex-direction:column;align-items:center;line-height:1.1}.ftip .od .okc{margin-top:3px;width:17px;height:17px;border-radius:50%;background:#2fd08a;color:#06150e;font-style:normal;font-size:10.5px;font-weight:900;display:grid;place-items:center}
 .modal.full{align-items:stretch}.modal.full .sheet{max-width:560px;width:100%;height:100%;max-height:none!important;border-radius:0;border:0;padding-top:calc(16px + var(--sat));display:flex;flex-direction:column}.modal.full .fml{flex:1;overflow:auto;min-height:0}#m-allsc .sheet{position:relative;padding-bottom:calc(10px + var(--sab,0px))}
 #m-allsc .asx{position:absolute;top:calc(var(--sat) + 10px);right:14px;z-index:3;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;display:grid;place-items:center;padding:0}
-#m-allsc .ash{flex:none;display:flex;align-items:center;gap:10px;margin:36px 0 12px;padding:0 0 12px;position:relative}
+#m-allsc .ash{flex:none;display:flex;align-items:center;gap:10px;margin:44px 0 14px;padding:0 0 12px;position:relative}
 #m-allsc .ash:after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:linear-gradient(90deg,#c9a84c,rgba(201,168,76,.25) 45%,transparent)}
 #m-allsc .asi{width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#e9cf86,#b8913a);color:#141006}
 #m-allsc .ash h3{flex:0 1 auto;min-width:0;margin:0!important;font-size:21px;line-height:1.2;font-weight:800;letter-spacing:-.2px;white-space:normal;overflow-wrap:anywhere;background:linear-gradient(90deg,#fff,#f1dc9c);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -853,6 +853,21 @@ nav button{font-size:10px!important}
 /* signature du site sur les écrans qu'on filme ou capture */
 #v-casino:after,#v-paris:after,#v-trading:after,#v-lotto:after,#v-results:after,#m-game .sheet:after,#m-mkt .sheet:after{content:"ovofa.com";display:block;text-align:center;margin:14px 0 4px;font-size:12px;font-weight:800;letter-spacing:.8px;color:#c9a84c;opacity:.75;pointer-events:none}
 
+#m-allsc .asw{position:absolute;top:calc(var(--sat) + 13px);left:18px;font-size:13px;font-weight:800;letter-spacing:.6px;color:#c9a84c;opacity:.9}
+#m-allsc .ash2{flex:none;text-align:center;margin:30px 0 14px;padding-bottom:16px;position:relative}
+#m-allsc .ash2:after{content:"";position:absolute;left:12%;right:12%;bottom:0;height:1px;background:linear-gradient(90deg,transparent,#c9a84c,transparent)}
+#m-allsc .asr{display:flex;align-items:center;justify-content:center;gap:14px}
+#m-allsc .asi{width:56px;height:56px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f1dc9c,#b8913a);color:#141006;box-shadow:0 0 0 6px rgba(201,168,76,.12),0 0 28px rgba(201,168,76,.35)}
+#m-allsc .asn2{font-size:58px;line-height:1;font-weight:900;letter-spacing:-1px;background:linear-gradient(180deg,#fff3c8,#d9b65a);-webkit-background-clip:text;background-clip:text;color:transparent}
+#m-allsc .asn2:empty{display:none}
+#m-allsc .ash2 h3{margin:10px 0 0!important;font-size:21px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;color:#fff;line-height:1.2}
+#m-allsc .asv .okc{width:19px;height:19px;border-radius:50%;background:#2fd08a;color:#06150e;font-style:normal;font-size:11.5px;font-weight:900;display:grid;place-items:center;flex:none}
+#m-allsc .asv{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:6px 14px;border-radius:14px;background:rgba(47,208,138,.12);border:1px solid rgba(47,208,138,.5);color:#2fd08a;font-weight:800;font-size:14.5px}
+#allScL .fm{border:1px solid rgba(201,168,76,.22);background:linear-gradient(180deg,#151517,#0e0e10)}
+#allScL .fmg.dt{color:#e9cf86;font-weight:800}
+.fsx .hit{border-color:rgba(233,207,134,.75)!important;background:radial-gradient(120% 140% at 50% 0,rgba(233,207,134,.16),rgba(233,207,134,.04))!important;box-shadow:0 0 18px rgba(201,168,76,.22)}
+.fsx .hit span{color:#e9cf86!important}.fsx .hit b{color:#fff3c8}
+.fsx .hit i{background:linear-gradient(135deg,#f6e3a6,#c9a84c)!important;color:#141006!important;box-shadow:0 0 10px rgba(233,207,134,.6)}
 
 
 /* accueil v98 : système de prédictions en direct */
@@ -1291,7 +1306,7 @@ requestAnimationFrame(paint)})();</script>
  </div>
 </div></div>
 
-<div class="modal full" id="m-allsc"><div class="sheet"><button class="asx" data-close aria-label="Fermer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="ash"><span class="asi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><h3>Scores exacts validés</h3><b class="asn" id="allScN"></b></div><div id="allScL" class="fml"></div></div></div>
+<div class="modal full" id="m-allsc"><div class="sheet"><button class="asx" data-close aria-label="Fermer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="asw" data-noi18n>ovofa.com</div><div class="ash2"><div class="asr"><span class="asi"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><b class="asn2" id="allScN"></b></div><h3>Scores exacts validés</h3><span class="asv"><span>Validés et vérifiés sur OVOFA</span><i class="okc">✓</i></span></div><div id="allScL" class="fml"></div></div></div>
 <div class="modal full" id="m-live"><div class="sheet"><button class="asx lvcl" data-close aria-label="Fermer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div id="lvM"></div></div></div>
 <div class="modal" id="m-terms"><div class="sheet terms">
  <h3>Conditions d'utilisation</h3>
