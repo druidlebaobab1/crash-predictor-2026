@@ -8,8 +8,8 @@ begin
   if not exists(select 1 from coupon_day c where c.day = d) then
     select m.id into mid from foot_matches m
      where m.day = d and m.kickoff > now() + interval '20 minutes' and m.result is null
-       and (m.tip->>'odd')::numeric between 1.40 and 1.70
-     order by (m.tip->>'p')::numeric desc nulls last, m.kickoff limit 1;
+       and (m.tip->>'odd')::numeric between 1.40 and 1.73
+     order by ((m.tip->>'odd')::numeric between 1.50 and 1.65) desc, (m.tip->>'p')::numeric desc nulls last, m.kickoff limit 1;
     if mid is not null then insert into coupon_day(day, match_id) values (d, mid) on conflict do nothing; end if;
   end if;
   return query select m.id,m.sport,m.day,m.kickoff,m.league_id,m.league,m.country,m.flag,m.league_logo,m.home,m.away,m.home_logo,m.away_logo,m.status,m.gh,m.ga,m.xt,m.odds,m.pred,m.result,m.score_hit,
