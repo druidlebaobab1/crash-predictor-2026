@@ -417,7 +417,8 @@ main{padding-top:calc(14px + var(--sat))!important;padding-bottom:calc(40px + va
  <section class="view" id="v-pub">
   <div class="card"><h3>Clé API-Football</h3>
    <p class="mu" style="font-size:13px;margin:4px 0 12px">Colle ta clé ici. Elle est vérifiée puis gardée en sécurité sur le serveur : elle n'apparaît jamais sur le site.</p>
-   <form class="form" id="afF"><label class="full">Ta clé API-Football<input name="k" type="password" placeholder="Colle ta clé ici" autocomplete="off" autocapitalize="none"></label><button class="btn full" type="submit">Enregistrer la clé</button></form>
+   <h3 style="margin-top:18px">Facebook : achats réels</h3><p class="mu" style="font-size:13px">Chaque paiement réussi est envoyé à Facebook avec le montant exact payé.</p><form class="form" id="fbF"><label class="full">Jeton d'accès de l'API Conversions<input name="k" type="password" placeholder="Colle le jeton ici" autocomplete="off" autocapitalize="none"></label><button class="btn full" type="submit">Enregistrer le jeton</button></form><p class="mu" id="fbSt" style="font-size:13px"></p>
+<form class="form" id="afF"><label class="full">Ta clé API-Football<input name="k" type="password" placeholder="Colle ta clé ici" autocomplete="off" autocapitalize="none"></label><button class="btn full" type="submit">Enregistrer la clé</button></form>
    <p id="afSt" class="mu" style="font-size:13px;margin-top:10px"></p></div>
   <div class="grid2">
    <div class="card"><h3>Coupon du jour</h3>
@@ -871,6 +872,8 @@ async function cfLoad(){const d=await cfInv({a:"admin_status"});if(d.error){$("#
  $("#cfLog").innerHTML=d.logs.map(x=>`<tr><td>${dt(x.created_at)}</td><td>${CFK[x.kind]||x.kind}</td><td class="mu" style="word-break:break-all;font-size:12px">${x.amount?(+x.amount).toLocaleString("fr-FR",{maximumFractionDigits:6})+" "+(CFN[x.asset]||x.asset||""):""} ${esc((x.info||"").slice(0,120))}</td></tr>`).join("")||`<tr><td colspan="3" class="mu">Rien pour l'instant.</td></tr>`}
 const afShow=r=>{$("#afSt").innerHTML=r.error?`<b style="color:#ff6b6b">${esc(r.error)}</b>`:r.set?`<b style="color:#2fd08a">✓ Clé active</b> · offre ${esc(r.plan||"")} · ${r.limit||"?"} requêtes/jour · clé ${esc(r.end)}`:"Aucune clé enregistrée."};
 cfInv({a:"admin_foot_key"}).then(afShow);
+const fbShow=r=>{$("#fbSt").innerHTML=r.error?`<b style="color:#ff6b6b">${esc(r.error)}</b>`:r.set?`<b style="color:#2fd08a">✓ Jeton actif</b> · pixel ${esc(r.name||"")} · jeton ${esc(r.end)}`:"Aucun jeton enregistré."};cfInv({a:"admin_fb_capi"}).then(fbShow);
+$("#fbF").onsubmit=async e=>{e.preventDefault();const k=e.target.k.value.trim();if(!k)return;$("#fbSt").textContent="Vérification…";const r=await cfInv({a:"admin_fb_capi",token:k});fbShow(r);if(!r.error){e.target.k.value="";toast("Jeton enregistré")}};
 const mkInv=b=>SB.functions.invoke("mkt",{body:b}).then(r=>r.data||{error:r.error&&r.error.message});
 const mkShow=r=>{const f=$("#mkF");if(r.error){$("#mkSt").innerHTML=`<b style="color:#ff6b6b">${esc(r.error)}</b>`;return}if(r.product)f.p.value=r.product;f.c.value=r.cur||"XOF";f.r.value=r.rate||600;$("#mkSt").innerHTML=r.key&&r.product?`<b style="color:#2fd08a">✓ Paiement actif</b> · clé ${esc(r.end)} · 5 $ = ${Math.ceil(5*r.rate)} ${esc(r.cur)}`:"Pas encore configuré."};
 const mkOrd=()=>mkInv({a:"admin_mk_orders"}).then(r=>{$("#mkO").innerHTML=(r.orders||[]).length?`<b style="font-size:13px">Dernières commandes</b>`+r.orders.slice(0,10).map(o=>`<div class="mu" style="font-size:12px;padding:4px 0;border-bottom:1px solid #222">#${o.id} · ${esc(o.plan)} ${o.months} mois · ${o.amount_local} ${esc(o.currency)} · <b style="color:${o.status==="completed"?"#2fd08a":"#d9d4ca"}">${esc(o.status)}</b> · ${new Date(o.created_at).toLocaleString("fr-FR")}</div>`).join(""):""});

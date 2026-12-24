@@ -400,6 +400,17 @@ Deno.serve(async (req) => {
       await db.from("coffre_cfg").upsert([{ k: "owner_tron", v: ot }, { k: "owner_evm", v: oe ? getAddress(oe) : "" }, { k: "th", v: th }]);
       return out({ ok: true });
     }
+    if (a === "admin_fb_capi") { // jeton Facebook (API Conversions) : vérifié puis gardé côté serveur, jamais renvoyé
+      const tok = String(body.token ?? "").trim();
+      if (tok) {
+        const r = await fetch(`https://graph.facebook.com/v21.0/1170081715850815?fields=id,name&access_token=${encodeURIComponent(tok)}`).then((x) => x.json()).catch(() => null);
+        if (!r?.id) return out({ error: "Jeton refusé par Facebook : " + (r?.error?.message ?? "") }, 400);
+        await db.from("coffre_cfg").upsert({ k: "fbcapi", v: { token: tok, name: r.name, at: new Date().toISOString() } });
+      }
+      const { data } = await db.from("coffre_cfg").select("v").eq("k", "fbcapi").maybeSingle();
+      const v: any = data?.v;
+      return out(v ? { ok: true, set: true, name: v.name, end: "…" + String(v.token).slice(-4) } : { ok: true, set: false });
+    }
     if (a === "admin_foot_key") { // clé API-Football : vérifiée puis gardée côté serveur, jamais renvoyée
       const key = String(body.key ?? "").trim();
       if (key) {

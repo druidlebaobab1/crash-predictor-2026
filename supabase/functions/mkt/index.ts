@@ -34,6 +34,7 @@ async function spSync(id: string) {
   if (!r.ok || !s) return { status: "unknown", http: r.status };
   if (s === "SUCCESS" || s === "COMPLETED" || s === "PAID") {
     const { data } = await db.rpc("mk_settle", { p_cart: id });
+    if (data === "paid") await fbPurchase(id);
     return { status: "completed", settle: data };
   }
   const st = s === "PENDING" ? "waiting_payment" : "payment_failed";
@@ -41,6 +42,24 @@ async function spSync(id: string) {
   return { status: st };
 }
 // relit le panier (Maketou ou SasPay) et active l'accès une seule fois s'il est payé
+
+const PIXEL = "1170081715850815";
+const h256 = async (t: string) => Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))).map((b) => b.toString(16).padStart(2, "0")).join("");
+// Achat réel envoyé à Facebook depuis le serveur (montant exact payé, une seule fois par commande)
+async function fbPurchase(cartId: string) {
+  try {
+    const { data: c } = await db.from("coffre_cfg").select("v").eq("k", "fbcapi").maybeSingle();
+    const tok = (c?.v as any)?.token; if (!tok) return;
+    const { data: o } = await db.from("mk_orders").select("id,user_id,plan,months,amount_usd,paid_at").eq("cart_id", cartId).maybeSingle();
+    if (!o) return;
+    const { data: u } = await db.auth.admin.getUserById(o.user_id);
+    const em = String(u?.user?.email ?? "").trim().toLowerCase();
+    const ud: any = { external_id: [await h256(o.user_id)] }; if (em) ud.em = [await h256(em)];
+    const ev = { event_name: "Purchase", event_time: Math.floor(Date.parse(o.paid_at ?? new Date().toISOString()) / 1000), event_id: "mk" + o.id, action_source: "website", event_source_url: "https://ovofa.com/", user_data: ud, custom_data: { value: +o.amount_usd, currency: "USD", content_name: o.plan, num_items: o.months } };
+    const r = await fetch(`https://graph.facebook.com/v21.0/${PIXEL}/events?access_token=${encodeURIComponent(tok)}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ data: [ev] }) }).then((x) => x.json()).catch((e) => ({ error: String(e) }));
+    await db.from("coffre_cfg").upsert({ k: "fb_last", v: { at: new Date().toISOString(), order: o.id, value: o.amount_usd, r } });
+  } catch (_) { /* rien */ }
+}
 async function sync(c: Cfg | null, id: string) {
   if (id.startsWith("sp:")) return spSync(id);
   if (!c) return { status: "unknown" };
@@ -49,6 +68,7 @@ async function sync(c: Cfg | null, id: string) {
   const st = String(body.status);
   if (st === "completed") {
     const { data } = await db.rpc("mk_settle", { p_cart: id });
+    if (data === "paid") await fbPurchase(id);
     return { status: st, settle: data };
   }
   await db.from("mk_orders").update({ status: st }).eq("cart_id", id).neq("status", "completed");
