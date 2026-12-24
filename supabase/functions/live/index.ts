@@ -62,12 +62,12 @@ Deno.serve(async (req) => {
     }
     if (b.a === "match") {
       const id = +b.id; if (!id) return out({ error: "id" }, 400);
-      const { data: prev } = await db.from("live_cache").select("v").eq("k", "m:" + id).maybeSingle();
+      const { data: prev } = await db.from("live_cache").select("v").eq("k", "m2:" + id).maybeSingle();
       const done = prev && ["FT", "AET", "PEN"].includes((prev.v as any)?.st);
-      const v = await cached("m:" + id, done ? 864e3 : 60, async () => {
+      const v = await cached("m2:" + id, done ? 864e3 : 60, async () => {
         const x = (await api(`fixtures?id=${id}`))[0]; if (!x) return null;
         return { ...slim(x), v: x.fixture.venue?.name, vc: x.fixture.venue?.city, ref: x.fixture.referee,
-          lu: (x.lineups ?? []).map((l: any) => ({ f: l.formation, c: l.coach?.name, xi: (l.startXI ?? []).map((p: any) => [p.player.number, p.player.name, p.player.pos]), sb: (l.substitutes ?? []).map((p: any) => [p.player.number, p.player.name, p.player.pos]) })),
+          lu: (x.lineups ?? []).map((l: any) => ({ f: l.formation, col: l.team?.colors?.player?.primary, c: l.coach?.name, xi: (l.startXI ?? []).map((p: any) => [p.player.number, p.player.name, p.player.pos, p.player.grid]), sb: (l.substitutes ?? []).map((p: any) => [p.player.number, p.player.name, p.player.pos]) })),
           ev: (x.events ?? []).map((e: any) => ({ m: e.time.elapsed, x: e.time.extra, tm: e.team.id === x.teams.home.id ? "h" : "a", ty: e.type, d: e.detail, p: e.player?.name, as: e.assist?.name })),
           sx: (x.statistics ?? []).map((s: any) => s.statistics) };
       });
