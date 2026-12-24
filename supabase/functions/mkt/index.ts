@@ -43,7 +43,7 @@ async function spSync(id: string) {
 }
 // relit le panier (Maketou ou SasPay) et active l'accès une seule fois s'il est payé
 
-const PIXEL = "1170081715850815";
+const PIXEL = "1171094939133999";
 const h256 = async (t: string) => Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))).map((b) => b.toString(16).padStart(2, "0")).join("");
 // Achat réel envoyé à Facebook depuis le serveur (montant exact payé, une seule fois par commande)
 async function fbPurchase(cartId: string) {
