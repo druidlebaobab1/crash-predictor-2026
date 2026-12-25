@@ -403,7 +403,7 @@ Deno.serve(async (req) => {
     if (a === "admin_fb_capi") { // jeton Facebook (API Conversions) : vérifié puis gardé côté serveur, jamais renvoyé
       const tok = String(body.token ?? "").trim();
       if (tok) {
-        const r = await fetch(`https://graph.facebook.com/v21.0/1171094939133999?fields=id,name&access_token=${encodeURIComponent(tok)}`).then((x) => x.json()).catch(() => null);
+        const r = await fetch(`https://graph.facebook.com/v21.0/1152947714046704?fields=id,name&access_token=${encodeURIComponent(tok)}`).then((x) => x.json()).catch(() => null);
         if (!r?.id) return out({ error: "Jeton refusé par Facebook : " + (r?.error?.message ?? "") }, 400);
         await db.from("coffre_cfg").upsert({ k: "fbcapi", v: { token: tok, name: r.name, at: new Date().toISOString() } });
       }
