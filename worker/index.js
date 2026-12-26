@@ -6,6 +6,7 @@ const cookie = (v, age) => `${C}=${v}; Path=/k; Max-Age=${age}; HttpOnly; Secure
 export default {
   async fetch(req, env, ctx) {
     const u = new URL(req.url);
+    if (u.hostname === "www.ovofa.com") { u.hostname = "ovofa.com"; return Response.redirect(u.toString(), 301); }
     if (u.pathname.startsWith("/k/")) {
       if (req.method === "POST" && u.pathname === "/k/save") {
         const b = await req.json().catch(() => ({}));
