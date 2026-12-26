@@ -16,7 +16,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="icon-192.png" type="image/png"><link rel="apple-touch-icon" href="icon-192.png">
 <meta property="og:title" content="OVOFA | Prédictions Paris Sportifs, Casino, Loterie et Trading">
 <meta property="og:description" content="Des prédictions tous les jours en paris sportifs, casino, loterie et trading. Analyses précises et signaux en temps réel, réunis au même endroit. Rejoins Ovofa.">
-<meta property="og:image" content="https://ovofa.com/og.jpg?v=3"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://ovofa.com/og.jpg?v=4"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Ovofa","url":"https://ovofa.com","logo":"https://ovofa.com/icon-512.png"}</script>
 <script>
@@ -2027,7 +2027,7 @@ function ctaP(){try{var b=document.querySelector("#heroCta .btn");if(!b||documen
 function tick(){var el=document.getElementById("payCd");if(!el)return;var r=U-Date.now();if(!U||r<=0){el.hidden=true;if(PLANS.essentiel.nx){PLANS.essentiel.nx=0;PLANS.elite.nx=0;try{renderPay()}catch(x){}}return}el.hidden=false;var h=Math.floor(r/36e5),m=Math.floor(r%36e5/6e4),sc=Math.floor(r%6e4/1e3);document.getElementById("payCdT").textContent=f2(h)+":"+f2(m)+":"+f2(sc);if(!NE){NE=PLANS.essentiel.m*2;NL=PLANS.elite.m*2}if(!PLANS.essentiel.nx){PLANS.essentiel.nx=NE;PLANS.elite.nx=NL;try{renderPay()}catch(x){}}document.getElementById("payCdN").textContent=NE+" $ / "+NL+" $"}
 function ap(d){if(d.e)PLANS.essentiel.m=+d.e;if(d.l)PLANS.elite.m=+d.l;U=d.until?Date.parse(d.until):0;NE=d.ne||0;NL=d.nl||0;if(U>Date.now()){PLANS.essentiel.nx=NE;PLANS.elite.nx=NL};try{renderPay()}catch(x){}try{tick();ctaP()}catch(x){}}try{var c0=JSON.parse(localStorage.getItem("ovPN")||"null");if(c0)setTimeout(function(){ap(c0)},0)}catch(x){}function load(){try{if(!SB){setTimeout(load,1500);return}SB.rpc("price_now").then(function(r){var d=r&&r.data;if(!d){setTimeout(load,4000);return}try{localStorage.setItem("ovPN",JSON.stringify(d))}catch(x){}ap(d)},function(){setTimeout(load,4000)})}catch(x){setTimeout(load,4000)}}
 load();setInterval(tick,1000);setInterval(function(){if(!U||!NE)load()},15000);document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-open=pay]"))load()})})();
-const DUR=[[1,1,""],[3,.9,"−10 %"],[12,.75,"−25 %"]];let pPlan="essentiel",pDur=1,pTab="crypto",pSel="",VAULT={};
+const DUR=[[1,1,""],[3,.75,"−25 %"],[12,.6,"−40 %"]];let pPlan="essentiel",pDur=1,pTab="crypto",pSel="",VAULT={};
 const price=(k,d)=>Math.round(PLANS[k].m*d*DUR.find(x=>x[0]===d)[1]*100)/100;
 const plCard=(k,sel)=>{const P2=PLANS[k];return `<button class="pl ${sel?"on":""}" data-pl="${k}">${k==="elite"?'<span class="rib">RECOMMANDÉ</span>':""}<span class="nm2">${P2.n}</span><span class="pr">${P2.nx?`<s class="pold" data-noi18n>${P2.nx} $</s>`:""}${P2.m} $<small> /mois</small></span>${cfaZ()?`<span class="pfc">≈ ${fcfa(P2.m)}</span>`:""}<ul>${P2.f.map(t=>`<li><i class="fi">${fic(t).map(fsv).join("")}</i><span>${t}</span></li>`).join("")}${P2.x.map(t=>`<li class="no">${t}</li>`).join("")}</ul></button>`};
 const SI="img/si/";
@@ -2043,7 +2043,7 @@ function renderPay(){
  $("#payPlans").querySelectorAll("[data-pl]").forEach(b=>b.onclick=()=>{pPlan=b.dataset.pl;renderPay()});
  $("#payDur").innerHTML=DUR.map(([d,k,l])=>`<button class="${d===pDur?"on":""}" data-d="${d}">${d} mois${l?`<small>${l}</small>`:""}</button>`).join("");
  $("#payDur").querySelectorAll("button").forEach(b=>b.onclick=()=>{pDur=+b.dataset.d;renderPay()});
- const t=price(pPlan,pDur),full=PLANS[pPlan].m*pDur;$("#payTot").textContent=t+" $";$("#payPer").textContent=(PLANS[pPlan].n[0]+PLANS[pPlan].n.slice(1).toLowerCase())+" · "+pDur+" mois";$("#payFc").textContent=(full>t?"Tu économises "+(full-t)+" $ · ":"")+(cfaZ()?"≈ "+(Math.ceil(t*(MKR||600)/5)*5).toLocaleString("fr-FR")+" FCFA":"");
+ const t=price(pPlan,pDur),full=PLANS[pPlan].m*pDur;$("#payTot").textContent=t+" $";$("#payPer").textContent=(PLANS[pPlan].n[0]+PLANS[pPlan].n.slice(1).toLowerCase())+" · "+pDur+" mois";$("#payFc").textContent=(full>t?"Tu économises "+(Math.round((full-t)*100)/100)+" $ · ":"")+(cfaZ()?"≈ "+(Math.ceil(t*(MKR||600)/5)*5).toLocaleString("fr-FR")+" FCFA":"");
  const one=true;["#payTab","#payM"].forEach(x=>$(x).style.display="none");$(".psheet .sum").style.display="none";
  payOneDraw(t,full);
  if(!$("#payCr")){const c=document.createElement("button");c.id="payCr";c.className="pcr";$("#payMore").after(c);c.onclick=()=>{pTab=pTab==="crypto"?"mobile":"crypto";renderPay()}}
@@ -2255,7 +2255,7 @@ function render(){try{renderHist()}catch(e){}
  $("#subState").textContent=dl<=3?"expire bientôt":"actif";
  const H1=$("#heroCta h1"),HP=$("#heroCta p");if(member){H1.innerHTML="Tes signaux sont <em>prêts</em>";if(HP)HP.textContent=(PLANK==="elite"?"Élite":"Essentiel")+" · "+dl+" jours restants"}else{H1.innerHTML="Les signaux des pros, <em>chaque jour</em>";if(HP)HP.textContent="Casino · Paris sportifs · Loterie · Trading"}
  const nm=(typeof FM!=="undefined"?FM:[]).filter(m=>m.day===dkey(new Date())).length,nt=nm?nm+" matchs prédits aujourd'hui":"Les matchs du jour arrivent";
- const N=member?[["Ton accès est actif","Règle ton budget du jour dans Mon budget avant de jouer."],["Pronostics du jour",nt+", avec notre conseil et le score exact."],["Rappel","Une position, puis une pause. C'est la méthode."]]:[["Bienvenue sur "+CFG.name,"Crée ton compte gratuit, puis débloque tes signaux dès 8 $."],["Pronostics du jour",nt+". Le score exact est réservé aux membres."],["Offre longue durée","3 mois : −10 % · 12 mois : −25 %. Sans renouvellement automatique."]];
+ const N=member?[["Ton accès est actif","Règle ton budget du jour dans Mon budget avant de jouer."],["Pronostics du jour",nt+", avec notre conseil et le score exact."],["Rappel","Une position, puis une pause. C'est la méthode."]]:[["Bienvenue sur "+CFG.name,"Crée ton compte gratuit, puis débloque tes signaux dès 8 $."],["Pronostics du jour",nt+". Le score exact est réservé aux membres."],["Offre longue durée","3 mois : −25 % · 12 mois : −40 %. Sans renouvellement automatique."]];
  const sn=st.g("nseen",0);$("#notifList").innerHTML=SNOTES.map(n=>`<div class="li nmsg${n.id>sn?" new":""}"><div><b>${esc(n.title)}</b><div class="mu">${esc(n.body)}</div></div></div>`).join("")+N.map(n=>`<div class="li"><div><b>${n[0]}</b><div class="mu">${n[1]}</div></div></div>`).join("");bellN();
  $("#sportStats").innerHTML=`<div class="stat"><span class="lbl">Gagnés</span><span class="n up">${w}</span></div><div class="stat"><span class="lbl">Perdus</span><span class="n dn">${l}</span></div><div class="stat"><span class="lbl">En cours</span><span class="n">${ANA.length-w-l}</span></div>`;
  renderRes();
