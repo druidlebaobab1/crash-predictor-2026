@@ -1904,9 +1904,10 @@ setTimeout(loadCoupons,900);
 let sp="Football";
 let FM=[],FT={},FW=[],fmD=0,fmL="",fmWD="";
 try{const c=JSON.parse(localStorage.getItem("ovFM")||"null");if(c&&c.m&&c.m.length){FM=c.m;FT=c.t||{};FW=c.w||[];setTimeout(()=>{try{renderFoot()}catch(e){}},0)}}catch(e){}
+let FED=0;async function footEdge(){try{const d=k=>dkey(new Date(Date.now()+k*864e5)),f=d(-7),t=d(1),r=await fetch(`/d/foot?f=${f}&t=${t}`),j=await r.json();if(!j||!j.m||FED===2)return;FM=j.m;const T2={};(j.t||[]).forEach(x=>T2[x.id]=x.tip);FW=j.w||[];FW.forEach(x=>{if(x.tip)T2[x.id]=x.tip});FT=T2;FED=1;renderFoot()}catch(e){}}footEdge();
 async function loadFoot(){if(!SB){setTimeout(loadFoot,1500);return}try{const d=k=>dkey(new Date(Date.now()+k*864e5)),f=d(-7),t=d(1);
  const [m,tp]=await Promise.all([SB.from("foot_matches").select("id,sport,day,kickoff,league_id,league,country,flag,league_logo,home,away,home_logo,away_logo,status,gh,ga,xt,odds,pred,result,score_hit").gte("day",f).lte("day",t).order("kickoff").limit(2000),SB.rpc("foot_tips",{p_from:f,p_to:t})]);
- if(m.error||!m.data){setTimeout(loadFoot,4000);return}FM=m.data;const T2={};(tp.data||[]).forEach(x=>T2[x.id]=x.tip);FT=T2;let fw=null;try{fw=await SB.rpc("foot_wins",{p_limit:2000})}catch(e){}if(fw&&fw.data)FW=fw.data;FW.forEach(x=>{if(x.tip)FT[x.id]=x.tip});renderFoot();
+ if(m.error||!m.data){setTimeout(loadFoot,4000);return}FM=m.data;const T2={};(tp.data||[]).forEach(x=>T2[x.id]=x.tip);FT=T2;let fw=null;try{fw=await SB.rpc("foot_wins",{p_limit:2000})}catch(e){}if(fw&&fw.data)FW=fw.data;FW.forEach(x=>{if(x.tip)FT[x.id]=x.tip});FED=2;renderFoot();
  try{localStorage.setItem("ovFM",JSON.stringify({m:FM,t:document.body.classList.contains("mem")?{}:FT,w:FW}))}catch(e){try{localStorage.setItem("ovFM",JSON.stringify({m:FM.filter(x=>x.day>=dkey(new Date())),t:{},w:[]}))}catch(e2){}}
 }catch(e){setTimeout(loadFoot,4000)}}
 const FST={"1H":"1re mi-temps","HT":"Mi-temps","2H":"2e mi-temps","ET":"Prolongation","P":"Tirs au but","LIVE":"En direct","BT":"Pause","Q1":"1er quart-temps","Q2":"2e quart-temps","Q3":"3e quart-temps","Q4":"4e quart-temps","OT":"Prolongation"};
