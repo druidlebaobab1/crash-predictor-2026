@@ -1036,6 +1036,10 @@ document.querySelectorAll("[data-hpay]").forEach(function(b){b.addEventListener(
 .rax{text-decoration:none;border-color:rgba(201,168,76,.55)!important;background:linear-gradient(180deg,rgba(201,168,76,.18),rgba(0,0,0,.35))!important}.raxb{display:flex;align-items:center;justify-content:center;margin-top:10px;height:42px;border-radius:11px;background:linear-gradient(180deg,#f1dc9c,#c9a84c 55%,#a8842f);color:#111;font-weight:900;font-size:14.5px}
 #splash::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 45% at 50% 50%,rgba(0,0,0,.32),transparent 75%),url(img/sp-bg.jpg) center bottom/auto 100% no-repeat,url(img/sp-bg.jpg) center/cover;opacity:.48;pointer-events:none}#splash .in{position:relative;z-index:1}
 #splash .lg{transform:translateY(calc(-1 * clamp(18px,5dvh,48px)))}
+#v-home #heroCta.hero.hx{background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.2) 55%,rgba(0,0,0,.75)),url(img/cr3.jpg) 0 0/100% auto no-repeat,#030504!important}#v-home #heroCta .hxm{background:rgba(0,0,0,.38)!important}#v-home #heroCta .hxg{opacity:.2}#v-home #heroCta .cta2 .btn:not(.dk){box-shadow:none!important}
+#v-home #heroCta .hxb div{color:#eef3f0;text-shadow:0 1px 2px #000,0 0 6px rgba(0,0,0,.8)}#v-home #heroCta .hxb u{color:#8fa098}#v-home #heroCta .hxb .d{color:#a3b2ab}
+#m-allsc .sheet{position:relative}#m-allsc .sheet::before{content:"";position:absolute;left:0;right:0;top:0;aspect-ratio:1198/832;max-height:340px;background:url(img/cr3.jpg) 20% 0/cover;opacity:.45;-webkit-mask:linear-gradient(#000 45%,transparent);mask:linear-gradient(#000 45%,transparent);pointer-events:none}#m-allsc .sheet>*:not(.asx){position:relative}
+
 </style>
 </head>
 <body class="onhome">
@@ -1596,7 +1600,7 @@ new MutationObserver(()=>{if(act()){load();clearInterval(tmr);tmr=setInterval(()
 /* système de prédictions qui tourne en continu (accueil) */
 (function(){const B=document.getElementById("hxB");if(!B)return;const R=a=>a[Math.random()*a.length|0],N=(a,b,d=2)=>(a+Math.random()*(b-a)).toFixed(d),I=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const G=["aviator","lucky jet","jetx","spaceman","crash","plinko","mines","chicken road","aviatrix","rocket x","zeppelin","balloon","limbo","dice","keno"];
-const M=["PSG-OM","Real-Betis","Arsenal-Spurs","Inter-Milan","Bayern-BVB","Lyon-Nice","Porto-Braga","Ajax-PSV","Roma-Lazio","Celtic-Hearts","ASEC-Africa","Raja-Wydad","Al Ahly-Zamalek"];
+const M=["PSG-OM","Real-Betis","Arsenal-Spurs","Inter-Milan","Bayern-BVB","Lyon-Nice","Porto-Braga","Ajax-PSV","Roma-Lazio","Barça-Madrid","Liverpool-City","Juventus-Napoli","Chelsea-United","Benfica-Sporting","Flamengo-Palmeiras","Boca-River","Lakers-Celtics","Heat-Nets"];
 const K=["Lakers-Celtics","Bulls-Knicks","Real-Barça","Efes-Fener","Heat-Nets","Suns-Mavs"];
 const T=["BTC/USD","ETH/USD","XAU/USD","EUR/USD","GBP/JPY","SOL/USD","USD/CHF","EUR/JPY","XRP/USD","BNB/USD"];
 const L=["EuroMillions","Powerball","Loto","Lotto 6/49","SuperEnalotto","Mega Millions"];
