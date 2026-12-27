@@ -156,6 +156,9 @@ Deno.serve(async (req) => {
       });
       let { data: cp } = await db.from("mail_campaigns").select("id").eq("h", h).gt("created_at", new Date(now - 6 * 3600e3).toISOString()).order("id", { ascending: false }).limit(1).maybeSingle();
       if (!cp) {
+        // un seul envoi à la fois par public : refuse un 2e envoi pendant qu'un autre tourne (évite les doublons)
+        const { data: run } = await db.from("mail_campaigns").select("id").eq("target", T).eq("done", false).eq("stopped", false).gt("updated_at", new Date(now - 3 * 60e3).toISOString()).limit(1).maybeSingle();
+        if (run) return out({ error: "Un envoi est déjà en cours pour ce public. Attends qu'il se termine." }, 409);
         cp = (await db.from("mail_campaigns").insert({ h, target: T, subject, title, body, btn, link, total: L.length }).select("id").single()).data;
         const skip = Math.max(0, Math.min(L.length, +b.skip || 0)); // reprise d'un ancien envoi interrompu (n° donné à la main)
         if (skip) await db.from("mail_log").upsert(L.slice(0, skip).map((p) => ({ campaign_id: cp!.id, email: String(p.email).toLowerCase() })), { ignoreDuplicates: true });
