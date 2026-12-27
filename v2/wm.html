@@ -1,0 +1,26 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="robots" content="noindex"><title>WIN MINES</title><style>
+html,body,*{touch-action:pan-x pan-y!important}*{box-sizing:border-box;margin:0}body{width:100vw;height:100dvh;background:#03060b;font-family:Menlo,monospace;overflow:hidden;position:relative}
+canvas{position:absolute;inset:0}
+.w{position:relative;z-index:2}
+.h{text-align:center;padding:16px 0 10px;background:#03060b;box-shadow:0 10px 18px #03060b;font-family:Arial;font-weight:900;font-size:28px;letter-spacing:5px;color:#fff;text-shadow:0 0 18px rgba(74,141,255,.8)}.h em{font-style:normal;color:#4a8dff}
+.st{text-align:center;font-size:10px;color:#3ddc84;letter-spacing:2px;margin-bottom:14px;opacity:.85}
+.g{display:grid;grid-template-columns:repeat(5,min(60px,15vw));gap:7px;justify-content:center;padding:14px;margin:0 18px;border:1px solid rgba(74,141,255,.6);border-radius:18px;background:rgba(6,12,24,.88);box-shadow:0 0 50px rgba(74,141,255,.35),inset 0 0 30px rgba(74,141,255,.12)}
+.c{aspect-ratio:1;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.c.s{background:radial-gradient(circle,#2c6bff 0%,#0d2266 75%);box-shadow:0 0 16px rgba(74,141,255,.7),inset 0 0 0 1px #7fb2ff}
+.c.b{background:radial-gradient(circle,#3a0d0d,#160606);box-shadow:inset 0 0 0 1px rgba(255,70,70,.25)}
+.c.s svg{width:34px;filter:drop-shadow(0 0 6px #9cc4ff)}.c.b i{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a7a,#d92b2b 55%,#6e0b0b);box-shadow:0 0 10px rgba(255,60,60,.6)}
+.bar{margin:16px 18px 0;height:5px;background:#0d1622;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;width:100%;transition:width .1s linear;background:linear-gradient(90deg,#3ddc84,#4a8dff,#3ddc84)}
+.btn{cursor:pointer;user-select:none;margin:16px 18px;padding:16px;text-align:center;border-radius:16px;background:linear-gradient(135deg,#2f6bff,#1a45c9);color:#fff;font-family:Arial;font-weight:900;font-size:19px;letter-spacing:4px;box-shadow:0 0 30px rgba(47,107,255,.55)}
+</style></head><body><canvas id="cv"></canvas><a href="admin.html" style="position:absolute;z-index:3;left:12px;top:14px;color:#9cc4ff;font:700 15px Arial;text-decoration:none">‹</a>
+<div class="w"><div class="h">WIN <em>MINES</em></div><div class="st">0x7F·A9·C3 ▸ 5×5 ▸ 3B ▸ ███▌</div>
+<div class="g" id="g"></div><div class="bar"><i></i></div><div class="btn" id="go">SCAN</div></div>
+<script>
+const x=cv.getContext("2d");function code(){const W=cv.width=innerWidth,H=cv.height=innerHeight;x.font="10px monospace";x.fillStyle="#03060b";x.fillRect(0,0,W,H);x.font="10px monospace";
+const R=()=>Math.random(),hx=n=>[...Array(n)].map(()=>"0123456789abcdef"[R()*16|0]).join(""),pk=a=>a[R()*a.length|0];
+const T=[()=>`0x${hx(8)}: ${hx(2)} ${hx(2)} ${hx(2)} ${hx(2)} ${hx(2)} ${hx(2)} ${hx(2)} ${hx(2)}  ${hx(4)}`,()=>`mov eax, 0x${hx(6)} ; ptr[${R()*99|0}]`,()=>`const k${hx(3)}=sha256(seed^0x${hx(8)});`,()=>`if((g[${R()*25|0}]&0x${hx(2)})>>${R()*8|0}) cell.set(${R()*5|0},${R()*5|0});`,()=>`>> grid.scan[${hx(4)}] ${pk(["OK","PASS","0x1","SYNC"])} ${hx(10)}`,()=>`xor r${R()*15|0}, r${R()*15|0}  // ${hx(12)}`,()=>`fn_${hx(5)}(${hx(4)}, ${R()*999|0}) => ${hx(16)}`,()=>`[${hx(4)}:${hx(4)}] seed=${hx(14)} lvl=${R()*9|0}`];
+for(let r=0;r<H/11.8;r++){const y=r*11.8+10;if(y<62)continue;const _=0,a=R();x.fillStyle=a>.93?"rgba(170,255,210,.85)":a>.7?"rgba(61,220,132,.5)":"rgba(61,220,132,.22)";x.fillText(pk(T)()+"  "+pk(T)(),4-(R()*30|0),y)}
+}code();const star='<svg viewBox="0 0 24 24"><path fill="#cfe1ff" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg>';
+function grid(){const S=new Set();while(S.size<8)S.add(Math.random()*25|0);let h="";for(let i=0;i<25;i++)h+=S.has(i)?`<div class="c s">${star}</div>`:`<div class="c b"><i></i></div>`;g.innerHTML=h}
+grid();let busy=0;const bi=document.querySelector(".bar i");
+go.onclick=()=>{if(busy)return;busy=1;g.innerHTML=Array(25).fill('<div class="c" style="background:#141b28"></div>').join("");let k=0;const t=setInterval(()=>{k++;code();bi.style.width=k*5+"%";if(k>=20){clearInterval(t);grid();busy=0}},90)};
+</script></body></html>
