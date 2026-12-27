@@ -165,13 +165,16 @@ Deno.serve(async (req) => {
       if (b.first) await db.from("mail_campaigns").update({ stopped: false }).eq("id", id);
       else { const { data: st } = await db.from("mail_campaigns").select("stopped").eq("id", id).single(); if (st?.stopped) return out({ stopped: true, sent: 0, failed: 0, done: 0, total: L.length, next: null }); }
       const seen = new Set<string>();
-      for (let i = 0; i < 100; i++) { const { data: lg } = await db.from("mail_log").select("email").eq("campaign_id", id).order("email").range(i * 1000, i * 1000 + 999); (lg ?? []).forEach((x) => seen.add(x.email)); if (!lg || lg.length < 1000) break; }
+      // ne jamais renvoyer à quelqu'un qui a déjà reçu un e-mail à tous (même public) dans les 24 h, même si le texte a changé
+      const { data: rc } = await db.from("mail_campaigns").select("id").eq("target", T).gt("created_at", new Date(Date.now() - 24 * 3600e3).toISOString());
+      const ids = [...new Set([id, ...((rc ?? []) as any[]).map((x) => x.id)])];
+      for (let i = 0; i < 100; i++) { const { data: lg } = await db.from("mail_log").select("email").in("campaign_id", ids).order("email").range(i * 1000, i * 1000 + 999); (lg ?? []).forEach((x) => seen.add(x.email)); if (!lg || lg.length < 1000) break; }
       const todo = L.filter((p) => !seen.has(String(p.email).toLowerCase()));
       const part = todo.slice(0, 500).map((p) => ({ email: p.email!, prenom: String(p.pseudo || "").trim().slice(0, 40), en: T === "other" }));
       const r = part.length ? await brevo(c, subject, htm, part) : { ok: [], bad: [] };
       const rows = [...r.ok.map((e) => ({ campaign_id: id, email: e.toLowerCase(), ok: true })), ...r.bad.map((e) => ({ campaign_id: id, email: e.toLowerCase(), ok: false }))];
       if (rows.length) await db.from("mail_log").upsert(rows, { ignoreDuplicates: true });
-      const done = seen.size + rows.length, left = Math.max(0, L.length - done);
+      const left = Math.max(0, todo.length - part.length), done = L.length - left;
       await db.from("mail_campaigns").update({ total: L.length, sent: done, done: left === 0, updated_at: new Date().toISOString() }).eq("id", id);
       return out({ sent: r.ok.length, failed: r.bad.length, done, total: L.length, next: left ? 1 : null });
     }
