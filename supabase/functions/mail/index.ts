@@ -164,8 +164,8 @@ Deno.serve(async (req) => {
       // Bouton STOP : au premier appel d'un envoi on repart, ensuite un STOP arrête tout de suite.
       if (b.first) await db.from("mail_campaigns").update({ stopped: false }).eq("id", id);
       else { const { data: st } = await db.from("mail_campaigns").select("stopped").eq("id", id).single(); if (st?.stopped) return out({ stopped: true, sent: 0, failed: 0, done: 0, total: L.length, next: null }); }
-      const { data: lg } = await db.from("mail_log").select("email").eq("campaign_id", id).limit(50000);
-      const seen = new Set((lg ?? []).map((x) => x.email));
+      const seen = new Set<string>();
+      for (let i = 0; i < 100; i++) { const { data: lg } = await db.from("mail_log").select("email").eq("campaign_id", id).order("email").range(i * 1000, i * 1000 + 999); (lg ?? []).forEach((x) => seen.add(x.email)); if (!lg || lg.length < 1000) break; }
       const todo = L.filter((p) => !seen.has(String(p.email).toLowerCase()));
       const part = todo.slice(0, 500).map((p) => ({ email: p.email!, prenom: String(p.pseudo || "").trim().slice(0, 40), en: T === "other" }));
       const r = part.length ? await brevo(c, subject, htm, part) : { ok: [], bad: [] };
