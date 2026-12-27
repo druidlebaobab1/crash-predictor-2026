@@ -165,15 +165,15 @@ async function subs(): Promise<Sub[]> {
 async function send(kind: string, msg: Msg, url: string, filter: (s: Sub) => boolean, S?: Sub[]) {
   if (!(await vapid())) return 0;
   const today = new Date().toISOString().slice(0, 10);
-  const L = (S ?? await subs()).filter(filter).filter((s) => kind === "admin" || kind === "welcome" || kind === "recover" || used(s) < CAP(s));
+  const L = (S ?? await subs()).filter(filter).filter((s) => kind === "admin" || kind === "welcome" || kind === "recover" || kind === "fete" || used(s) < CAP(s));
   let ok = 0;
   for (let i = 0; i < L.length; i += 50) {
     await Promise.all(L.slice(i, i + 50).map(async (s) => {
       const [title, body] = msg[lg(s.lang)] ?? msg.en;
       try {
         await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, JSON.stringify({ title, body, url, tag: kind }), { TTL: 6 * 3600, urgency: "normal" });
-        ok++; const n = used(s) + 1; s.cnt = n; s.cnt_day = today;
-        await db.from("push_subs").update({ last_ok: new Date().toISOString(), fails: 0, ...(kind === "welcome" ? {} : { cnt: n, cnt_day: today }) }).eq("endpoint", s.endpoint);
+        ok++; const n = kind === "fete" ? used(s) : used(s) + 1; s.cnt = n; s.cnt_day = today;
+        await db.from("push_subs").update({ last_ok: new Date().toISOString(), fails: 0, ...(kind === "welcome" || kind === "fete" ? {} : { cnt: n, cnt_day: today }) }).eq("endpoint", s.endpoint);
       } catch (e: any) {
         const code = e?.statusCode;
         if (code === 404 || code === 410) await db.from("push_subs").delete().eq("endpoint", s.endpoint);
@@ -241,17 +241,23 @@ async function tick() {
   const { count: nEve } = await db.from("foot_matches").select("id", { count: "exact", head: true }).eq("day", today).gte("kickoff", new Date().toISOString());
   const base: [string, string][] = [["10:00","daily"],["11:00","b"],["12:00","lotto"],["13:00","b"],["14:00","casino"],["15:00","b"],["16:00","trading"],["16:30","b"],["17:00","b"],["18:00","promo"],["19:00","evening"],["20:00","b"],["20:30","b"],["21:00","casino"],["21:30","b"]];
   const wk: [string, string][] = [["11:30","b"],["13:30","b"],["15:30","b"],["17:30","b"],["19:30","b"]];
+  // Prix des fêtes : 6 par jour (calme / agressif en alternance), sans abonnement, jusqu'au 31/12 inclus, hors quota habituel
+  const FETE = ymd(now) <= "2026-12-31";
+  const FC: Msg = { fr: ["✨ Meilleur prix de l'année sur OVOFA", "Pour les fêtes : Essentiel → 7,99 $ (≈ 4 795 FCFA) · Élite → 15,99 $ (≈ 9 595 FCFA). Profite avant que ça double. C'est le bon moment pour commencer."], en: ["✨ Best price of the year on OVOFA", "For the holidays: Essential → $7.99 · Elite → $15.99. Grab it before it doubles. It's the right time to start."], es: ["✨ El mejor precio del año en OVOFA", "Por las fiestas: Esencial → 7,99 $ · Élite → 15,99 $. Aprovecha antes de que se duplique. Es el momento de empezar."], pt: ["✨ Melhor preço do ano na OVOFA", "Para as festas: Essencial → 7,99 $ · Elite → 15,99 $. Aproveite antes que dobre. É o momento certo para começar."], de: ["✨ Bester Preis des Jahres bei OVOFA", "Zu den Feiertagen: Essentiel → 7,99 $ · Elite → 15,99 $. Jetzt nutzen, bevor es sich verdoppelt. Der richtige Moment zum Starten."], it: ["✨ Il miglior prezzo dell'anno su OVOFA", "Per le feste: Essenziale → 7,99 $ · Élite → 15,99 $. Approfittane prima che raddoppi. È il momento giusto per iniziare."], ru: ["✨ Лучшая цена года на OVOFA", "К праздникам: Essentiel → 7,99 $ · Élite → 15,99 $. Успей, пока цена не удвоилась. Самое время начать."], tr: ["✨ OVOFA'da yılın en iyi fiyatı", "Bayram için: Essentiel → 7,99 $ · Élite → 15,99 $. İki katına çıkmadan yararlan. Başlamak için doğru zaman."], zh: ["✨ OVOFA 年度最低价", "节日特价：基础版 → 7.99 $ · 精英版 → 15.99 $。趁价格翻倍前抓紧。现在正是开始的好时机。"], hi: ["✨ OVOFA पर साल की सबसे अच्छी कीमत", "त्योहारों के लिए: Essentiel → 7.99 $ · Élite → 15.99 $। दोगुना होने से पहले फायदा उठाएँ। शुरू करने का सही समय।"] };
+  const FA: Msg = { fr: ["⚡ Ce prix ne restera pas", "OVOFA a baissé ses prix pour les fêtes : Essentiel → 7,99 $ (≈ 4 795 FCFA). Profites-en avant que ça redevienne difficile à t'offrir."], en: ["⚡ This price won't last", "OVOFA cut its prices for the holidays: Essential → $7.99. Grab it before it gets hard to afford again."], es: ["⚡ Este precio no durará", "OVOFA bajó sus precios por las fiestas: Esencial → 7,99 $. Aprovecha antes de que vuelva a ser difícil pagarlo."], pt: ["⚡ Este preço não vai durar", "A OVOFA baixou os preços para as festas: Essencial → 7,99 $. Aproveite antes que volte a ficar difícil pagar."], de: ["⚡ Dieser Preis bleibt nicht", "OVOFA hat die Preise zu den Feiertagen gesenkt: Essentiel → 7,99 $. Jetzt zugreifen, bevor es wieder schwer bezahlbar wird."], it: ["⚡ Questo prezzo non durerà", "OVOFA ha abbassato i prezzi per le feste: Essenziale → 7,99 $. Approfittane prima che torni difficile permetterselo."], ru: ["⚡ Эта цена не продержится", "OVOFA снизила цены к праздникам: Essentiel → 7,99 $. Успей, пока это снова не стало дорого."], tr: ["⚡ Bu fiyat kalmayacak", "OVOFA bayram için fiyatları düşürdü: Essentiel → 7,99 $. Tekrar pahalı olmadan yararlan."], zh: ["⚡ 这个价格不会持久", "OVOFA 节日降价：基础版 → 7.99 $。趁还买得起，赶紧行动。"], hi: ["⚡ यह कीमत नहीं रहेगी", "OVOFA ने त्योहारों के लिए दाम घटाए: Essentiel → 7.99 $। फिर से महँगा होने से पहले फायदा उठाएँ।"] };
+  const fete: [string, string][] = FETE ? [["10:20","f"],["12:20","f"],["14:20","f"],["16:20","f"],["18:20","f"],["21:20","f"]] : [];
   const groups: Record<number, Sub[]> = {}; for (const s of all0) (groups[offOf(s)] ??= []).push(s);
   for (const k of Object.keys(st)) if (k.startsWith("p_") && !k.includes(today) && !k.includes(ymd(new Date(Date.now() - 864e5))) && !k.includes(ymd(new Date(Date.now() + 864e5)))) delete st[k];
   for (const o of Object.keys(groups).map(Number)) {
     const L0 = groups[o], t = lt(o), ld = ymd(t), mins = t.getUTCHours() * 60 + t.getUTCMinutes(), wd = t.getUTCDay(), wkd = wd === 0 || wd === 6;
-    const plan = (wkd ? [...base, ...wk] : base).sort((a, b) => a[0].localeCompare(b[0]));
-    let bi = 0;
+    const plan = (wkd ? [...base, ...wk, ...fete] : [...base, ...fete]).sort((a, b) => a[0].localeCompare(b[0]));
+    let bi = 0, fi = 0;
     for (const [hm, kind] of plan) {
-      const sm = +hm.slice(0, 2) * 60 + +hm.slice(3); const myB = kind === "b" ? bi++ : -1;
+      const sm = +hm.slice(0, 2) * 60 + +hm.slice(3); const myB = kind === "b" ? bi++ : -1; const myF = kind === "f" ? fi++ : -1;
       if (mins < sm || mins >= sm + 30) continue;
       const key = `p_${ld}_${o}_${hm}`; if (st[key]) continue; st[key] = 1;
       const nm = (s: Sub) => !s.member;
+      if (kind === "f") { r[key] = await send("fete", myF % 2 ? FA : FC, "/?pay=1", nm, L0); continue; }
       if (kind === "daily") { if (nDay) r[key] = await send("daily", M.daily(nDay, wkd), "/?go=paris", () => true, L0); }
       else if (kind === "lotto") r[key] = await send("lotto", M.lotto(), "/?go=lotto", nm, L0);
       else if (kind === "casino") r[key] = await send("casino", M.casino(pick(), ""), "/?go=casino", nm, L0);
