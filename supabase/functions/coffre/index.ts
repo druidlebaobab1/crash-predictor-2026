@@ -404,8 +404,14 @@ Deno.serve(async (req) => {
       const tok = String(body.token ?? "").trim();
       if (tok) {
         const r = await fetch(`https://graph.facebook.com/v21.0/1886610609319943?fields=id,name&access_token=${encodeURIComponent(tok)}`).then((x) => x.json()).catch(() => null);
-        if (!r?.id) return out({ error: "Jeton refusé par Facebook : " + (r?.error?.message ?? "") }, 400);
-        await db.from("coffre_cfg").upsert({ k: "fbcapi", v: { token: tok, name: r.name, at: new Date().toISOString() } });
+        let nm = r?.name ?? "OVOFA NEW";
+        if (!r?.id) { // un jeton API Conversions peut envoyer des événements sans pouvoir lire le pixel : on teste l'envoi (vide)
+          const e = await fetch(`https://graph.facebook.com/v21.0/1886610609319943/events?access_token=${encodeURIComponent(tok)}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ data: [] }) }).then((x) => x.json()).catch(() => null);
+          const c = e?.error?.code;
+          if (!e || c === 190 || c === 10 || c === 200 || (c >= 200 && c < 300)) return out({ error: "Jeton refusé par Facebook : " + (e?.error?.message ?? r?.error?.message ?? "") }, 200);
+          nm = "OVOFA NEW";
+        }
+        await db.from("coffre_cfg").upsert({ k: "fbcapi", v: { token: tok, name: nm, at: new Date().toISOString() } });
       }
       const { data } = await db.from("coffre_cfg").select("v").eq("k", "fbcapi").maybeSingle();
       const v: any = data?.v;
